@@ -251,7 +251,10 @@ class Game:
     # ---- calling a routine directly (a controlled, non-gameplay shortcut)
 
     def _ensure_trap(self):
-        """Hook DelayFrameHalt, which only the main thread runs (interrupts on).
+        """Hook MaybeDelayFrame, which only the main thread runs (interrupts on), once its `halt` has woken.
+
+        (Hooking the `halt` itself in DelayFrameHalt could start or end a job while PyBoy still considered the CPU
+        halted; a routine whose length put a VBlank at that moment left PyBoy waiting forever, so every call hung.)
 
         A pending call starts there: the hook saves the CPU, points it at the
         routine with DelayFrameHalt as the return address, and when the routine
@@ -259,7 +262,7 @@ class Game:
         the game carries on as if nothing happened."""
         if getattr(self, '_trap_set', False):
             return
-        _, self._trap_addr = self.sym['DelayFrameHalt']
+        _, self._trap_addr = self.sym['MaybeDelayFrame']
         self._job = None          # (entry, bank, a, bc, de, hl) waiting to start
         self._running = False
         self._result = None

@@ -128,8 +128,9 @@ def adventure_accessors_and_bounds(ctx):
     """Counters and flags: set, raise (never lowers), get, check; an index outside the arrays changes
     nothing; neighbours are untouched."""
     g = ctx.boot('connections_base', build)
-    ctx.expect(payload(g) == bytes(PAYLOAD), 'a new adventure starts with the state clear')
-    ctx.expect(g.rd('wAdventureLoaded') == 0, 'a new adventure did not come from a record')
+    ctx.expect(payload(g) == bytes(PAYLOAD), 'the fixture adventure has no story state yet')
+    loaded = g.rd('wAdventureLoaded')       # the fixture was continued from a save, so its state came from a record
+    ctx.expect(loaded == 1, 'a continued save with a record is marked as loaded from it')
 
     def setc(c, b):
         g.call('SetAdventureCounter', bc=b << 8 | c)
@@ -155,7 +156,7 @@ def adventure_accessors_and_bounds(ctx):
     for c in (64, 65, 100, 255):
         setc(c, 0x5a)
         raisec(c, 0x5a)
-    ctx.expect(payload(g) == before and g.rd('wAdventureLoaded') == 0, 'a counter index past the array changed memory')
+    ctx.expect(payload(g) == before and g.rd('wAdventureLoaded') == loaded, 'a counter index past the array changed memory')
     for n in (0, 7, 8, 511, 1022, 1023):
         flagop(SET, n)
     ctx.expect(all(flag(g, n) for n in (0, 7, 8, 511, 1022, 1023)), 'set flags')
@@ -165,7 +166,7 @@ def adventure_accessors_and_bounds(ctx):
     before = payload(g)
     for n in (1024, 1025, 2047, 4095, 0xffff):
         flagop(SET, n)
-    ctx.expect(payload(g) == before and g.rd('wAdventureLoaded') == 0, 'a flag number past the array changed memory')
+    ctx.expect(payload(g) == before and g.rd('wAdventureLoaded') == loaded, 'a flag number past the array changed memory')
 
 
 @qa_test(suites=('general', 'regression', 'full'), covers=('save.adventure_state',), backends=('pyboy',),
@@ -364,6 +365,7 @@ def adventure_new_game_starts_clean(ctx):
     g.tick(900)
     g.press('start', 4, 20)
     g.press('start', 4, 20)
+    g.press('a', 4, 30)             # past the title: the menu (CONTINUE, NEW GAME, OPTIONS, MUSIC PLAYER)
     g.press('down', 4, 20)          # NEW GAME, under CONTINUE
     from qa.gb.consts import map_ids
     for i in range(400):
