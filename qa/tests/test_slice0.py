@@ -8,7 +8,7 @@ import os
 
 from qa.framework import qa_test
 from qa.gb import fixtures as F, saves
-from qa.gb.budget import BudgetWatch
+from qa.gb.budget import BudgetWatch, LagMeter
 from qa.gb.consts import C, map_ids
 from qa.gb.sweep import set_facing
 
@@ -87,12 +87,14 @@ def slice0_dawn_scene_feather_and_notes(ctx):
     ctx.expect(not [o for o in objects_of(g, 'SPRITE_SCENE_PROPS') if 0 <= o['x'] < 160 and 0 <= o['y'] < 144 and not o['invisible']], 'the feather is already lying on Route 29 in a new game')
     F.teleport(g, *map_ids('ROUTE_29'), 55, 9, settle=120)
     watch = BudgetWatch(g)
+    lag = LagMeter(g)
     g.press('left', 16, 4)
     g.press('left', 16, 4)
     ok = mash(g, 8000, watch, until=lambda g: flag(g, 0) and g.rd('wScriptRunning') == 0)
     g.tick(120)
     ctx.expect(ok, 'the dawn scene never finished')
-    ctx.note('sprites on screen at most %d of 40, on one scanline at most %d of 10 (%d samples)' % (watch.max_sprites, watch.max_line, watch.samples))
+    ctx.note('sprites on screen at most %d of 40, on one scanline at most %d of 10 (%d samples); %d of %d frames missed (%.1f%%)' % (watch.max_sprites, watch.max_line, watch.samples, lag.lag, lag.frames, lag.percent))
+    ctx.expect(lag.percent < 10, 'the dawn scene dropped %.1f%% of its frames' % lag.percent)
     ctx.expect(watch.max_sprites <= 40, 'more than 40 sprites in the dawn scene: %d' % watch.max_sprites)
     ctx.expect(watch.max_line <= 10, 'more than 10 sprites on one scanline in the dawn scene: %d' % watch.max_line)
     ctx.expect(flag(g, 0), 'the dawn flag is set')

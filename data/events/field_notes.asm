@@ -188,7 +188,7 @@ FieldBookFieldNotes:
 
 .TopMenu:
 	db MENU_BACKUP_TILES
-	menu_coords 0, 0, 14, 7
+	menu_coords 0, 0, 17, 7
 	dw .TopChoices
 	db 1
 .TopChoices:

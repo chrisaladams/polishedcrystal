@@ -27,3 +27,24 @@ class BudgetWatch:
         c, l = oam_budget(self.g)
         self.max_sprites, self.max_line = max(self.max_sprites, c), max(self.max_line, l)
         self.samples += 1
+
+
+class LagMeter:
+    """Frame pacing: counts the VBlanks that passed between calls to DelayFrame. One per call is a frame made in time;
+    more is a frame the main loop missed (a visible hitch)."""
+    def __init__(self, g):
+        self.g, self.frames, self.lag = g, 0, 0
+        self.prev = g.rd('hVBlankCounter')
+        g.hook('DelayFrame', self._on_call)
+
+    def _on_call(self, _):
+        now = self.g.rd('hVBlankCounter')
+        delta = (now - self.prev) & 0xff
+        self.prev = now
+        if delta:
+            self.frames += delta
+            self.lag += delta - 1
+
+    @property
+    def percent(self):
+        return 100.0 * self.lag / self.frames if self.frames else 0.0
