@@ -334,6 +334,7 @@ the roamers' random movement and captures, the four movie campaigns, existing sa
 - [x] Slice 3: Kurt's season and the Slowpoke Well's late echo ([`slice3.md`](slice3.md)).
 - [x] Slice 4: the Presence layer v1: sightings and rumors for the three beasts ([`slice4.md`](slice4.md)).
 - [x] Slice 5: Echoes episode 3, The Well Before the Well ([`slice5.md`](slice5.md)).
+- [x] Slice 6: Echoes episode 2, The Fire Night ([`slice6.md`](slice6.md)).
 - [ ] Next: the Alph annex and Archive, the beasts' trails, adventures and Eusine, the sea, the Rocket Station, the Dragon Legacy, the Tin Tower dawn.
 
 ## Phase 15 — Advanced battle AI and competitive simulation (foundation implemented)

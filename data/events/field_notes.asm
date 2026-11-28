@@ -35,6 +35,10 @@ FieldNotesTable:
 	field_note ADVF_NOTE_ECHO3_PEOPLE, FieldNoteEcho3People
 	field_note ADVF_NOTE_ECHO3_SHAFT, FieldNoteEcho3Shaft
 	field_note ADVF_NOTE_ECHO3_NOW, FieldNoteEcho3Now
+	field_note ADVF_NOTE_ECHO2_SAGE, FieldNoteEcho2Sage
+	field_note ADVF_NOTE_ECHO2_BOY, FieldNoteEcho2Boy
+	field_note ADVF_NOTE_ECHO2_TRAINER, FieldNoteEcho2Trainer
+	field_note ADVF_NOTE_ECHO2_NOW, FieldNoteEcho2Now
 	dw -1
 
 FieldNoteFirstLight:
@@ -543,4 +547,48 @@ FieldNoteEcho3Now:
 
 	para "The echo is the"
 	line "diggers' signal."
+	done
+
+FieldNoteEcho2Sage:
+	text "The fire night."
+	line "The sage's view."
+
+	para "Lightning struck a"
+	line "beam of the tower."
+	cont "The fire climbed"
+	cont "from the roof."
+	done
+
+FieldNoteEcho2Boy:
+	text "The fire night."
+	line "The boy's view."
+
+	para "A lantern was"
+	line "left by a window"
+	cont "and tipped. The"
+	cont "fire started low."
+	done
+
+FieldNoteEcho2Trainer:
+	text "The fire night."
+	line "The trainer's view."
+
+	para "Rain put out the"
+	line "fire. Three shapes"
+	cont "left the ashes and"
+	cont "ran into the"
+	cont "storm."
+	done
+
+FieldNoteEcho2Now:
+	text "The tower, now."
+	line "A scorched beam."
+
+	para "The burn climbs"
+	line "the wall, then"
+	cont "bends toward the"
+	cont "beam."
+
+	para "No one account"
+	line "explains both."
 	done

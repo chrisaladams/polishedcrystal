@@ -28,6 +28,7 @@ CheckInSlip::
 SlipMaps:
 	map_id ILEX_FOREST_PAST
 	map_id SLOWPOKE_WELL_PAST
+	map_id BURNED_TOWER_PAST
 	db -1
 
 EchoesShrineCheck:
@@ -193,4 +194,81 @@ WellLipSeenText:
 	text "The worn stone"
 	line "lip, smooth as a"
 	cont "bowl."
+	done
+
+FirePastEntryFar:
+; the wall at the end of the Burned Tower's basement corridor (bg event): plain wall, or the slip into the fire night.
+; The beasts must have been seen (a sighting, or released), the feather held, and it must be night; until the episode is learned.
+	advatleast ADVC_ECHO_FIRE, 2
+	iffalsefwd .Open
+	advflagcheck ADVF_ECHO2_PRESENT
+	iftrue_jumptext FireLookSeenText
+	showtext FireLookNowText
+	advflagset ADVF_ECHO2_PRESENT
+	advflagset ADVF_NOTE_ECHO2_NOW
+	advraise ADVC_ECHO_FIRE, 3
+	end
+.Open:
+	advatleast ADVC_FEATHER, 1
+	iffalse_jumptext FireWallText
+	advatleast ADVC_BEASTS, 1
+	iftruefwd .Beasts
+	checkevent EVENT_RELEASED_THE_BEASTS
+	iffalse_jumptext FireWallText
+.Beasts:
+	readvar VAR_TIMEOFDAY
+	ifnotequal NITE, .Plain
+	opentext
+	writetext FirePastOfferText
+	yesorno
+	iffalsefwd .Declined
+	closetext
+	advflagset ADVF_ECHO2_ENTERED
+	advraise ADVC_ECHO_FIRE, 1
+	scene_begin
+	musicfadeout MUSIC_NONE, 8
+	scene_tint TINT_RED
+	showemote EMOTE_SPARKLE_GREEN, PLAYER, 20
+	cry CELEBI
+	scene_tint TINT_WHITE
+	playsound SFX_WARP_TO
+	special Special_FadeBlackQuickly
+	special Special_ReloadSpritesNoPalettes
+	scene_end
+	warp BURNED_TOWER_PAST, 9, 14
+	end
+.Declined:
+	closetext
+	end
+.Plain:
+	jumptext FireWallText
+
+FireWallText:
+	text "Scorched stone,"
+	line "cold and black."
+	done
+
+FirePastOfferText:
+	text "The scorched wall"
+	line "is warm, and the"
+	cont "feather in your"
+	cont "pocket glows red."
+
+	para "Something here"
+	line "remembers a fire."
+	cont "Hold still?"
+	done
+
+FireLookNowText:
+	text "A scorched beam in"
+	line "the wall. The burn"
+	cont "climbs the stone,"
+	cont "then bends toward"
+	cont "the beam."
+	done
+
+FireLookSeenText:
+	text "The scorched beam."
+	line "The burn bends"
+	cont "toward it."
 	done
