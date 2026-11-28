@@ -827,6 +827,11 @@ INCLUDE "data/events/vigil.asm"
 INCLUDE "data/events/lost_found.asm"
 INCLUDE "data/events/sea.asm"
 INCLUDE "data/events/whirl.asm"
+
+
+SECTION "Adventure Content 2", ROMX
+
 INCLUDE "data/events/rite.asm"
 INCLUDE "data/events/quiet_water.asm"
 INCLUDE "data/events/beast_ends.asm"
+INCLUDE "data/events/station.asm"

@@ -1854,6 +1854,14 @@ SECTION "WhirlIslandSealedHall_BlockData", ROMX
 WhirlIslandSealedHall_BlockData:
 	INCBIN "maps/WhirlIslandSealedHall.ablk.lzp"
 
+SECTION "RocketStation1F_BlockData", ROMX
+RocketStation1F_BlockData:
+	INCBIN "maps/RocketStation1F.ablk.lzp"
+
+SECTION "RocketStation2F_BlockData", ROMX
+RocketStation2F_BlockData:
+	INCBIN "maps/RocketStation2F.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

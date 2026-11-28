@@ -533,6 +533,8 @@ ENDM
 	map_attributes BurnedTowerPast, BURNED_TOWER_PAST, $0
 	map_attributes WhirlIslandTideCave, WHIRL_ISLAND_TIDE_CAVE, $0
 	map_attributes WhirlIslandSealedHall, WHIRL_ISLAND_SEALED_HALL, $0
+	map_attributes RocketStation1F, ROCKET_STATION_1F, $0
+	map_attributes RocketStation2F, ROCKET_STATION_2F, $0
 	map_attributes UnionCave1F, UNION_CAVE_1F, $9
 	map_attributes UnionCaveB1FNorth, UNION_CAVE_B1F_NORTH, $9
 	map_attributes UnionCaveB1FSouth, UNION_CAVE_B1F_SOUTH, $9

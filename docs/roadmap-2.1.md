@@ -344,6 +344,7 @@ the roamers' random movement and captures, the four movie campaigns, existing sa
 - [x] Slice 13: Suicune's Quiet Water and Eusine's page ([`slice13.md`](slice13.md)).
 - [x] Slice 14: reading tracks (the Presence layer's trail and the Field Book's Tracks) ([`slice14.md`](slice14.md)).
 - [x] Slice 15: Entei's trail, Raikou's ledger and where they end ([`slice15.md`](slice15.md)).
+- [x] Slice 16: the Rocket Research Station part 1 (found in a storm, power routing, tanks, executives, records) ([`slice16.md`](slice16.md)).
 - [ ] Next: the Alph annex and Archive, the beasts' trails, adventures and Eusine, the sea, the Rocket Station, the Dragon Legacy, the Tin Tower dawn.
 
 ## Phase 15 — Advanced battle AI and competitive simulation (foundation implemented)

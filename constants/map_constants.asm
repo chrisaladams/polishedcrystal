@@ -636,6 +636,8 @@ ENDM
 	map_const BURNED_TOWER_PAST,                           8,  8 ; 21
 	map_const WHIRL_ISLAND_TIDE_CAVE,                      5,  8 ; 22
 	map_const WHIRL_ISLAND_SEALED_HALL,                   10,  9 ; 23
+	map_const ROCKET_STATION_1F,                          15,  9 ; 24
+	map_const ROCKET_STATION_2F,                          15,  9 ; 25
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

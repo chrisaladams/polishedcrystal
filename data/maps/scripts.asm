@@ -1005,6 +1005,8 @@ INCLUDE "maps/SlowpokeWellPast.asm"
 INCLUDE "maps/BurnedTowerPast.asm"
 INCLUDE "maps/WhirlIslandTideCave.asm"
 INCLUDE "maps/WhirlIslandSealedHall.asm"
+INCLUDE "maps/RocketStation1F.asm"
+INCLUDE "maps/RocketStation2F.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

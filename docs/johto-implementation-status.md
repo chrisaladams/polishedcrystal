@@ -23,8 +23,9 @@ runs and no audio auditioning yet. Update this file with every batch.
 | 13 | Suicune: the Quiet Water (waiting as a mechanic) and Eusine's notebook page | [`slice13.md`](slice13.md) | 2 |
 | 14 | Reading tracks: the Presence layer's trail memory and the Field Book's Tracks | [`slice14.md`](slice14.md) | 2 |
 | 15 | Entei's trail and Raikou's ledger (chains of tracks read across maps) and the places they end | [`slice15.md`](slice15.md) | 1 |
+| 16 | The Rocket Research Station part 1: found in a storm, power routing, the tanks, the executives' traces, the records | [`slice16.md`](slice16.md) | 2 |
 
-`make qa-regression`: **68 of 68** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+`make qa-regression`: **70 of 70** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
 
 ## Resources (after slice 6)
 
@@ -35,7 +36,7 @@ runs and no audio auditioning yet. Update this file with every batch.
 | Adventure flags | 0 to 42 of 1,024 (story range 0 to 255) | |
 | Field Notes | 32 of 256 | the reader lists them in table order |
 | Event flags | 13 of 16 spare remain | the adventure record carries the new state |
-| Maps | 3 slip maps (`ILEX_FOREST_PAST`, `SLOWPOKE_WELL_PAST`, `BURNED_TOWER_PAST`) and 2 Whirl Islands maps (`WHIRL_ISLAND_TIDE_CAVE`, `WHIRL_ISLAND_SEALED_HALL`) in the past group, plus the Research Wall tileset work | |
+| Maps | 3 slip maps (`ILEX_FOREST_PAST`, `SLOWPOKE_WELL_PAST`, `BURNED_TOWER_PAST`) and 2 Whirl Islands maps (`WHIRL_ISLAND_TIDE_CAVE`, `WHIRL_ISLAND_SEALED_HALL`) and 2 Station maps (`ROCKET_STATION_1F`, `ROCKET_STATION_2F`) in the past group, plus the Research Wall tileset work | |
 | Sprites | worst measured: 24 of 40, 4 of 10 on one scanline | |
 | Frame pacing | worst measured scene: 1.6% of frames missed | |
 

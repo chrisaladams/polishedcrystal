@@ -2010,6 +2010,7 @@ wFeatherLastMap:: dw   ; the map and time of day the Rainbow Feather was last he
 wFeatherLastTime:: db
 wBellSequence:: db     ; Sprout Tower bells: how many of the right bells have been rung in a row
 wMirrorAngles:: ds 3   ; the Olivine lighthouse's mirrors (3F, 4F, 5F): each turned 0 to 3 (lost on reset, like any unsolved puzzle)
+wPowerSeq:: db        ; the Rocket Station's switches: how many of the right ones have been thrown in a row
 wBeastLastRead:: ds 4 ; the map (group, number) Raikou's and Entei's tracks were last read on (the chain that follows them across maps)
 wBeastTrail:: ds 6   ; the map (group, number) each beast was on before its last move (Raikou, Entei, Suicune), $ff if none: the tracks it left
 wMirrorLit:: db        ; what the last turned mirror did: 0 plain, 1 it caught the light, 2 all three do

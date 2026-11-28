@@ -65,6 +65,10 @@ FieldNotesTable:
 	field_note ADVF_NOTE_TRACKS_SUICUNE, FieldNoteTracksSuicune
 	field_note ADVF_NOTE_ENTEI_END, FieldNoteEnteiEnd
 	field_note ADVF_NOTE_RAIKOU_END, FieldNoteRaikouEnd
+	field_note ADVF_NOTE_STATION_FOUND, FieldNoteStationFound
+	field_note ADVF_NOTE_STATION_TANKS, FieldNoteStationTanks
+	field_note ADVF_NOTE_STATION_EXECS, FieldNoteStationExecs
+	field_note ADVF_NOTE_STATION_RECORDS, FieldNoteStationRecords
 	dw -1
 
 FieldNoteFirstLight:
@@ -905,4 +909,49 @@ FieldNoteRaikouEnd:
 	cont "in the Burned"
 	cont "Tower's lower hall,"
 	cont "fused to glass."
+	done
+
+FieldNoteStationFound:
+	text "Behind the Lake of"
+	line "Rage."
+
+	para "Under the storm's"
+	line "static a rock face"
+	cont "opened. A hidden"
+	cont "Rocket station:"
+	cont "the Gyarados"
+	cont "experiments."
+	done
+
+FieldNoteStationTanks:
+	text "The Station's tanks"
+	line "held Pokemon made"
+	cont "to evolve, in"
+	cont "distress. Not all"
+	cont "disturbance in"
+	cont "Johto is nature's."
+	done
+
+FieldNoteStationExecs:
+	text "The executives, by"
+	line "what they left:"
+
+	para "Archer, a loyal"
+	line "man's neat desk."
+	cont "Ariana, a cold"
+	cont "schedule. Proton,"
+	cont "loud boasts."
+	cont "Petrel, costumes."
+	done
+
+FieldNoteStationRecords:
+	text "The Station's"
+	line "records."
+
+	para "Their pages tie"
+	line "forced evolution"
+	cont "to the Cinnabar"
+	cont "cloning work. What"
+	cont "I did with them"
+	cont "is on me."
 	done

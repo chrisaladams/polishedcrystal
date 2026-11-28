@@ -64,6 +64,7 @@ DEF ADVC_SEA           EQU 9 ; Beneath the Whirl Islands, part 1: 1 the beacon l
 DEF ADVC_RITE          EQU 10 ; The Dragon Legacy, the Rite of Scales: 1 the Trial of Breath passed
 DEF ADVC_LEDGER_RAIKOU EQU 12 ; Raikou's ledger of strikes: how many different maps its tracks were read on in a thunderstorm (the chain, 4 opens the end)
 DEF ADVC_TRAIL_ENTEI   EQU 13 ; Entei's trail: how many different maps its tracks were read on, one after another
+DEF ADVC_STATION       EQU 14 ; The Rocket Research Station: 1 found (behind the Lake of Rage, in a storm), 2 power restored, 3 the records decided
 DEF ADVC_QUIET         EQU 11 ; The Quiet Water (Suicune): 1 the water has cleared for the player
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
@@ -145,6 +146,18 @@ DEF ADVF_TRACKS_ENTEI     EQU 72
 DEF ADVF_TRACKS_SUICUNE   EQU 73
 DEF ADVF_ENTEI_END        EQU 74 ; where Entei runs to (Burned Tower, the warm ash), found
 DEF ADVF_RAIKOU_END       EQU 75 ; where the storm line ends (Burned Tower's chamber, glass in the stone), found
+DEF ADVF_STATION_FOUND    EQU 76 ; the hidden door behind the Lake of Rage opened in a storm
+DEF ADVF_STATION_POWER    EQU 77 ; the Station's power rerouted in the right order
+DEF ADVF_TANK_1           EQU 78 ; the three tanks opened (contiguous)
+DEF ADVF_TANK_2           EQU 79
+DEF ADVF_TANK_3           EQU 80
+DEF ADVF_EXEC_ARCHER      EQU 81 ; the executives' traces read (contiguous)
+DEF ADVF_EXEC_ARIANA      EQU 82
+DEF ADVF_EXEC_PROTON      EQU 83
+DEF ADVF_EXEC_PETREL      EQU 84
+DEF ADVF_RECORDS_GIVEN    EQU 85 ; what the player did with the Station's records (one of three, once)
+DEF ADVF_RECORDS_DELETED  EQU 86
+DEF ADVF_RECORDS_LEFT     EQU 87
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -206,6 +219,10 @@ DEF ADVF_RAIKOU_END       EQU 75 ; where the storm line ends (Burned Tower's cha
 	const ADVF_NOTE_TRACKS_SUICUNE  ; ... Suicune's
 	const ADVF_NOTE_ENTEI_END       ; Entei's place
 	const ADVF_NOTE_RAIKOU_END      ; Raikou's ledger
+	const ADVF_NOTE_STATION_FOUND   ; the hidden Station
+	const ADVF_NOTE_STATION_TANKS   ; the tanks
+	const ADVF_NOTE_STATION_EXECS   ; the executives, from what they left
+	const ADVF_NOTE_STATION_RECORDS ; what became of the records
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
