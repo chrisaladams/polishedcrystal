@@ -16,6 +16,7 @@ BurnedTowerB1F_MapScriptHeader:
 	def_bg_events
 	bg_event 12, 14, BGEVENT_READ, BurnedTowerB1FWallScript
 	bg_event  4,  8, BGEVENT_READ, BurnedTowerB1FGlyphScript
+	bg_event  8,  2, BGEVENT_READ, BurnedTowerB1FGlassScript
 
 	def_object_events
 	pokemon_event  7,  3, RAIKOU, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, ClearText, EVENT_BURNED_TOWER_B1F_BEASTS_1
@@ -231,3 +232,6 @@ BurnedTowerB1FEusineText:
 
 	para "Farewell!"
 	done
+
+BurnedTowerB1FGlassScript:
+	farsjump RaikouEndFar

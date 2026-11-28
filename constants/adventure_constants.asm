@@ -62,6 +62,8 @@ DEF ADVC_ALPH_RECORDS  EQU 7 ; Secrets of Alph part 2: how many of the glyph rec
 DEF ADVC_GOLDENROD     EQU 18 ; Goldenrod, the lost and found: 1 a first clue, 3 all three clues, 4 solved
 DEF ADVC_SEA           EQU 9 ; Beneath the Whirl Islands, part 1: 1 the beacon lit, 2 its answer seen, 3 the shadow seen from the lookout
 DEF ADVC_RITE          EQU 10 ; The Dragon Legacy, the Rite of Scales: 1 the Trial of Breath passed
+DEF ADVC_LEDGER_RAIKOU EQU 12 ; Raikou's ledger of strikes: how many different maps its tracks were read on in a thunderstorm (the chain, 4 opens the end)
+DEF ADVC_TRAIL_ENTEI   EQU 13 ; Entei's trail: how many different maps its tracks were read on, one after another
 DEF ADVC_QUIET         EQU 11 ; The Quiet Water (Suicune): 1 the water has cleared for the player
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
@@ -141,6 +143,8 @@ DEF ADVF_QUIET_DONE       EQU 70 ; the water cleared for the player
 DEF ADVF_TRACKS_RAIKOU    EQU 71 ; the player has read a beast's tracks (the Field Book's Tracks)
 DEF ADVF_TRACKS_ENTEI     EQU 72
 DEF ADVF_TRACKS_SUICUNE   EQU 73
+DEF ADVF_ENTEI_END        EQU 74 ; where Entei runs to (Burned Tower, the warm ash), found
+DEF ADVF_RAIKOU_END       EQU 75 ; where the storm line ends (Burned Tower's chamber, glass in the stone), found
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -200,6 +204,8 @@ DEF ADVF_TRACKS_SUICUNE   EQU 73
 	const ADVF_NOTE_TRACKS_RAIKOU   ; reading tracks: Raikou's
 	const ADVF_NOTE_TRACKS_ENTEI    ; ... Entei's
 	const ADVF_NOTE_TRACKS_SUICUNE  ; ... Suicune's
+	const ADVF_NOTE_ENTEI_END       ; Entei's place
+	const ADVF_NOTE_RAIKOU_END      ; Raikou's ledger
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

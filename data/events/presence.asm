@@ -162,6 +162,7 @@ FieldBookTracks::
 ; The Field Book's Tracks: look at the ground where you stand. A beast that is on this map now leaves fresh tracks; one that has just
 ; left leaves cooling ones. Reading each kind for the first time is written down. (Reads the roamers' real positions: engine/events/presence.asm.)
 	callasm PresenceTracks
+	callasm PresenceTracksChain
 	ifequalfwd 1, .RaikouNow
 	ifequalfwd 2, .EnteiNow
 	ifequalfwd 3, .SuicuneNow

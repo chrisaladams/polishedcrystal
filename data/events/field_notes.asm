@@ -63,6 +63,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_TRACKS_RAIKOU, FieldNoteTracksRaikou
 	field_note ADVF_NOTE_TRACKS_ENTEI, FieldNoteTracksEntei
 	field_note ADVF_NOTE_TRACKS_SUICUNE, FieldNoteTracksSuicune
+	field_note ADVF_NOTE_ENTEI_END, FieldNoteEnteiEnd
+	field_note ADVF_NOTE_RAIKOU_END, FieldNoteRaikouEnd
 	dw -1
 
 FieldNoteFirstLight:
@@ -878,4 +880,29 @@ FieldNoteTracksSuicune:
 	line "wet prints that do"
 	cont "not dry, even on"
 	cont "dry ground."
+	done
+
+FieldNoteEnteiEnd:
+	text "Entei's place."
+
+	para "I followed its"
+	line "tracks road to"
+	cont "road. They ended"
+	cont "in the Burned"
+	cont "Tower's warm ash."
+
+	para "It runs back to"
+	line "where it was made."
+	done
+
+FieldNoteRaikouEnd:
+	text "Raikou's ledger."
+
+	para "Strike on strike,"
+	line "on road after"
+	cont "road, and every"
+	cont "line met"
+	cont "in the Burned"
+	cont "Tower's lower hall,"
+	cont "fused to glass."
 	done

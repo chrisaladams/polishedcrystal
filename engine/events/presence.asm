@@ -313,3 +313,73 @@ PresenceTracks:
 	inc a
 	ldh [hScriptVar], a
 	ret
+
+PresenceLastReadSwap:
+; beast b (0 Raikou, 1 Entei), the current map de: nz and it is stored if it differs from the last map that beast's tracks were read on, z if the same
+	ld a, BANK(wBeastLastRead)
+	call StackCallInWRAMBankA
+	push bc
+	ld hl, wBeastLastRead
+	ld a, b
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hli]
+	cp d
+	jr nz, .diff
+	ld a, [hl]
+	cp e
+	jr z, .same
+.diff
+	ld [hl], e
+	dec hl
+	ld [hl], d
+	pop bc
+	or 1
+	ret
+.same
+	pop bc
+	xor a
+	ret
+
+PresenceTracksChain:
+; After PresenceTracks (hScriptVar = its result, unchanged here): reading Raikou's tracks in a thunderstorm, or Entei's at any time, on a
+; map different from the last one grows that beast's chain (ADVC_LEDGER_RAIKOU / ADVC_TRAIL_ENEI), the way following them across the roads does.
+	ldh a, [hScriptVar]
+	and a
+	ret z
+	push af
+	cp 4
+	jr c, .fresh
+	sub 3
+.fresh
+	dec a ; 0 Raikou, 1 Entei, 2 Suicune
+	cp 2
+	jr nc, .done
+	ld b, a
+	and a
+	jr nz, .go
+	ld a, [wCurWeather]
+	cp OW_WEATHER_THUNDERSTORM
+	jr nz, .done
+.go
+	ld a, [wMapGroup]
+	ld d, a
+	ld a, [wMapNumber]
+	ld e, a
+	push bc
+	call PresenceLastReadSwap
+	pop bc
+	jr z, .done
+	ld a, ADVC_LEDGER_RAIKOU
+	add b
+	ld c, a
+	call GetAdventureCounter
+	inc a
+	ld b, a
+	call RaiseAdventureCounter
+.done
+	pop af
+	ldh [hScriptVar], a
+	ret

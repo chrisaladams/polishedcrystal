@@ -20,6 +20,7 @@ BurnedTower1F_MapScriptHeader:
 
 	def_bg_events
 	bg_event  6,  7, BGEVENT_ITEM + ETHER, EVENT_BURNED_TOWER_1F_HIDDEN_ETHER
+	bg_event  4,  0, BGEVENT_READ, BurnedTower1FWarmAshScript
 	bg_event 11, 11, BGEVENT_ITEM + ULTRA_BALL, EVENT_BURNED_TOWER_1F_HIDDEN_ULTRA_BALL
 
 	def_object_events
@@ -350,3 +351,6 @@ FirebreatherDickAfterText:
 	para "fell down this"
 	line "hole."
 	done
+
+BurnedTower1FWarmAshScript:
+	farsjump EnteiEndFar

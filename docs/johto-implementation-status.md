@@ -22,8 +22,9 @@ runs and no audio auditioning yet. Update this file with every batch.
 | 12 | The Dragon Legacy, Rite of Scales: the Trial of Breath (rhythm) | [`slice12.md`](slice12.md) | 1 |
 | 13 | Suicune: the Quiet Water (waiting as a mechanic) and Eusine's notebook page | [`slice13.md`](slice13.md) | 2 |
 | 14 | Reading tracks: the Presence layer's trail memory and the Field Book's Tracks | [`slice14.md`](slice14.md) | 2 |
+| 15 | Entei's trail and Raikou's ledger (chains of tracks read across maps) and the places they end | [`slice15.md`](slice15.md) | 1 |
 
-`make qa-regression`: **67 of 67** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+`make qa-regression`: **68 of 68** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
 
 ## Resources (after slice 6)
 
