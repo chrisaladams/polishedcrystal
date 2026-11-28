@@ -119,6 +119,14 @@ SRAM: 388 bytes of the existing padding, leaving 198 and 199 bytes free at the t
 | `adventure_reset_discards_unsaved_state` | a soft reset loses unsaved state; Continue restores the saved state |
 | `adventure_power_cut_never_mixes_generations` (SameBoy) | cuts before many cartridge-RAM writes of a save that changes both the story state and the game data, including every write to a record or a checksum: every outcome is wholly the old save or wholly the new one |
 
+## Results (emulation)
+
+- All ten PyBoy tests pass, and the SameBoy power-cut test passes: a save performs 7,732 cartridge-RAM writes, 493 of them to a record or a checksum; 105 cuts
+  (including the first and last writes to each record and checksum) loaded **45 times wholly the old save and 60 times wholly the new one, never a mix, never a refusal**.
+- **A real save made by the pre-expansion ROM** (the `qa-baseline-2.1-pre` build, sha1 `53dc05aa…`, rebuilt from the tag: it reproduces the same hash) loads on this ROM, derives
+  the migration row (Falkner beaten), saves with a record, and reloads with the state intact.
+- The same checks passed on the 4 MiB stress images (see [`rom-banking-4mib.md`](rom-banking-4mib.md)).
+
 ## Limits and decisions that remain
 
 - Emulation only; power-cut behavior on a cartridge's battery SRAM is untested on hardware.
