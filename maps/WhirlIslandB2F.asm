@@ -12,8 +12,12 @@ WhirlIslandB2F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event 11, 11, BGEVENT_READ, WhirlIslandB2FGapScript
 
 	def_object_events
 	itemball_event 10, 11, FULL_RESTORE, 1, EVENT_WHIRL_ISLAND_B2F_FULL_RESTORE
 	itemball_event  6,  4, MAX_REVIVE, 1, EVENT_WHIRL_ISLAND_B2F_MAX_REVIVE
 	itemball_event  5, 12, MAX_ELIXIR, 1, EVENT_WHIRL_ISLAND_B2F_MAX_ELIXIR
+
+WhirlIslandB2FGapScript:
+	farsjump WhirlGapFar

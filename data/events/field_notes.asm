@@ -52,6 +52,10 @@ FieldNotesTable:
 	field_note ADVF_NOTE_BEACON, FieldNoteBeacon
 	field_note ADVF_NOTE_ANSWER, FieldNoteAnswer
 	field_note ADVF_NOTE_SHADOW, FieldNoteShadow
+	field_note ADVF_NOTE_REC_WHIRL, FieldNoteRecWhirl
+	field_note ADVF_NOTE_HALL_DISTURBED, FieldNoteHallDisturbed
+	field_note ADVF_NOTE_HALL_LEFT, FieldNoteHallLeft
+	field_note ADVF_NOTE_HALL_LISTENED, FieldNoteHallListened
 	dw -1
 
 FieldNoteFirstLight:
@@ -748,4 +752,43 @@ FieldNoteShadow:
 	cont "is not a ship,"
 	cont "moving with the"
 	cont "tide."
+	done
+
+FieldNoteRecWhirl:
+	text "Record: the tide"
+	line "cave, Whirlpools."
+
+	para "A sailor: we are"
+	line "the current. We"
+	cont "carry what is"
+	cont "dropped far from"
+	cont "where it began."
+	done
+
+FieldNoteHallDisturbed:
+	text "The sealed hall."
+
+	para "I disturbed the"
+	line "water. Something"
+	cont "vast rose, looked,"
+	cont "and left. The"
+	cont "pool is empty now."
+	done
+
+FieldNoteHallLeft:
+	text "The sealed hall."
+
+	para "I left the water"
+	line "alone and went"
+	cont "home. It is still"
+	cont "there, sleeping."
+	done
+
+FieldNoteHallListened:
+	text "The sealed hall."
+
+	para "I stood still. A"
+	line "slow breath came"
+	cont "from far below, in"
+	cont "step with tide."
 	done

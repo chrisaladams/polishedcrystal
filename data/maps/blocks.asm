@@ -1846,6 +1846,14 @@ SECTION "BurnedTowerPast_BlockData", ROMX
 BurnedTowerPast_BlockData:
 	INCBIN "maps/BurnedTowerPast.ablk.lzp"
 
+SECTION "WhirlIslandTideCave_BlockData", ROMX
+WhirlIslandTideCave_BlockData:
+	INCBIN "maps/WhirlIslandTideCave.ablk.lzp"
+
+SECTION "WhirlIslandSealedHall_BlockData", ROMX
+WhirlIslandSealedHall_BlockData:
+	INCBIN "maps/WhirlIslandSealedHall.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

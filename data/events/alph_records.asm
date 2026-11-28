@@ -40,6 +40,15 @@ CountGlyphRecords:
 	pop af
 	dec a
 	jr nz, .loop
+	; the sixth record (the Whirl Islands' tide cave) has a flag of its own
+	ld de, ADVF_REC_WHIRL
+	ld b, CHECK_FLAG
+	call AdventureFlagAction
+	jr z, .whirl_no
+	ldh a, [hScriptVar]
+	inc a
+	ldh [hScriptVar], a
+.whirl_no
 	ldh a, [hScriptVar]
 	ld b, a
 	ld c, ADVC_ALPH_RECORDS
@@ -134,6 +143,26 @@ AlphHaleRecordsFar:
 	db "A place@"
 	db "A memory@"
 
+GlyphRecordWhirlFar:
+	advflagcheck ADVF_REC_WHIRL
+	iftrue_jumptext GlyphRecordSeenText
+	advflagcheck ADVF_GLYPH_SEEN
+	iffalse_jumptext GlyphRecordPlainText
+	glyph_record_show ADVF_REC_WHIRL, ADVF_NOTE_REC_WHIRL, GlyphRecordWhirlText
+	end
+
+GlyphRecordWhirlText:
+	text "The scratches lift"
+	line "from the stone as"
+	cont "letters."
+
+	para "A sailor: We are"
+	line "the current. We"
+	cont "carry what is"
+	cont "dropped far from"
+	cont "where it began."
+	done
+
 GlyphRecordPlainText:
 	text "Scratches in the"
 	line "stone. Old, and"
@@ -217,8 +246,8 @@ AlphHaleRecordsText:
 	line "remnant, an echo,"
 	cont "a road, a name."
 
-	para "Five people, five"
-	line "answers. None of"
+	para "Many voices, all"
+	line "different. None of"
 	cont "them is wrong."
 
 	para "Which reading do"

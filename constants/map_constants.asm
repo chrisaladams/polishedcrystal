@@ -634,6 +634,8 @@ ENDM
 	map_const ILEX_FOREST_PAST,                           17, 24 ; 19
 	map_const SLOWPOKE_WELL_PAST,                         10,  9 ; 20
 	map_const BURNED_TOWER_PAST,                           8,  8 ; 21
+	map_const WHIRL_ISLAND_TIDE_CAVE,                      5,  8 ; 22
+	map_const WHIRL_ISLAND_SEALED_HALL,                   10,  9 ; 23
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

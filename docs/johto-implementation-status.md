@@ -18,8 +18,9 @@ runs and no audio auditioning yet. Update this file with every batch.
 | 8 | The Tin Tower dawn vigil (modular segments, Ho-Oh arrives and leaves) | [`slice8.md`](slice8.md) | 3 |
 | 9 | Local adventure: Goldenrod's lost and found | [`slice9.md`](slice9.md) | 1 |
 | 10 | Beneath the Whirl Islands part 1: tides from the clock, the lighthouse beacon mirrors and the sea's answer, the Cianwood lookout | [`slice10.md`](slice10.md) | 2 |
+| 11 | Beneath the Whirl Islands part 2: the gap at low tide, the tide cave (sixth glyph record), the sealed hall (disturb, leave or listen) | [`slice11.md`](slice11.md) | 2 |
 
-`make qa-regression`: **60 of 60** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+`make qa-regression`: **62 of 62** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
 
 ## Resources (after slice 6)
 
@@ -30,7 +31,7 @@ runs and no audio auditioning yet. Update this file with every batch.
 | Adventure flags | 0 to 42 of 1,024 (story range 0 to 255) | |
 | Field Notes | 32 of 256 | the reader lists them in table order |
 | Event flags | 13 of 16 spare remain | the adventure record carries the new state |
-| Maps | 3 new slip maps (`ILEX_FOREST_PAST`, `SLOWPOKE_WELL_PAST`, `BURNED_TOWER_PAST`) in the past group, plus the Research Wall tileset work | |
+| Maps | 3 slip maps (`ILEX_FOREST_PAST`, `SLOWPOKE_WELL_PAST`, `BURNED_TOWER_PAST`) and 2 Whirl Islands maps (`WHIRL_ISLAND_TIDE_CAVE`, `WHIRL_ISLAND_SEALED_HALL`) in the past group, plus the Research Wall tileset work | |
 | Sprites | worst measured: 24 of 40, 4 of 10 on one scanline | |
 | Frame pacing | worst measured scene: 1.6% of frames missed | |
 

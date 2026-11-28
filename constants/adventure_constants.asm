@@ -128,6 +128,11 @@ DEF ADVF_BEACON_LIT       EQU 59 ; the three mirrors are aligned
 DEF ADVF_BEACON_ANSWER    EQU 60 ; the answer from the Whirl Islands seen at night
 DEF ADVF_SEA_SHADOW       EQU 61 ; the shadow that is not a ship
 DEF ADVF_TIDE_NOTED       EQU 62 ; the tides observed from the lookout
+DEF ADVF_REC_WHIRL        EQU 63 ; the sixth glyph record (the tide cave); CountGlyphRecords counts it after the contiguous five
+DEF ADVF_HALL_OPENED      EQU 64 ; the sealed hall's door has been opened
+DEF ADVF_HALL_DISTURBED   EQU 65 ; what the player did at the sealed hall (one of three, once)
+DEF ADVF_HALL_LEFT        EQU 66
+DEF ADVF_HALL_LISTENED    EQU 67
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -176,6 +181,10 @@ DEF ADVF_TIDE_NOTED       EQU 62 ; the tides observed from the lookout
 	const ADVF_NOTE_BEACON          ; the lighthouse mirrors
 	const ADVF_NOTE_ANSWER          ; the answer from the sea
 	const ADVF_NOTE_SHADOW          ; the shadow that is not a ship
+	const ADVF_NOTE_REC_WHIRL       ; the sailor's glyph record in the tide cave
+	const ADVF_NOTE_HALL_DISTURBED  ; the sealed hall: disturbed
+	const ADVF_NOTE_HALL_LEFT       ; ... left alone
+	const ADVF_NOTE_HALL_LISTENED   ; ... listened to
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
