@@ -25,6 +25,10 @@ FieldNotesTable:
 	field_note ADVF_NOTE_ECHO1_WITNESSES, FieldNoteEcho1Witnesses
 	field_note ADVF_NOTE_ECHO1_CLUES, FieldNoteEcho1Clues
 	field_note ADVF_NOTE_ECHO1_NOW, FieldNoteEcho1Now
+	field_note ADVF_NOTE_KURT_OVEN, FieldNoteKurtOven
+	field_note ADVF_NOTE_KURT_AIR, FieldNoteKurtAir
+	field_note ADVF_NOTE_KURT_FIXED, FieldNoteKurtFixed
+	field_note ADVF_NOTE_WELL_ECHO, FieldNoteWellEcho
 	dw -1
 
 FieldNoteFirstLight:
@@ -395,4 +399,59 @@ FieldNoteEcho1Now:
 	cont "gone grey, the"
 	cont "clapper wrapped in"
 	cont "old cloth."
+	done
+
+FieldNoteKurtOven:
+	text "Azalea. Kurt's"
+	line "workshop."
+
+	para "The oven's flame"
+	line "burns pale and"
+	cont "cold. The char in"
+	cont "the grate is grey."
+	cont "Its flue wheel is"
+	cont "turned shut."
+	done
+
+FieldNoteKurtAir:
+	text "Ilex, the charcoal"
+	line "pit."
+
+	para "Its door is held"
+	line "open with a stick."
+	cont "The char inside is"
+	cont "black and fine."
+
+	para "A fire that works"
+	line "is given air."
+	done
+
+FieldNoteKurtFixed:
+	text "Azalea. Kurt's"
+	line "oven."
+
+	para "With its flue"
+	line "propped open the"
+	cont "flame turned gold"
+	cont "and roared."
+
+	para "Kurt says his old"
+	line "teachers in Ilex"
+	cont "taught him that,"
+	cont "and he forgot."
+	done
+
+FieldNoteWellEcho:
+	text "Slowpoke Well."
+	line "The lowest water."
+
+	para "A drip returns as"
+	line "an echo after the"
+	cont "sound has stopped."
+
+	para "The shaft is long"
+	line "and the walls are"
+	cont "smooth. Nothing"
+	cont "stranger than"
+	cont "stone and water."
 	done

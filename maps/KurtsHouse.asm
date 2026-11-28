@@ -18,6 +18,7 @@ KurtsHouse_MapScriptHeader:
 	bg_event  2,  1, BGEVENT_READ, PokemonJournalProfWestwoodScript
 	bg_event  3,  1, BGEVENT_READ, PokemonJournalProfWestwoodScript
 	bg_event  4,  1, BGEVENT_JUMPTEXT, KurtsHouseCelebiStatueText
+	bg_event 14,  2, BGEVENT_READ, KurtsOvenScript
 
 	def_object_events
 	object_event  3,  2, SPRITE_KURT, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, Kurt1, EVENT_KURTS_HOUSE_KURT_1
@@ -31,6 +32,9 @@ KurtsHouse_MapScriptHeader:
 	const KURTSHOUSE_TWIN1
 	const KURTSHOUSE_KURT2
 	const KURTSHOUSE_TWIN2
+
+KurtsOvenScript:
+	farsjump KurtOvenFar
 
 KurtsHouseKurtCallback:
 	checkevent EVENT_CLEARED_SLOWPOKE_WELL

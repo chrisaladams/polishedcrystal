@@ -50,6 +50,7 @@ DEF ADVC_ELM_RESEARCH  EQU 1 ; Elm's research questions asked so far (his phone 
 DEF ADVC_ECHOES        EQU 3 ; Echoes of the Forest: 1 slipped to the charcoal days, 2 learned everything there, 3 saw the present's answer
 DEF ADVC_ALPH          EQU 2 ; Secrets of Alph: 1 met Hale, 2 heard the hum, 3 read the first glyph
 DEF ADVC_SPROUT_BELLS  EQU 16 ; Violet and Sprout Tower: the bells (see maps/SproutTower*.asm)
+DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
 ; flags 0 to 255: story discoveries
 DEF ADVF_DAWN_SEEN        EQU 0 ; the dawn sighting on Route 29 has played
@@ -76,6 +77,11 @@ DEF ADVF_ECHO1_BELL       EQU 20
 DEF ADVF_ECHO1_KILN       EQU 21
 DEF ADVF_ECHO1_ASH        EQU 22
 DEF ADVF_ECHO1_PRESENT    EQU 23 ; the present's bell has been looked at
+DEF ADVF_KURT_OVEN        EQU 24 ; Kurt's season: the oven's cold flame and shut flue seen
+DEF ADVF_KURT_PIT         EQU 25 ; the charcoal pit in Ilex Forest seen, its door propped open
+DEF ADVF_KURT_FIXED       EQU 26 ; the oven burns
+DEF ADVF_WELL_ECHO        EQU 27 ; the Slowpoke Well's late echo heard
+DEF ADVF_KURT_PAID        EQU 28 ; Kurt's thanks (the Charcoal) have been taken
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -97,6 +103,10 @@ DEF ADVF_ECHO1_PRESENT    EQU 23 ; the present's bell has been looked at
 	const ADVF_NOTE_ECHO1_WITNESSES ; three accounts of one morning
 	const ADVF_NOTE_ECHO1_CLUES     ; what the glade shows
 	const ADVF_NOTE_ECHO1_NOW       ; the bell in the present
+	const ADVF_NOTE_KURT_OVEN       ; Kurt's oven fails
+	const ADVF_NOTE_KURT_AIR        ; what the Ilex charcoal pit shows
+	const ADVF_NOTE_KURT_FIXED      ; the oven burns
+	const ADVF_NOTE_WELL_ECHO       ; the Well's late echo
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
