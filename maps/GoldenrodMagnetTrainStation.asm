@@ -14,6 +14,7 @@ GoldenrodMagnetTrainStation_MapScriptHeader:
 	coord_event 11,  6, SCENE_GOLDENRODMAGNETTRAINSTATION_ARRIVE_FROM_SAFFRON, Script_ArriveFromSaffron
 
 	def_bg_events
+	bg_event  8,  8, BGEVENT_READ, GoldenrodStationTrolleyScript
 
 	def_object_events
 	object_event  9,  9, SPRITE_OFFICER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, GoldenrodMagnetTrainStationOfficerScript, -1
@@ -172,3 +173,6 @@ GoldenrodMagnetTrainStationGentlemanText:
 	line "Johto much closer"
 	cont "to Kanto."
 	done
+
+GoldenrodStationTrolleyScript:
+	farsjump LostStationFar

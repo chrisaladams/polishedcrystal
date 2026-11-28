@@ -59,6 +59,7 @@ DEF ADVC_SIGHT_SUICUNE EQU 50
 DEF ADVC_ECHO_WELL     EQU 5 ; Echoes of the Forest 3, The Well Before the Well: 1 slipped, 2 learned everything, 3 saw the present's answer
 DEF ADVC_ECHO_FIRE     EQU 6 ; Echoes of the Forest 2, The Fire Night: 1 slipped, 2 heard all three viewpoints, 3 saw the present's beam
 DEF ADVC_ALPH_RECORDS  EQU 7 ; Secrets of Alph part 2: how many of the glyph records elsewhere in Johto have been read
+DEF ADVC_GOLDENROD     EQU 18 ; Goldenrod, the lost and found: 1 a first clue, 3 all three clues, 4 solved
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
 ; flags 0 to 255: story discoveries
@@ -117,6 +118,11 @@ DEF ADVF_INTERP_PLACE     EQU 50
 DEF ADVF_INTERP_MEMORY    EQU 51
 DEF ADVF_FEATHER_RAIN     EQU 52 ; the feather has been held up in the rain
 DEF ADVF_VIGIL_DONE       EQU 53 ; the Tin Tower dawn vigil has been held
+DEF ADVF_LOST_STORE       EQU 54 ; Goldenrod's lost and found: the three clues (store, underground, station) and the finding
+DEF ADVF_LOST_UNDER       EQU 55
+DEF ADVF_LOST_STATION     EQU 56
+DEF ADVF_LOST_SOLVED      EQU 57
+DEF ADVF_LOST_PAID        EQU 58
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -159,6 +165,8 @@ DEF ADVF_VIGIL_DONE       EQU 53 ; the Tin Tower dawn vigil has been held
 	const ADVF_NOTE_REC_ILEX
 	const ADVF_NOTE_ALPH_READING    ; Hale's comparison and the player's reading
 	const ADVF_NOTE_VIGIL           ; the Tin Tower dawn
+	const ADVF_NOTE_LOST_CLUES      ; Goldenrod's lost things, and where they went
+	const ADVF_NOTE_LOST_SOLVED     ; the one who took them
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

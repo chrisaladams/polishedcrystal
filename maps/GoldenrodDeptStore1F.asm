@@ -13,6 +13,7 @@ GoldenrodDeptStore1F_MapScriptHeader:
 
 	def_bg_events
 	bg_event 14,  0, BGEVENT_JUMPTEXT, GoldenrodDeptStore1FDirectoryText
+	bg_event  0,  2, BGEVENT_READ, GoldenrodDeptStore1FLostShelfScript
 
 	def_object_events
 	object_event 10,  1, SPRITE_RECEPTIONIST, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStore1FReceptionistText, -1
@@ -50,6 +51,9 @@ GoldenrodDeptStore1FBugCatcherText:
 	line "stuff at lower"
 	cont "prices."
 	done
+
+GoldenrodDeptStore1FLostShelfScript:
+	farsjump LostStoreFar
 
 GoldenrodDeptStore1FDirectoryText:
 	text "1F Service Counter"

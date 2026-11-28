@@ -46,6 +46,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_REC_ILEX, FieldNoteRecIlex
 	field_note ADVF_NOTE_ALPH_READING, FieldNoteAlphReading
 	field_note ADVF_NOTE_VIGIL, FieldNoteVigil
+	field_note ADVF_NOTE_LOST_CLUES, FieldNoteLostClues
+	field_note ADVF_NOTE_LOST_SOLVED, FieldNoteLostSolved
 	dw -1
 
 FieldNoteFirstLight:
@@ -673,4 +675,29 @@ FieldNoteVigil:
 	line "crossed the light."
 	cont "It did not explain"
 	cont "itself."
+	done
+
+FieldNoteLostClues:
+	text "Goldenrod, lost"
+	line "and found."
+
+	para "Things go missing:"
+	line "gloves, scarves,"
+	cont "umbrellas. Each"
+	cont "has a corner"
+	cont "bitten off,"
+	cont "neatly."
+	done
+
+FieldNoteLostSolved:
+	text "Goldenrod, solved."
+
+	para "A Meowth had made"
+	line "a nest of lost"
+	cont "scarves under the"
+	cont "station's trolley."
+
+	para "It only ever took"
+	line "what was left"
+	cont "behind."
 	done

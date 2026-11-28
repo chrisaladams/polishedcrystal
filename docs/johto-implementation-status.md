@@ -16,8 +16,9 @@ runs and no audio auditioning yet. Update this file with every batch.
 | 6 | Echoes of the Forest 2, The Fire Night | [`slice6.md`](slice6.md) | 1 |
 | 7 | Secrets of Alph part 2: five glyph records elsewhere in Johto and Hale's comparison | [`slice7.md`](slice7.md) | 2 |
 | 8 | The Tin Tower dawn vigil (modular segments, Ho-Oh arrives and leaves) | [`slice8.md`](slice8.md) | 3 |
+| 9 | Local adventure: Goldenrod's lost and found | [`slice9.md`](slice9.md) | 1 |
 
-`make qa-regression`: **57 of 57** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+`make qa-regression`: **58 of 58** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
 
 ## Resources (after slice 6)
 

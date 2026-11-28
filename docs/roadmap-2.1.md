@@ -337,6 +337,7 @@ the roamers' random movement and captures, the four movie campaigns, existing sa
 - [x] Slice 6: Echoes episode 2, The Fire Night ([`slice6.md`](slice6.md)).
 - [x] Slice 7: Secrets of Alph part 2, five glyph records and Hale's comparison ([`slice7.md`](slice7.md)).
 - [x] Slice 8: the Tin Tower dawn vigil ([`slice8.md`](slice8.md)).
+- [x] Slice 9: Goldenrod's lost and found (local adventure) ([`slice9.md`](slice9.md)).
 - [ ] Next: the Alph annex and Archive, the beasts' trails, adventures and Eusine, the sea, the Rocket Station, the Dragon Legacy, the Tin Tower dawn.
 
 ## Phase 15 — Advanced battle AI and competitive simulation (foundation implemented)

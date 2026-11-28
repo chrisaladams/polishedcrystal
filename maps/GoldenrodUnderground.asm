@@ -19,6 +19,7 @@ GoldenrodUnderground_MapScriptHeader:
 
 	def_bg_events
 	bg_event 16,  6, BGEVENT_READ, BasementDoorScript
+	bg_event 10,  8, BGEVENT_READ, GoldenrodUndergroundLostPileScript
 	bg_event 17,  6, BGEVENT_JUMPTEXT, GoldenrodUndergroundNoEntryText
 	bg_event  4, 17, BGEVENT_ITEM + PARALYZEHEAL, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_PARALYZEHEAL
 	bg_event  2, 22, BGEVENT_ITEM + SUPER_POTION, EVENT_GOLDENROD_UNDERGROUND_HIDDEN_SUPER_POTION
@@ -824,3 +825,6 @@ GoldenrodUndergroundNoEntryText: ; text > text
 PiersMicrophoneText:
 	text "It's a microphone."
 	done
+
+GoldenrodUndergroundLostPileScript:
+	farsjump LostUnderFar
