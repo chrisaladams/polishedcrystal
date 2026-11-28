@@ -71,6 +71,40 @@ except where noted. Adventures are independent: none requires another, though di
 | **Before the Elite Four** | Victory Road as usual | Conclusions: each adventure's ending; the Tin Tower dawn (Ho-Oh) | Ho-Oh |
 | **Postgame** | The four movie campaigns [EXISTING] | Deeper conclusions to open questions; recurring events | all |
 
+### 3.1 Story beats in order
+
+M = Main Road (short, in passing); O = Optional. Beats within one adventure are in order; adventures interleave by the player's choices.
+
+| # | Stage | Beat | |
+|---:|---|---|---|
+| 1 | Before Badge 1 | Dawn on Route 29: a rainbow, something huge overhead, a fallen feather | M |
+| 2 | Before Badge 1 | Elm asks for a field journal; the Research Wall's first pins | M |
+| 3 | Before Badge 1 | Wild Pokémon on Routes 29 to 31 behave oddly; Elm's first research question by phone | O |
+| 4 | Before Badge 1 | Violet, Sprout Tower: the feather shows something in the right light; the bells (local adventure) | O |
+| 5 | Badges 1 to 2 | Alph: Hale and Molly at the Research Center; the first hum; the annex opens (Secrets of Alph part 1) | M then O |
+| 6 | Badges 1 to 2 | Union Cave inscription room; first glyph record | O |
+| 7 | Badges 1 to 2 | Azalea: Slowpoke Well scenes with Silver and the Rockets [existing path, deepened]; Kurt's season | M, O |
+| 8 | Badges 2 to 3 | Ilex Forest: the shrine at dawn; **Echoes episode 1** (The Charcoal Seasons) | O |
+| 9 | Badges 2 to 3 | Goldenrod: Radio Tower story [existing], Raikou static heard in the broadcasts (a first, unexplained detail) | M |
+| 10 | Badges 3 to 4 | Ecruteak: the Kimono Girls and Morty tell the legends [existing]; the Burned Tower reveal and release of Raikou and Entei [existing, staged more strongly] | M |
+| 11 | Badges 3 to 4 | The first trails: scorch on a route, a struck tree, a ring of clear water; rumors begin | O |
+| 12 | Badges 3 to 4 | Eusine part 1: the notebook, Route 36, Suicune seen from afar [existing scenes] | O |
+| 13 | Badges 4 to 5 | Cianwood: Chuck and the storm [existing gym, new backdrop scene]; the lookout opens | M, O |
+| 14 | Badges 4 to 5 | Olivine lighthouse: Jasmine and the beacon; sailors' legends (Beneath the Whirl Islands part 1) | O |
+| 15 | Badges 4 to 5 | A shadow beneath the boat; Lugia's Song at night | O |
+| 16 | Badges 5 to 6 | The beasts' chases: Entei's trail, Raikou's storm line, Suicune's quiet water (Three Beasts parts 2 to 3) | O |
+| 17 | Badges 5 to 6 | Alph part 2: records found around Johto; they begin to disagree | O |
+| 18 | Badges 5 to 6 | **Echoes episode 2** (The Fire Night) | O |
+| 19 | Badges 6 to 7 | Mahogany and the Lake of Rage: the forced-evolution Gyarados [existing]; the signal | M |
+| 20 | Badges 6 to 7 | The Research Station: power, signal, stealth; the executives; Silver | O |
+| 21 | Badges 6 to 7 | **Echoes episode 3** (The Well Before the Well) | O |
+| 22 | Badges 7 to 8 | Blackthorn: the Elders' Hall; Clair and Lance [existing, deepened] | M |
+| 23 | Badges 7 to 8 | The Rite of Scales: Breath, Scale, Fang; Silver's attempt; **Echoes episode 4** (The First Scale) | O |
+| 24 | Badges 7 to 8 | Whirl Islands part 2: the hidden chambers and the sealed hall | O |
+| 25 | Badges 7 to 8 | Alph part 3: the Archive | O |
+| 26 | Before the Elite Four | Conclusions play as each adventure ends; the Tin Tower dawn, assembled from what the player found | O |
+| 27 | Postgame | Four movie campaigns [existing]; recurring events; deeper answers | O |
+
 ## 4. The legendaries as individuals
 
 Each of these is a character first. Behavior and environment effects are specified so that they can be driven by what the
@@ -537,6 +571,28 @@ screen, palette animation, composite sprites).
 
 Every set piece lists its OAM budget (the 40-entry limit is real; see ledger L36). Followers are put away for scenes that need
 the sprites.
+
+### 10.1 Cinematic sequences (planned)
+
+Each lists its OAM budget (sprites on screen at once, of 40) and the techniques it uses.
+
+| Sequence | Where | OAM | Techniques |
+|---|---|---:|---|
+| The dawn sighting | Route 29 | 14 | sky gradient (HBlank), rainbow palette animation, large Ho-Oh silhouette crossing, a feather falling |
+| The Research Wall's first pins | Elm's Lab | 8 | camera pan, string drawn between pins |
+| First glyph record | Alph | 12 | glyphs rising, room tint, hum |
+| Entei at dusk | a Johto route | 22 | heat shimmer (HBlank), fleeing Pokémon, scorch spreading, large Entei |
+| The storm line | Routes 38 to 39 | 20 | lightning flicker, Electric-types charging, silhouette in a flash |
+| Suicune at the lake | a lake at dawn | 16 | water-clearing ring (tile swap), reflection, Eusine and the player at the shore |
+| The shadow beneath the boat | Route 41 | 10 | shadow reveal, current swirl, Lugia's Song |
+| The beacon answered | Olivine lighthouse | 8 | palette-animated flash, distant answer |
+| The Fire Night | Burned Tower, past | 24 | three viewpoints, tint changes, fire sprites |
+| A slip begins and ends | any episode | 6 | white haze, green motes, leaf sound |
+| The sealed hall | Whirl Islands | 12 | earthquake, light opening, large Lugia |
+| The Station's alarm | Research Station | 16 | red pulse, doors closing in sequence |
+| The Rite's third trial | Dragon's Den | 14 | scale-lit hall, restricted duel staging |
+| Eusine's morning | a lake | 14 | the player not acting is the scene |
+| The Tin Tower dawn | Tin Tower roof | up to 24 | modular segments, rainbow arc, large Ho-Oh |
 
 ## 11. Persistent world consequences
 
