@@ -631,6 +631,7 @@ ENDM
 	map_const RUINS_OF_ALPH_AERODACTYL_WORD_ROOM,         10,  7 ; 16
 	map_const RUINS_OF_ALPH_SINJOH_CHAMBER,                5,  5 ; 17
 	map_const ROUTE_22_PAST,                               6,  6 ; 18
+	map_const ILEX_FOREST_PAST,                           17, 24 ; 19
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

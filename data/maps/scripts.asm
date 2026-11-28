@@ -1000,6 +1000,7 @@ SECTION "Routes 21-23 Scripts", ROMX
 INCLUDE "maps/Route21.asm"
 INCLUDE "maps/Route22.asm"
 INCLUDE "maps/Route22Past.asm"
+INCLUDE "maps/IlexForestPast.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

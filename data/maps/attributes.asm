@@ -528,6 +528,7 @@ ENDM
 	map_attributes RuinsOfAlphAerodactylWordRoom, RUINS_OF_ALPH_AERODACTYL_WORD_ROOM, $0
 	map_attributes RuinsOfAlphSinjohChamber, RUINS_OF_ALPH_SINJOH_CHAMBER, $0
 	map_attributes Route22Past, ROUTE_22_PAST, $2c
+	map_attributes IlexForestPast, ILEX_FOREST_PAST, $35
 	map_attributes UnionCave1F, UNION_CAVE_1F, $9
 	map_attributes UnionCaveB1FNorth, UNION_CAVE_B1F_NORTH, $9
 	map_attributes UnionCaveB1FSouth, UNION_CAVE_B1F_SOUTH, $9

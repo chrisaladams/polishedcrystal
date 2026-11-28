@@ -1,6 +1,9 @@
 DEF BOXSAVE_USECURRENT EQU 1
 
 SaveMenu:
+	; Link Edition: no saving inside a slip (Echoes of the Forest): a save there could hold a half-finished past
+	farcall CheckInSlip
+	jr c, .in_slip
 	ld c, 4
 	call SFXDelayFrames
 	call LoadStandardMenuHeader
@@ -23,6 +26,18 @@ SaveMenu:
 	call ForceGameSave
 	call ExitMenu
 	and a
+	ret
+
+.in_slip
+	call LoadStandardMenuHeader
+	call SpeechTextbox
+	ld hl, SlipNoSaveText
+	ld b, BANK(SlipNoSaveText)
+	call MapTextbox
+	call WaitButton
+	call ExitMenu
+	call CopyTilemapAtOnce
+	scf
 	ret
 
 .refused

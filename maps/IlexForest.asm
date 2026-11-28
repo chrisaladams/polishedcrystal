@@ -25,6 +25,7 @@ IlexForest_MapScriptHeader:
 	bg_event  3, 19, BGEVENT_ITEM + FULL_HEAL, EVENT_ILEX_FOREST_HIDDEN_FULL_HEAL
 	bg_event 20,  9, BGEVENT_JUMPTEXT, Text_IlexForestMossRock
 	bg_event 10, 24, BGEVENT_UP, IlexForestShrineScript
+	bg_event  9, 24, BGEVENT_READ, IlexForestPresentBellScript
 	bg_event 25, 24, BGEVENT_ITEM + SILVER_LEAF, EVENT_ILEX_FOREST_HIDDEN_SILVER_LEAF_1
 	bg_event 19,  8, BGEVENT_ITEM + SILVER_LEAF, EVENT_ILEX_FOREST_HIDDEN_SILVER_LEAF_2
 	bg_event 25, 23, BGEVENT_JUMPSTD, treegrotto, HIDDENGROTTO_ILEX_FOREST
@@ -498,7 +499,11 @@ IlexForestShrineScript:
 	checkevent EVENT_GOT_MYSTICTICKET_FROM_RED
 	iftruefwd .ForestDisturbance
 .DontDoGiovanniEvent
+	farscall EchoesShrineCheck
+	iftruefwd .EchoesHandled
 	jumptext Text_IlexForestShrine
+.EchoesHandled:
+	end
 
 .ForestDisturbance:
 	opentext
@@ -1527,3 +1532,5 @@ IlexForestMarauderPrizeScript:
 .Done:
 	end
 
+IlexForestPresentBellScript:
+	farsjump EchoesPresentBellFar

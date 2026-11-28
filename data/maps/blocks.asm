@@ -1834,6 +1834,10 @@ SECTION "Route22Past_BlockData", ROMX
 Route22Past_BlockData:
 	INCBIN "maps/Route22Past.ablk.lzp"
 
+SECTION "IlexForestPast_BlockData", ROMX
+IlexForestPast_BlockData:
+	INCBIN "maps/IlexForestPast.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

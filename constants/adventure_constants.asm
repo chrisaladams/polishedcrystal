@@ -47,6 +47,7 @@ DEF ADVF_TEST_1         EQU 1023
 DEF ADVC_FEATHER       EQU 0 ; the Rainbow Feather: 1 once found
 DEF ADVC_ELM_RESEARCH  EQU 1 ; Elm's research questions asked so far (his phone calls)
 ; counters 16 to 31: Johto optional and local adventures
+DEF ADVC_ECHOES        EQU 3 ; Echoes of the Forest: 1 slipped to the charcoal days, 2 learned everything there, 3 saw the present's answer
 DEF ADVC_ALPH          EQU 2 ; Secrets of Alph: 1 met Hale, 2 heard the hum, 3 read the first glyph
 DEF ADVC_SPROUT_BELLS  EQU 16 ; Violet and Sprout Tower: the bells (see maps/SproutTower*.asm)
 
@@ -67,6 +68,14 @@ DEF ADVF_WALL_SHOWN       EQU 12 ; Elm's Research Wall is up
 DEF ADVF_HALE_MET         EQU 13 ; Prof. Hale and Molly, met at the Ruins' Research Center
 DEF ADVF_HUM_HEARD        EQU 14 ; the Ruins hum at night
 DEF ADVF_GLYPH_SEEN       EQU 15 ; the first glyph in the entrance chamber
+DEF ADVF_ECHO1_ENTERED    EQU 16 ; Echoes episode 1: The Charcoal Seasons
+DEF ADVF_ECHO1_KEEPER     EQU 17 ; what each person said, and what each thing in the glade shows
+DEF ADVF_ECHO1_CHILD      EQU 18
+DEF ADVF_ECHO1_BURNER     EQU 19
+DEF ADVF_ECHO1_BELL       EQU 20
+DEF ADVF_ECHO1_KILN       EQU 21
+DEF ADVF_ECHO1_ASH        EQU 22
+DEF ADVF_ECHO1_PRESENT    EQU 23 ; the present's bell has been looked at
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -85,6 +94,9 @@ DEF ADVF_GLYPH_SEEN       EQU 15 ; the first glyph in the entrance chamber
 	const ADVF_NOTE_HALE            ; Prof. Hale and Molly
 	const ADVF_NOTE_HUM             ; the Ruins hum at night
 	const ADVF_NOTE_GLYPH           ; the first glyph
+	const ADVF_NOTE_ECHO1_WITNESSES ; three accounts of one morning
+	const ADVF_NOTE_ECHO1_CLUES     ; what the glade shows
+	const ADVF_NOTE_ECHO1_NOW       ; the bell in the present
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

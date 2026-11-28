@@ -22,6 +22,9 @@ FieldNotesTable:
 	field_note ADVF_NOTE_HALE, FieldNoteHale
 	field_note ADVF_NOTE_HUM, FieldNoteHum
 	field_note ADVF_NOTE_GLYPH, FieldNoteGlyph
+	field_note ADVF_NOTE_ECHO1_WITNESSES, FieldNoteEcho1Witnesses
+	field_note ADVF_NOTE_ECHO1_CLUES, FieldNoteEcho1Clues
+	field_note ADVF_NOTE_ECHO1_NOW, FieldNoteEcho1Now
 	dw -1
 
 FieldNoteFirstLight:
@@ -353,4 +356,43 @@ FieldNoteGlyph:
 	cont "hold still when I"
 	cont "look straight at"
 	cont "them."
+	done
+
+FieldNoteEcho1Witnesses:
+	text "Ilex, long ago."
+	line "Three accounts."
+
+	para "The keeper: the"
+	line "bell rang and all"
+	cont "stopped. The"
+	cont "child: it rang,"
+	cont "low, once."
+	cont "The burner: it"
+	cont "never rang."
+	done
+
+FieldNoteEcho1Clues:
+	text "Ilex, long ago."
+	line "The glade."
+
+	para "The bell's clapper"
+	line "was muffled. The"
+	cont "kiln door was"
+	cont "propped open. Ash"
+	cont "was carried to the"
+	cont "shrine."
+
+	para "Not one account is"
+	line "wholly right."
+	done
+
+FieldNoteEcho1Now:
+	text "Ilex, now."
+	line "The shrine's bell."
+
+	para "It still hangs at"
+	line "the shrine's foot,"
+	cont "gone grey, the"
+	cont "clapper wrapped in"
+	cont "old cloth."
 	done
