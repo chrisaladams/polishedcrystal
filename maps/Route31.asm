@@ -15,6 +15,7 @@ Route31_MapScriptHeader:
 	bg_event  7,  5, BGEVENT_JUMPTEXT, Route31SignText
 	bg_event 31,  5, BGEVENT_JUMPTEXT, DarkCaveSignText
 	bg_event 13, 14, BGEVENT_JUMPTEXT, Route31AdvancedTipsSignText
+	bg_event 20,  7, BGEVENT_READ, Route31PondScript
 
 	def_object_events
 	object_event 28,  7, SPRITE_ACE_TRAINER_M, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_TRAINER, 2, TrainerCooltrainermFinch, -1
@@ -506,4 +507,49 @@ Route31AdvancedTipsSignText:
 	para "Press Start in"
 	line "the Bag to sort"
 	cont "an item pocket!"
+	done
+
+Route31PondScript:
+	advatleast ADVC_FEATHER, 1
+	iffalse_jumptext Route31PondPlainText
+	advflagcheck ADVF_NOTE_SHORE
+	iftrue_jumptext Route31PondSeenText
+	readvar VAR_TIMEOFDAY
+	ifnotequal NITE, .NotNow
+	showtext Route31PondWatchText
+	advflagset ADVF_NOTE_SHORE
+	advraise ADVC_ELM_RESEARCH, 4
+	specialphonecall SPECIALCALL_ELM_RESEARCH
+	end
+.NotNow:
+	jumptext Route31PondLaterText
+
+Route31PondPlainText:
+	text "The pond is calm."
+	done
+
+Route31PondLaterText:
+	text "The pond is calm"
+	line "and bright. At"
+	cont "night, maybe it"
+	cont "looks different."
+	done
+
+Route31PondSeenText:
+	text "The ripples still"
+	line "run the same way."
+	done
+
+Route31PondWatchText:
+	text "At night the pond"
+	line "should be still."
+
+	para "It isn't. Ripples"
+	line "run across it from"
+	cont "one edge to the"
+	cont "other, over and"
+	cont "over, no wind."
+
+	para "They run toward"
+	line "Violet City."
 	done

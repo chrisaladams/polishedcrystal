@@ -17,6 +17,8 @@ Route30_MapScriptHeader:
 	bg_event  5, 21, BGEVENT_JUMPTEXT, Route30TrainerTipsText
 	bg_event 13,  8, BGEVENT_JUMPTEXT, Route30AdvancedTipsText
 	bg_event 16,  9, BGEVENT_ITEM + POTION, EVENT_ROUTE_30_HIDDEN_POTION
+	bg_event 12, 31, BGEVENT_READ, Route30WatchBirdsScript
+	bg_event 14,  8, BGEVENT_READ, Route30SignpostScript
 	bg_event  7, 39, BGEVENT_JUMPTEXT, BerryMastersHouseSignText
 
 	def_object_events
@@ -371,4 +373,97 @@ YoungsterJoeyText_GiveHPUpAfterBattle:
 
 	para "I'm going to get"
 	line "tougher too."
+	done
+
+Route30WatchBirdsScript:
+	advatleast ADVC_FEATHER, 1
+	iffalse_jumptext Route30BirdsPlainText
+	advflagcheck ADVF_NOTE_ODD_BIRDS
+	iftrue_jumptext Route30BirdsSeenText
+	readvar VAR_TIMEOFDAY
+	ifnotequal MORN, .NotNow
+	showtext Route30BirdsWatchText
+	advflagset ADVF_NOTE_ODD_BIRDS
+	advraise ADVC_ELM_RESEARCH, 2
+	specialphonecall SPECIALCALL_ELM_RESEARCH
+	end
+.NotNow:
+	jumptext Route30BirdsLaterText
+
+Route30SignpostScript:
+	advatleast ADVC_FEATHER, 1
+	iffalse_jumptext Route30SignpostPlainText
+	advflagcheck ADVF_NOTE_OLD_TREE
+	iftrue_jumptext Route30SignpostSeenText
+	readvar VAR_TIMEOFDAY
+	ifnotequal NITE, .NotNow
+	showtext Route30SignpostWatchText
+	advflagset ADVF_NOTE_OLD_TREE
+	advraise ADVC_ELM_RESEARCH, 3
+	specialphonecall SPECIALCALL_ELM_RESEARCH
+	end
+.NotNow:
+	jumptext Route30SignpostLaterText
+
+Route30BirdsPlainText:
+	text "Pidgey and Sentret"
+	line "rustle in the"
+	cont "grass."
+	done
+
+Route30BirdsLaterText:
+	text "The grass is"
+	line "quiet. The birds"
+	cont "seem to be about"
+	cont "in the morning."
+	done
+
+Route30BirdsSeenText:
+	text "You've watched"
+	line "them already."
+	cont "Still no feeding."
+	done
+
+Route30BirdsWatchText:
+	text "You sit in the"
+	line "grass and watch."
+
+	para "A Pidgey looks up."
+	line "Then another. A"
+	cont "Sentret stands on"
+	cont "its toes and looks"
+	cont "up too."
+
+	para "None feeds. None"
+	line "fights."
+	done
+
+Route30SignpostPlainText:
+	text "A wooden signpost,"
+	line "weathered smooth."
+	done
+
+Route30SignpostLaterText:
+	text "A signpost. Some-"
+	line "thing scratches at"
+	cont "the top at night,"
+	cont "the ranger says."
+	done
+
+Route30SignpostSeenText:
+	text "The Hoothoot are"
+	line "still there, all"
+	cont "facing east."
+	done
+
+Route30SignpostWatchText:
+	text "In the dark, a"
+	line "row of Hoothoot"
+	cont "roosts on the"
+	cont "signpost."
+
+	para "Every one faces"
+	line "east. When you"
+	cont "step around them,"
+	cont "none turns."
 	done

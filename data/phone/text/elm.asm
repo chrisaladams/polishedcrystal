@@ -559,3 +559,54 @@ ElmPhoneEvolutionRefusedText:
 ElmPhoneEndText:
 	text "Take care!"
 	done
+
+ElmPhoneQ1Text:
+	text "Elm: <PLAYER>?"
+	line "It's about the"
+	cont "Pidgey and Sentret"
+	cont "on Route 30."
+
+	para "Could you watch"
+	line "them one morning?"
+	cont "Not for long. Just"
+	cont "what they do."
+	done
+
+ElmPhoneQ2Text:
+	text "Elm: Thank you for"
+	line "the notes!"
+
+	para "One more: Route"
+	line "30, the signpost"
+	cont "by the tall grass."
+
+	para "Hoothoot roost on"
+	line "it at night. Could"
+	cont "you look in?"
+	done
+
+ElmPhoneQ3Text:
+	text "Elm: The Hoothoot"
+	line "puzzle me. One"
+	cont "more place?"
+
+	para "Route 31 has a"
+	line "pond. At night,"
+	cont "stand at its edge"
+	cont "and watch it."
+	done
+
+ElmPhoneBellsText:
+	text "Elm: Three facts,"
+	line "one direction."
+
+	para "Violet City. The"
+	line "sages of Sprout"
+	cont "Tower keep records"
+	cont "of old bells."
+
+	para "Ask them what"
+	line "their bells did"
+	cont "before they went"
+	cont "silent."
+	done

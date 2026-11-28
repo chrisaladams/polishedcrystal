@@ -11,6 +11,7 @@ ElmsLab_MapScriptHeader:
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, ElmsLabCallback_MoveElm
+	callback MAPCALLBACK_TILES, ElmsLabResearchWallCallback
 
 	def_warp_events
 	warp_event  4, 11, NEW_BARK_TOWN, 1
@@ -27,8 +28,10 @@ ElmsLab_MapScriptHeader:
 
 	def_bg_events
 	bg_event  2,  1, BGEVENT_READ, ElmsLabHealingMachine
-	bg_event  6,  1, BGEVENT_JUMPSTD, difficultbookshelf
-	bg_event  7,  1, BGEVENT_JUMPSTD, difficultbookshelf
+	bg_event  4,  1, BGEVENT_READ, ElmsLabResearchWall
+	bg_event  5,  1, BGEVENT_READ, ElmsLabResearchWall
+	bg_event  6,  1, BGEVENT_READ, ElmsLabResearchWallOrShelf
+	bg_event  7,  1, BGEVENT_READ, ElmsLabResearchWallOrShelf
 	bg_event  8,  1, BGEVENT_JUMPSTD, difficultbookshelf
 	bg_event  9,  1, BGEVENT_JUMPSTD, difficultbookshelf
 	bg_event  0,  7, BGEVENT_JUMPTEXT, ElmsLabTravelTip1Text
@@ -129,6 +132,8 @@ ElmsLabAideGivesPokeBallsScene:
 ProfElmScript:
 	faceplayer
 	opentext
+	farscall ElmResearchTalk
+	iftrue ElmResearchDone
 	checkevent EVENT_GOT_SS_TICKET_FROM_ELM
 	iftruefwd .CheckMasterBall
 	checkevent EVENT_BEAT_ELITE_FOUR
@@ -1782,4 +1787,46 @@ ElmsLabTrashcanText:
 	text "The wrapper from"
 	line "the snack Prof.Elm"
 	cont "ate is in there…"
+	done
+
+ElmResearchDone:
+	end
+
+ElmsLabResearchWallCallback:
+	advflagcheck ADVF_WALL_SHOWN
+	iffalsefwd .Done
+	changeblock 4, 0, $3e
+	changeblock 6, 0, $3f
+.Done:
+	endcallback
+
+ElmsLabResearchWallOrShelf:
+	advflagcheck ADVF_WALL_SHOWN
+	iftruefwd ElmsLabResearchWall
+	jumpstd difficultbookshelf
+
+ElmsLabResearchWall:
+	advflagcheck ADVF_WALL_SHOWN
+	iffalse_jumptext ElmsLabWindowText
+	; the wall shows what has been written: a line for how far the notes go
+	opentext
+	writetext ElmsLabWallText
+	promptbutton
+	farsjump FieldBookFieldNotes
+
+ElmsLabWindowText:
+	text "A window onto"
+	line "New Bark Town."
+	done
+
+ElmsLabWallText:
+	text "Elm's Research"
+	line "Wall."
+
+	para "A map of Johto,"
+	line "pins, cards of"
+	cont "careful writing."
+
+	para "Some of the cards"
+	line "are yours."
 	done

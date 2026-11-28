@@ -95,23 +95,23 @@ FieldNoteOddBirds:
 	done
 
 FieldNoteOldTree:
-	text "The old tree."
+	text "The signpost."
 	line "Route 30, night."
 
-	para "Every Hoothoot"
-	line "sat facing east."
-	cont "All night. None"
-	cont "of them moved."
+	para "Hoothoot roosted"
+	line "on it. Every one"
+	cont "faced east. All"
+	cont "night."
 	done
 
 FieldNoteShore:
 	text "The pond."
-	line "Route 31, dusk."
+	line "Route 31, night."
 
 	para "No wind, but the"
-	line "water was rippling"
-	cont "the same way,"
-	cont "again and again."
+	line "water kept"
+	cont "rippling the same"
+	cont "way: to Violet."
 	done
 
 FieldNoteBellsSilent:

@@ -59,6 +59,10 @@ DEF ADVF_BELL_3_HEARD     EQU 5
 DEF ADVF_BELLS_TOLD       EQU 6 ; the elder has told the bells' order
 DEF ADVF_ROUTE30_ASKED    EQU 7 ; Elm's question about Route 30 is open (research)
 DEF ADVF_ROUTE31_ASKED    EQU 8
+DEF ADVF_ELM_Q1_TALKED    EQU 9  ; Elm has reacted to each answered research question
+DEF ADVF_ELM_Q2_TALKED    EQU 10
+DEF ADVF_ELM_Q3_TALKED    EQU 11
+DEF ADVF_WALL_SHOWN       EQU 12 ; Elm's Research Wall is up
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
