@@ -42,20 +42,10 @@ ReadMapSetupScript:
 	ld h, [hl]
 	ld l, a
 
-	; Bit 7 of the bank indicates a parameter.
-	; This is left unused.
-	bit 7, b
-	jr z, .go
-
-	pop de
-	ld a, [de]
-	ld c, a
-	inc de
-	push de
-
-.go
+	; Link Edition: the bank is the whole byte. The original used bit 7 to
+	; flag a parameter (never used by any command), which made every bank
+	; from $80 up unusable once the ROM grew past 2 MiB.
 	ld a, b
-	and $7f
 	call FarCall_hl
 
 	pop hl

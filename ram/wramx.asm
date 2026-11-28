@@ -1988,3 +1988,19 @@ SECTION "Cinematic Pals", WRAMX, BANK[5]
 wCinematicSavedPals:: ds 16 palettes
 ; the palette indexes of objects shown as shadows (scene_shadow), by object struct
 wCinematicShadowPals:: ds NUM_OBJECT_STRUCTS
+
+
+SECTION "Adventure State", WRAMX, BANK[5]
+
+; The Link Edition's adventure counters and flags (engine/events/adventure_state.asm,
+; constants/adventure_constants.asm). Saved in its own record, kept with the
+; main and backup saves (engine/menus/save.asm). Read and write through the
+; Adventure routines: this is WRAM bank 5, not the default bank.
+wAdventureState::
+wAdventureCounters:: ds NUM_ADV_COUNTERS
+wAdventureFlags:: flag_array NUM_ADV_FLAGS
+wAdventureStateEnd::
+	assert wAdventureStateEnd - wAdventureState == ADV_PAYLOAD_LENGTH
+; 1 once the state came from a saved record; 0 for a new game or a save made
+; before the record existed (FinishAdventureLoad then derives it)
+wAdventureLoaded:: db

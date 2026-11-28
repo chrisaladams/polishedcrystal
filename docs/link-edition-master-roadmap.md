@@ -350,16 +350,25 @@ The proposed records compete for fragmented SRAM. At 136 B each, four extra Frie
 
 **Acceptance:** Accurate retrospective progress from older saves, meaningful persistent achievements, no loss of existing Pokémon data, and clear display on the GBC screen.
 
-## Phase 14 — Short legendary investigations
+## Phase 14 — The Awakening of Johto (approved in direction; creative plan awaiting approval)
 
-- [ ] Mew: research documents, sightings and Faraway Island investigation.
-- [ ] Ho-Oh: Burned Tower history, the beasts and a cinematic Tin Tower appearance.
-- [ ] Entei: sightings, volcanic imagery and Johto folklore.
-- [ ] Raikou: electrical disturbances, storms and radio reports.
-- [ ] Suicune: Eusine, water purification and investigation.
-- [ ] Connect quest hints to the Field Book and existing capture routes. Keep these atmospheric and concise; avoid duplicate captures and preserve story flags.
+Supersedes the earlier "short legendary investigations". The owner approved the full expansion (November 2026) with a 4 MiB cartridge
+and the hybrid adventure-state storage. The plan is [`johto-expansion-proposal.md`](johto-expansion-proposal.md) (v2: individual legendaries,
+no universal covenant, several conclusions, a roamer-driven presence layer, playable historical episodes, Elm's research network, Alph, the
+Whirl Islands, the Rocket Research Station, the Dragon Legacy, a Ho-Oh dawn at the Tin Tower). The League stays the main road; the added content is
+optional except for a few short Main Road moments.
 
-**Acceptance:** Quests work with previously caught legendaries and existing saves, and integrate cleanly with the current adventure rather than replacing it.
+**Foundations (done, in emulation):**
+- [x] 4 MiB banking audited, two defects (map-setup bank flag, script-callback bank mask) fixed, stress ROMs with all content above bank `$7f` pass the
+  regression and general suites ([`rom-banking-4mib.md`](rom-banking-4mib.md)).
+- [x] Adventure state: 64 counters and 1,024 flags in a versioned record covered by each save copy's checksum; migration of older saves; script commands;
+  targeted tests ([`adventure-state.md`](adventure-state.md)).
+
+**Content (awaiting approval of the v2 plan, then vertical slices):** Slice 0 Prologue, Elm, Field Notes, Research Wall, Rainbow Feather; Slice 1 Alph part 1; Slice 2 Ilex,
+Echoes episode 1, Slowpoke Well; Slice 3 the presence layer and Ecruteak; Slice 4 the sea; later slices as in the proposal.
+
+**Acceptance:** adventures work with previously caught legendaries and existing saves, never duplicate a capture, never gate the Elite Four, and integrate with the current
+adventure rather than replacing it.
 
 ## Phase 15 — Competitive simulation and AI
 

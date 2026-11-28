@@ -808,3 +808,8 @@ INCLUDE "data/text/world_cup_text.asm"
 SECTION "Cinematic Code", ROMX
 
 INCLUDE "engine/events/cinematic.asm"
+
+
+SECTION "Adventure State Code", ROMX
+
+INCLUDE "engine/events/adventure_state.asm"

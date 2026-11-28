@@ -317,12 +317,18 @@ Orange League Champion, Kimono Master, World Champion, Pallet Invitational
 Champion), subject to whether Pokémon-specific data fits the storage and link
 formats safely. Preserve all existing trophies and achievements.
 
-## Phase 14 — Legendary Pokémon investigations (not started)
+## Phase 14 — The Awakening of Johto (direction approved; plan awaiting approval)
 
-Short narrative adventures around existing legendary encounters, without
-duplicate captures: Mew (Faraway Island), Ho-Oh (Burned and Tin Tower), Entei,
-Raikou, Suicune (Eusine). Names and concepts are proposals; integrate with the
-Field Book and respect completed captures.
+The owner approved a full Johto expansion on a 4 MiB MBC5 cartridge with hybrid adventure-state storage. See
+[`johto-expansion-proposal.md`](johto-expansion-proposal.md), [`rom-banking-4mib.md`](rom-banking-4mib.md) and [`adventure-state.md`](adventure-state.md).
+Individual legendary identities (no universal covenant), several conclusions (a Ho-Oh dawn at the Tin Tower among them), a presence layer driven by the
+roaming beasts, playable historical episodes, Elm's research network, Secrets of Alph, the Whirl Islands, the Rocket Research Station and the Dragon Legacy. Preserve
+the roamers' random movement and captures, the four movie campaigns, existing saves, and the League as the main road. Hoenn stays out of 2.1.
+
+- [x] 4 MiB banking audited and validated in emulation (two defects fixed).
+- [x] Adventure-state record, migration, save integration and tests (prototype).
+- [ ] Owner approval of the v2 creative plan.
+- [ ] Vertical slices, starting with the Prologue and early Johto.
 
 ## Phase 15 — Advanced battle AI and competitive simulation (foundation implemented)
 

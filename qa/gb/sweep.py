@@ -220,7 +220,7 @@ def advance(nav, budget=ADVANCE_BUDGET, answer='a'):
     spos, moved_at = None, g.frame
     nav.stuck_script = None
     while not nav.ready():
-        p = (g.read(bank_a) & 0x7f, g.read(pos_a) | g.read(pos_a + 1) << 8)
+        p = (g.read(bank_a), g.read(pos_a) | g.read(pos_a + 1) << 8)
         if p != spos:
             spos, moved_at = p, g.frame
         if g.frame - start > budget:
@@ -304,7 +304,7 @@ class Sweeper:
         bank_a, pos_a = g.sym['hScriptBank'][1], g.sym['hScriptPos'][1]
 
         def hit(_=None):
-            self.script_hits.add((g.read(bank_a) & 0x7f, g.read(pos_a) | g.read(pos_a + 1) << 8))
+            self.script_hits.add((g.read(bank_a), g.read(pos_a) | g.read(pos_a + 1) << 8))
         if self.backend == 'pyboy':          # SameBoy's per-instruction callback is too slow for this
             g.hook('RunScriptCommand', hit)
 
@@ -570,9 +570,9 @@ class Sweeper:
                              'only fights; a stalemate or a stuck menu): map %s, %s' % (const, F.where(g))))
         if outcome == 'softlock':
             bank, pos = g.read(0xff89), g.read(0xff8a) | g.read(0xff8b) << 8
-            routine = sym_near(g, bank & 0x7f, pos)
+            routine = sym_near(g, bank, pos)
             problems.append(('softlock', routine, 'no control after %d frames, static screen; script %02x:%04x (%s), map %s' % (
-                ADVANCE_BUDGET, bank & 0x7f, pos, routine, F.where(g))))
+                ADVANCE_BUDGET, bank, pos, routine, F.where(g))))
         art = (pre, pre_frame, nav.log[log0:], g.frame - pre_frame, d, tile)
         for kind, routine, detail in problems:
             self.record(res, const, t, kind, routine, detail, art)

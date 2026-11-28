@@ -1476,4 +1476,57 @@ MACRO usepaletteswap
 	dw \1 ; paletteswap_pointer
 ENDM
 
+; Adventure state (constants/adventure_constants.asm): counters and flags.
+	const advget_command
+MACRO advget ; counter -> hScriptVar
+	assert (\1) >= 0 && (\1) < NUM_ADV_COUNTERS, "\1 is not an adventure counter"
+	db advget_command
+	db \1 ; counter
+ENDM
+
+	const advset_command
+MACRO advset ; counter, value
+	assert (\1) >= 0 && (\1) < NUM_ADV_COUNTERS, "\1 is not an adventure counter"
+	db advset_command
+	db \1 ; counter
+	db \2 ; value
+ENDM
+
+	const advraise_command
+MACRO advraise ; counter, value: the counter becomes the larger of both
+	assert (\1) >= 0 && (\1) < NUM_ADV_COUNTERS, "\1 is not an adventure counter"
+	db advraise_command
+	db \1 ; counter
+	db \2 ; value
+ENDM
+
+	const advatleast_command
+MACRO advatleast ; counter, value -> hScriptVar = TRUE if counter >= value
+	assert (\1) >= 0 && (\1) < NUM_ADV_COUNTERS, "\1 is not an adventure counter"
+	db advatleast_command
+	db \1 ; counter
+	db \2 ; value
+ENDM
+
+	const advflagset_command
+MACRO advflagset
+	assert (\1) >= 0 && (\1) < NUM_ADV_FLAGS, "\1 is not an adventure flag"
+	db advflagset_command
+	dw \1 ; adventure flag
+ENDM
+
+	const advflagclear_command
+MACRO advflagclear
+	assert (\1) >= 0 && (\1) < NUM_ADV_FLAGS, "\1 is not an adventure flag"
+	db advflagclear_command
+	dw \1 ; adventure flag
+ENDM
+
+	const advflagcheck_command
+MACRO advflagcheck ; -> hScriptVar = TRUE if the flag is set
+	assert (\1) >= 0 && (\1) < NUM_ADV_FLAGS, "\1 is not an adventure flag"
+	db advflagcheck_command
+	dw \1 ; adventure flag
+ENDM
+
 DEF NUM_EVENT_COMMANDS EQU const_value

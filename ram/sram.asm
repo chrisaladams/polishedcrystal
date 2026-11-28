@@ -225,3 +225,31 @@ sBoxMons1C:: pokedb sBoxMons1C, MONDB_ENTRIES_C
 SECTION "PokeDB bank 2C", SRAM
 
 sBoxMons2C:: pokedb sBoxMons2C, MONDB_ENTRIES_C
+
+
+; Link Edition: the adventure state record (constants/adventure_constants.asm),
+; one copy beside each save copy, in the padding after its options. Both lines
+; below are checked by asserts against the checksum that follows them.
+;
+; Lifetime: one adventure. It is written with every save and read back with
+; the save it was written with: the save's checksum covers it (engine/menus/
+; save.asm), so a copy whose record is from another save fails like any other
+; corrupted copy and the other copy is used.
+SECTION "Adventure State Record", SRAM[$ab84], BANK[1]
+
+sAdventureState::
+sAdventureMarker:: db ; ADV_STATE_MARKER once the record is complete
+sAdventureVersion:: db
+sAdventurePayload:: ds ADV_PAYLOAD_LENGTH
+sAdventureStateEnd::
+	assert sAdventureStateEnd <= $ad0c, "Adventure state record overlaps the save checksum."
+
+
+SECTION "Backup Adventure State Record", SRAM[$bd84], BANK[0]
+
+sBackupAdventureState::
+sBackupAdventureMarker:: db
+sBackupAdventureVersion:: db
+sBackupAdventurePayload:: ds ADV_PAYLOAD_LENGTH
+sBackupAdventureStateEnd::
+	assert sBackupAdventureStateEnd <= $bf0d, "Backup adventure state record overlaps the backup checksum."

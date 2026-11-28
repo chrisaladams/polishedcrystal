@@ -8,6 +8,8 @@ one has moved or gone.
 
 ## Free SRAM
 
+Updated: the adventure state record now uses 388 of the 785 bytes of save padding; the free total is **535 bytes** (the table below is from before the record, kept for the history). Remaining: bank 1 `$ac46` 198 bytes, bank 0 `$be46` 199 bytes.
+
 Measured with `utils/memory_report.py` (after the padding change below):
 
 | Bank | Gap | Bytes | Was |
@@ -69,3 +71,5 @@ padding is still empty, an upstream merge that grows the save links as before.
 | Friend Team levels | `0:$b1e9` | 2 × 7 | cartridge | check byte tied to its record's checksum; read only for Unrestricted |
 | Link Card Records | `0:$bf10` | 20 | cartridge | marker |
 | Link Card Players | bank 1 (linker) | | cartridge | tag |
+| Adventure State (main) | `1:$ab84` | 194 | one adventure | marker, version; covered by the save checksum (see [`adventure-state.md`](adventure-state.md)) |
+| Adventure State (backup) | `0:$bd84` | 194 | one adventure | as the main copy, covered by the backup checksum |

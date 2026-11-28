@@ -280,6 +280,13 @@ RunScriptCommand:
 	dw Script_digmod                     ; dd
 	dw Script_toggleevent                ; de
 	dw Script_usepaletteswap             ; df
+	dw Script_advget                     ; e0
+	dw Script_advset                     ; e1
+	dw Script_advraise                   ; e2
+	dw Script_advatleast                 ; e3
+	dw Script_advflagset                 ; e4
+	dw Script_advflagclear               ; e5
+	dw Script_advflagcheck               ; e6
 	assert_table_length NUM_EVENT_COMMANDS
 
 GetScriptWordDE::
@@ -1363,9 +1370,9 @@ ScriptCall:
 	ret
 
 CallCallback::
-	ldh a, [hScriptBank]
-	or $80
-	ldh [hScriptBank], a
+	; Link Edition: the original marked the saved bank with bit 7 here and
+	; stripped it in ExitScriptSubroutine. Nothing ever read the mark, and it
+	; corrupts the bank of any script at $80 or above (4 MiB ROM).
 	jr ScriptCall
 
 Script_scalltable:
@@ -2139,6 +2146,62 @@ Script_checkevent:
 	ldh [hScriptVar], a
 	ret
 
+; Adventure state (engine/events/adventure_state.asm)
+
+Script_advget:
+	call GetScriptByte
+	ld c, a
+	farcall GetAdventureCounter
+	ldh [hScriptVar], a
+	ret
+
+Script_advset:
+	call GetScriptByte
+	ld c, a
+	call GetScriptByte
+	ld b, a
+	farjp SetAdventureCounter
+
+Script_advraise:
+	call GetScriptByte
+	ld c, a
+	call GetScriptByte
+	ld b, a
+	farjp RaiseAdventureCounter
+
+Script_advatleast:
+	call GetScriptByte
+	ld c, a
+	call GetScriptByte
+	ld d, a
+	farcall GetAdventureCounter
+	cp d
+	sbc a
+	cpl
+	and TRUE ; carry (counter < value) = FALSE
+	ldh [hScriptVar], a
+	ret
+
+Script_advflagset:
+	call GetScriptWordDE
+	ld b, SET_FLAG
+	farjp AdventureFlagAction
+
+Script_advflagclear:
+	call GetScriptWordDE
+	ld b, RESET_FLAG
+	farjp AdventureFlagAction
+
+Script_advflagcheck:
+	call GetScriptWordDE
+	ld b, CHECK_FLAG
+	farcall AdventureFlagAction
+	jr z, .false
+	ld a, TRUE
+.false
+	ldh [hScriptVar], a
+	ret
+
 Script_toggleevent:
 	call GetScriptWordDE
 	ld b, CHECK_FLAG
@@ -2407,8 +2470,6 @@ ExitScriptSubroutine:
 	add hl, de
 	add hl, de
 	ld a, [hli]
-	ld b, a
-	and ' '
 	ldh [hScriptBank], a
 	ld a, [hli]
 	ld e, a

@@ -104,6 +104,8 @@ ResetWRAM_NotPlus:
 	ret
 
 ResetWRAM:
+	; Link Edition: a new adventure starts with no adventure state
+	farcall InitAdventureState
 	ld hl, wShadowOAM
 	ld bc, wMusic - wShadowOAM
 	xor a

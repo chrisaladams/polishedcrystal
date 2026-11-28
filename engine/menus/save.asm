@@ -182,6 +182,9 @@ SaveGameData::
 	ld a, 1
 	call SetSavePhase
 
+	; Link Edition: the adventure record goes in before the checksum, which
+	; covers it (see AdventureRecordSum).
+	call SaveAdventureState
 	call SaveChecksum
 	call WriteBackupSave
 	call ClearClockResetRequest
@@ -206,6 +209,7 @@ WriteBackupSave:
 	call SaveBackupOptions
 	call SaveBackupPlayerData
 	call SaveBackupPokemonData
+	call SaveBackupAdventureState
 	call SaveBackupChecksum
 
 	; Finished saving.
@@ -323,9 +327,12 @@ SaveChecksum:
 	ld a, BANK(sGameData)
 	call GetSRAMBank
 	call Checksum
-	ld a, e
+	ld hl, sAdventureState
+	assert BANK(sAdventureState) == BANK(sGameData)
+	call AddAdventureRecordSum
+	ld a, l
 	ld [sChecksum + 0], a
-	ld a, d
+	ld a, h
 	ld [sChecksum + 1], a
 	jmp CloseSRAM
 
@@ -377,9 +384,12 @@ SaveBackupChecksum:
 	ld a, BANK(sBackupGameData)
 	call GetSRAMBank
 	call Checksum
-	ld a, e
+	ld hl, sBackupAdventureState
+	assert BANK(sBackupAdventureState) == BANK(sBackupGameData)
+	call AddAdventureRecordSum
+	ld a, l
 	ld [sBackupChecksum + 0], a
-	ld a, d
+	ld a, h
 	ld [sBackupChecksum + 1], a
 	jmp CloseSRAM
 
@@ -406,6 +416,7 @@ TryLoadSaveFile:
 	jr nz, .backup
 	call LoadPlayerData
 	call LoadPokemonData
+	farcall FinishAdventureLoad
 	farcall NormalizePartyMagikarp
 	call RestoreGameClock
 	call InitCampaignFlags
@@ -426,6 +437,7 @@ TryLoadSaveFile:
 	jr nz, .corrupt
 	call LoadBackupPlayerData
 	call LoadBackupPokemonData
+	farcall FinishAdventureLoad
 	farcall NormalizePartyMagikarp
 	call RestoreGameClock
 	call InitCampaignFlags
@@ -586,12 +598,9 @@ VerifyChecksum:
 	ld a, BANK(sGameData)
 	call GetSRAMBank
 	call Checksum
-	ld a, [sChecksum + 0]
-	cp e
-	jr nz, .fail
-	ld a, [sChecksum + 1]
-	cp d
-.fail
+	ld hl, sAdventureState
+	ld bc, sChecksum
+	call VerifyAdventureChecksum
 	push af
 	call CloseSRAM
 	pop af
@@ -625,16 +634,145 @@ VerifyBackupChecksum:
 	ld a, BANK(sBackupGameData)
 	call GetSRAMBank
 	call Checksum
-	ld a, [sBackupChecksum + 0]
-	cp e
-	jr nz, .fail
-	ld a, [sBackupChecksum + 1]
-	cp d
-.fail
+	ld hl, sBackupAdventureState
+	ld bc, sBackupChecksum
+	call VerifyAdventureChecksum
 	push af
 	call CloseSRAM
 	pop af
 	ret
+
+; ---- Adventure state record (constants/adventure_constants.asm) ----
+;
+; A save copy's checksum covers its game data AND its adventure record, as
+; one sum: stored = sum(game data) + sum(record). The record is therefore part
+; of the same commit as the rest of the save: the checksum is written last,
+; so a save cut short leaves the copy failing its check, and the loader uses
+; the other copy, whose game data and record are of one save.
+;
+; A copy saved before the record existed has stored = sum(game data) alone,
+; and still verifies: it loads with an empty record (FinishAdventureLoad then
+; derives what its existing progress implies). The record's sum is never 0
+; (its marker is nonzero and the total is under 65,536), so a record cannot be
+; mistaken for "no record", and bytes left in the padding of an old save are
+; ignored: it verifies without them first.
+
+AdventureRecordSum:
+; hl = a record in the open SRAM bank. Returns de = the sum of the whole
+; record, or 0 if its marker or version is not valid (as if it were absent).
+	ld a, [hli]
+	cp ADV_STATE_MARKER
+	jr nz, .none
+	ld a, [hld]
+	cp ADV_STATE_VERSION
+	jr nz, .none
+	ld bc, ADV_RECORD_LENGTH
+	jmp Checksum
+.none
+	ld de, 0
+	ret
+
+AddAdventureRecordSum:
+; de = the sum of a copy's game data, hl = its record (SRAM open): returns
+; hl = the checksum to store.
+	push de
+	call AdventureRecordSum
+	pop hl
+	add hl, de
+	ret
+
+VerifyAdventureChecksum:
+; de = the sum of a copy's game data, hl = its record, bc = its stored
+; checksum, SRAM open. Returns z if the copy verifies. A copy that verifies
+; has its record staged into WRAM, or the state cleared if it had none.
+	push hl ; the record
+	push de ; the game data's sum
+	ld h, b
+	ld l, c
+	ld a, [hli]
+	ld c, a
+	ld b, [hl] ; bc = the stored checksum
+	pop de
+	pop hl
+	push hl ; the record, kept
+	push bc ; the stored checksum
+	push de ; the game data's sum
+	call AdventureRecordSum ; de = the record's sum, or 0
+	pop hl ; hl = game data sum
+	pop bc ; bc = stored
+	; stored == game data sum: a save from before the record existed
+	ld a, l
+	cp c
+	jr nz, .with_record
+	ld a, h
+	cp b
+	jr nz, .with_record
+	pop hl
+	farcall InitAdventureState
+	xor a ; z
+	ret
+
+.with_record
+	ld a, d
+	or e
+	jr z, .fail ; stored differs from the game data's sum and there is no valid record
+	add hl, de
+	ld a, l
+	cp c
+	jr nz, .fail
+	ld a, h
+	cp b
+	jr nz, .fail
+	pop hl
+	inc hl
+	inc hl ; the payload
+	ld de, wAdventureCounters
+	ld bc, ADV_PAYLOAD_LENGTH
+	ld a, BANK(wAdventureCounters)
+	call FarCopyWRAM
+	ld b, 1
+	farcall SetAdventureLoaded
+	xor a ; z
+	ret
+
+.fail
+	pop hl
+	ld a, 1
+	and a ; nz
+	ret
+
+SaveAdventureState:
+	ld hl, sAdventureState
+	ld a, BANK(sAdventureState)
+	jr WriteAdventureRecord
+
+SaveBackupAdventureState:
+	ld hl, sBackupAdventureState
+	ld a, BANK(sBackupAdventureState)
+WriteAdventureRecord:
+; Writes WRAM's adventure state to the record at hl in SRAM bank a. The marker
+; goes last, so a reset partway leaves no half-written record (and the copy's
+; checksum, written after, fails in any case).
+	push hl
+	call GetSRAMBank
+	pop hl
+	xor a
+	ld [hli], a ; marker off
+	ld a, ADV_STATE_VERSION
+	ld [hli], a
+	push hl
+	ld d, h
+	ld e, l
+	ld hl, wAdventureCounters
+	ld bc, ADV_PAYLOAD_LENGTH
+	ld a, BANK(wAdventureCounters)
+	call FarCopyWRAM
+	pop hl
+	dec hl
+	dec hl
+	ld a, ADV_STATE_MARKER
+	ld [hl], a
+	jmp CloseSRAM
 
 Checksum:
 	ld de, 0
