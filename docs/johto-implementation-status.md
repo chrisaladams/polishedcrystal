@@ -21,8 +21,9 @@ runs and no audio auditioning yet. Update this file with every batch.
 | 11 | Beneath the Whirl Islands part 2: the gap at low tide, the tide cave (sixth glyph record), the sealed hall (disturb, leave or listen) | [`slice11.md`](slice11.md) | 2 |
 | 12 | The Dragon Legacy, Rite of Scales: the Trial of Breath (rhythm) | [`slice12.md`](slice12.md) | 1 |
 | 13 | Suicune: the Quiet Water (waiting as a mechanic) and Eusine's notebook page | [`slice13.md`](slice13.md) | 2 |
+| 14 | Reading tracks: the Presence layer's trail memory and the Field Book's Tracks | [`slice14.md`](slice14.md) | 2 |
 
-`make qa-regression`: **65 of 65** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+`make qa-regression`: **67 of 67** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
 
 ## Resources (after slice 6)
 

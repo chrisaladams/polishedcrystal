@@ -157,3 +157,101 @@ RumorSuicuneText:
 	text_ram wStringBuffer1
 	text "."
 	done
+
+FieldBookTracks::
+; The Field Book's Tracks: look at the ground where you stand. A beast that is on this map now leaves fresh tracks; one that has just
+; left leaves cooling ones. Reading each kind for the first time is written down. (Reads the roamers' real positions: engine/events/presence.asm.)
+	callasm PresenceTracks
+	ifequalfwd 1, .RaikouNow
+	ifequalfwd 2, .EnteiNow
+	ifequalfwd 3, .SuicuneNow
+	ifequalfwd 4, .RaikouOld
+	ifequalfwd 5, .EnteiOld
+	ifequalfwd 6, .SuicuneOld
+	jumptext TracksNothingText
+.RaikouNow:
+	advflagset ADVF_TRACKS_RAIKOU
+	advflagset ADVF_NOTE_TRACKS_RAIKOU
+	jumptext TracksRaikouNowText
+.EnteiNow:
+	advflagset ADVF_TRACKS_ENTEI
+	advflagset ADVF_NOTE_TRACKS_ENTEI
+	jumptext TracksEnteiNowText
+.SuicuneNow:
+	advflagset ADVF_TRACKS_SUICUNE
+	advflagset ADVF_NOTE_TRACKS_SUICUNE
+	jumptext TracksSuicuneNowText
+.RaikouOld:
+	advflagset ADVF_TRACKS_RAIKOU
+	advflagset ADVF_NOTE_TRACKS_RAIKOU
+	jumptext TracksRaikouOldText
+.EnteiOld:
+	advflagset ADVF_TRACKS_ENTEI
+	advflagset ADVF_NOTE_TRACKS_ENTEI
+	jumptext TracksEnteiOldText
+.SuicuneOld:
+	advflagset ADVF_TRACKS_SUICUNE
+	advflagset ADVF_NOTE_TRACKS_SUICUNE
+	jumptext TracksSuicuneOldText
+
+TracksNothingText:
+	text "You look at the"
+	line "ground. Nothing"
+	cont "unusual has passed"
+	cont "here."
+	done
+
+TracksRaikouNowText:
+	text "Grass is combed"
+	line "flat in long"
+	cont "streaks. A tree is"
+	cont "split, still warm,"
+	cont "and the air"
+	cont "prickles."
+
+	para "Something fast and"
+	line "yellow is close."
+	done
+
+TracksEnteiNowText:
+	text "Deep paw prints,"
+	line "scorched at the"
+	cont "edges. The ground"
+	cont "is hot to touch."
+
+	para "Something heavy"
+	line "and warm is close."
+	done
+
+TracksSuicuneNowText:
+	text "A line of clear"
+	line "wet prints on dry"
+	cont "ground. They are"
+	cont "not drying."
+
+	para "Something pale and"
+	line "cool is close."
+	done
+
+TracksRaikouOldText:
+	text "Streaks in the"
+	line "grass and a split"
+	cont "tree gone cold. A"
+	cont "little static"
+	cont "clings: it was"
+	cont "here, and went on."
+	done
+
+TracksEnteiOldText:
+	text "Deep paw prints,"
+	line "the scorch gone"
+	cont "grey, the ground"
+	cont "cooling: it was"
+	cont "here, and went on."
+	done
+
+TracksSuicuneOldText:
+	text "Wet prints, fading"
+	line "at last. It was"
+	cont "here, and went on."
+	done

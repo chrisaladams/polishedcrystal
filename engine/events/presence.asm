@@ -203,3 +203,113 @@ PresenceRumor:
 	xor a
 	ldh [hScriptVar], a
 	ret
+
+PresenceTrailNote::
+; Before the roamers move (UpdateRoamMons): remember where each living beast is, as the place it is about to leave. Clobbers everything.
+; (The roamers are in the default WRAM bank, the trail in bank 5: each beast is read first, then stored.)
+	ld c, 0
+.beast
+	push bc
+	ld b, c
+	call GetBeastStruct
+	ld a, [hl] ; species
+	and a
+	jr z, .none
+	ld de, wRoamMon1MapGroup - wRoamMon1
+	add hl, de
+	ld a, [hli]
+	cp GROUP_N_A
+	jr z, .none
+	ld d, a
+	ld e, [hl]
+	jr .store
+.none
+	ld d, -1
+	ld e, -1
+.store
+	pop bc
+	push bc
+	call PresenceTrailStore
+	pop bc
+	inc c
+	ld a, c
+	cp NUM_BEASTS
+	jr c, .beast
+	ret
+
+PresenceTrailGet:
+; de = the map beast c was on before its last move
+	ld a, BANK(wBeastTrail)
+	call StackCallInWRAMBankA
+	ld hl, wBeastTrail
+	ld a, c
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
+	ret
+
+PresenceTrailStore:
+; beast c's trail becomes the map de
+	ld a, BANK(wBeastTrail)
+	call StackCallInWRAMBankA
+	ld hl, wBeastTrail
+	ld a, c
+	add a
+	ld c, a
+	ld b, 0
+	add hl, bc
+	ld a, d
+	ld [hli], a
+	ld [hl], e
+	ret
+
+PresenceTracks:
+; hScriptVar = what the ground here shows: 0 nothing, 1 to 3 a beast is on this map now (Raikou, Entei, Suicune), 4 to 6 it left this map at its last move
+	ld a, [wEnvironment]
+	cp FIRST_INDOOR_ENV
+	jr nc, .nothing
+	ld b, 0
+.here
+	push bc
+	call BeastIsHere
+	pop bc
+	jr c, .found_here
+	inc b
+	ld a, b
+	cp NUM_BEASTS
+	jr c, .here
+	; none is here now: did one leave from here?
+	ld b, 0
+.trail
+	push bc
+	ld c, b
+	call PresenceTrailGet
+	pop bc
+	ld a, [wMapGroup]
+	cp d
+	jr nz, .next
+	ld a, [wMapNumber]
+	cp e
+	jr nz, .next
+	ld a, b
+	add 4
+	ldh [hScriptVar], a
+	ret
+.next
+	inc b
+	ld a, b
+	cp NUM_BEASTS
+	jr c, .trail
+.nothing
+	xor a
+	ldh [hScriptVar], a
+	ret
+.found_here
+	ld a, b
+	inc a
+	ldh [hScriptVar], a
+	ret

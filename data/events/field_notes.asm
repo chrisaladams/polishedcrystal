@@ -60,6 +60,9 @@ FieldNotesTable:
 	field_note ADVF_NOTE_EUSINE_PAGE, FieldNoteEusinePage
 	field_note ADVF_NOTE_QUIET_WATER, FieldNoteQuietWater
 	field_note ADVF_NOTE_EUSINE_MORNING, FieldNoteEusineMorning
+	field_note ADVF_NOTE_TRACKS_RAIKOU, FieldNoteTracksRaikou
+	field_note ADVF_NOTE_TRACKS_ENTEI, FieldNoteTracksEntei
+	field_note ADVF_NOTE_TRACKS_SUICUNE, FieldNoteTracksSuicune
 	dw -1
 
 FieldNoteFirstLight:
@@ -841,4 +844,38 @@ FieldNoteEusineMorning:
 	cont "some things come"
 	cont "only to those who"
 	cont "stop."
+	done
+
+FieldNoteTracksRaikou:
+	text "Reading tracks:"
+	line "Raikou."
+
+	para "Grass combed flat"
+	line "in long streaks,"
+	cont "a split tree, and"
+	cont "static in the air."
+	cont "Light, fast, and"
+	cont "high."
+	done
+
+FieldNoteTracksEntei:
+	text "Reading tracks:"
+	line "Entei."
+
+	para "Wide, deep paw"
+	line "prints with the"
+	cont "edges scorched."
+	cont "Heavy, and warm"
+	cont "long after it has"
+	cont "passed."
+	done
+
+FieldNoteTracksSuicune:
+	text "Reading tracks:"
+	line "Suicune."
+
+	para "A line of clear,"
+	line "wet prints that do"
+	cont "not dry, even on"
+	cont "dry ground."
 	done

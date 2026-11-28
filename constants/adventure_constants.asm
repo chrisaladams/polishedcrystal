@@ -138,6 +138,9 @@ DEF ADVF_HALL_LISTENED    EQU 67
 DEF ADVF_BREATH_DONE      EQU 68 ; the Trial of Breath (Dragon's Den lake) passed
 DEF ADVF_EUSINE_PAGE      EQU 69 ; a page of Eusine's notebook reached the player (after a Suicune sighting)
 DEF ADVF_QUIET_DONE       EQU 70 ; the water cleared for the player
+DEF ADVF_TRACKS_RAIKOU    EQU 71 ; the player has read a beast's tracks (the Field Book's Tracks)
+DEF ADVF_TRACKS_ENTEI     EQU 72
+DEF ADVF_TRACKS_SUICUNE   EQU 73
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -194,6 +197,9 @@ DEF ADVF_QUIET_DONE       EQU 70 ; the water cleared for the player
 	const ADVF_NOTE_EUSINE_PAGE     ; Eusine's notebook page: it comes when I stop
 	const ADVF_NOTE_QUIET_WATER     ; the water clearing
 	const ADVF_NOTE_EUSINE_MORNING  ; Eusine's morning, as the player imagines it (told by what they own)
+	const ADVF_NOTE_TRACKS_RAIKOU   ; reading tracks: Raikou's
+	const ADVF_NOTE_TRACKS_ENTEI    ; ... Entei's
+	const ADVF_NOTE_TRACKS_SUICUNE  ; ... Suicune's
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

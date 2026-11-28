@@ -860,6 +860,7 @@ CheckEncounterRoamMon:
 	ret
 
 UpdateRoamMons:
+	farcall PresenceTrailNote ; Link Edition: where each beast was before it moves (the Presence layer's tracks)
 	ld a, [wRoamMon1MapGroup]
 	cp GROUP_N_A
 	jr z, .SkipRaikou
