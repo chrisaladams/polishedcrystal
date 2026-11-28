@@ -7,20 +7,25 @@ ReadFieldBook:
 	ifequalfwd 2, .CatchUp
 	ifequal 3, FieldBookSideQuests
 	ifequalfwd 4, FieldBookCups
+	ifequalfwd 5, .FieldNotes
 	endtext
+
+.FieldNotes:
+	farsjump FieldBookFieldNotes
 
 .Contents:
 	db MENU_BACKUP_TILES
-	menu_coords 0, 0, 14, 9
+	menu_coords 0, 0, 14, 11
 	dw .Choices
 	db 1
 .Choices:
 	db STATICMENU_CURSOR
-	db 4
+	db 5
 	db "Next stop@"
 	db "Catch me up@"
 	db "Side quests@"
 	db "Cups@"
+	db "Field Notes@"
 
 .Next:
 	callasm FieldBookCurrent

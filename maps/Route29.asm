@@ -5,6 +5,7 @@ Route29_MapScriptHeader:
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, Route29Tuscany
+	callback MAPCALLBACK_OBJECTS, Route29DawnObjects
 
 	def_warp_events
 	warp_event 27,  1, ROUTE_29_46_GATE, 3
@@ -29,10 +30,97 @@ Route29_MapScriptHeader:
 	object_event 25,  3, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route29FisherText, -1
 	object_event 13,  4, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route29CooltrainerMScript, -1
 	itemball_event 48,  2, POTION, 1, EVENT_ROUTE_29_POTION
+	object_event 40,  8, SPRITE_BIG_HO_OH, SPRITEMOVEDATA_BIG_HO_OH, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
+	object_event 48, 10, SPRITE_SCENE_PROPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route29FeatherScript, -1
 
 	object_const_def
 	const ROUTE29_LYRA
 	const ROUTE29_TUSCANY
+	const_skip 8 ; the schoolboy, teacher, two cut trees, the fruit tree, two more people and the Potion
+	const ROUTE29_HOOH
+	const ROUTE29_FEATHER
+
+Route29DawnObjects:
+	; Ho-Oh is only ever there during the dawn scene
+	disappear ROUTE29_HOOH
+	; The feather lies in the grass from the dawn sighting until it is picked up. A save from before the
+	; sighting existed shows it as soon as the catching tutorial is behind it.
+	advatleast ADVC_FEATHER, 1
+	iftruefwd .NoFeather
+	advflagcheck ADVF_DAWN_SEEN
+	iftruefwd .Feather
+	checkevent EVENT_LEARNED_TO_CATCH_POKEMON
+	iftruefwd .Feather
+	checkevent EVENT_NEVER_LEARNED_TO_CATCH_POKEMON
+	iftruefwd .Feather
+.NoFeather:
+	disappear ROUTE29_FEATHER
+	endcallback
+
+.Feather:
+	appear ROUTE29_FEATHER
+	endcallback
+
+Route29DawnScene:
+	; Lyra was about to leave. A rainbow, a shadow, a feather.
+	scene_begin
+	special Special_FadeOutMusic
+	turnobject ROUTE29_LYRA, UP
+	showemote EMOTE_SHOCK, ROUTE29_LYRA, 15
+	showtext Route29DawnLyraText1
+	; the light turns through its colors
+	scene_tint TINT_RED
+	pause 4
+	scene_restore
+	scene_tint TINT_GOLD
+	pause 4
+	scene_restore
+	scene_tint TINT_GREEN
+	pause 4
+	scene_restore
+	scene_tint TINT_BLUE
+	pause 4
+	scene_restore
+	scene_tint TINT_PURPLE
+	pause 4
+	scene_restore
+	; something huge crosses the sky: the camera follows the road west so the shape slides by
+	scene_place ROUTE29_HOOH, -8, -2
+	appear ROUTE29_HOOH
+	scene_silhouette
+	cry HO_OH
+	scene_pan LEFT, 15
+	scene_pan_back LEFT, 15
+	disappear ROUTE29_HOOH
+	scene_restore
+	scene_flash 1
+	pause 10
+	scene_place ROUTE29_FEATHER, -2, 1
+	appear ROUTE29_FEATHER
+	showemote EMOTE_SPARKLE, ROUTE29_FEATHER, 20
+	turnobject ROUTE29_LYRA, DOWN
+	showtext Route29DawnLyraText2
+	advflagset ADVF_DAWN_SEEN
+	advflagset ADVF_NOTE_FIRST_LIGHT
+	advflagset ADVF_NOTE_LYRA_SAW
+	scene_end
+	applymovement ROUTE29_LYRA, LyraMovementData3
+	disappear ROUTE29_LYRA
+	sjumpfwd Route29DawnDone
+
+Route29FeatherScript:
+	opentext
+	writetext Route29FeatherText
+	playsound SFX_KEY_ITEM
+	waitsfx
+	showemote EMOTE_SPARKLE, PLAYER, 15
+	writetext Route29FeatherGotText
+	waitbutton
+	closetext
+	advraise ADVC_FEATHER, 1
+	advflagset ADVF_NOTE_FEATHER
+	disappear ROUTE29_FEATHER
+	end
 
 Route29Tuscany:
 	checkevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST
@@ -95,8 +183,13 @@ Route29FinishTutorial:
 	writetext CatchingTutorialGoodbyeText
 	waitbutton
 	closetext
+	advflagcheck ADVF_DAWN_SEEN
+	iftruefwd .NoDawn
+	sjump Route29DawnScene
+.NoDawn:
 	applymovement ROUTE29_LYRA, LyraMovementData3
 	disappear ROUTE29_LYRA
+Route29DawnDone:
 	setscene SCENE_ROUTE29_NOOP
 	setevent EVENT_LEARNED_TO_CATCH_POKEMON
 	playmusic MUSIC_ROUTE_29
@@ -332,4 +425,45 @@ Route29AdvancedTipsSignText:
 	para "Press Left+B to"
 	line "reset the initial"
 	cont "game options!"
+	done
+
+Route29DawnLyraText1:
+	text "Lyra: …Hey. Is it"
+	line "just me, or did it"
+	cont "get brighter?"
+	done
+
+Route29DawnLyraText2:
+	text "Lyra: Did you SEE"
+	line "that? A rainbow,"
+	cont "and then…"
+
+	para "Something huge."
+	line "A bird, maybe?"
+
+	para "Hey, look! Some-"
+	line "thing fell over"
+	cont "there!"
+
+	para "I'm going to tell"
+	line "my mom. You grab"
+	cont "it!"
+	done
+
+Route29FeatherText:
+	text "A feather lies in"
+	line "the grass."
+
+	para "It's longer than"
+	line "your hand, and no"
+	cont "single color."
+	done
+
+Route29FeatherGotText:
+	text "<PLAYER> took the"
+	line "RAINBOW FEATHER."
+
+	para "You can hold it up"
+	line "to the light from"
+	cont "the Field Book."
 	done

@@ -1,0 +1,312 @@
+; Field Notes and the Rainbow Feather: the Field Book's pages for The Awakening of Johto.
+; (engine/events/field_notes.asm has the routines; the flags are in constants/adventure_constants.asm)
+
+MACRO field_note
+	dw \1 ; adventure flag
+	dw \2 ; text
+ENDM
+
+FieldNotesTable:
+	field_note ADVF_NOTE_FIRST_LIGHT, FieldNoteFirstLight
+	field_note ADVF_NOTE_FEATHER, FieldNoteFeather
+	field_note ADVF_NOTE_LYRA_SAW, FieldNoteLyraSaw
+	field_note ADVF_NOTE_JOURNAL, FieldNoteJournal
+	field_note ADVF_NOTE_FEATHER_LIGHT, FieldNoteFeatherLight
+	field_note ADVF_NOTE_ODD_BIRDS, FieldNoteOddBirds
+	field_note ADVF_NOTE_OLD_TREE, FieldNoteOldTree
+	field_note ADVF_NOTE_SHORE, FieldNoteShore
+	field_note ADVF_NOTE_BELLS_SILENT, FieldNoteBellsSilent
+	field_note ADVF_NOTE_BELLS_ORDER, FieldNoteBellsOrder
+	field_note ADVF_NOTE_BELLS_RESTORED, FieldNoteBellsRestored
+	field_note ADVF_NOTE_FEATHER_TOWER, FieldNoteFeatherTower
+	dw -1
+
+FieldNoteFirstLight:
+	text "First light."
+	line "Route 29."
+
+	para "A rainbow stood in"
+	line "a clear sky."
+
+	para "Then a shadow, far"
+	line "too big for any"
+	cont "bird, passed over."
+	done
+
+FieldNoteFeather:
+	text "The feather."
+
+	para "It fell where the"
+	line "shadow passed."
+
+	para "No bird I know"
+	line "has one like it."
+	cont "It has no single"
+	cont "color."
+	done
+
+FieldNoteLyraSaw:
+	text "Lyra saw it too."
+
+	para "She says it was"
+	line "“bird-shaped,"
+	cont "mostly.”"
+
+	para "She was looking at"
+	line "the rainbow when"
+	cont "it went over."
+	done
+
+FieldNoteJournal:
+	text "Prof. Elm's"
+	line "request."
+
+	para "He asked for a"
+	line "journal. Not"
+	cont "answers: what I"
+	cont "actually see."
+
+	para "He says the best"
+	line "questions come"
+	cont "from small facts."
+	done
+
+FieldNoteFeatherLight:
+	text "In the light."
+
+	para "Held up to the"
+	line "sky, the feather's"
+	cont "colors move."
+
+	para "They don't point"
+	line "anywhere. They"
+	cont "change with the"
+	cont "light."
+	done
+
+FieldNoteOddBirds:
+	text "Restless birds."
+	line "Routes 29 to 30."
+
+	para "Pidgey and Sentret"
+	line "keep looking up."
+	cont "They don't fight"
+	cont "and don't feed."
+	done
+
+FieldNoteOldTree:
+	text "The old tree."
+	line "Route 30, night."
+
+	para "Every Hoothoot"
+	line "sat facing east."
+	cont "All night. None"
+	cont "of them moved."
+	done
+
+FieldNoteShore:
+	text "The pond."
+	line "Route 31, dusk."
+
+	para "No wind, but the"
+	line "water was rippling"
+	cont "the same way,"
+	cont "again and again."
+	done
+
+FieldNoteBellsSilent:
+	text "Sprout Tower."
+	line "The bells."
+
+	para "Three bells hang"
+	line "in the tower, one"
+	cont "to a floor."
+
+	para "None of them has"
+	line "rung since the"
+	cont "wind changed."
+	done
+
+FieldNoteBellsOrder:
+	text "Sprout Tower."
+	line "The order."
+
+	para "The elder says the"
+	line "tower's bells"
+	cont "ring in the order"
+	cont "the light climbs."
+	done
+
+FieldNoteBellsRestored:
+	text "Sprout Tower."
+	line "The chime."
+
+	para "The three bells"
+	line "rang together."
+	cont "The whole tower"
+	cont "answered."
+	done
+
+FieldNoteFeatherTower:
+	text "Sprout Tower,"
+	line "morning light."
+
+	para "Under the feather"
+	line "the painting"
+	cont "shows a second"
+	cont "line of writing."
+	done
+
+FieldNotesNone:
+	text "Nothing in my"
+	line "notes yet."
+
+	para "Elm says it's"
+	line "the small things."
+	done
+
+FieldBookFieldNotes:
+	advatleast ADVC_FEATHER, 1
+	iffalsefwd .Notes
+	loadmenu .TopMenu
+	verticalmenu
+	closewindow
+	ifequalfwd 2, FieldBookFeather
+	ifnotequal 1, .Close
+.Notes:
+	callasm FieldNotesBegin
+	iffalse_jumpopenedtext FieldNotesNone
+.Show:
+	callasm FieldNotesNext
+	repeattext
+	loadmenu .NextMenu
+	verticalmenu
+	closewindow
+	ifequal 1, .Show
+.Close:
+	endtext
+
+.TopMenu:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 14, 7
+	dw .TopChoices
+	db 1
+.TopChoices:
+	db STATICMENU_CURSOR
+	db 2
+	db "Notes@"
+	db "Rainbow Feather@"
+
+.NextMenu:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 12, 7
+	dw .NextChoices
+	db 1
+.NextChoices:
+	db STATICMENU_CURSOR
+	db 2
+	db "Next note@"
+	db "Close@"
+
+FieldBookFeather:
+	callasm RainbowFeatherLook
+	closetext
+	ifequalfwd FEATHER_LOOK_SAME, .Same
+	ifequalfwd FEATHER_LOOK_INDOORS, .Indoors
+	ifequalfwd FEATHER_LOOK_MORNING, .Morning
+	ifequalfwd FEATHER_LOOK_DAY, .Day
+	ifequalfwd FEATHER_LOOK_NIGHT, .Night
+	ifequalfwd FEATHER_LOOK_RAIN, .Rain
+	; a storm
+	scene_begin
+	scene_pulse TINT_PURPLE
+	scene_flash 1
+	showtext FeatherStormText
+	scene_end
+	sjumpfwd .Noted
+.Rain:
+	scene_begin
+	scene_pulse TINT_BLUE
+	showtext FeatherRainText
+	scene_end
+	sjumpfwd .Noted
+.Morning:
+	scene_begin
+	scene_pulse TINT_GOLD
+	showtext FeatherMorningText
+	scene_end
+	sjumpfwd .Noted
+.Day:
+	scene_begin
+	scene_pulse TINT_WHITE
+	showtext FeatherDayText
+	scene_end
+	sjumpfwd .Noted
+.Night:
+	scene_begin
+	scene_pulse TINT_BLUE
+	showtext FeatherNightText
+	scene_end
+	sjumpfwd .Noted
+.Indoors:
+	jumptext FeatherIndoorsText
+.Same:
+	jumptext FeatherSameText
+.Noted:
+	; the first time the feather shows anything outdoors, it goes in the notes
+	advflagset ADVF_FEATHER_LIGHT
+	advflagset ADVF_NOTE_FEATHER_LIGHT
+	end
+
+FeatherSameText:
+	text "The light hasn't"
+	line "changed since you"
+	cont "last looked. The"
+	cont "colors are the"
+	cont "same."
+	done
+
+FeatherIndoorsText:
+	text "Indoors, the"
+	line "feather only holds"
+	cont "the dull glow of"
+	cont "the room."
+	done
+
+FeatherMorningText:
+	text "In the morning"
+	line "light the colors"
+	cont "climb, red to"
+	cont "violet, like a"
+	cont "slow breath."
+	done
+
+FeatherDayText:
+	text "In the open day"
+	line "the feather is"
+	cont "almost plain. One"
+	cont "edge keeps a pale"
+	cont "blue."
+	done
+
+FeatherNightText:
+	text "At night it gives"
+	line "back a little"
+	cont "light of its own,"
+	cont "steady and cool."
+	done
+
+FeatherRainText:
+	text "In the rain the"
+	line "colors scatter"
+	cont "into a faint arc,"
+	cont "then pull back"
+	cont "together."
+	done
+
+FeatherStormText:
+	text "In the storm the"
+	line "feather hums."
+	cont "Every color"
+	cont "flickers at once."
+	done

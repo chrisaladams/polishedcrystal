@@ -39,3 +39,49 @@ DEF ADVC_MIGRATION_TEST EQU 62 ; raised to 1 when a save made before the record 
 DEF ADVC_TEST           EQU 63
 DEF ADVF_TEST_0         EQU 1022
 DEF ADVF_TEST_1         EQU 1023
+
+
+; ---- Named counters and flags (The Awakening of Johto; docs/johto-expansion-proposal.md)
+
+; counters 0 to 15: Johto main adventures
+DEF ADVC_FEATHER       EQU 0 ; the Rainbow Feather: 1 once found
+DEF ADVC_ELM_RESEARCH  EQU 1 ; Elm's research questions asked so far (his phone calls)
+; counters 16 to 31: Johto optional and local adventures
+DEF ADVC_SPROUT_BELLS  EQU 16 ; Violet and Sprout Tower: the bells (see maps/SproutTower*.asm)
+
+; flags 0 to 255: story discoveries
+DEF ADVF_DAWN_SEEN        EQU 0 ; the dawn sighting on Route 29 has played
+DEF ADVF_FEATHER_LIGHT    EQU 1 ; the feather has been held to the light
+DEF ADVF_ELM_JOURNAL      EQU 2 ; Elm has asked for a field journal
+DEF ADVF_BELL_1_HEARD     EQU 3 ; Sprout Tower: the first bell has been rung
+DEF ADVF_BELL_2_HEARD     EQU 4
+DEF ADVF_BELL_3_HEARD     EQU 5
+DEF ADVF_BELLS_TOLD       EQU 6 ; the elder has told the bells' order
+DEF ADVF_ROUTE30_ASKED    EQU 7 ; Elm's question about Route 30 is open (research)
+DEF ADVF_ROUTE31_ASKED    EQU 8
+
+; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
+	const_def 256
+	const ADVF_NOTE_FIRST_LIGHT     ; the dawn sighting
+	const ADVF_NOTE_FEATHER         ; the feather
+	const ADVF_NOTE_JOURNAL         ; Elm's request
+	const ADVF_NOTE_LYRA_SAW        ; Lyra saw it too
+	const ADVF_NOTE_FEATHER_LIGHT   ; what the feather does in the light
+	const ADVF_NOTE_ODD_BIRDS       ; Route 29 and 30: restless wild Pokemon
+	const ADVF_NOTE_OLD_TREE        ; Route 30: the old tree at night
+	const ADVF_NOTE_SHORE           ; Route 31: the pond at dusk
+	const ADVF_NOTE_BELLS_SILENT    ; Sprout Tower: the silent bells
+	const ADVF_NOTE_BELLS_ORDER     ; the order the bells were rung in
+	const ADVF_NOTE_BELLS_RESTORED  ; the bells ring again
+	const ADVF_NOTE_FEATHER_TOWER   ; the feather in the tower's morning light
+DEF NUM_FIELD_NOTES EQU const_value - 256
+
+; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
+	const_def
+	const FEATHER_LOOK_SAME     ; the light has not changed since the last look
+	const FEATHER_LOOK_INDOORS
+	const FEATHER_LOOK_MORNING
+	const FEATHER_LOOK_DAY
+	const FEATHER_LOOK_NIGHT
+	const FEATHER_LOOK_RAIN
+	const FEATHER_LOOK_STORM

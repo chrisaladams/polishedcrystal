@@ -813,3 +813,5 @@ INCLUDE "engine/events/cinematic.asm"
 SECTION "Adventure State Code", ROMX
 
 INCLUDE "engine/events/adventure_state.asm"
+INCLUDE "engine/events/field_notes.asm"
+INCLUDE "data/events/field_notes.asm"

@@ -2004,3 +2004,8 @@ wAdventureStateEnd::
 ; 1 once the state came from a saved record; 0 for a new game or a save made
 ; before the record existed (FinishAdventureLoad then derives it)
 wAdventureLoaded:: db
+; volatile helpers (not saved)
+wFieldNotesCursor:: db ; the note being read in the Field Book (ordinal among the known notes), $ff before the first
+wFeatherLastMap:: dw   ; the map and time of day the Rainbow Feather was last held up in (engine/events/field_notes.asm)
+wFeatherLastTime:: db
+wBellSequence:: db     ; Sprout Tower bells: how many of the right bells have been rung in a row
