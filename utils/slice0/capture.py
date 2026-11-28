@@ -124,9 +124,45 @@ def bells():
     montage('sprout-tower-bells.png', shots, cols=4)
 
 
+def alph():
+    g = newgame()
+    T.raise_counter(g, 0, 1)
+    T.setflag(g, 13)
+    shots = []
+    F.teleport(g, *map_ids('RUINS_OF_ALPH_RESEARCH_CENTER'), 3, 4, settle=150)
+    g.tick(120)
+    shots.append(shot(g))
+    set_facing(g, 'up')
+    g.press('a', 4, 30)
+    g.tick(60)
+    shots.append(shot(g))                     # Hale
+    T.mash(g, 1500, button='b')
+    F.teleport(g, *map_ids('RUINS_OF_ALPH_OUTSIDE'), 14, 13, settle=150)
+    T.set_hour(g, 22)
+    g.tick(150)
+    set_facing(g, 'up')
+    g.press('a', 4, 30)
+    for k in range(8):
+        g.tick(25)
+        if k in (1, 4, 7):
+            shots.append(shot(g))             # the hum at night
+    T.mash(g, 900, button='b')
+    F.teleport(g, *map_ids('RUINS_OF_ALPH_ENTRANCE_CHAMBER'), 3, 1, settle=150)
+    g.tick(150)
+    set_facing(g, 'up')
+    g.press('a', 4, 30)
+    T.mash(g, 200, button='b')
+    for k in range(10):
+        g.tick(12)
+        if k in (1, 3, 5, 7, 9):
+            shots.append(shot(g))             # the glyph
+    montage('alph-part-1.png', shots, cols=4)
+
+
 if __name__ == '__main__':
     os.makedirs(OUT, exist_ok=True)
     os.makedirs(WORK, exist_ok=True)
     wall_and_notes()
     feather()
     bells()
+    alph()

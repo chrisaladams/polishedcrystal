@@ -25,6 +25,7 @@ RuinsOfAlphResearchCenter_MapScriptHeader:
 	object_event  4,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist3Script, EVENT_RUINS_OF_ALPH_RESEARCH_CENTER_SCIENTIST
 	object_event  0,  4, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist4Script, -1
 	object_event  2,  2, SPRITE_MOLLY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterMollyScript, EVENT_POST_RED_PERSON_HIDDEN
+	object_event  3,  3, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterHaleScript, EVENT_ALPH_HALE_EARLY
 
 	object_const_def
 	const RUINSOFALPHRESEARCHCENTER_SCIENTIST1
@@ -33,11 +34,13 @@ RuinsOfAlphResearchCenter_MapScriptHeader:
 	const RUINSOFALPHRESEARCHCENTER_SCIENTIST4
 
 RuinsOfAlphResearchCenterMollyCallback:
-; Link Edition: Molly (Spell of the Unown) is here after Red
-	setevent EVENT_POST_RED_PERSON_HIDDEN
-	checkevent EVENT_GOT_MYSTICTICKET_FROM_RED
-	iffalsefwd RuinsOfAlphResearchCenterScientistCallback
+; Link Edition: Molly lives here (and, before Red, so does her father: Prof. Hale; after Red the Spell of the
+; Unown takes him away and Molly's campaign begins)
 	clearevent EVENT_POST_RED_PERSON_HIDDEN
+	setevent EVENT_ALPH_HALE_EARLY
+	checkevent EVENT_GOT_MYSTICTICKET_FROM_RED
+	iftruefwd RuinsOfAlphResearchCenterScientistCallback
+	clearevent EVENT_ALPH_HALE_EARLY
 RuinsOfAlphResearchCenterScientistCallback:
 	checkscene
 	ifequalfwd $1, .ShowScientist
@@ -549,7 +552,9 @@ RuinsOfAlphResearchCenterAcademicBooksText:
 	done
 
 RuinsOfAlphResearchCenterMollyScript:
-; Link Edition: Spell of the Unown
+; Link Edition: before Red, Molly is just Molly (data/events/alph.asm); after, the Spell of the Unown
+	checkevent EVENT_GOT_MYSTICTICKET_FROM_RED
+	iffalse RuinsOfAlphResearchCenterMollyEarlyScript
 	faceplayer
 	opentext
 	checkevent EVENT_MOLLY_PATCH_PENDING
@@ -706,3 +711,9 @@ RuinsOfAlphResearchCenterHaleNotes:
 	line "knocks today. Only"
 	cont "Molly knows those."
 	done
+
+RuinsOfAlphResearchCenterMollyEarlyScript:
+	farsjump AlphMollyEarlyScriptFar
+
+RuinsOfAlphResearchCenterHaleScript:
+	farsjump AlphHaleScriptFar

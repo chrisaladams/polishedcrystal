@@ -30,6 +30,7 @@ RuinsOfAlphOutside_MapScriptHeader:
 	bg_event 20, 12, BGEVENT_JUMPTEXT, RuinsOfAlphOutsideMysteryChamberSignText
 	bg_event 14, 19, BGEVENT_JUMPTEXT, RuinsOfAlphOutsideMysteriousHallSignText
 	bg_event 13,  5, BGEVENT_JUMPTEXT, RuinsOfAlphSignText
+	bg_event 14, 12, BGEVENT_READ, AlphHumSpotScript
 	bg_event 25, 21, BGEVENT_JUMPTEXT, RuinsOfAlphSignText
 	bg_event 22, 18, BGEVENT_JUMPTEXT, RuinsOfAlphResearchCenterSignText
 	bg_event 25, 11, BGEVENT_JUMPTEXT, RuinsOfAlphAdvancedTipsSignText
@@ -368,3 +369,6 @@ RuinsofAlphScientistClimax2Text:
 	line "my colleagues"
 	cont "about this!"
 	done
+
+AlphHumSpotScript:
+	farsjump AlphHumSpotScriptFar

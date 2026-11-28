@@ -12,6 +12,7 @@ RuinsOfAlphEntranceChamber_MapScriptHeader:
 
 	def_bg_events
 	bg_event  2,  3, BGEVENT_JUMPTEXT, RuinsofAlphStatueText
+	bg_event  3,  0, BGEVENT_READ, AlphGlyphWallScript
 
 	def_object_events
 
@@ -20,3 +21,6 @@ RuinsofAlphStatueText:
 	line "an ancient #-"
 	cont "mon."
 	done
+
+AlphGlyphWallScript:
+	farsjump AlphGlyphWallScriptFar

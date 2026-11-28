@@ -306,3 +306,47 @@ def slice0_sprout_tower_bells(ctx):
     g2.press('a', 4, 30)
     mash(g2, 900)
     ctx.expect(flag(g2, 267) and counter(g2, 16) >= 2, 'in the morning light the feather did not show the painting\'s second line')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.slice1',), backends=('pyboy',), provenance=PROVENANCE, timeout=900)
+def slice1_alph_hale_hum_and_glyph(ctx):
+    """Secrets of Alph, part 1: Prof. Hale and Molly are at the Research Center before Red (Hale gone after, and Molly's
+    Spell of the Unown still starts as before); the hum answers only at night, the glyph only after meeting Hale."""
+    g = new_game(ctx)
+    raise_counter(g, 0, 1)
+
+    def at(mapname, stand, direction, hour=None, until=None, frames=1800):
+        F.teleport(g, *map_ids(mapname), *stand, settle=120)
+        if hour is not None:
+            set_hour(g, hour)
+        g.tick(150)
+        set_facing(g, direction)
+        g.press('a', 4, 30)
+        mash(g, frames, until=until, button='b')
+        g.tick(60)
+    sage = objects_of(g, 'SPRITE_SCIENTIST')
+    F.teleport(g, *map_ids('RUINS_OF_ALPH_RESEARCH_CENTER'), 5, 5, settle=150)
+    g.tick(60)
+    ctx.expect(len(objects_of(g, 'SPRITE_MOLLY')) == 1, 'Molly should be at the Research Center before Red')
+    scientists = objects_of(g, 'SPRITE_SCIENTIST')
+    ctx.expect(len(scientists) >= 4, 'Hale and the researchers should be at the Research Center before Red (%d scientists)' % len(scientists))
+    # the glyph and the hum do nothing before Hale
+    at('RUINS_OF_ALPH_ENTRANCE_CHAMBER', (3, 1), 'up')
+    ctx.expect(not flag(g, 15), 'the glyph should not appear before meeting Hale')
+    # Hale: he is at (3, 3); stand below him
+    at('RUINS_OF_ALPH_RESEARCH_CENTER', (3, 4), 'up', until=lambda g: flag(g, 13))
+    ctx.expect(flag(g, 13) and flag(g, 268) and counter(g, 2) >= 1, 'Prof. Hale did not introduce himself')
+    # the hum: night only (the hours only go forward)
+    at('RUINS_OF_ALPH_OUTSIDE', (14, 13), 'up', hour=13)
+    ctx.expect(not flag(g, 14), 'the hum should not answer in the day')
+    at('RUINS_OF_ALPH_OUTSIDE', (14, 13), 'up', hour=22, until=lambda g: flag(g, 14))
+    ctx.expect(flag(g, 14) and flag(g, 269) and counter(g, 2) >= 2, 'the hum at night was not written down')
+    at('RUINS_OF_ALPH_ENTRANCE_CHAMBER', (3, 1), 'up', until=lambda g: flag(g, 15))
+    ctx.expect(flag(g, 15) and flag(g, 270) and counter(g, 2) == 3, 'the first glyph was not seen')
+    ctx.expect(g.rd('wCinematicFlags') == 0, 'the glyph scene left a scene on')
+    # after Red: Hale is gone, Molly's Spell of the Unown still starts
+    saves.set_event(g, 'EVENT_GOT_MYSTICTICKET_FROM_RED')
+    F.teleport(g, *map_ids('RUINS_OF_ALPH_RESEARCH_CENTER'), 5, 5, settle=150)
+    g.tick(60)
+    ctx.expect(len(objects_of(g, 'SPRITE_MOLLY')) == 1, 'Molly should be there after Red')
+    ctx.expect(len(objects_of(g, 'SPRITE_SCIENTIST')) < len(scientists), 'Hale should be gone after Red')

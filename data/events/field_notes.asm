@@ -19,6 +19,9 @@ FieldNotesTable:
 	field_note ADVF_NOTE_BELLS_ORDER, FieldNoteBellsOrder
 	field_note ADVF_NOTE_BELLS_RESTORED, FieldNoteBellsRestored
 	field_note ADVF_NOTE_FEATHER_TOWER, FieldNoteFeatherTower
+	field_note ADVF_NOTE_HALE, FieldNoteHale
+	field_note ADVF_NOTE_HUM, FieldNoteHum
+	field_note ADVF_NOTE_GLYPH, FieldNoteGlyph
 	dw -1
 
 FieldNoteFirstLight:
@@ -309,4 +312,45 @@ FeatherStormText:
 	line "feather hums."
 	cont "Every color"
 	cont "flickers at once."
+	done
+
+FieldNoteHale:
+	text "Ruins of Alph."
+	line "Prof. Hale."
+
+	para "He studies the"
+	line "Unown. His girl,"
+	cont "Molly, says they"
+	cont "whisper."
+
+	para "He asked: does it"
+	line "hum at night? Is"
+	cont "there writing"
+	cont "scratched on a"
+	cont "wall?"
+	done
+
+FieldNoteHum:
+	text "The ruins hum."
+	line "Night, outside."
+
+	para "A low sound, from"
+	line "no one place."
+	cont "It rose when I"
+	cont "stopped moving."
+	done
+
+FieldNoteGlyph:
+	text "The entrance"
+	line "chamber wall."
+
+	para "Scratches, then"
+	line "letters, floating"
+	cont "off the stone."
+
+	para "They're not any"
+	line "word I know. They"
+	cont "hold still when I"
+	cont "look straight at"
+	cont "them."
 	done

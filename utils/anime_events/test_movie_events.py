@@ -206,8 +206,12 @@ def main():
     # Molly
     molly, marauder, mewtwo = EVENTS
     g.load(base)
-    if visit(molly):
-        fails.append(('Molly', 'there before Red'))
+    # (The Awakening of Johto: Molly lives at the Research Center from the start, with her father. Before Red she is just
+    # Molly: talking to her never starts the Spell of the Unown.)
+    if not visit(molly):
+        fails.append(('Molly', 'not there before Red'))
+    elif until_battle(molly[4]):
+        fails.append(('Molly', 'battled before Red'))
     g.load(base)
     flag('EVENT_GOT_MYSTICTICKET_FROM_RED', True)
     if not visit(molly):

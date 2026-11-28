@@ -1890,7 +1890,7 @@
 	const EVENT_ILEX_FOREST_LASS
 	const EVENT_ILEX_FOREST_LYRA
 	const EVENT_ILEX_FOREST_CELEBI
-	const_skip ; EVENT_COPYCAT_1
+	const EVENT_ALPH_HALE_EARLY ; (was a free slot: Prof. Hale at the Research Center before the Spell of the Unown; the map callback sets it every load)
 	const_skip ; EVENT_COPYCAT_2
 	const EVENT_GOLDENROD_SALE_OFF
 	const EVENT_GOLDENROD_SALE_ON

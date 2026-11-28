@@ -47,6 +47,7 @@ DEF ADVF_TEST_1         EQU 1023
 DEF ADVC_FEATHER       EQU 0 ; the Rainbow Feather: 1 once found
 DEF ADVC_ELM_RESEARCH  EQU 1 ; Elm's research questions asked so far (his phone calls)
 ; counters 16 to 31: Johto optional and local adventures
+DEF ADVC_ALPH          EQU 2 ; Secrets of Alph: 1 met Hale, 2 heard the hum, 3 read the first glyph
 DEF ADVC_SPROUT_BELLS  EQU 16 ; Violet and Sprout Tower: the bells (see maps/SproutTower*.asm)
 
 ; flags 0 to 255: story discoveries
@@ -63,6 +64,9 @@ DEF ADVF_ELM_Q1_TALKED    EQU 9  ; Elm has reacted to each answered research que
 DEF ADVF_ELM_Q2_TALKED    EQU 10
 DEF ADVF_ELM_Q3_TALKED    EQU 11
 DEF ADVF_WALL_SHOWN       EQU 12 ; Elm's Research Wall is up
+DEF ADVF_HALE_MET         EQU 13 ; Prof. Hale and Molly, met at the Ruins' Research Center
+DEF ADVF_HUM_HEARD        EQU 14 ; the Ruins hum at night
+DEF ADVF_GLYPH_SEEN       EQU 15 ; the first glyph in the entrance chamber
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -78,6 +82,9 @@ DEF ADVF_WALL_SHOWN       EQU 12 ; Elm's Research Wall is up
 	const ADVF_NOTE_BELLS_ORDER     ; the order the bells were rung in
 	const ADVF_NOTE_BELLS_RESTORED  ; the bells ring again
 	const ADVF_NOTE_FEATHER_TOWER   ; the feather in the tower's morning light
+	const ADVF_NOTE_HALE            ; Prof. Hale and Molly
+	const ADVF_NOTE_HUM             ; the Ruins hum at night
+	const ADVF_NOTE_GLYPH           ; the first glyph
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

@@ -327,8 +327,10 @@ the roamers' random movement and captures, the four movie campaigns, existing sa
 
 - [x] 4 MiB banking audited and validated in emulation (two defects fixed).
 - [x] Adventure-state record, migration, save integration and tests (prototype).
-- [ ] Owner approval of the v2 creative plan.
-- [ ] Vertical slices, starting with the Prologue and early Johto.
+- [x] Owner approval of the v2 creative plan and the adventure-state allocation (November 2026).
+- [x] Slice 0: the Prologue, Rainbow Feather, Field Notes, Elm's Research Wall and questions, early discoveries, the Sprout Tower bells ([`slice0.md`](slice0.md)).
+- [x] Slice 1: Secrets of Alph part 1 (Hale and Molly, the hum, the first glyph) ([`slice1.md`](slice1.md)).
+- [ ] Next: Echoes of the Forest episode 1, the Alph annex and Archive, the presence layer and the beasts, the sea, the Rocket Station, the Dragon Legacy, the Tin Tower dawn.
 
 ## Phase 15 — Advanced battle AI and competitive simulation (foundation implemented)
 
