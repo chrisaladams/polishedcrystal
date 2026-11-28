@@ -1,0 +1,622 @@
+map,region,stage,landmark,objects,bg_events,scene_triggers,warps,text_blocks,words,strands,cinematic_commands
+AzaleaGym,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,11,6,0,2,21,305,,38
+AzaleaMart,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,4,0,0,2,4,95,,0
+AzaleaPokeCenter1F,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,4,1,0,3,6,140,,0
+AzaleaTown,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,14,8,3,8,25,365,,7
+BattleFactory1F,kanto,K Kanto (after the Johto League),VERMILION_CITY,4,3,0,3,15,226,,2
+BattleFactoryBattleRoom,kanto,K Kanto (after the Johto League),VERMILION_CITY,2,0,0,2,0,0,,3
+BattleFactoryHallway,kanto,K Kanto (after the Johto League),VERMILION_CITY,2,0,0,3,8,72,,5
+BattleTower1F,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,8,3,0,4,25,352,Cups and tournaments,3
+BattleTower2F,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,13,4,0,1,38,467,Cups and tournaments,0
+BattleTowerBattleRoom,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,2,0,0,2,5,53,Cups and tournaments,5
+BattleTowerElevator,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,1,0,0,2,0,0,Cups and tournaments,4
+BattleTowerHallway,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,1,0,0,6,1,4,Cups and tournaments,6
+BattleTowerOutside,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,7,1,2,4,12,165,Cups and tournaments,1
+BeautifulBeach,orange-islands,O Orange Islands,BEAUTIFUL_BEACH,10,2,0,3,30,273,Orange League,7
+BeautifulBeachVilla,orange-islands,O Orange Islands,BEAUTIFUL_BEACH,5,0,0,2,5,93,Orange League,0
+BellchimeTrail,johto,J3 Badge 3 (Whitney): Ecruteak,BELLCHIME_TRAIL,1,3,1,4,11,252,,3
+BillsHouse,kanto,K Kanto (after the Johto League),CERULEAN_CAPE,1,3,0,2,6,133,,0
+BlackthornCity,johto,J6 Badges 7-8: Blackthorn and the road to the League,BLACKTHORN_CITY,12,5,0,8,23,271,,0
+BlackthornDragonSpeechHouse,johto,J6 Badges 7-8: Blackthorn and the road to the League,BLACKTHORN_CITY,3,1,0,2,16,141,,0
+BlackthornEmysHouse,johto,J6 Badges 7-8: Blackthorn and the road to the League,BLACKTHORN_CITY,1,0,0,2,0,0,,0
+BlackthornGym1F,johto,J6 Badges 7-8: Blackthorn and the road to the League,BLACKTHORN_CITY,5,2,0,7,16,341,,0
+BlackthornGym2F,johto,J6 Badges 7-8: Blackthorn and the road to the League,BLACKTHORN_CITY,8,0,0,5,7,63,,1
+BlackthornMart,johto,J6 Badges 7-8: Blackthorn and the road to the League,BLACKTHORN_CITY,3,0,0,2,3,52,,0
+BlackthornPokeCenter1F,johto,J6 Badges 7-8: Blackthorn and the road to the League,BLACKTHORN_CITY,4,1,0,3,8,161,,0
+BluesHouse1F,kanto,K Kanto (after the Johto League),PALLET_TOWN,1,1,0,3,9,123,,1
+BluesHouse2F,kanto,K Kanto (after the Johto League),PALLET_TOWN,0,4,0,1,2,24,,0
+BrunosRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,1,0,0,4,5,110,Pokemon League / Indigo,2
+BurnedTower1F,johto,J3 Badge 3 (Whitney): Ecruteak,BURNED_TOWER,9,3,2,4,17,260,,9
+BurnedTowerB1F,johto,J3 Badge 3 (Whitney): Ecruteak,BURNED_TOWER,9,3,1,2,1,75,,12
+BurnedTowerPast,johto,J3 Badge 3 (Whitney): Ecruteak,BURNED_TOWER,4,0,0,0,7,120,Celebi: Voice of the Forest,16
+CeladonCafe,kanto,K Kanto (after the Johto League),CELADON_CITY,7,2,0,2,21,205,,0
+CeladonChiefHouse,kanto,K Kanto (after the Johto League),CELADON_CITY,1,1,0,2,1,15,,0
+CeladonCity,kanto,K Kanto (after the Johto League),CELADON_CITY,16,13,0,20,29,385,,0
+CeladonDeptStore1F,kanto,K Kanto (after the Johto League),CELADON_CITY,3,1,0,4,4,67,,0
+CeladonDeptStore2F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,1,0,3,3,48,,0
+CeladonDeptStore3F,kanto,K Kanto (after the Johto League),CELADON_CITY,9,5,0,3,32,251,,0
+CeladonDeptStore4F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,1,0,3,12,71,,0
+CeladonDeptStore5F,kanto,K Kanto (after the Johto League),CELADON_CITY,5,1,0,3,4,53,,0
+CeladonDeptStoreElevator,kanto,K Kanto (after the Johto League),CELADON_CITY,0,1,0,2,0,0,,1
+CeladonDeptStoreRoof,kanto,K Kanto (after the Johto League),CELADON_CITY,4,1,0,1,5,76,,0
+CeladonDevelopmentSpeechHouse,kanto,K Kanto (after the Johto League),CELADON_CITY,2,0,0,2,2,34,,0
+CeladonGameCorner,kanto,K Kanto (after the Johto League),CELADON_CITY,9,37,0,3,20,253,,3
+CeladonGameCornerPrizeRoom,kanto,K Kanto (after the Johto League),CELADON_CITY,4,0,0,2,12,94,,0
+CeladonGym,kanto,K Kanto (after the Johto League),CELADON_CITY,7,2,0,2,23,255,,0
+CeladonHomeDecorStore1F,kanto,K Kanto (after the Johto League),CELADON_CITY,6,1,0,3,15,94,,0
+CeladonHomeDecorStore2F,kanto,K Kanto (after the Johto League),CELADON_CITY,2,1,0,2,9,57,,0
+CeladonHomeDecorStore3F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,1,0,2,16,97,,0
+CeladonHomeDecorStore4F,kanto,K Kanto (after the Johto League),CELADON_CITY,9,5,0,1,15,111,,0
+CeladonHotel1F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,3,0,4,11,89,,0
+CeladonHotel2F,kanto,K Kanto (after the Johto League),CELADON_CITY,1,3,0,4,4,22,,0
+CeladonHotelPool,kanto,K Kanto (after the Johto League),CELADON_CITY,5,0,0,2,5,36,,0
+CeladonHotelRoom1,kanto,K Kanto (after the Johto League),CELADON_CITY,3,0,0,2,2,36,,0
+CeladonHotelRoom2,kanto,K Kanto (after the Johto League),CELADON_CITY,1,0,0,2,7,103,,0
+CeladonHotelRoom3,kanto,K Kanto (after the Johto League),CELADON_CITY,2,0,0,2,1,21,,0
+CeladonMansion1F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,3,0,5,15,159,,2
+CeladonMansion2F,kanto,K Kanto (after the Johto League),CELADON_CITY,0,3,0,4,2,51,,0
+CeladonMansion3F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,4,0,4,17,171,,0
+CeladonMansionRoof,kanto,K Kanto (after the Johto League),CELADON_CITY,1,1,0,3,2,30,,0
+CeladonMansionRoofHouse,kanto,K Kanto (after the Johto League),CELADON_CITY,1,0,0,2,4,135,,0
+CeladonOldManSpeechHouse,kanto,K Kanto (after the Johto League),CELADON_CITY,2,0,0,2,2,18,,0
+CeladonPokeCenter1F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,1,0,3,4,75,,0
+CeladonUniversity1F,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,8,13,0,10,17,184,,0
+CeladonUniversity2F,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,7,8,0,7,21,186,,2
+CeladonUniversityCafeteria,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,7,1,0,2,21,262,,0
+CeladonUniversityClassroom1,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,7,5,0,2,15,253,,0
+CeladonUniversityClassroom2,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,6,5,0,2,10,155,,0
+CeladonUniversityClassroom3,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,5,5,0,2,8,178,,0
+CeladonUniversityClassroom4,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,7,5,0,2,19,306,,0
+CeladonUniversityHyperTestRoom,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,4,5,0,2,30,268,,3
+CeladonUniversityLibrary1F,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,8,14,0,3,23,362,,0
+CeladonUniversityLibrary2F,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,7,28,0,1,31,437,,0
+CeladonUniversityLounge,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,6,3,0,2,17,228,,0
+CeladonUniversityNursesOffice,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,1,1,0,2,3,38,,1
+CeladonUniversityPool,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,5,0,0,2,11,160,,0
+CeladonUniversityPrincipalsOffice,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,1,4,0,2,6,86,,0
+CeladonUniversityWestwoodsOffice,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,2,4,0,2,6,94,,0
+CeladonUniversityWillowsOffice,kanto,K Kanto (after the Johto League),CELADON_UNIVERSITY,2,5,0,2,6,117,,0
+CeruleanBerryPowderHouse,kanto,K Kanto (after the Johto League),CERULEAN_CITY,1,1,0,2,2,25,,0
+CeruleanBikeShop,kanto,K Kanto (after the Johto League),CERULEAN_CITY,1,0,0,2,1,54,,0
+CeruleanCape,kanto,K Kanto (after the Johto League),CERULEAN_CAPE,19,3,3,2,34,368,,19
+CeruleanCave1F,kanto,K Kanto (after the Johto League),CERULEAN_CAVE,3,4,6,8,0,0,Mewtwo Strikes Back,0
+CeruleanCave2F,kanto,K Kanto (after the Johto League),CERULEAN_CAVE,4,3,0,6,0,0,Mewtwo Strikes Back,0
+CeruleanCaveB1F,kanto,K Kanto (after the Johto League),CERULEAN_CAVE,6,3,0,1,10,130,Mewtwo Strikes Back,18
+CeruleanCity,kanto,K Kanto (after the Johto League),CERULEAN_CITY,8,9,4,11,21,229,,2
+CeruleanCoupleHouse,kanto,K Kanto (after the Johto League),CERULEAN_CITY,2,0,0,2,2,27,,0
+CeruleanGym,kanto,K Kanto (after the Johto League),CERULEAN_CITY,8,3,0,2,29,361,,6
+CeruleanGymBadgeSpeechHouse,kanto,K Kanto (after the Johto League),CERULEAN_CITY,1,0,0,2,2,25,,0
+CeruleanMart,kanto,K Kanto (after the Johto League),CERULEAN_CITY,2,0,0,2,2,39,,0
+CeruleanPokeCenter1F,kanto,K Kanto (after the Johto League),CERULEAN_CITY,2,1,0,3,4,88,,0
+CeruleanPoliceStation,kanto,K Kanto (after the Johto League),CERULEAN_CITY,3,0,0,2,3,32,,0
+CeruleanTradeSpeechHouse,kanto,K Kanto (after the Johto League),CERULEAN_CITY,4,0,0,2,4,19,,0
+CeruleanWaterShowSpeechHouse,kanto,K Kanto (after the Johto League),CERULEAN_CITY,2,0,0,2,2,34,,0
+CharcoalKiln,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,3,1,0,2,7,121,,0
+CherrygroveBay,johto,J0 Start to Violet (0 badges),CHERRYGROVE_BAY,15,3,0,1,24,253,,3
+CherrygroveCity,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,6,4,3,5,23,344,,21
+CherrygroveEvolutionSpeechHouse,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,2,0,0,2,2,20,,0
+CherrygroveGymSpeechHouse,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,2,0,0,2,2,47,,0
+CherrygroveMart,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,3,0,0,2,3,53,,0
+CherrygrovePokeCenter1F,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,4,1,0,3,6,98,,0
+CherrygroveTrainTrack,johto,J0 Start to Violet (0 badges),ROUTE_30,3,1,0,0,0,0,,0
+CianwoodCity,johto,J4 Badge 4 (Morty): the western sea,CIANWOOD_CITY,15,10,1,8,19,334,,7
+CianwoodCityPhotoStudio,johto,J4 Badge 4 (Morty): the western sea,CIANWOOD_CITY,1,0,0,2,9,83,,2
+CianwoodGym,johto,J4 Badge 4 (Morty): the western sea,CIANWOOD_CITY,12,2,0,4,23,247,,2
+CianwoodLugiaSpeechHouse,johto,J4 Badge 4 (Morty): the western sea,CIANWOOD_CITY,4,2,0,2,5,113,,0
+CianwoodPharmacy,johto,J4 Badge 4 (Morty): the western sea,CIANWOOD_CITY,1,3,0,2,2,39,,0
+CianwoodPokeCenter1F,johto,J4 Badge 4 (Morty): the western sea,CIANWOOD_CITY,4,1,0,3,8,186,,0
+CinnabarIsland,kanto,K Kanto (after the Johto League),CINNABAR_ISLAND,2,4,0,3,7,93,,0
+CinnabarLab,kanto,K Kanto (after the Johto League),CINNABAR_LAB,11,8,1,0,13,103,Mewtwo Strikes Back,30
+CinnabarPokeCenter1F,kanto,K Kanto (after the Johto League),CINNABAR_ISLAND,2,1,0,3,3,40,,0
+CinnabarVolcano1F,kanto,K Kanto (after the Johto League),CINNABAR_VOLCANO,14,1,0,10,12,165,Mewtwo Strikes Back,1
+CinnabarVolcanoB1F,kanto,K Kanto (after the Johto League),CINNABAR_VOLCANO,6,2,0,12,1,4,Mewtwo Strikes Back,1
+CinnabarVolcanoB2F,kanto,K Kanto (after the Johto League),CINNABAR_VOLCANO,4,0,0,3,3,92,Mewtwo Strikes Back,7
+CliffCave,johto,J4 Badge 4 (Morty): the western sea,CLIFF_CAVE,2,1,0,7,4,24,,0
+CliffEdgeGate,johto,J4 Badge 4 (Morty): the western sea,CLIFF_EDGE_GATE,3,1,0,2,9,129,,0
+Colosseum,johto,X Other and special,SPECIAL_MAP,2,2,0,2,1,4,Cups and tournaments,0
+CopycatsHouse1F,kanto,K Kanto (after the Johto League),SAFFRON_CITY,3,0,0,3,4,53,,0
+CopycatsHouse2F,kanto,K Kanto (after the Johto League),SAFFRON_CITY,6,0,0,1,16,268,,21
+DanceTheatre,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,11,2,0,2,44,489,Cups and tournaments,0
+DarkCaveBlackthornEntrance,johto,J6 Badges 7-8: Blackthorn and the road to the League,DARK_CAVE,3,0,0,2,2,51,,0
+DarkCaveVioletEntrance,johto,J6 Badges 7-8: Blackthorn and the road to the League,DARK_CAVE,11,1,1,3,7,114,,8
+DayCare,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_34,3,1,0,4,14,238,,6
+DiglettsCave,kanto,K Kanto (after the Johto League),DIGLETTS_CAVE,8,2,0,6,19,220,,0
+DimCave1F,kanto,K Kanto (after the Johto League),DIM_CAVE,5,1,0,4,9,69,,0
+DimCave2F,kanto,K Kanto (after the Johto League),DIM_CAVE,7,2,0,8,7,72,,0
+DimCave3F,kanto,K Kanto (after the Johto League),DIM_CAVE,9,2,0,6,13,112,,1
+DimCave4F,kanto,K Kanto (after the Johto League),DIM_CAVE,8,2,0,6,8,108,,1
+DimCave5F,kanto,K Kanto (after the Johto League),DIM_CAVE,8,1,0,4,15,213,,1
+DragonShrine,johto,J6 Badges 7-8: Blackthorn and the road to the League,DRAGONS_DEN,5,0,0,4,33,452,,12
+DragonsDen1F,johto,J6 Badges 7-8: Blackthorn and the road to the League,DRAGONS_DEN,0,0,0,4,0,0,,0
+DragonsDenB1F,johto,J6 Badges 7-8: Blackthorn and the road to the League,DRAGONS_DEN,13,5,1,4,27,279,,5
+EarlsPokemonAcademy,johto,J0 Start to Violet (0 badges),VIOLET_CITY,6,4,0,2,20,406,,1
+EcruteakCherishBallHouse,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,2,1,0,2,3,48,,0
+EcruteakCity,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,17,11,0,17,19,302,,0
+EcruteakDestinyKnotHouse,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,2,1,0,2,4,74,,0
+EcruteakGym,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,7,2,0,49,20,323,,2
+EcruteakHouse,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,4,0,2,5,9,203,,2
+EcruteakItemfinderHouse,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,2,1,0,2,7,178,,0
+EcruteakLugiaSpeechHouse,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,2,1,0,2,2,49,,0
+EcruteakMart,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,2,0,0,2,2,47,,0
+EcruteakPokeCenter1F,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,5,1,0,3,15,290,,1
+EcruteakShrineInside,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,5,4,0,2,15,141,,0
+EcruteakShrineOutside,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,9,2,0,5,4,30,,0
+ElmsHouse,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,2,3,0,2,4,93,,0
+ElmsLab,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,7,18,7,2,86,1302,,52
+EmbeddedTower,johto,J4 Badge 4 (Morty): the western sea,ROUTE_47,2,0,0,2,11,249,,0
+EusinesHouse,kanto,K Kanto (after the Johto League),CELADON_CITY,2,0,0,2,14,182,,8
+FarawayIslandNorth,orange-islands,O Orange Islands,FARAWAY_ISLAND,2,0,0,2,0,0,The Power of One (Shamouti beacons),0
+FarawayIslandSouth,orange-islands,O Orange Islands,FARAWAY_ISLAND,7,1,0,0,9,134,The Power of One (Shamouti beacons),5
+FarawayJungle,orange-islands,O Orange Islands,FARAWAY_ISLAND,1,0,0,2,1,1,,1
+FastShip1F,johto,X Other and special,FAST_SHIP,4,0,2,12,8,137,,11
+FastShipB1F,johto,X Other and special,FAST_SHIP,13,1,2,2,39,360,,2
+FastShipCabins_NNW_NNE_NE,johto,X Other and special,FAST_SHIP,8,0,0,3,24,223,,3
+FastShipCabins_SE_SSE_CaptainsCabin,johto,X Other and special,FAST_SHIP,11,0,0,6,31,309,,3
+FastShipCabins_SW_SSW_NW,johto,X Other and special,FAST_SHIP,5,2,0,5,18,163,,1
+FightingDojo,kanto,K Kanto (after the Johto League),SAFFRON_CITY,4,3,0,2,60,583,,0
+FireIsland,orange-islands,O Orange Islands,FIRE_ISLAND,1,0,0,14,0,0,The Power of One (Shamouti beacons),0
+FireIslandRoof,orange-islands,O Orange Islands,FIRE_ISLAND,0,1,0,1,1,25,The Power of One (Shamouti beacons),3
+FuchsiaAquarium1F,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,13,8,0,3,16,269,,14
+FuchsiaAquarium2F,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,11,6,0,1,14,296,,14
+FuchsiaBillSpeechHouse,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,2,0,0,2,2,34,,0
+FuchsiaCity,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,15,15,0,16,18,231,,18
+FuchsiaFishingSpeechHouse,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,1,0,0,3,1,26,,0
+FuchsiaGym,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,6,2,0,2,19,184,,5
+FuchsiaMart,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,2,0,0,2,2,42,,0
+FuchsiaPokeCenter1F,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,3,1,0,3,5,67,,2
+FuchsiaSafariBallHouse,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,1,0,0,2,5,49,,0
+GiovannisCave,kanto,K Kanto (after the Johto League),TOHJO_FALLS,5,2,0,1,13,310,,9
+GoldenrodBandHouse,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,3,0,0,2,3,45,,0
+GoldenrodBikeShop,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,1,10,0,2,6,68,,0
+GoldenrodBillsHouse,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,3,0,0,2,25,401,,0
+GoldenrodCity,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,16,14,1,25,41,424,,1
+GoldenrodDeptStore1F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,4,2,0,4,5,62,,0
+GoldenrodDeptStore2F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,5,1,0,3,4,53,,0
+GoldenrodDeptStore3F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,3,1,0,3,3,41,,0
+GoldenrodDeptStore4F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,4,1,0,3,4,67,,0
+GoldenrodDeptStore5F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,6,1,0,3,10,112,,0
+GoldenrodDeptStore6F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,2,1,0,3,14,134,,0
+GoldenrodDeptStoreB1F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,8,0,0,2,4,50,,0
+GoldenrodDeptStoreElevator,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,0,1,0,2,0,0,,1
+GoldenrodDeptStoreRoof,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,8,4,0,1,24,241,,0
+GoldenrodFlowerShop,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,3,0,0,2,16,247,,0
+GoldenrodGameCorner,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,12,31,0,2,20,239,,0
+GoldenrodGym,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,7,2,1,2,25,333,,3
+GoldenrodHappinessRater,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,3,1,0,2,14,162,,0
+GoldenrodHarbor,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_HARBOR,14,4,0,2,35,264,,0
+GoldenrodHarborGate,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,1,0,0,4,1,14,,0
+GoldenrodHoneyHouse,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,2,0,0,2,8,37,,0
+GoldenrodMagnetTrainStation,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,3,1,1,4,9,110,,5
+GoldenrodMuseum1F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,7,7,0,3,10,138,,0
+GoldenrodMuseum2F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,4,17,0,1,18,180,,0
+GoldenrodNameRater,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,1,2,0,2,0,0,,0
+GoldenrodNetBallHouse,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,2,0,0,2,3,55,,0
+GoldenrodPPSpeechHouse,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,2,1,0,2,2,47,,0
+GoldenrodPokecomCenter1F,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,13,18,0,4,26,524,,3
+GoldenrodPokecomCenterOffice,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,8,7,0,2,16,275,,1
+GoldenrodUnderground,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,13,7,0,7,51,597,,2
+GoldenrodUndergroundEntrances,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,5,0,0,9,6,100,,0
+GoldenrodUndergroundSwitchRoom,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,9,6,3,3,26,346,,5
+GoldenrodUndergroundWarehouse,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,7,0,0,3,12,172,,0
+GuideGentsHouse,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,1,0,0,2,1,26,,0
+HallOfFame,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,1,0,0,2,7,109,Pokemon League / Indigo,2
+HauntedRadioTower2F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,2,0,0,,0
+HauntedRadioTower3F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,2,0,0,,0
+HauntedRadioTower4F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,2,0,0,,0
+HauntedRadioTower5F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,2,0,0,,0
+HauntedRadioTower6F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,1,0,0,,0
+HiddenCaveGrotto,johto,X Other and special,SPECIAL_MAP,2,1,0,1,0,0,,0
+HiddenTreeGrotto,johto,X Other and special,SPECIAL_MAP,2,1,0,1,1,3,,0
+IceIsland,orange-islands,O Orange Islands,ICE_ISLAND,1,0,0,6,0,0,The Power of One (Shamouti beacons),0
+IceIslandRoof,orange-islands,O Orange Islands,ICE_ISLAND,0,1,0,1,1,20,The Power of One (Shamouti beacons),3
+IcePath1F,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,5,0,0,4,6,44,,0
+IcePathB1F,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,7,1,0,8,7,28,,1
+IcePathB2FBlackthornSide,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,1,1,0,2,0,0,,0
+IcePathB2FMahoganySide,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,6,1,0,6,1,5,,0
+IcePathB3F,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,3,1,0,2,14,213,,0
+IlexForest,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,20,15,1,4,46,885,Celebi: Voice of the Forest,74
+IlexForestAzaleaGate,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_34,3,0,0,4,7,115,,0
+IlexForestPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,4,3,0,0,7,139,Celebi: Voice of the Forest,4
+IndigoPlateau,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,0,1,0,2,1,10,Pokemon League / Indigo,0
+IndigoPlateauPokecenter1F,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,6,1,2,4,39,544,Pokemon League / Indigo,11
+IvysHouse,orange-islands,O Orange Islands,VALENCIA_ISLAND,2,0,0,2,2,54,,0
+IvysLab,orange-islands,O Orange Islands,VALENCIA_ISLAND,3,14,0,2,16,172,,3
+KarensRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,1,0,0,4,5,129,Pokemon League / Indigo,2
+KogasRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,1,0,0,4,5,124,Pokemon League / Indigo,2
+KurtsHouse,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,5,8,0,2,26,397,,8
+LakeOfRage,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,19,10,0,3,32,403,,1
+LakeOfRageHiddenPowerHouse,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,1,3,0,2,8,97,,0
+LakeOfRageMagikarpHouse,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,1,1,0,2,9,173,,0
+LancesRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,3,0,2,4,11,322,Pokemon League / Indigo,16
+LavRadioTower1F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,5,2,0,3,11,242,,0
+LavRadioTower2F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,2,0,0,,0
+LavRadioTower3F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,2,0,0,,0
+LavRadioTower4F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,2,0,0,,0
+LavRadioTower5F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,1,0,0,,0
+LavenderMart,kanto,K Kanto (after the Johto League),LAVENDER_TOWN,2,0,0,2,2,47,,0
+LavenderNameRater,kanto,K Kanto (after the Johto League),LAVENDER_TOWN,1,0,0,2,0,0,,0
+LavenderPokeCenter1F,kanto,K Kanto (after the Johto League),LAVENDER_TOWN,3,1,0,3,6,120,,0
+LavenderTown,kanto,K Kanto (after the Johto League),LAVENDER_TOWN,10,4,0,7,12,134,,11
+LavenderTownSpeechHouse,kanto,K Kanto (after the Johto League),LAVENDER_TOWN,1,0,0,2,1,23,,0
+LightningIsland,orange-islands,O Orange Islands,LIGHTNING_ISLAND,14,0,0,30,0,0,The Power of One (Shamouti beacons),0
+LightningIslandRoof,orange-islands,O Orange Islands,LIGHTNING_ISLAND,0,1,0,1,1,26,The Power of One (Shamouti beacons),3
+LuckyIsland,kanto,K Kanto (after the Johto League),LUCKY_ISLAND,13,0,0,0,22,160,,0
+LyrasHouse1F,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,1,4,0,3,7,81,,0
+LyrasHouse2F,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,3,3,0,1,4,28,,0
+MagnetTunnelEast,johto,J1 Badge 1 (Falkner): Alph to Azalea,ROUTE_32,4,0,0,1,0,0,,0
+MagnetTunnelInside,johto,J2 Badge 2 (Bugsy): Goldenrod,MAGNET_TUNNEL,11,9,0,6,20,296,,17
+MagnetTunnelWest,johto,J2 Badge 2 (Bugsy): Goldenrod,GOLDENROD_CITY,2,0,0,1,0,0,,0
+MahoganyGym,johto,J5 Badges 5-6: Mahogany and the Lake,MAHOGANY_TOWN,7,2,0,2,22,342,,0
+MahoganyMart1F,johto,J5 Badges 5-6: Mahogany and the Lake,MAHOGANY_TOWN,6,1,0,3,14,175,,8
+MahoganyPokeCenter1F,johto,J5 Badges 5-6: Mahogany and the Lake,MAHOGANY_TOWN,3,1,0,3,4,86,,0
+MahoganyRedGyaradosSpeechHouse,johto,J5 Badges 5-6: Mahogany and the Lake,MAHOGANY_TOWN,2,0,0,2,3,38,,0
+MahoganyTown,johto,J5 Badges 5-6: Mahogany and the Lake,MAHOGANY_TOWN,4,3,2,5,15,137,,4
+ManiasHouse,johto,J4 Badge 4 (Morty): the western sea,CIANWOOD_CITY,1,2,0,2,13,167,,0
+MountMoon1F,kanto,K Kanto (after the Johto League),MT_MOON,10,2,0,4,22,295,,6
+MountMoonB1F,kanto,K Kanto (after the Johto League),MT_MOON,1,2,0,8,1,17,,0
+MountMoonB2F,kanto,K Kanto (after the Johto League),MT_MOON,11,3,0,4,15,146,,0
+MountMoonGiftShop,kanto,K Kanto (after the Johto League),MT_MOON,4,0,0,2,1,10,,0
+MountMoonSquare,kanto,K Kanto (after the Johto League),MT_MOON,3,2,1,2,1,5,,15
+MountMoonSquareCableCarGate,kanto,K Kanto (after the Johto League),MT_MOON,6,0,0,2,5,100,,4
+MountMortar1FInside,johto,J5 Badges 5-6: Mahogany and the Lake,MT_MORTAR,10,1,0,6,6,77,,0
+MountMortar1FOutside,johto,J5 Badges 5-6: Mahogany and the Lake,MT_MORTAR,4,1,0,9,6,22,,0
+MountMortar2FInside,johto,J5 Badges 5-6: Mahogany and the Lake,MT_MORTAR,7,1,0,2,3,27,,0
+MountMortarB1F,johto,J5 Badges 5-6: Mahogany and the Lake,MT_MORTAR,8,1,0,2,11,125,,0
+MoveDeletersHouse,johto,J6 Badges 7-8: Blackthorn and the road to the League,BLACKTHORN_CITY,1,1,0,2,0,0,,0
+MoveManiacsHouse,johto,J4 Badge 4 (Morty): the western sea,CIANWOOD_CITY,1,1,0,2,6,76,,0
+MrFujisHouse,kanto,K Kanto (after the Johto League),LAVENDER_TOWN,5,0,0,2,3,42,,0
+MrPokemonsHouse,johto,J0 Start to Violet (0 badges),ROUTE_30,3,6,0,2,20,268,,7
+MrPsychicsHouse,kanto,K Kanto (after the Johto League),SAFFRON_CITY,1,1,0,2,6,47,,0
+MurkySwamp,johto,J2 Badge 2 (Bugsy): Goldenrod,MURKY_SWAMP,15,4,0,3,26,308,,2
+MystriStage,johto,X Other and special,MYSTRI_STAGE,3,0,2,2,15,322,,5
+NationalPark,johto,J2 Badge 2 (Bugsy): Goldenrod,NATIONAL_PARK,17,4,0,4,40,417,,1
+NationalParkBugContest,johto,J2 Badge 2 (Bugsy): Goldenrod,NATIONAL_PARK,12,4,0,4,10,116,,0
+NavelRockInside,orange-islands,O Orange Islands,NAVEL_ROCK,2,0,0,14,0,0,The Power of One (Shamouti beacons),0
+NavelRockOutside,orange-islands,O Orange Islands,NAVEL_ROCK,0,0,0,3,0,0,The Power of One (Shamouti beacons),0
+NavelRockRoof,orange-islands,O Orange Islands,NAVEL_ROCK,5,0,0,1,3,0,The Power of One (Shamouti beacons),1
+NewBarkTown,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,5,5,7,5,20,284,,19
+NoisyForest,orange-islands,O Orange Islands,NOISY_FOREST,15,5,0,4,26,207,The Power of One (Shamouti beacons),2
+OaksLab,kanto,K Kanto (after the Johto League),PALLET_TOWN,7,15,0,2,41,787,Celebi: Voice of the Forest,4
+OlivineCafe,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,7,0,0,2,12,198,,1
+OlivineCity,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,15,7,3,10,22,416,,9
+OlivineCityRoute35CoastDual,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_35_COAST,0,0,0,0,0,0,,0
+OlivineGoodRodHouse,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,1,0,0,2,5,67,,0
+OlivineGym,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,4,2,0,2,12,235,,0
+OlivineLighthouse1F,johto,J4 Badge 4 (Morty): the western sea,LIGHTHOUSE,2,0,0,5,3,45,,0
+OlivineLighthouse2F,johto,J4 Badge 4 (Morty): the western sea,LIGHTHOUSE,2,0,0,6,7,87,,0
+OlivineLighthouse3F,johto,J4 Badge 4 (Morty): the western sea,LIGHTHOUSE,5,1,0,9,17,240,,0
+OlivineLighthouse4F,johto,J4 Badge 4 (Morty): the western sea,LIGHTHOUSE,2,1,0,10,7,95,,0
+OlivineLighthouse5F,johto,J4 Badge 4 (Morty): the western sea,LIGHTHOUSE,5,2,0,7,6,71,,0
+OlivineLighthouse6F,johto,J4 Badge 4 (Morty): the western sea,LIGHTHOUSE,3,1,0,3,12,123,,6
+OlivineMart,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,2,0,0,2,2,37,,0
+OlivinePokeCenter1F,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,4,1,0,3,8,121,,0
+OlivinePort,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,9,1,1,3,29,254,,7
+OlivinePunishmentSpeechHouse,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,2,0,0,2,2,28,,0
+OlivineTimsHouse,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,1,0,0,2,0,0,,0
+PalletTown,kanto,K Kanto (after the Johto League),PALLET_TOWN,7,4,0,3,17,173,Celebi: Voice of the Forest,17
+PewterCity,kanto,K Kanto (after the Johto League),PEWTER_CITY,10,5,0,8,19,271,,0
+PewterGym,kanto,K Kanto (after the Johto League),PEWTER_CITY,4,2,0,2,13,234,,0
+PewterMart,kanto,K Kanto (after the Johto League),PEWTER_CITY,2,0,0,2,2,41,,0
+PewterMuseumOfScience1F,kanto,K Kanto (after the Johto League),PEWTER_CITY,5,9,0,5,10,138,,0
+PewterMuseumOfScience2F,kanto,K Kanto (after the Johto League),PEWTER_CITY,5,6,0,1,15,221,,0
+PewterNidoranSpeechHouse,kanto,K Kanto (after the Johto League),PEWTER_CITY,2,0,0,2,2,5,,0
+PewterPokeCenter1F,kanto,K Kanto (after the Johto League),PEWTER_CITY,4,1,0,3,4,65,,0
+PewterSnoozeSpeechHouse,kanto,K Kanto (after the Johto League),PEWTER_CITY,2,1,0,2,2,23,,0
+PlayersHouse1F,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,6,4,4,3,18,249,,10
+PlayersHouse2F,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,4,4,0,1,5,44,,2
+PlayersNeighborsHouse,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,3,1,0,2,3,62,,0
+PokeCenter2F,johto,X Other and special,SPECIAL_MAP,3,1,0,3,43,438,,7
+PokemonFanClub,kanto,K Kanto (after the Johto League),VERMILION_CITY,6,3,0,2,17,300,,0
+PokemonLeagueGate,kanto,K Kanto (after the Johto League),POKEMON_LEAGUE,3,0,2,8,3,58,Pokemon League / Indigo,0
+PokemonMansion1F,kanto,K Kanto (after the Johto League),POKEMON_MANSION,6,9,0,3,8,44,Mewtwo Strikes Back,0
+PokemonMansionB1F,kanto,K Kanto (after the Johto League),POKEMON_MANSION,10,11,0,1,9,183,Mewtwo Strikes Back,12
+PokemonTrainerFanClub,kanto,K Kanto (after the Johto League),SAFFRON_CITY,0,2,0,2,1,23,,0
+PowerPlant,kanto,K Kanto (after the Johto League),POWER_PLANT,7,2,1,2,20,295,,3
+PsychicInversHouse,kanto,K Kanto (after the Johto League),ROUTE_16,2,1,0,2,13,172,,0
+QuietCave1F,johto,J4 Badge 4 (Morty): the western sea,QUIET_CAVE,8,0,0,6,12,89,,0
+QuietCaveB1F,johto,J4 Badge 4 (Morty): the western sea,QUIET_CAVE,7,1,0,9,16,111,,1
+QuietCaveB2F,johto,J4 Badge 4 (Morty): the western sea,QUIET_CAVE,3,1,0,6,0,0,,0
+QuietCaveB3F,johto,J4 Badge 4 (Morty): the western sea,QUIET_CAVE,2,2,0,4,5,62,,0
+RadioTower1F,johto,J2 Badge 2 (Bugsy): Goldenrod,RADIO_TOWER,7,2,0,3,35,447,,6
+RadioTower2F,johto,J2 Badge 2 (Bugsy): Goldenrod,RADIO_TOWER,12,3,0,2,43,548,,3
+RadioTower3F,johto,J2 Badge 2 (Bugsy): Goldenrod,RADIO_TOWER,7,3,0,3,24,261,,0
+RadioTower4F,johto,J2 Badge 2 (Bugsy): Goldenrod,RADIO_TOWER,7,2,0,4,20,188,,0
+RadioTower5F,johto,J2 Badge 2 (Bugsy): Goldenrod,RADIO_TOWER,6,3,2,2,17,384,,8
+RedsHouse1F,kanto,K Kanto (after the Johto League),PALLET_TOWN,1,1,0,3,3,73,,0
+RedsHouse2F,kanto,K Kanto (after the Johto League),PALLET_TOWN,0,4,0,1,2,45,,0
+RockTunnel1F,kanto,K Kanto (after the Johto League),ROCK_TUNNEL,3,2,0,8,3,17,,0
+RockTunnel2F,kanto,K Kanto (after the Johto League),ROCK_TUNNEL,15,1,0,2,0,0,,1
+RockTunnelB1F,kanto,K Kanto (after the Johto League),ROCK_TUNNEL,6,1,0,5,6,45,,0
+RocketHideoutB1F,kanto,K Kanto (after the Johto League),CELADON_CITY,7,1,0,5,15,143,,0
+RocketHideoutB2F,kanto,K Kanto (after the Johto League),CELADON_CITY,5,0,0,5,3,22,,0
+RocketHideoutB3F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,1,0,2,6,47,,0
+RocketHideoutB4F,kanto,K Kanto (after the Johto League),CELADON_CITY,10,1,2,3,36,472,,2
+RocketHideoutElevator,kanto,K Kanto (after the Johto League),CELADON_CITY,0,1,0,1,1,8,,1
+RocketStation1F,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,0,6,0,0,0,0,,0
+RocketStation2F,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,0,9,0,0,0,0,,0
+RockyBeach,orange-islands,O Orange Islands,ROCKY_BEACH,12,2,0,4,25,282,Orange League,3
+RockyBeachHouse,orange-islands,O Orange Islands,ROCKY_BEACH,0,0,0,2,0,0,Orange League,0
+RockyPeak,orange-islands,O Orange Islands,ROCKY_BEACH,0,0,0,2,1,16,Orange League,2
+Route1,kanto,K Kanto (after the Johto League),ROUTE_1,5,1,0,1,13,91,,0
+Route10North,kanto,K Kanto (after the Johto League),ROUTE_10,11,2,0,5,6,162,,17
+Route10PokeCenter1F,kanto,K Kanto (after the Johto League),ROUTE_10,3,1,0,3,5,92,,0
+Route10South,kanto,K Kanto (after the Johto League),ROUTE_10,6,2,0,1,10,65,,0
+Route11,kanto,K Kanto (after the Johto League),ROUTE_11,12,2,0,2,29,209,,0
+Route11Gate,kanto,K Kanto (after the Johto League),ROUTE_11,1,0,0,5,1,29,,0
+Route11Gate2F,johto,X Other and special,SPECIAL_MAP,0,2,0,1,2,29,,0
+Route12Gate,kanto,K Kanto (after the Johto League),ROUTE_12,1,0,0,5,1,13,,0
+Route12Gate2F,johto,X Other and special,SPECIAL_MAP,0,2,0,1,2,15,,0
+Route12North,kanto,K Kanto (after the Johto League),ROUTE_12,1,1,0,2,4,21,,0
+Route12South,kanto,K Kanto (after the Johto League),ROUTE_12,13,2,0,4,24,193,,0
+Route12SuperRodHouse,kanto,K Kanto (after the Johto League),ROUTE_12,1,0,0,2,4,65,,0
+Route13,kanto,K Kanto (after the Johto League),ROUTE_13,13,6,0,0,38,337,,0
+Route14,kanto,K Kanto (after the Johto League),ROUTE_14,13,1,0,0,25,248,,0
+Route14LuckyIslandDual,kanto,K Kanto (after the Johto League),ROUTE_13,0,0,0,0,0,0,,0
+Route15,kanto,K Kanto (after the Johto League),ROUTE_15,12,1,0,2,29,228,,0
+Route15FuchsiaGate,kanto,K Kanto (after the Johto League),ROUTE_15,1,0,0,5,1,11,,0
+Route15FuchsiaGate2F,johto,X Other and special,SPECIAL_MAP,0,2,0,1,2,19,,0
+Route1617Gate,kanto,K Kanto (after the Johto League),ROUTE_16,1,0,5,5,2,40,,4
+Route1617Gate2F,johto,X Other and special,SPECIAL_MAP,1,2,0,1,8,101,,0
+Route16East,kanto,K Kanto (after the Johto League),ROUTE_16,0,1,0,4,1,2,,0
+Route16FuchsiaSpeechHouse,kanto,K Kanto (after the Johto League),ROUTE_16,2,1,0,2,3,41,,0
+Route16Gate,kanto,K Kanto (after the Johto League),ROUTE_16,1,0,0,4,1,13,,0
+Route16North,kanto,K Kanto (after the Johto League),ROUTE_16,2,0,0,3,0,0,,0
+Route16West,kanto,K Kanto (after the Johto League),ROUTE_16,10,1,0,1,15,110,,0
+Route17North,kanto,K Kanto (after the Johto League),ROUTE_17,1,1,0,2,5,38,,1
+Route17South,kanto,K Kanto (after the Johto League),ROUTE_17,12,6,0,0,37,299,,0
+Route18East,kanto,K Kanto (after the Johto League),ROUTE_18,2,1,0,2,7,52,,0
+Route18Gate,kanto,K Kanto (after the Johto League),ROUTE_18,1,0,5,5,2,28,,4
+Route18Gate2F,johto,X Other and special,SPECIAL_MAP,0,2,0,1,2,18,,0
+Route18West,kanto,K Kanto (after the Johto League),ROUTE_18,1,1,1,2,4,27,,0
+Route19,kanto,K Kanto (after the Johto League),ROUTE_19,13,6,0,2,20,194,,0
+Route19BeachHouse,kanto,K Kanto (after the Johto League),ROUTE_19,2,0,0,2,8,119,,0
+Route19FuchsiaGate,kanto,K Kanto (after the Johto League),ROUTE_19,1,0,0,4,2,32,,0
+Route1ViridianGate,kanto,K Kanto (after the Johto League),ROUTE_1,2,0,0,4,2,27,,0
+Route20,kanto,K Kanto (after the Johto League),ROUTE_20,13,3,0,2,36,282,,0
+Route21,kanto,K Kanto (after the Johto League),ROUTE_21,14,2,0,0,35,287,,0
+Route22,kanto,K Kanto (after the Johto League),ROUTE_22,2,2,0,2,9,199,Pokemon League / Indigo,0
+Route22Past,kanto,K Kanto (after the Johto League),ROUTE_22,4,0,0,0,13,294,Celebi: Voice of the Forest; Pokemon League / Indigo,22
+Route23North,kanto,K Kanto (after the Johto League),ROUTE_23,4,1,8,2,7,70,Pokemon League / Indigo,1
+Route23South,kanto,K Kanto (after the Johto League),ROUTE_23,5,0,15,2,0,0,Pokemon League / Indigo,0
+Route24,kanto,K Kanto (after the Johto League),ROUTE_24,2,2,20,0,5,200,Pokemon League / Indigo,2
+Route25,kanto,K Kanto (after the Johto League),ROUTE_25,13,0,0,0,29,264,Pokemon League / Indigo,3
+Route26,kanto,K Kanto (after the Johto League),ROUTE_26,11,1,0,4,25,277,Pokemon League / Indigo,0
+Route26DayofWeekSiblingsHouse,kanto,K Kanto (after the Johto League),ROUTE_26,1,0,0,2,3,60,Pokemon League / Indigo,0
+Route26HealSpeechHouse,kanto,K Kanto (after the Johto League),ROUTE_26,1,1,0,2,2,21,Pokemon League / Indigo,1
+Route27,kanto,K Kanto (after the Johto League),ROUTE_27,12,1,2,3,31,319,Pokemon League / Indigo,3
+Route27RestHouse,kanto,K Kanto (after the Johto League),ROUTE_27,1,1,0,2,7,113,Pokemon League / Indigo,0
+Route28,kanto,K Kanto (after the Johto League),ROUTE_28,0,2,0,3,1,2,Pokemon League / Indigo,0
+Route28FamousSpeechHouse,kanto,K Kanto (after the Johto League),ROUTE_28,2,0,0,2,3,41,Pokemon League / Indigo,0
+Route29,johto,J0 Start to Violet (0 badges),ROUTE_29,12,3,2,1,21,329,,27
+Route2946Gate,johto,J0 Start to Violet (0 badges),ROUTE_29,2,0,0,4,2,34,,0
+Route2Gate,kanto,K Kanto (after the Johto League),ROUTE_2,1,0,0,4,1,26,,0
+Route2North,kanto,K Kanto (after the Johto League),ROUTE_2,6,1,0,6,5,44,,0
+Route2NuggetSpeechHouse,kanto,K Kanto (after the Johto League),ROUTE_2,1,0,0,2,2,43,,0
+Route2South,kanto,K Kanto (after the Johto League),ROUTE_2,6,1,0,2,7,49,,0
+Route3,kanto,K Kanto (after the Johto League),ROUTE_3,12,8,0,2,34,278,,0
+Route30,johto,J0 Start to Violet (0 badges),ROUTE_30,13,9,0,2,28,364,,3
+Route30BerrySpeechHouse,johto,J0 Start to Violet (0 badges),ROUTE_30,1,0,0,2,2,38,,0
+Route31,johto,J0 Start to Violet (0 badges),ROUTE_31,9,4,0,3,31,427,,0
+Route31VioletGate,johto,J0 Start to Violet (0 badges),ROUTE_31,2,0,0,4,2,16,,0
+Route32,johto,J1 Badge 1 (Falkner): Alph to Azalea,ROUTE_32,18,12,6,5,55,734,,22
+Route32Coast,johto,J1 Badge 1 (Falkner): Alph to Azalea,ROUTE_32_COAST,15,7,0,3,35,312,,0
+Route32CoastHouse,johto,J1 Badge 1 (Falkner): Alph to Azalea,ROUTE_32_COAST,1,0,0,2,5,59,,0
+Route32PokeCenter1F,johto,J1 Badge 1 (Falkner): Alph to Azalea,ROUTE_32,3,1,0,3,12,159,,0
+Route32RuinsOfAlphGate,johto,J1 Badge 1 (Falkner): Alph to Azalea,ROUTE_32,3,0,0,4,3,40,,0
+Route33,johto,J1 Badge 1 (Falkner): Alph to Azalea,ROUTE_33,3,1,0,1,8,80,,0
+Route34,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_34,14,6,3,5,48,528,,10
+Route34Coast,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_34_COAST,8,0,0,0,21,179,,0
+Route34IlexForestGate,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_34,4,0,1,4,5,73,,4
+Route35,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_35,13,6,0,4,31,268,,1
+Route35CoastNorth,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_35_COAST,1,5,0,3,4,48,,0
+Route35CoastSouth,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_35_COAST,11,1,0,0,19,204,,0
+Route35GoldenrodGate,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_35,3,0,0,4,11,169,,0
+Route35NationalParkGate,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_35,4,1,0,6,26,448,,2
+Route36,johto,J3 Badge 3 (Whitney): Ecruteak,ROUTE_36,11,8,2,7,38,546,,5
+Route36NationalParkGate,johto,J3 Badge 3 (Whitney): Ecruteak,ROUTE_36,13,1,0,4,37,361,,1
+Route36RuinsOfAlphGate,johto,J3 Badge 3 (Whitney): Ecruteak,ROUTE_36,2,0,0,4,2,32,,0
+Route36VioletGate,johto,J3 Badge 3 (Whitney): Ecruteak,ROUTE_36,2,0,0,4,3,37,,0
+Route37,johto,J3 Badge 3 (Whitney): Ecruteak,ROUTE_37,9,2,0,0,20,200,,0
+Route38,johto,J4 Badge 4 (Morty): the western sea,ROUTE_38,7,3,0,2,21,270,,0
+Route38EcruteakGate,johto,J4 Badge 4 (Morty): the western sea,ROUTE_38,2,0,0,4,6,121,,0
+Route39,johto,J4 Badge 4 (Morty): the western sea,ROUTE_39,17,7,0,4,33,463,,0
+Route39Barn,johto,J4 Badge 4 (Morty): the western sea,ROUTE_39,5,4,0,2,12,68,,3
+Route39Farmhouse,johto,J4 Badge 4 (Morty): the western sea,ROUTE_39,2,2,0,2,10,152,,0
+Route39RuggedRoadGate,johto,J4 Badge 4 (Morty): the western sea,ROUTE_39,2,0,6,4,7,110,,4
+Route3CableCarGate,kanto,K Kanto (after the Johto League),ROUTE_3,7,0,0,2,6,114,,5
+Route4,kanto,K Kanto (after the Johto League),ROUTE_4,9,2,0,1,25,229,,0
+Route40,johto,J4 Badge 4 (Morty): the western sea,ROUTE_40,13,2,0,1,29,366,,0
+Route40BattleTowerGate,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,3,0,0,4,5,96,Cups and tournaments,0
+Route41,johto,J4 Badge 4 (Morty): the western sea,ROUTE_41,13,1,0,4,40,397,,0
+Route42,johto,J5 Badges 5-6: Mahogany and the Lake,ROUTE_42,13,6,6,6,17,221,,15
+Route42EcruteakGate,johto,J5 Badges 5-6: Mahogany and the Lake,ROUTE_42,1,0,0,4,1,14,,0
+Route43,johto,J5 Badges 5-6: Mahogany and the Lake,ROUTE_43,13,4,0,5,38,509,,0
+Route43Gate,johto,J5 Badges 5-6: Mahogany and the Lake,ROUTE_43,3,0,0,4,6,76,,13
+Route43MahoganyGate,johto,J5 Badges 5-6: Mahogany and the Lake,ROUTE_43,1,0,0,4,2,22,,0
+Route44,johto,J5 Badges 5-6: Mahogany and the Lake,ROUTE_44,12,5,0,2,32,389,,0
+Route45,johto,J6 Badges 7-8: Blackthorn and the road to the League,ROUTE_45,15,4,0,2,38,433,,0
+Route46,johto,J6 Badges 7-8: Blackthorn and the road to the League,ROUTE_46,8,2,0,4,18,190,,0
+Route47,johto,J4 Badge 4 (Morty): the western sea,ROUTE_47,15,6,32,7,34,277,,0
+Route48,johto,J4 Badge 4 (Morty): the western sea,ROUTE_48,5,1,2,1,9,149,,7
+Route49,orange-islands,O Orange Islands,ROUTE_49,11,1,0,1,15,167,,0
+Route5,kanto,K Kanto (after the Johto League),ROUTE_5,0,3,0,4,3,38,,0
+Route5CleanseTagSpeechHouse,kanto,K Kanto (after the Johto League),ROUTE_5,2,2,0,2,4,50,,0
+Route5SaffronCityGate,kanto,K Kanto (after the Johto League),ROUTE_5,2,0,0,4,3,50,,0
+Route5UndergroundPathEntrance,kanto,K Kanto (after the Johto League),ROUTE_5,1,0,0,3,1,11,,0
+Route6,kanto,K Kanto (after the Johto League),ROUTE_6,8,2,0,2,23,170,,1
+Route6SaffronGate,kanto,K Kanto (after the Johto League),ROUTE_6,1,0,0,4,2,45,,0
+Route6UndergroundPathEntrance,kanto,K Kanto (after the Johto League),ROUTE_6,0,0,0,3,0,0,,0
+Route7,kanto,K Kanto (after the Johto League),ROUTE_7,4,2,0,2,5,64,,1
+Route7SaffronGate,kanto,K Kanto (after the Johto League),ROUTE_7,2,0,0,4,3,58,,0
+Route8,kanto,K Kanto (after the Johto League),ROUTE_8,15,2,0,2,30,247,,0
+Route8SaffronGate,kanto,K Kanto (after the Johto League),ROUTE_8,1,0,0,4,1,12,,0
+Route9,kanto,K Kanto (after the Johto League),ROUTE_9,9,4,0,0,20,173,,0
+RuggedRoadNorth,johto,J4 Badge 4 (Morty): the western sea,RUGGED_ROAD,8,2,0,2,8,119,,0
+RuggedRoadSouth,johto,J4 Badge 4 (Morty): the western sea,RUGGED_ROAD,12,2,3,2,20,242,,0
+RuinsOfAlphAerodactylChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,6,0,5,4,26,,6
+RuinsOfAlphAerodactylItemRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,2,0,4,0,0,,0
+RuinsOfAlphAerodactylWordRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,0,0,3,0,0,,0
+RuinsOfAlphEntranceChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,2,0,3,1,8,,0
+RuinsOfAlphHoOhChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,6,0,5,1,9,,6
+RuinsOfAlphHoOhItemRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,2,0,4,0,0,,0
+RuinsOfAlphHoOhWordRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,0,0,3,0,0,,0
+RuinsOfAlphInnerChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,16,28,0,9,12,175,Spell of the Unown,18
+RuinsOfAlphKabutoChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,2,6,0,5,5,105,,6
+RuinsOfAlphKabutoItemRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,2,0,4,0,0,,0
+RuinsOfAlphKabutoWordRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,0,0,3,0,0,,0
+RuinsOfAlphOmanyteChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,6,0,5,1,11,,6
+RuinsOfAlphOmanyteItemRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,2,0,4,0,0,,0
+RuinsOfAlphOmanyteWordRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,0,0,3,0,0,,0
+RuinsOfAlphOutside,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,14,12,1,14,18,282,,7
+RuinsOfAlphResearchCenter,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,6,5,0,2,40,635,Spell of the Unown,14
+RuinsOfAlphSinjohChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,3,0,1,1,8,,2
+SafariZoneEast,kanto,K Kanto (after the Johto League),SAFARI_ZONE,4,3,0,5,6,41,,0
+SafariZoneEastRestHouse,kanto,K Kanto (after the Johto League),SAFARI_ZONE,4,4,0,2,4,8,,0
+SafariZoneFuchsiaGate,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,1,0,0,4,1,29,,0
+SafariZoneHub,kanto,K Kanto (after the Johto League),SAFARI_ZONE,3,2,0,9,4,35,,0
+SafariZoneHubRestHouse,kanto,K Kanto (after the Johto League),SAFARI_ZONE,1,4,0,2,4,43,,0
+SafariZoneNorth,kanto,K Kanto (after the Johto League),SAFARI_ZONE,6,6,0,9,19,197,,0
+SafariZoneNorthRestHouse,kanto,K Kanto (after the Johto League),SAFARI_ZONE,2,4,0,2,6,54,,0
+SafariZoneWardensHome,kanto,K Kanto (after the Johto League),FUCHSIA_CITY,1,5,0,2,7,151,,0
+SafariZoneWest,kanto,K Kanto (after the Johto League),SAFARI_ZONE,4,5,0,8,12,124,,0
+SafariZoneWestRestHouse1,kanto,K Kanto (after the Johto League),SAFARI_ZONE,1,4,0,2,1,18,,0
+SafariZoneWestRestHouse2,kanto,K Kanto (after the Johto League),SAFARI_ZONE,1,4,0,2,6,120,,0
+SaffronBookSpeechHouse,kanto,K Kanto (after the Johto League),SAFFRON_CITY,2,2,0,2,2,35,,0
+SaffronCity,kanto,K Kanto (after the Johto League),SAFFRON_CITY,13,9,0,21,25,384,,0
+SaffronGym,kanto,K Kanto (after the Johto League),SAFFRON_CITY,9,1,0,33,28,334,,0
+SaffronHitmontopKidHouse,kanto,K Kanto (after the Johto League),SAFFRON_CITY,2,0,0,2,6,74,,3
+SaffronMart,kanto,K Kanto (after the Johto League),SAFFRON_CITY,2,0,0,2,2,23,,0
+SaffronOrreSpeechHouse,kanto,K Kanto (after the Johto League),SAFFRON_CITY,2,0,0,2,2,57,,0
+SaffronPokeCenter1F,kanto,K Kanto (after the Johto League),SAFFRON_CITY,3,1,0,3,5,106,,0
+SaffronRichSpeechHouse,kanto,K Kanto (after the Johto League),SAFFRON_CITY,1,0,0,2,1,24,,0
+SaffronTrainStation,kanto,K Kanto (after the Johto League),SAFFRON_CITY,4,0,1,4,9,126,,5
+ScaryCave1F,kanto,K Kanto (after the Johto League),SCARY_CAVE,13,3,0,5,29,341,,0
+ScaryCaveB1F,kanto,K Kanto (after the Johto League),SCARY_CAVE,2,0,0,2,0,0,,0
+ScaryCaveShipwreck,kanto,K Kanto (after the Johto League),SCARY_CAVE,1,8,0,1,1,5,,0
+SeafoamGym,kanto,K Kanto (after the Johto League),SEAFOAM_ISLANDS,8,0,0,1,25,300,,0
+SeafoamIslands1F,kanto,K Kanto (after the Johto League),SEAFOAM_ISLANDS,0,1,0,5,0,0,,0
+SeafoamIslandsB1F,kanto,K Kanto (after the Johto League),SEAFOAM_ISLANDS,8,1,0,6,0,0,,0
+SeafoamIslandsB2F,kanto,K Kanto (after the Johto League),SEAFOAM_ISLANDS,4,2,0,8,9,60,,0
+SeafoamIslandsB3F,kanto,K Kanto (after the Johto League),SEAFOAM_ISLANDS,3,2,0,10,0,0,,0
+SeafoamIslandsB4F,kanto,K Kanto (after the Johto League),SEAFOAM_ISLANDS,5,0,0,6,1,83,,13
+SeagallopFerryNavelGate,orange-islands,O Orange Islands,NAVEL_ROCK,1,0,0,1,0,0,,4
+SeagallopFerryShamoutiGate,orange-islands,O Orange Islands,BEAUTIFUL_BEACH,2,0,0,1,2,15,,4
+SeagallopFerryVermilionGate,kanto,K Kanto (after the Johto League),VERMILION_CITY,1,0,0,1,8,93,,4
+ShamoutiCoast,orange-islands,O Orange Islands,SHAMOUTI_COAST,9,0,0,3,21,242,The Power of One (Shamouti beacons),0
+ShamoutiHotel1F,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,5,1,0,4,10,135,The Power of One (Shamouti beacons),0
+ShamoutiHotel2F,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,0,0,0,4,0,0,The Power of One (Shamouti beacons),0
+ShamoutiHotel3F,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,0,0,0,3,0,0,The Power of One (Shamouti beacons),0
+ShamoutiHotelRestaurant,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,1,0,2,2,7,85,The Power of One (Shamouti beacons),0
+ShamoutiHotelRoom2A,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,0,0,0,2,0,0,The Power of One (Shamouti beacons),0
+ShamoutiHotelRoom2B,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,0,0,0,2,0,0,The Power of One (Shamouti beacons),0
+ShamoutiHotelRoom3B,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,0,0,0,2,0,0,The Power of One (Shamouti beacons),0
+ShamoutiHotelRoom3C,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,0,0,0,2,0,0,The Power of One (Shamouti beacons),0
+ShamoutiHouse,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,2,0,0,2,8,77,The Power of One (Shamouti beacons),14
+ShamoutiIsland,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,9,3,0,6,10,79,The Power of One (Shamouti beacons); Orange League,2
+ShamoutiMerchant,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,0,0,0,2,0,0,The Power of One (Shamouti beacons),0
+ShamoutiPokeCenter1F,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,1,1,0,3,7,184,The Power of One (Shamouti beacons),1
+ShamoutiShrineRuins,orange-islands,O Orange Islands,SHRINE_RUINS,8,1,0,2,21,413,The Power of One (Shamouti beacons),37
+ShamoutiTouristCenter,orange-islands,O Orange Islands,SHAMOUTI_ISLAND,1,0,0,2,7,123,The Power of One (Shamouti beacons),0
+ShamoutiTunnel,orange-islands,O Orange Islands,SHAMOUTI_TUNNEL,7,2,0,2,17,207,The Power of One (Shamouti beacons),0
+SilphCo1F,kanto,K Kanto (after the Johto League),SAFFRON_CITY,4,1,0,3,6,102,,0
+SilphCo2F,kanto,K Kanto (after the Johto League),SAFFRON_CITY,4,6,0,2,7,88,,0
+SilphCo3F,kanto,K Kanto (after the Johto League),SAFFRON_CITY,6,6,0,1,8,152,,0
+SilverCaveItemRooms,johto,"S Mt. Silver, Red",SILVER_CAVE,2,0,0,2,0,0,Mt. Silver / Red,0
+SilverCaveOutside,johto,"S Mt. Silver, Red",SILVER_CAVE,4,3,0,3,9,74,Mt. Silver / Red,0
+SilverCavePokeCenter1F,johto,"S Mt. Silver, Red",SILVER_CAVE,2,1,0,3,7,139,Mt. Silver / Red,0
+SilverCaveRoom1,johto,"S Mt. Silver, Red",SILVER_CAVE,4,2,0,2,0,0,Mt. Silver / Red,0
+SilverCaveRoom2,johto,"S Mt. Silver, Red",SILVER_CAVE,3,1,0,4,0,0,Mt. Silver / Red,0
+SilverCaveRoom3,johto,"S Mt. Silver, Red",SILVER_CAVE,9,0,0,1,2,19,Mt. Silver / Red,0
+SinjohRuins,johto,X Other and special,SINJOH_RUINS,0,2,0,3,1,3,,0
+SinjohRuinsHouse,johto,X Other and special,SINJOH_RUINS,4,2,0,2,7,149,,0
+SlowpokeWellB1F,johto,J1 Badge 1 (Falkner): Alph to Azalea,SLOWPOKE_WELL,9,0,0,2,16,240,,2
+SlowpokeWellB2F,johto,J1 Badge 1 (Falkner): Alph to Azalea,SLOWPOKE_WELL,2,2,0,1,2,52,,0
+SlowpokeWellEntrance,johto,J1 Badge 1 (Falkner): Alph to Azalea,SLOWPOKE_WELL,1,1,0,2,1,60,,0
+SlowpokeWellPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,SLOWPOKE_WELL,4,1,0,0,6,112,Celebi: Voice of the Forest,6
+SnowtopMountainInside,johto,J4 Badge 4 (Morty): the western sea,SNOWTOP_MOUNTAIN,5,2,0,3,10,118,,0
+SnowtopMountainOutside,johto,J4 Badge 4 (Morty): the western sea,SNOWTOP_MOUNTAIN,14,9,23,2,2,14,,3
+SnowtopPokeCenter1F,johto,J4 Badge 4 (Morty): the western sea,SNOWTOP_MOUNTAIN,0,1,0,2,1,29,,0
+SoulHouse,kanto,K Kanto (after the Johto League),SOUL_HOUSE,5,0,0,3,10,227,,0
+SoulHouseB1F,kanto,K Kanto (after the Johto League),SOUL_HOUSE,0,0,0,3,0,0,,0
+SoulHouseB2F,kanto,K Kanto (after the Johto League),SOUL_HOUSE,0,0,0,3,0,0,,0
+SoulHouseB3F,kanto,K Kanto (after the Johto League),SOUL_HOUSE,2,0,0,1,0,0,,3
+SproutTower1F,johto,J0 Start to Violet (0 badges),SPROUT_TOWER,8,2,0,5,14,183,,0
+SproutTower2F,johto,J0 Start to Violet (0 badges),SPROUT_TOWER,3,1,0,4,6,50,,0
+SproutTower3F,johto,J0 Start to Violet (0 badges),SPROUT_TOWER,8,7,1,1,18,278,,7
+StormyBeach,johto,J2 Badge 2 (Bugsy): Goldenrod,STORMY_BEACH,11,3,0,3,14,136,,0
+TeamRocketBaseB1F,johto,J5 Badges 5-6: Mahogany and the Lake,MAHOGANY_TOWN,6,9,30,4,13,134,,51
+TeamRocketBaseB2F,johto,J5 Badges 5-6: Mahogany and the Lake,MAHOGANY_TOWN,14,21,9,5,28,548,,27
+TeamRocketBaseB3F,johto,J5 Badges 5-6: Mahogany and the Lake,MAHOGANY_TOWN,14,10,3,4,21,406,,12
+TinTower10F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,0,0,0,2,0,0,,0
+TinTower1F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,10,0,0,3,13,330,,19
+TinTower2F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,0,0,0,2,0,0,,0
+TinTower3F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,1,0,0,2,0,0,,0
+TinTower4F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,3,1,0,4,0,0,,0
+TinTower5F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,1,2,0,4,0,0,,0
+TinTower6F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,1,0,0,2,0,0,,0
+TinTower7F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,1,0,0,5,0,0,,0
+TinTower8F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,3,0,0,6,0,0,,0
+TinTower9F,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,1,0,0,7,0,0,,0
+TinTowerRoof,johto,J3 Badge 3 (Whitney): Ecruteak,TIN_TOWER,1,0,0,1,1,1,,1
+TohjoFalls,kanto,K Kanto (after the Johto League),TOHJO_FALLS,1,0,0,3,0,0,,0
+TradeCenter,johto,X Other and special,SPECIAL_MAP,2,2,0,2,0,0,,0
+TrainerHouse1F,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,5,7,0,3,9,186,,0
+TrainerHouseB1F,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,2,0,1,1,9,79,,4
+UndergroundPath,kanto,K Kanto (after the Johto League),UNDERGROUND_PATH,1,2,0,2,0,0,,0
+UnionCave1F,johto,J1 Badge 1 (Falkner): Alph to Azalea,UNION_CAVE,10,3,0,4,17,167,,0
+UnionCaveB1FNorth,johto,J1 Badge 1 (Falkner): Alph to Azalea,UNION_CAVE,5,2,0,3,6,57,,0
+UnionCaveB1FSouth,johto,J1 Badge 1 (Falkner): Alph to Azalea,UNION_CAVE,14,3,0,4,21,207,,0
+UnionCaveB2F,johto,J1 Badge 1 (Falkner): Alph to Azalea,UNION_CAVE,7,3,0,1,9,101,,1
+UragaChannelEast,kanto,K Kanto (after the Johto League),URAGA_CHANNEL,5,6,0,1,11,79,,0
+UragaChannelWest,kanto,K Kanto (after the Johto League),URAGA_CHANNEL,1,2,0,1,2,33,,0
+ValenciaHouse,orange-islands,O Orange Islands,VALENCIA_ISLAND,2,0,0,2,8,77,Orange League,3
+ValenciaIsland,orange-islands,O Orange Islands,VALENCIA_ISLAND,2,5,0,3,7,61,Orange League,0
+ValenciaPort,orange-islands,O Orange Islands,ROUTE_49,2,1,0,2,2,21,Orange League,0
+ValeriesHouse,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,2,1,0,2,9,136,,0
+VermilionCity,kanto,K Kanto (after the Johto League),VERMILION_CITY,14,10,0,15,24,382,,9
+VermilionGym,kanto,K Kanto (after the Johto League),VERMILION_CITY,10,17,0,2,25,315,,0
+VermilionHouseDiglettsCaveSpeechHouse,kanto,K Kanto (after the Johto League),VERMILION_CITY,1,0,0,2,1,15,,0
+VermilionHouseFishingSpeechHouse,kanto,K Kanto (after the Johto League),VERMILION_CITY,1,1,0,2,2,66,,0
+VermilionMagnetTrainSpeechHouse,kanto,K Kanto (after the Johto League),VERMILION_CITY,2,0,0,2,2,28,,0
+VermilionMart,kanto,K Kanto (after the Johto League),VERMILION_CITY,2,0,0,2,2,24,,0
+VermilionPokeCenter1F,kanto,K Kanto (after the Johto League),VERMILION_CITY,3,1,0,3,5,107,,0
+VermilionPollutionSpeechHouse,kanto,K Kanto (after the Johto League),VERMILION_CITY,2,0,0,2,2,34,,0
+VermilionPort,kanto,K Kanto (after the Johto League),VERMILION_CITY,3,1,1,3,4,31,,6
+VermilionSSAnneSpeechHouse,kanto,K Kanto (after the Johto League),VERMILION_CITY,2,0,0,2,2,56,,0
+VictoryRoad1F,kanto,K Kanto (after the Johto League),VICTORY_ROAD,3,1,0,2,3,21,Pokemon League / Indigo,0
+VictoryRoad2F,kanto,K Kanto (after the Johto League),VICTORY_ROAD,6,1,1,5,9,177,Pokemon League / Indigo,5
+VictoryRoad3F,kanto,K Kanto (after the Johto League),VICTORY_ROAD,2,0,0,3,3,25,Pokemon League / Indigo,0
+VioletCity,johto,J0 Start to Violet (0 badges),VIOLET_CITY,12,6,0,11,16,217,,6
+VioletGym,johto,J0 Start to Violet (0 badges),VIOLET_CITY,5,2,0,2,14,272,,1
+VioletMart,johto,J0 Start to Violet (0 badges),VIOLET_CITY,2,0,0,2,2,46,,0
+VioletNicknameSpeechHouse,johto,J0 Start to Violet (0 badges),VIOLET_CITY,4,0,0,2,4,47,,0
+VioletOnixTradeHouse,johto,J0 Start to Violet (0 badges),VIOLET_CITY,2,0,0,2,1,22,,0
+VioletOutskirts,johto,J0 Start to Violet (0 badges),VIOLET_OUTSKIRTS,7,11,0,2,2,9,,0
+VioletOutskirtsHouse,johto,J0 Start to Violet (0 badges),VIOLET_OUTSKIRTS,1,5,0,2,9,96,,0
+VioletPokeCenter1F,johto,J0 Start to Violet (0 badges),VIOLET_CITY,5,1,0,3,10,220,,3
+ViridianCity,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,8,5,0,8,18,292,,0
+ViridianForest,kanto,K Kanto (after the Johto League),VIRIDIAN_FOREST,7,11,0,3,21,202,,0
+ViridianForestPewterGate,kanto,K Kanto (after the Johto League),ROUTE_2,1,0,0,4,1,13,,0
+ViridianForestViridianGate,kanto,K Kanto (after the Johto League),ROUTE_2,1,0,0,4,1,8,,0
+ViridianGym,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,8,2,0,2,25,389,,0
+ViridianMart,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,2,0,0,2,2,33,,0
+ViridianNicknameSpeechHouse,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,4,0,0,2,4,35,,0
+ViridianPokeCenter1F,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,3,1,0,3,5,76,,0
+ViridianSchoolHouse,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,6,3,0,2,9,140,,0
+WarmBeach,orange-islands,O Orange Islands,WARM_BEACH,8,4,0,3,24,275,Orange League,3
+WarmBeachHouse,orange-islands,O Orange Islands,WARM_BEACH,3,0,0,2,4,115,Orange League,0
+WarmBeachShack,orange-islands,O Orange Islands,WARM_BEACH,2,0,0,2,8,84,Orange League,0
+WhirlIslandB1F,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,6,3,0,9,0,0,,0
+WhirlIslandB2F,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,3,1,0,4,0,0,,0
+WhirlIslandCave,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,0,0,0,2,0,0,,0
+WhirlIslandLugiaChamber,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,1,0,0,1,1,1,,1
+WhirlIslandNE,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,1,0,0,3,0,0,,0
+WhirlIslandNW,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,0,0,0,4,0,0,,0
+WhirlIslandSE,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,0,0,0,2,0,0,,0
+WhirlIslandSW,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,1,0,0,5,0,0,,0
+WhirlIslandSealedHall,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,1,1,0,0,0,0,,0
+WhirlIslandTideCave,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,0,2,0,0,0,0,,0
+WillsRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,1,0,0,3,5,119,Pokemon League / Indigo,2
+WiseTriosRoom,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,6,0,1,3,15,278,,6
+YellowForest,johto,J4 Badge 4 (Morty): the western sea,YELLOW_FOREST,17,6,8,3,30,432,,1
+YellowForestGate,johto,J4 Badge 4 (Morty): the western sea,ROUTE_48,4,0,0,4,4,40,,1
