@@ -16,7 +16,7 @@ During development, fix immediately: build failures, save corruption and data lo
 progression blockers, fundamental shared-engine defects, hardware resource violations that stop a feature, and architecture that
 would make later work much harder. Everything else (minor graphics and audio, performance, cinematic timing, collision nits, dialogue
 and interface polish, incomplete regression coverage) is recorded in the ledger and deferred to the stabilization phase.
-Keep the game buildable and playable. `make qa-regression` is the quick check that nothing critical regressed (23 tests).
+Keep the game buildable and playable. `make qa-regression` is the quick check that nothing critical regressed (33 tests, including the adventure-state tests).
 
 ## To resume QA work later
 

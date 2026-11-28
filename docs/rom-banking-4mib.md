@@ -62,7 +62,8 @@ a New Game (`never reached the bedroom`); after them:
 |---|---|
 | `make qa-regression` (23 tests: Lake of Rage on PyBoy and SameBoy CGB-0/CGB-E/AGB, Rising Cup HUD, follower budgets, callbacks, Violet Outskirts, the four map-edge shards, save layout, and more) | **23 of 23 pass on both** |
 | `qa general` (static checks, header and mapper, save round trip, backup recovery, fuzz) | **15 of 15 pass on both** |
-| `qa map` (all-map smoke and connections) | see the results file, appended below when finished |
+| `qa map` (all-map smoke, connections, map edges, the interaction sweep, warps, wild zones) | **25 of 30 pass on both**; the five failures are identical on both images and on the pre-expansion ROM: the four warp shards report the known data anomalies of ledger L37, and sweep shard 3 reports the Tin Tower 1F softlock (new ledger entry L43, also present on the pre-expansion ROM), so none is caused by banking |
+| `make qa-regression` after adding the adventure-state tests (33 tests) | **33 of 33 pass on both rebuilt images and on the normal ROM** |
 
 To reproduce: `make`, then `python3 utils/bank_stress.py OUT`, then
 `QA_ROM=OUT/hi/stress.gbc QA_CACHE=OUT/cache_hi python3 qa/run.py regression` (and `lo`).
