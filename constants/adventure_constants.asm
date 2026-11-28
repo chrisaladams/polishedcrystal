@@ -48,6 +48,7 @@ DEF ADVC_FEATHER       EQU 0 ; the Rainbow Feather: 1 once found
 DEF ADVC_ELM_RESEARCH  EQU 1 ; Elm's research questions asked so far (his phone calls)
 ; counters 16 to 31: Johto optional and local adventures
 DEF ADVC_BEASTS        EQU 4 ; the Three Beasts: 1 once any beast has been seen (observation scenes, never battles)
+DEF ADVC_DAWN          EQU 8 ; the Tin Tower dawn vigil: 1 once it has been held
 DEF ADVC_ECHOES        EQU 3 ; Echoes of the Forest: 1 slipped to the charcoal days, 2 learned everything there, 3 saw the present's answer
 DEF ADVC_ALPH          EQU 2 ; Secrets of Alph: 1 met Hale, 2 heard the hum, 3 read the first glyph
 DEF ADVC_SPROUT_BELLS  EQU 16 ; Violet and Sprout Tower: the bells (see maps/SproutTower*.asm)
@@ -114,6 +115,8 @@ DEF ADVF_ALPH_INTERP      EQU 48 ; Hale and the player compared the records
 DEF ADVF_INTERP_MESSAGE   EQU 49 ; the player's reading of them (one of three)
 DEF ADVF_INTERP_PLACE     EQU 50
 DEF ADVF_INTERP_MEMORY    EQU 51
+DEF ADVF_FEATHER_RAIN     EQU 52 ; the feather has been held up in the rain
+DEF ADVF_VIGIL_DONE       EQU 53 ; the Tin Tower dawn vigil has been held
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -155,6 +158,7 @@ DEF ADVF_INTERP_MEMORY    EQU 51
 	const ADVF_NOTE_REC_UNION
 	const ADVF_NOTE_REC_ILEX
 	const ADVF_NOTE_ALPH_READING    ; Hale's comparison and the player's reading
+	const ADVF_NOTE_VIGIL           ; the Tin Tower dawn
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

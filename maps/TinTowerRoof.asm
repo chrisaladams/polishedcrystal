@@ -8,6 +8,7 @@ TinTowerRoof_MapScriptHeader:
 	warp_event  6, 13, TIN_TOWER_10F, 2
 
 	def_coord_events
+	coord_event  6,  8, SCENE_ALWAYS, TinTowerRoofVigilTrigger
 
 	def_bg_events
 
@@ -16,6 +17,9 @@ TinTowerRoof_MapScriptHeader:
 
 	object_const_def
 	const TINTOWERROOF_HO_OH
+
+TinTowerRoofVigilTrigger:
+	farsjump TinTowerDawnVigilFar
 
 TinTowerRoofHoOh:
 	checkevent EVENT_FOUGHT_HO_OH

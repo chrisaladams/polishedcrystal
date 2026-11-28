@@ -155,4 +155,12 @@ RainbowFeatherLook::
 	ld a, FEATHER_LOOK_NIGHT
 .done
 	ldh [hScriptVar], a
-	ret
+	cp FEATHER_LOOK_RAIN
+	jr z, .rain
+	cp FEATHER_LOOK_STORM
+	ret nz
+.rain
+; the feather has been held up in the rain: the Tin Tower's dawn vigil can follow (data/events/vigil.asm)
+	ld de, ADVF_FEATHER_RAIN
+	ld b, SET_FLAG
+	jmp AdventureFlagAction

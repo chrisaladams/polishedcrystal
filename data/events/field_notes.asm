@@ -45,6 +45,7 @@ FieldNotesTable:
 	field_note ADVF_NOTE_REC_UNION, FieldNoteRecUnion
 	field_note ADVF_NOTE_REC_ILEX, FieldNoteRecIlex
 	field_note ADVF_NOTE_ALPH_READING, FieldNoteAlphReading
+	field_note ADVF_NOTE_VIGIL, FieldNoteVigil
 	dw -1
 
 FieldNoteFirstLight:
@@ -658,4 +659,18 @@ FieldNoteAlphReading:
 	line "what Unown are."
 	cont "I wrote down which"
 	cont "reading I trust."
+	done
+
+FieldNoteVigil:
+	text "Tin Tower, dawn."
+
+	para "After rain, I held"
+	line "the feather up at"
+	cont "the top of the"
+	cont "tower and waited."
+
+	para "Something vast"
+	line "crossed the light."
+	cont "It did not explain"
+	cont "itself."
 	done

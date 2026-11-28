@@ -15,8 +15,9 @@ runs and no audio auditioning yet. Update this file with every batch.
 | 5 | Echoes of the Forest 3, The Well Before the Well | [`slice5.md`](slice5.md) | 1 |
 | 6 | Echoes of the Forest 2, The Fire Night | [`slice6.md`](slice6.md) | 1 |
 | 7 | Secrets of Alph part 2: five glyph records elsewhere in Johto and Hale's comparison | [`slice7.md`](slice7.md) | 2 |
+| 8 | The Tin Tower dawn vigil (modular segments, Ho-Oh arrives and leaves) | [`slice8.md`](slice8.md) | 3 |
 
-`make qa-regression`: **54 of 54** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+`make qa-regression`: **57 of 57** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
 
 ## Resources (after slice 6)
 
