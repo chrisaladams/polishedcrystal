@@ -497,6 +497,8 @@ CheckTimeEvents:
 .do_daily
 	farcall CheckDailyResetTimer
 	farcall CheckPokerusTick
+	farcall CheckPresenceSighting
+	ret c
 	farcall CheckPhoneCall
 	ret c
 

@@ -47,9 +47,14 @@ DEF ADVF_TEST_1         EQU 1023
 DEF ADVC_FEATHER       EQU 0 ; the Rainbow Feather: 1 once found
 DEF ADVC_ELM_RESEARCH  EQU 1 ; Elm's research questions asked so far (his phone calls)
 ; counters 16 to 31: Johto optional and local adventures
+DEF ADVC_BEASTS        EQU 4 ; the Three Beasts: 1 once any beast has been seen (observation scenes, never battles)
 DEF ADVC_ECHOES        EQU 3 ; Echoes of the Forest: 1 slipped to the charcoal days, 2 learned everything there, 3 saw the present's answer
 DEF ADVC_ALPH          EQU 2 ; Secrets of Alph: 1 met Hale, 2 heard the hum, 3 read the first glyph
 DEF ADVC_SPROUT_BELLS  EQU 16 ; Violet and Sprout Tower: the bells (see maps/SproutTower*.asm)
+; counters 48 to 61: living-world and 2.1 systems
+DEF ADVC_SIGHT_RAIKOU  EQU 48 ; the weekday (+1) a beast was last sighted on, to play a sighting once a day
+DEF ADVC_SIGHT_ENTEI   EQU 49
+DEF ADVC_SIGHT_SUICUNE EQU 50
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
 ; flags 0 to 255: story discoveries
@@ -82,6 +87,9 @@ DEF ADVF_KURT_PIT         EQU 25 ; the charcoal pit in Ilex Forest seen, its doo
 DEF ADVF_KURT_FIXED       EQU 26 ; the oven burns
 DEF ADVF_WELL_ECHO        EQU 27 ; the Slowpoke Well's late echo heard
 DEF ADVF_KURT_PAID        EQU 28 ; Kurt's thanks (the Charcoal) have been taken
+DEF ADVF_SAW_RAIKOU       EQU 29 ; the first sighting of each beast
+DEF ADVF_SAW_ENTEI        EQU 30
+DEF ADVF_SAW_SUICUNE      EQU 31
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -107,6 +115,9 @@ DEF ADVF_KURT_PAID        EQU 28 ; Kurt's thanks (the Charcoal) have been taken
 	const ADVF_NOTE_KURT_AIR        ; what the Ilex charcoal pit shows
 	const ADVF_NOTE_KURT_FIXED      ; the oven burns
 	const ADVF_NOTE_WELL_ECHO       ; the Well's late echo
+	const ADVF_NOTE_SAW_RAIKOU      ; Raikou in the storm
+	const ADVF_NOTE_SAW_ENTEI       ; Entei at night
+	const ADVF_NOTE_SAW_SUICUNE     ; Suicune at dawn
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

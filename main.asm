@@ -813,6 +813,7 @@ INCLUDE "engine/events/cinematic.asm"
 SECTION "Adventure State Code", ROMX
 
 INCLUDE "engine/events/adventure_state.asm"
+INCLUDE "engine/events/presence.asm"
 INCLUDE "engine/events/field_notes.asm"
 INCLUDE "data/events/field_notes.asm"
 INCLUDE "data/events/elm_research.asm"
@@ -820,3 +821,4 @@ INCLUDE "data/events/sprout_bells.asm"
 INCLUDE "data/events/alph.asm"
 INCLUDE "data/events/echoes.asm"
 INCLUDE "data/events/kurt.asm"
+INCLUDE "data/events/presence.asm"

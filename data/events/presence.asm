@@ -1,0 +1,157 @@
+; Presence layer v1: the observation scenes and the rumor (engine/events/presence.asm; docs/slice4.md).
+; Each scene is a few seconds of weather, color, sound and text; none is a battle. The beast moves on afterwards.
+
+RaikouSightingScript:
+	scene_begin
+	musicfadeout MUSIC_NONE, 8
+	scene_tint TINT_DARK
+	pause 15
+	scene_flash 2
+	cry RAIKOU
+	scene_pulse TINT_PURPLE
+	earthquake 20
+	scene_flash 1
+	scene_end
+	showtext RaikouSightingText
+	advflagset ADVF_SAW_RAIKOU
+	advflagset ADVF_NOTE_SAW_RAIKOU
+	advraise ADVC_BEASTS, 1
+	setval 0
+	callasm PresenceMoveOn
+	end
+
+EnteiSightingScript:
+	scene_begin
+	musicfadeout MUSIC_NONE, 8
+	scene_tint TINT_RED
+	pause 20
+	cry ENTEI
+	earthquake 30
+	scene_pulse TINT_GOLD
+	scene_end
+	showtext EnteiSightingText
+	advflagset ADVF_SAW_ENTEI
+	advflagset ADVF_NOTE_SAW_ENTEI
+	advraise ADVC_BEASTS, 1
+	setval 1
+	callasm PresenceMoveOn
+	end
+
+SuicuneSightingScript:
+	scene_begin
+	musicfadeout MUSIC_NONE, 8
+	scene_tint TINT_BLUE
+	pause 20
+	showemote EMOTE_SPARKLE_GREEN, PLAYER, 15
+	cry SUICUNE
+	scene_pulse TINT_WHITE
+	scene_end
+	showtext SuicuneSightingText
+	advflagset ADVF_SAW_SUICUNE
+	advflagset ADVF_NOTE_SAW_SUICUNE
+	advraise ADVC_BEASTS, 1
+	setval 2
+	callasm PresenceMoveOn
+	end
+
+PresenceRumorFar:
+; a rumor, true to where a beast is now: farsjump from an ordinary person's script
+	opentext
+	callasm PresenceRumor
+	ifequalfwd 1, .raikou
+	ifequalfwd 2, .entei
+	ifequalfwd 3, .suicune
+	writetext RumorNothingText
+	waitbutton
+	closetext
+	end
+.raikou
+	writetext RumorRaikouText
+	waitbutton
+	closetext
+	end
+.entei
+	writetext RumorEnteiText
+	waitbutton
+	closetext
+	end
+.suicune
+	writetext RumorSuicuneText
+	waitbutton
+	closetext
+	end
+
+RaikouSightingText:
+	text "A flash, and in it"
+	line "a long body of"
+	cont "yellow and violet"
+	cont "crosses the road."
+
+	para "Every Electric-"
+	line "type near you"
+	cont "hums at once."
+
+	para "The thunder comes"
+	line "after it is gone."
+	done
+
+EnteiSightingText:
+	text "At the field's"
+	line "edge, a vast shape"
+	cont "the color of"
+	cont "embers stands in"
+	cont "the dark."
+
+	para "The ground steams"
+	line "under it. Then it"
+	cont "is gone, and the"
+	cont "grass is warm."
+	done
+
+SuicuneSightingText:
+	text "In the dawn light"
+	line "the nearest water"
+	cont "runs clear to the"
+	cont "bottom."
+
+	para "Something pale and"
+	line "blue crosses it"
+	cont "without a ripple."
+
+	para "The day begins."
+	done
+
+RumorNothingText:
+	text "Nothing unusual"
+	line "has gone through"
+	cont "lately."
+	done
+
+RumorRaikouText:
+	text "They say a yellow"
+	line "thing, all static,"
+	cont "was seen around"
+	cont "@"
+	text_ram wStringBuffer1
+	text "."
+	done
+
+RumorEnteiText:
+	text "They say something"
+	line "big and warm like"
+	cont "a bonfire went"
+	cont "through"
+	cont "@"
+	text_ram wStringBuffer1
+	text "."
+	done
+
+RumorSuicuneText:
+	text "They say clear"
+	line "water follows"
+	cont "something pale"
+	cont "blue around"
+	cont "@"
+	text_ram wStringBuffer1
+	text "."
+	done

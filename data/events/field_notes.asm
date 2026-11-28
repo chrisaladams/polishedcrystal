@@ -29,6 +29,9 @@ FieldNotesTable:
 	field_note ADVF_NOTE_KURT_AIR, FieldNoteKurtAir
 	field_note ADVF_NOTE_KURT_FIXED, FieldNoteKurtFixed
 	field_note ADVF_NOTE_WELL_ECHO, FieldNoteWellEcho
+	field_note ADVF_NOTE_SAW_RAIKOU, FieldNoteSawRaikou
+	field_note ADVF_NOTE_SAW_ENTEI, FieldNoteSawEntei
+	field_note ADVF_NOTE_SAW_SUICUNE, FieldNoteSawSuicune
 	dw -1
 
 FieldNoteFirstLight:
@@ -454,4 +457,41 @@ FieldNoteWellEcho:
 	cont "smooth. Nothing"
 	cont "stranger than"
 	cont "stone and water."
+	done
+
+FieldNoteSawRaikou:
+	text "Raikou, in the"
+	line "storm."
+
+	para "A flash, a long"
+	line "yellow and violet"
+	cont "body, and every"
+	cont "Electric-type near"
+	cont "me humming."
+
+	para "It was gone before"
+	line "the thunder came."
+	done
+
+FieldNoteSawEntei:
+	text "Entei, at night."
+
+	para "A shape the color"
+	line "of embers at the"
+	cont "field's edge. The"
+	cont "ground steamed."
+
+	para "When it left, the"
+	line "grass stayed warm."
+	done
+
+FieldNoteSawSuicune:
+	text "Suicune, at dawn."
+
+	para "The water near me"
+	line "ran clear to the"
+	cont "bottom, and"
+	cont "something pale and"
+	cont "blue crossed it"
+	cont "without a ripple."
 	done
