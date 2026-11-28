@@ -5705,4 +5705,55 @@ Sfx_OWWhirlpool:
 	noise_note 15, 15, 4, 65
 	sound_ret
 
+
+; Sprout Tower's bells (maps/SproutTower*.asm): a bronze note with a slow fade, and a detuned partner for the shimmer
+Sfx_SproutBell1:
+	channel_count 2
+	channel 5, .Ch5
+	channel 6, .Ch6
+
+.Ch5:
+	duty_cycle 2
+	square_note 48, 14, 2, 1923
+	sound_ret
+
+.Ch6:
+	duty_cycle 1
+	square_note 48, 9, 2, 1924
+	sound_ret
+
+
+; Sprout Tower's bells (maps/SproutTower*.asm): a bronze note with a slow fade, and a detuned partner for the shimmer
+Sfx_SproutBell2:
+	channel_count 2
+	channel 5, .Ch5
+	channel 6, .Ch6
+
+.Ch5:
+	duty_cycle 2
+	square_note 48, 14, 2, 1949
+	sound_ret
+
+.Ch6:
+	duty_cycle 1
+	square_note 48, 9, 2, 1950
+	sound_ret
+
+
+; Sprout Tower's bells (maps/SproutTower*.asm): a bronze note with a slow fade, and a detuned partner for the shimmer
+Sfx_SproutBell3:
+	channel_count 2
+	channel 5, .Ch5
+	channel 6, .Ch6
+
+.Ch5:
+	duty_cycle 2
+	square_note 48, 14, 2, 1964
+	sound_ret
+
+.Ch6:
+	duty_cycle 1
+	square_note 48, 9, 2, 1965
+	sound_ret
+
 ENDSECTION

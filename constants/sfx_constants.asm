@@ -217,4 +217,7 @@
 	const SFX_GRAVITY                     ; d4
 	const SFX_OW_WHIRLPOOL                ; d5
 	const SFX_THUNDERBOLT                 ; d5
+	const SFX_SPROUT_BELL_1               ; d6 (The Awakening of Johto: Sprout Tower's three bells, low to high)
+	const SFX_SPROUT_BELL_2               ; d7
+	const SFX_SPROUT_BELL_3               ; d8
 DEF NUM_SFX EQU const_value

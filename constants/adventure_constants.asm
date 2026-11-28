@@ -89,3 +89,11 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const FEATHER_LOOK_NIGHT
 	const FEATHER_LOOK_RAIN
 	const FEATHER_LOOK_STORM
+
+; the result of ringing a Sprout Tower bell (data/events/sprout_bells.asm, hScriptVar)
+	const_def
+	const SPROUT_BELL_WRONG
+	const SPROUT_BELL_RIGHT_1
+	const SPROUT_BELL_RIGHT_2
+	const SPROUT_BELL_COMPLETE
+	const SPROUT_BELL_DONE

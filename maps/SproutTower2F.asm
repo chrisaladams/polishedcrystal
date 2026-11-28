@@ -12,7 +12,7 @@ SproutTower2F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event 10, 15, BGEVENT_JUMPTEXT, SproutTower2FStatueText
+	bg_event 10, 15, BGEVENT_READ, SproutBell2Script
 
 	def_object_events
 	object_event 10,  3, SPRITE_SAGE, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSageNico, -1
@@ -65,3 +65,6 @@ SageEdmondBeatenText:
 SproutTower2FStatueText:
 	text_far SproutTower1FStatueText
 	text_end
+
+SproutBell2Script:
+	farsjump SproutBell2ScriptFar

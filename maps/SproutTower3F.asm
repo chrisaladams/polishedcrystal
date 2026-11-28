@@ -13,9 +13,9 @@ SproutTower3F_MapScriptHeader:
 
 	def_bg_events
 	bg_event  6,  1, BGEVENT_JUMPTEXT, SproutTower3FStatueText
-	bg_event  9,  1, BGEVENT_JUMPTEXT, SproutTower3FStatueText
-	bg_event  7,  0, BGEVENT_JUMPTEXT, SproutTower3FPaintingText
-	bg_event  8,  0, BGEVENT_JUMPTEXT, SproutTower3FPaintingText
+	bg_event  9,  1, BGEVENT_READ, SproutBell3Script
+	bg_event  7,  0, BGEVENT_READ, SproutTower3FPaintingScript
+	bg_event  8,  0, BGEVENT_READ, SproutTower3FPaintingScript
 	bg_event  3, 15, BGEVENT_JUMPTEXT, SproutTower3FStatueText
 	bg_event 12, 15, BGEVENT_JUMPTEXT, SproutTower3FStatueText
 
@@ -27,6 +27,7 @@ SproutTower3F_MapScriptHeader:
 	object_event  8,  2, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ElderLiScript, -1
 	itemball_event  4, 14, POTION, 1, EVENT_SPROUT_TOWER_3F_POTION
 	itemball_event 12,  1, ESCAPE_ROPE, 1, EVENT_SPROUT_TOWER_3F_ESCAPE_ROPE
+	object_event 11,  3, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, SproutSageRenScript, -1
 
 	object_const_def
 	const SPROUTTOWER3F_RIVAL
@@ -278,3 +279,12 @@ SproutTower3FPaintingText:
 SproutTower3FStatueText:
 	text_far SproutTower1FStatueText
 	text_end
+
+SproutBell3Script:
+	farsjump SproutBell3ScriptFar
+
+SproutSageRenScript:
+	farsjump SproutSageRenScriptFar
+
+SproutTower3FPaintingScript:
+	farsjump SproutTower3FPaintingScriptFar

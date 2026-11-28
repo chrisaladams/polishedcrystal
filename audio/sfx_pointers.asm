@@ -218,4 +218,7 @@ SFX:
 	fardw Sfx_Gravity
 	fardw Sfx_OWWhirlpool
 	fardw Sfx_Thunderbolt
+	fardw Sfx_SproutBell1
+	fardw Sfx_SproutBell2
+	fardw Sfx_SproutBell3
 	assert_table_length NUM_SFX

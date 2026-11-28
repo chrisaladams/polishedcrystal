@@ -5,7 +5,6 @@ Route29_MapScriptHeader:
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, Route29Tuscany
-	callback MAPCALLBACK_OBJECTS, Route29DawnObjects
 
 	def_warp_events
 	warp_event 27,  1, ROUTE_29_46_GATE, 3
@@ -30,8 +29,8 @@ Route29_MapScriptHeader:
 	object_event 25,  3, SPRITE_FAT_GUY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_COMMAND, jumptextfaceplayer, Route29FisherText, -1
 	object_event 13,  4, SPRITE_COOL_DUDE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, Route29CooltrainerMScript, -1
 	itemball_event 48,  2, POTION, 1, EVENT_ROUTE_29_POTION
-	object_event 40,  8, SPRITE_BIG_HO_OH, SPRITEMOVEDATA_BIG_HO_OH, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, -1
-	object_event 48, 10, SPRITE_SCENE_PROPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route29FeatherScript, -1
+	object_event 40,  8, SPRITE_BIG_HO_OH, SPRITEMOVEDATA_BIG_HO_OH, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_ROUTE_29_HOOH
+	object_event 48, 10, SPRITE_SCENE_PROPS, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, Route29FeatherScript, EVENT_ROUTE_29_FEATHER
 
 	object_const_def
 	const ROUTE29_LYRA
@@ -129,11 +128,11 @@ Route29Tuscany:
 	ifequalfwd TUESDAY, .TuscanyAppears
 .TuscanyDisappears:
 	disappear ROUTE29_TUSCANY
-	endcallback
+	sjump Route29DawnObjects
 
 .TuscanyAppears
 	appear ROUTE29_TUSCANY
-	endcallback
+	sjump Route29DawnObjects ; (only the first callback of a kind runs, so Tuscany's goes on to the dawn objects)
 
 Route29Tutorial1:
 	turnobject ROUTE29_LYRA, UP

@@ -13,7 +13,7 @@ SproutTower1F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event  5, 15, BGEVENT_JUMPTEXT, SproutTower1FStatueText
+	bg_event  5, 15, BGEVENT_READ, SproutBell1Script
 	bg_event 10, 15, BGEVENT_JUMPTEXT, SproutTower1FStatueText
 
 	def_object_events
@@ -24,6 +24,7 @@ SproutTower1F_MapScriptHeader:
 	object_event  7,  9, SPRITE_TEACHER, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, SproutTower1FTeacherText, -1
 	object_event  1,  5, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_GENERICTRAINER, 4, GenericTrainerSageChow, -1
 	itemball_event 14,  7, PARALYZEHEAL, 1, EVENT_SPROUT_TOWER1F_PARALYZEHEAL
+	object_event  6, 11, SPRITE_SAGE, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, SproutSageUmeScript, -1
 
 	object_const_def
 	const SPROUTTOWER1F_KIMONO_GIRL
@@ -187,3 +188,9 @@ KimonoGirlMakoScript:
 	para "You will know what"
 	line "to do with this!"
 	done
+
+SproutBell1Script:
+	farsjump SproutBell1ScriptFar
+
+SproutSageUmeScript:
+	farsjump SproutSageUmeScriptFar
