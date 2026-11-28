@@ -345,7 +345,8 @@ the roamers' random movement and captures, the four movie campaigns, existing sa
 - [x] Slice 14: reading tracks (the Presence layer's trail and the Field Book's Tracks) ([`slice14.md`](slice14.md)).
 - [x] Slice 15: Entei's trail, Raikou's ledger and where they end ([`slice15.md`](slice15.md)).
 - [x] Slice 16: the Rocket Research Station part 1 (found in a storm, power routing, tanks, executives, records) ([`slice16.md`](slice16.md)).
-- [ ] Next: the Alph annex and Archive, the beasts' trails, adventures and Eusine, the sea, the Rocket Station, the Dragon Legacy, the Tin Tower dawn.
+- [x] **Feature implementation stopped at this checkpoint** (owner's instruction): see [`johto-checkpoint.md`](johto-checkpoint.md); the next phase is the Game Design, Narrative and Adventure Review ([`review-phase-plan.md`](review-phase-plan.md)); comprehensive QA follows the finalization of content.
+- [ ] Unbuilt, pending the review's decisions: the Alph annex and Archive, the beasts' trails, adventures and Eusine, the sea, the Rocket Station, the Dragon Legacy, the Tin Tower dawn.
 
 ## Phase 15 — Advanced battle AI and competitive simulation (foundation implemented)
 

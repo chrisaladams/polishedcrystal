@@ -364,7 +364,7 @@ optional except for a few short Main Road moments.
 - [x] Adventure state: 64 counters and 1,024 flags in a versioned record covered by each save copy's checksum; migration of older saves; script commands;
   targeted tests ([`adventure-state.md`](adventure-state.md)).
 
-**Content (awaiting approval of the v2 plan, then vertical slices):** Slice 0 Prologue, Elm, Field Notes, Research Wall, Rainbow Feather; Slice 1 Alph part 1; Slice 2 Ilex,
+**Content (v2 plan approved; implemented through slice 16, then stopped at a checkpoint for review):** see [`johto-checkpoint.md`](johto-checkpoint.md) for what is built, what is unfinished, the known limits and the open decisions; the next phase is the Game Design, Narrative and Adventure Review ([`review-phase-plan.md`](review-phase-plan.md)), and comprehensive QA follows the finalization of content.
 Echoes episode 1, Slowpoke Well; Slice 3 the presence layer and Ecruteak; Slice 4 the sea; later slices as in the proposal.
 
 **Acceptance:** adventures work with previously caught legendaries and existing saves, never duplicate a capture, never gate the Elite Four, and integrate with the current

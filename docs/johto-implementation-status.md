@@ -1,5 +1,7 @@
 # The Awakening of Johto v2: implementation status
 
+> **Feature implementation is stopped at the checkpoint described in [`johto-checkpoint.md`](johto-checkpoint.md).** Next: the Game Design, Narrative and Adventure Review ([`review-phase-plan.md`](review-phase-plan.md)); comprehensive QA only after content is finalized.
+
 The running evidence index for [`johto-expansion-proposal.md`](johto-expansion-proposal.md). Everything here is **emulation evidence** (PyBoy; SameBoy for the power-cut test): no physical-cartridge
 runs and no audio auditioning yet. Update this file with every batch.
 
