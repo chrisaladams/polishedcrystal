@@ -18,6 +18,7 @@ OlivineLighthouse4F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  4,  1, BGEVENT_READ, OlivineLighthouse4FMirrorScript
 
 	def_object_events
 	object_event  7, 14, SPRITE_SAILOR, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_DARK_BLUE, OBJECTTYPE_TRAINER, 3, TrainerSailorKent, -1
@@ -92,3 +93,6 @@ LassConnieSeenText:
 LassConnieBeatenText:
 	text "Aaack! My #mon!"
 	done
+
+OlivineLighthouse4FMirrorScript:
+	farsjump MirrorFloor4Far

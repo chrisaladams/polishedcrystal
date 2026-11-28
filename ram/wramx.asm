@@ -2009,3 +2009,5 @@ wFieldNotesCursor:: db ; the note being read in the Field Book (ordinal among th
 wFeatherLastMap:: dw   ; the map and time of day the Rainbow Feather was last held up in (engine/events/field_notes.asm)
 wFeatherLastTime:: db
 wBellSequence:: db     ; Sprout Tower bells: how many of the right bells have been rung in a row
+wMirrorAngles:: ds 3   ; the Olivine lighthouse's mirrors (3F, 4F, 5F): each turned 0 to 3 (lost on reset, like any unsolved puzzle)
+wMirrorLit:: db        ; what the last turned mirror did: 0 plain, 1 it caught the light, 2 all three do

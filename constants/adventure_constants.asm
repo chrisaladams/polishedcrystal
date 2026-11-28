@@ -60,6 +60,7 @@ DEF ADVC_ECHO_WELL     EQU 5 ; Echoes of the Forest 3, The Well Before the Well:
 DEF ADVC_ECHO_FIRE     EQU 6 ; Echoes of the Forest 2, The Fire Night: 1 slipped, 2 heard all three viewpoints, 3 saw the present's beam
 DEF ADVC_ALPH_RECORDS  EQU 7 ; Secrets of Alph part 2: how many of the glyph records elsewhere in Johto have been read
 DEF ADVC_GOLDENROD     EQU 18 ; Goldenrod, the lost and found: 1 a first clue, 3 all three clues, 4 solved
+DEF ADVC_SEA           EQU 9 ; Beneath the Whirl Islands, part 1: 1 the beacon lit, 2 its answer seen, 3 the shadow seen from the lookout
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
 ; flags 0 to 255: story discoveries
@@ -123,6 +124,10 @@ DEF ADVF_LOST_UNDER       EQU 55
 DEF ADVF_LOST_STATION     EQU 56
 DEF ADVF_LOST_SOLVED      EQU 57
 DEF ADVF_LOST_PAID        EQU 58
+DEF ADVF_BEACON_LIT       EQU 59 ; the three mirrors are aligned
+DEF ADVF_BEACON_ANSWER    EQU 60 ; the answer from the Whirl Islands seen at night
+DEF ADVF_SEA_SHADOW       EQU 61 ; the shadow that is not a ship
+DEF ADVF_TIDE_NOTED       EQU 62 ; the tides observed from the lookout
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -167,6 +172,10 @@ DEF ADVF_LOST_PAID        EQU 58
 	const ADVF_NOTE_VIGIL           ; the Tin Tower dawn
 	const ADVF_NOTE_LOST_CLUES      ; Goldenrod's lost things, and where they went
 	const ADVF_NOTE_LOST_SOLVED     ; the one who took them
+	const ADVF_NOTE_TIDES           ; the tide table
+	const ADVF_NOTE_BEACON          ; the lighthouse mirrors
+	const ADVF_NOTE_ANSWER          ; the answer from the sea
+	const ADVF_NOTE_SHADOW          ; the shadow that is not a ship
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

@@ -11,6 +11,7 @@ OlivineLighthouse6F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event 10,  1, BGEVENT_READ, OlivineLighthouse6FWindowScript
 
 	def_object_events
 	object_event  8,  8, SPRITE_JASMINE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineLighthouseJasmine, EVENT_OLIVINE_LIGHTHOUSE_JASMINE
@@ -236,3 +237,6 @@ AmphyPaluPaluluText:
 	text "Amphy: Palu!"
 	line "Palulu!"
 	done
+
+OlivineLighthouse6FWindowScript:
+	farsjump LighthouseWindowFar

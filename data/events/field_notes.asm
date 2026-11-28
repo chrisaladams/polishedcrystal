@@ -48,6 +48,10 @@ FieldNotesTable:
 	field_note ADVF_NOTE_VIGIL, FieldNoteVigil
 	field_note ADVF_NOTE_LOST_CLUES, FieldNoteLostClues
 	field_note ADVF_NOTE_LOST_SOLVED, FieldNoteLostSolved
+	field_note ADVF_NOTE_TIDES, FieldNoteTides
+	field_note ADVF_NOTE_BEACON, FieldNoteBeacon
+	field_note ADVF_NOTE_ANSWER, FieldNoteAnswer
+	field_note ADVF_NOTE_SHADOW, FieldNoteShadow
 	dw -1
 
 FieldNoteFirstLight:
@@ -700,4 +704,48 @@ FieldNoteLostSolved:
 	para "It only ever took"
 	line "what was left"
 	cont "behind."
+	done
+
+FieldNoteTides:
+	text "Cianwood lookout."
+	line "The tides."
+
+	para "Low from five to"
+	line "eight, high near"
+	cont "noon, twice a day."
+	cont "The sea routes"
+	cont "follow it."
+	done
+
+FieldNoteBeacon:
+	text "Olivine tower."
+
+	para "Three mirrors, one"
+	line "on each floor. The"
+	cont "light only climbs"
+	cont "if each is right"
+	cont "after the last."
+
+	para "Sky, sea, lamp."
+	done
+
+FieldNoteAnswer:
+	text "Olivine tower,"
+	line "at night."
+
+	para "Three small"
+	line "lights, far out"
+	cont "beyond the harbor,"
+	cont "answered the beam."
+	done
+
+FieldNoteShadow:
+	text "Cianwood lookout,"
+	line "at night."
+
+	para "Under the water,"
+	line "a long shadow that"
+	cont "is not a ship,"
+	cont "moving with the"
+	cont "tide."
 	done

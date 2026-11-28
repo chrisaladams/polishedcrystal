@@ -17,6 +17,7 @@ OlivineLighthouse3F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  4,  1, BGEVENT_READ, OlivineLighthouse3FMirrorScript
 
 	def_object_events
 	object_event  9, 14, SPRITE_BATTLE_GIRL, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 2, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineLighthouse3FBattleGirlEmy, -1
@@ -228,3 +229,6 @@ GentlemanPrestonBeatenText:
 	text "…sigh… I must"
 	line "train some more…"
 	done
+
+OlivineLighthouse3FMirrorScript:
+	farsjump MirrorFloor3Far

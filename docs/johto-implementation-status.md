@@ -17,8 +17,9 @@ runs and no audio auditioning yet. Update this file with every batch.
 | 7 | Secrets of Alph part 2: five glyph records elsewhere in Johto and Hale's comparison | [`slice7.md`](slice7.md) | 2 |
 | 8 | The Tin Tower dawn vigil (modular segments, Ho-Oh arrives and leaves) | [`slice8.md`](slice8.md) | 3 |
 | 9 | Local adventure: Goldenrod's lost and found | [`slice9.md`](slice9.md) | 1 |
+| 10 | Beneath the Whirl Islands part 1: tides from the clock, the lighthouse beacon mirrors and the sea's answer, the Cianwood lookout | [`slice10.md`](slice10.md) | 2 |
 
-`make qa-regression`: **58 of 58** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+`make qa-regression`: **60 of 60** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
 
 ## Resources (after slice 6)
 

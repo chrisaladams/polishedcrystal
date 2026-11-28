@@ -21,6 +21,7 @@ CianwoodCity_MapScriptHeader:
 
 	def_bg_events
 	bg_event 20, 34, BGEVENT_JUMPTEXT, CianwoodCitySignText
+	bg_event 24, 35, BGEVENT_READ, CianwoodLookoutScript
 	bg_event  9, 43, BGEVENT_JUMPTEXT, CianwoodGymSignText
 	bg_event 18, 47, BGEVENT_JUMPTEXT, CianwoodPharmacySignText
 	bg_event 12, 31, BGEVENT_JUMPTEXT, CianwoodPhotoStudioSignText
@@ -363,3 +364,6 @@ CianwoodAdvancedTipsSignText:
 	line "back the original"
 	cont "# Ball!"
 	done
+
+CianwoodLookoutScript:
+	farsjump LookoutFar

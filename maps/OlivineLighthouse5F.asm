@@ -15,6 +15,7 @@ OlivineLighthouse5F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
+	bg_event  4,  1, BGEVENT_READ, OlivineLighthouse5FMirrorScript
 	bg_event  3, 13, BGEVENT_ITEM + HYPER_POTION, EVENT_OLIVINE_LIGHTHOUSE_5F_HIDDEN_HYPER_POTION
 
 	def_object_events
@@ -71,3 +72,6 @@ Bird_keeperDenisSeenText:
 Bird_keeperDenisBeatenText:
 	text "Oops…They crashed…"
 	done
+
+OlivineLighthouse5FMirrorScript:
+	farsjump MirrorFloor5Far
