@@ -27,6 +27,7 @@ CheckInSlip::
 
 SlipMaps:
 	map_id ILEX_FOREST_PAST
+	map_id SLOWPOKE_WELL_PAST
 	db -1
 
 EchoesShrineCheck:
@@ -117,4 +118,79 @@ SlipNoSaveText:
 	text "The air here won't"
 	line "hold a memory."
 	cont "You can't save now."
+	done
+
+WellPastEntryFar:
+; the water's edge in the Slowpoke Well's lowest chamber (bg event): the plain water, or the slip into the days of the digging.
+; The echo must have been heard, the feather held, and it must be night; until the episode is learned.
+	advatleast ADVC_ECHO_WELL, 2
+	iffalsefwd .Open
+	advflagcheck ADVF_ECHO3_PRESENT
+	iftrue_jumptext WellLipSeenText
+	showtext WellLipNowText
+	advflagset ADVF_ECHO3_PRESENT
+	advflagset ADVF_NOTE_ECHO3_NOW
+	advraise ADVC_ECHO_WELL, 3
+	end
+.Open:
+	advflagcheck ADVF_WELL_ECHO
+	iffalse_jumptext WellWaterText
+	advatleast ADVC_FEATHER, 1
+	iffalse_jumptext WellWaterText
+	readvar VAR_TIMEOFDAY
+	ifnotequal NITE, .Plain
+	opentext
+	writetext WellPastOfferText
+	yesorno
+	iffalsefwd .Declined
+	closetext
+	advflagset ADVF_ECHO3_ENTERED
+	advraise ADVC_ECHO_WELL, 1
+	scene_begin
+	musicfadeout MUSIC_NONE, 8
+	scene_tint TINT_BLUE
+	showemote EMOTE_SPARKLE_GREEN, PLAYER, 20
+	cry CELEBI
+	scene_tint TINT_WHITE
+	playsound SFX_WARP_TO
+	special Special_FadeBlackQuickly
+	special Special_ReloadSpritesNoPalettes
+	scene_end
+	warp SLOWPOKE_WELL_PAST, 5, 5
+	end
+.Declined:
+	closetext
+	end
+.Plain:
+	jumptext WellWaterText
+
+WellWaterText:
+	text "Black water. A"
+	line "drip falls, and"
+	cont "the dark answers"
+	cont "late."
+	done
+
+WellPastOfferText:
+	text "The water holds"
+	line "the echo, and the"
+	cont "feather in your"
+	cont "pocket cools."
+
+	para "Something below is"
+	line "listening. Hold"
+	cont "still?"
+	done
+
+WellLipNowText:
+	text "The stone lip of"
+	line "the water is worn"
+	cont "smooth, as if by"
+	cont "many hands."
+	done
+
+WellLipSeenText:
+	text "The worn stone"
+	line "lip, smooth as a"
+	cont "bowl."
 	done

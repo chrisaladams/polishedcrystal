@@ -32,6 +32,9 @@ FieldNotesTable:
 	field_note ADVF_NOTE_SAW_RAIKOU, FieldNoteSawRaikou
 	field_note ADVF_NOTE_SAW_ENTEI, FieldNoteSawEntei
 	field_note ADVF_NOTE_SAW_SUICUNE, FieldNoteSawSuicune
+	field_note ADVF_NOTE_ECHO3_PEOPLE, FieldNoteEcho3People
+	field_note ADVF_NOTE_ECHO3_SHAFT, FieldNoteEcho3Shaft
+	field_note ADVF_NOTE_ECHO3_NOW, FieldNoteEcho3Now
 	dw -1
 
 FieldNoteFirstLight:
@@ -494,4 +497,50 @@ FieldNoteSawSuicune:
 	cont "something pale and"
 	cont "blue crossed it"
 	cont "without a ripple."
+	done
+
+FieldNoteEcho3People:
+	text "The Well, then."
+	line "Three people."
+
+	para "The keeper: the"
+	line "spring failed in a"
+	cont "drought."
+
+	para "The digger: six"
+	line "winters to dig"
+	cont "down to the water."
+
+	para "The child: the"
+	line "Slowpoke came for"
+	cont "water left at the"
+	cont "lip."
+	done
+
+FieldNoteEcho3Shaft:
+	text "The Well, then."
+	line "The shaft."
+
+	para "A pebble dropped"
+	line "down it comes back"
+	cont "late, from far"
+	cont "below."
+
+	para "The diggers meant"
+	line "it so, to know the"
+	cont "water was still"
+	cont "there."
+	done
+
+FieldNoteEcho3Now:
+	text "The Well, now."
+	line "The stone lip."
+
+	para "Worn smooth by"
+	line "hands that left"
+	cont "water here for"
+	cont "generations."
+
+	para "The echo is the"
+	line "diggers' signal."
 	done

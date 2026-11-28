@@ -133,16 +133,78 @@ def slice2_present_bell_waits_for_the_past(ctx):
 
 @qa_test(suites=('general', 'regression', 'full'), covers=('story.slice2',), backends=('pyboy',), provenance=PROVENANCE, timeout=600)
 def slice2_slip_registry_and_save_lock(ctx):
-    """The slip registry names only the charcoal days; the save menu writes nothing there and saves everywhere else."""
+    """The slip registry names only the past maps; the save menu writes nothing there and saves everywhere else."""
     from qa.gb import saves
     g = new_game(ctx)
-    ctx.expect(slip_maps(g) == [map_ids('ILEX_FOREST_PAST')], 'the slip registry should hold exactly the charcoal days (%s)' % slip_maps(g))
+    ctx.expect(slip_maps(g) == [map_ids('ILEX_FOREST_PAST'), map_ids('SLOWPOKE_WELL_PAST')], 'the slip registry should hold exactly the two past maps (%s)' % slip_maps(g))
     before = saves.dump_sram(g)
     F.teleport(g, *map_ids('ILEX_FOREST_PAST'), 10, 26, settle=60)
     g.call('SaveMenu', mash='a', max_frames=900)
     g.tick(60)
     ctx.expect(saves.dump_sram(g) == before, 'the save menu wrote to the cartridge inside the slip')
+    F.teleport(g, *map_ids('SLOWPOKE_WELL_PAST'), 5, 5, settle=60)
+    g.call('SaveMenu', mash='a', max_frames=900)
+    g.tick(60)
+    ctx.expect(saves.dump_sram(g) == before, 'the save menu wrote to the cartridge inside the Well slip')
     F.teleport(g, *map_ids('NEW_BARK_TOWN'), 6, 8, settle=60)
     g.call('SaveMenu', mash='a', max_frames=1800)
     g.tick(60)
     ctx.expect(saves.dump_sram(g) != before, 'the save menu did not save outside the slip')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.slice5',), backends=('pyboy',), provenance=PROVENANCE, timeout=1200)
+def slice5_well_before_the_well(ctx):
+    """Echoes episode 3: the water's edge is plain water until the echo is heard, the feather held and it is night; the slip
+    holds three accounts and a pebble down the shaft; saving is refused there; Celebi returns the player; the present's lip answers."""
+    from qa.tests.test_slice2 import in_slip as _in
+    g = new_game(ctx)
+    ADVC, E_ENT, E_KEEP, E_DIG, E_CHILD, E_SHAFT, E_PRES = 5, 32, 33, 34, 35, 36, 37
+    WELL_ECHO = 27
+    from qa.tests.test_slice0 import setflag
+    edge = (7, 11)
+    # plain: no echo yet, then echo but no feather, then day
+    at(g, 'SLOWPOKE_WELL_B2F', edge, 'left', hour=22, frames=300)
+    ctx.expect(not flag(g, E_ENT), 'the water slipped before the echo was heard')
+    setflag(g, WELL_ECHO)
+    at(g, 'SLOWPOKE_WELL_B2F', edge, 'left', hour=22, frames=300)
+    ctx.expect(not flag(g, E_ENT), 'the water slipped without the feather')
+    raise_counter(g, 0, 1)
+    at(g, 'SLOWPOKE_WELL_B2F', edge, 'left', hour=13, frames=300)
+    ctx.expect(not flag(g, E_ENT), 'the water slipped in the day')
+    # accept at night
+    F.teleport(g, *map_ids('SLOWPOKE_WELL_B2F'), *edge, settle=120)
+    set_hour(g, 22)
+    g.tick(150)
+    set_facing(g, 'left')
+    g.press('a', 4, 30)
+    mash(g, 300, until=lambda g: flag(g, E_ENT), button='a')
+    mash(g, 400, until=lambda g: g.rd('wMapNumber') == map_ids('SLOWPOKE_WELL_PAST')[1], button='b')
+    g.tick(120)
+    ctx.expect((g.rd('wMapGroup'), g.rd('wMapNumber')) == map_ids('SLOWPOKE_WELL_PAST'), 'accepting did not slip to the digging days')
+    ctx.expect(counter(g, ADVC) == 1 and in_slip(g) and g.rd('wCinematicFlags') == 0, 'the entry state is wrong')
+    for fl, pos, d in ((E_KEEP, (4, 2), 'left'), (E_DIG, (6, 4), 'right'), (E_CHILD, (5, 4), 'up')):
+        F.teleport(g, *map_ids('SLOWPOKE_WELL_PAST'), *pos, settle=60)
+        g.tick(60)
+        set_facing(g, d)
+        g.press('a', 4, 30)
+        mash(g, 700, until=lambda g, fl=fl: flag(g, fl), button='b')
+        g.tick(30)
+        ctx.expect(flag(g, fl), 'talking at %s did not record the account' % (pos,))
+    ctx.expect(counter(g, ADVC) == 1, 'the accounts alone should not finish the episode')
+    F.teleport(g, *map_ids('SLOWPOKE_WELL_PAST'), 4, 4, settle=60)
+    g.tick(60)
+    set_facing(g, 'left')
+    g.press('a', 4, 30)
+    mash(g, 900, until=lambda g: flag(g, E_SHAFT), button='a')
+    g.tick(60)
+    ctx.expect(flag(g, E_SHAFT) and counter(g, ADVC) == 2, 'the pebble did not complete the episode (%d)' % counter(g, ADVC))
+    ctx.expect(g.rd('wCinematicFlags') == 0, 'the shaft scene left a scene on')
+    F.teleport(g, *map_ids('SLOWPOKE_WELL_PAST'), 7, 6, settle=60)
+    g.tick(60)
+    set_facing(g, 'left')
+    g.press('a', 4, 30)
+    mash(g, 400, until=lambda g: g.rd('wMapNumber') == map_ids('SLOWPOKE_WELL_B2F')[1], button='a')
+    g.tick(150)
+    ctx.expect((g.rd('wMapGroup'), g.rd('wMapNumber')) == map_ids('SLOWPOKE_WELL_B2F') and not in_slip(g), 'Celebi did not return the player to the present')
+    at(g, 'SLOWPOKE_WELL_B2F', edge, 'left', hour=22, frames=500, until=lambda g: flag(g, E_PRES))
+    ctx.expect(flag(g, E_PRES) and flag(g, 256 + 27) and counter(g, ADVC) == 3, 'the present\'s stone lip did not answer')

@@ -55,6 +55,7 @@ DEF ADVC_SPROUT_BELLS  EQU 16 ; Violet and Sprout Tower: the bells (see maps/Spr
 DEF ADVC_SIGHT_RAIKOU  EQU 48 ; the weekday (+1) a beast was last sighted on, to play a sighting once a day
 DEF ADVC_SIGHT_ENTEI   EQU 49
 DEF ADVC_SIGHT_SUICUNE EQU 50
+DEF ADVC_ECHO_WELL     EQU 5 ; Echoes of the Forest 3, The Well Before the Well: 1 slipped, 2 learned everything, 3 saw the present's answer
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
 ; flags 0 to 255: story discoveries
@@ -90,6 +91,12 @@ DEF ADVF_KURT_PAID        EQU 28 ; Kurt's thanks (the Charcoal) have been taken
 DEF ADVF_SAW_RAIKOU       EQU 29 ; the first sighting of each beast
 DEF ADVF_SAW_ENTEI        EQU 30
 DEF ADVF_SAW_SUICUNE      EQU 31
+DEF ADVF_ECHO3_ENTERED    EQU 32 ; Echoes episode 3: The Well Before the Well
+DEF ADVF_ECHO3_KEEPER     EQU 33
+DEF ADVF_ECHO3_DIGGER     EQU 34
+DEF ADVF_ECHO3_CHILD      EQU 35
+DEF ADVF_ECHO3_SHAFT      EQU 36 ; the pebble dropped down the shaft
+DEF ADVF_ECHO3_PRESENT    EQU 37 ; the present's worn stone lip looked at
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -118,6 +125,9 @@ DEF ADVF_SAW_SUICUNE      EQU 31
 	const ADVF_NOTE_SAW_RAIKOU      ; Raikou in the storm
 	const ADVF_NOTE_SAW_ENTEI       ; Entei at night
 	const ADVF_NOTE_SAW_SUICUNE     ; Suicune at dawn
+	const ADVF_NOTE_ECHO3_PEOPLE    ; the keeper, the digger, the child
+	const ADVF_NOTE_ECHO3_SHAFT     ; the shaft and its echo, in the past
+	const ADVF_NOTE_ECHO3_NOW       ; the stone lip, in the present
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
