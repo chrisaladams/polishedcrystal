@@ -283,6 +283,10 @@ def expected_stall(const):
         return 'needs a link partner: the room\'s script calls the link routines (Special_TradeCenter etc.) and waits for a cable'
     if const.startswith(('BATTLE_TOWER', 'BATTLE_FACTORY')):
         return 'needs an active Battle Tower/Factory challenge (the ROM has a dedicated crash code, ERR_BT_STATE, for an invalid state)'
+    if const == 'TIN_TOWER_1F':
+        return ('its entry scene (the Suicune encounter) walks the player up from the door, so a teleport to any other tile sends '
+                'the player off the map, and the only way in on foot is a hole in the Bellchime Trail that the sweep cannot walk '
+                'through; entering by that hole by hand plays the scene and the battle normally (ledger L43)')
     return None
 
 
