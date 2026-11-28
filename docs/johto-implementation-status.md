@@ -1,0 +1,43 @@
+# The Awakening of Johto v2: implementation status
+
+The running evidence index for [`johto-expansion-proposal.md`](johto-expansion-proposal.md). Everything here is **emulation evidence** (PyBoy; SameBoy for the power-cut test): no physical-cartridge
+runs and no audio auditioning yet. Update this file with every batch.
+
+## Built so far (each slice has its own document, review frames and tests)
+
+| Slice | What | Document | Tests |
+|---|---|---|---|
+| 0 | Ho-Oh dawn cinematic, Rainbow Feather, Field Book and Field Notes, Elm's Research Wall and questions, early regional discoveries, Sprout Tower bells | [`slice0.md`](slice0.md) | 6 |
+| 1 | Secrets of Alph part 1: Hale and Molly before Red, the hum, the first glyph | [`slice1.md`](slice1.md) | 1 |
+| 2 | Echoes of the Forest 1, The Charcoal Seasons; the **slip rules** (separate map, no saving, exit on request) | [`slice2.md`](slice2.md) | 3 |
+| 3 | Kurt's season (Azalea); the Slowpoke Well's late echo | [`slice3.md`](slice3.md) | 3 |
+| 4 | **Presence layer v1**: sightings and rumors for Raikou, Entei, Suicune, from the roamers' real positions | [`slice4.md`](slice4.md) | 4 |
+| 5 | Echoes of the Forest 3, The Well Before the Well | [`slice5.md`](slice5.md) | 1 |
+| 6 | Echoes of the Forest 2, The Fire Night | [`slice6.md`](slice6.md) | 1 |
+
+`make qa-regression`: **52 of 52** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+
+## Resources (after slice 6)
+
+| Resource | Used | Notes |
+|---|---|---|
+| ROM | 4 MiB image, **2,087,460 bytes free (49.8%)** | content lives in bank `$80` and up; ROM0 untouched |
+| Adventure counters | 0 to 6, 16, 17, 48 to 50 of 64 (test slots 62, 63) | |
+| Adventure flags | 0 to 42 of 1,024 (story range 0 to 255) | |
+| Field Notes | 32 of 256 | the reader lists them in table order |
+| Event flags | 13 of 16 spare remain | the adventure record carries the new state |
+| Maps | 3 new slip maps (`ILEX_FOREST_PAST`, `SLOWPOKE_WELL_PAST`, `BURNED_TOWER_PAST`) in the past group, plus the Research Wall tileset work | |
+| Sprites | worst measured: 24 of 40, 4 of 10 on one scanline | |
+| Frame pacing | worst measured scene: 1.6% of frames missed | |
+
+## Not yet built (from the plan)
+
+The Alph annex, Archive and records, and the Union Cave inscription; the beasts' trails (scorch, static, clear water) and local effects, their adventures, meetings and Eusine's
+chapters; the sea (tides, lookout, beacon, the sealed hall); the Rocket Research Station, radio and signal; the Dragon Legacy and the Rite of Scales; Echoes 4 (The First Scale);
+the remaining local adventures; the Tin Tower dawn and the other conclusions. Then the comprehensive QA cycle and the later phases.
+
+## Known polish items collected from the slices
+
+- Interaction points in the past maps (bells, kiln, shaft, wall) have no prop art; the past maps reuse the present's layouts. A props and layouts pass is due.
+- Audio has not been auditioned; physical cartridge, link-cable multiplayer on a 4 MiB image, and the phone ringing timing remain untested in this environment.
+- The reward bag-full path of Kurt's oven is by code reading only.
