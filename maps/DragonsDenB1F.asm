@@ -17,6 +17,7 @@ DragonsDenB1F_MapScriptHeader:
 
 	def_bg_events
 	bg_event 18, 24, BGEVENT_JUMPTEXT, DragonsDenShrineSignText
+	bg_event 19, 20, BGEVENT_READ, DragonsDenB1FLakeScript
 	bg_event 33, 29, BGEVENT_ITEM + REVIVE, EVENT_DRAGONS_DEN_B1F_HIDDEN_REVIVE
 	bg_event 21, 17, BGEVENT_ITEM + MAX_POTION, EVENT_DRAGONS_DEN_B1F_HIDDEN_MAX_POTION
 	bg_event 31, 15, BGEVENT_ITEM + MAX_ELIXIR, EVENT_DRAGONS_DEN_B1F_HIDDEN_MAX_ELIXIR
@@ -39,6 +40,9 @@ DragonsDenB1F_MapScriptHeader:
 	object_const_def
 	const DRAGONSDENB1F_CLAIR
 	const DRAGONSDENB1F_RIVAL
+
+DragonsDenB1FLakeScript:
+	farsjump DragonLakeFar
 
 DragonsDenB1FRivalCallback:
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON

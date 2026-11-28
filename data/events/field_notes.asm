@@ -56,6 +56,7 @@ FieldNotesTable:
 	field_note ADVF_NOTE_HALL_DISTURBED, FieldNoteHallDisturbed
 	field_note ADVF_NOTE_HALL_LEFT, FieldNoteHallLeft
 	field_note ADVF_NOTE_HALL_LISTENED, FieldNoteHallListened
+	field_note ADVF_NOTE_BREATH, FieldNoteBreath
 	dw -1
 
 FieldNoteFirstLight:
@@ -791,4 +792,17 @@ FieldNoteHallListened:
 	line "slow breath came"
 	cont "from far below, in"
 	cont "step with tide."
+	done
+
+FieldNoteBreath:
+	text "Dragon's Den, the"
+	line "lake. Trial of"
+	cont "Breath."
+
+	para "The water gave a"
+	line "slow pattern, and"
+	cont "I answered it with"
+	cont "my own hands. It"
+	cont "is about listening"
+	cont "and not force."
 	done

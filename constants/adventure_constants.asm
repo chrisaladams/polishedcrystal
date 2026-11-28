@@ -61,6 +61,7 @@ DEF ADVC_ECHO_FIRE     EQU 6 ; Echoes of the Forest 2, The Fire Night: 1 slipped
 DEF ADVC_ALPH_RECORDS  EQU 7 ; Secrets of Alph part 2: how many of the glyph records elsewhere in Johto have been read
 DEF ADVC_GOLDENROD     EQU 18 ; Goldenrod, the lost and found: 1 a first clue, 3 all three clues, 4 solved
 DEF ADVC_SEA           EQU 9 ; Beneath the Whirl Islands, part 1: 1 the beacon lit, 2 its answer seen, 3 the shadow seen from the lookout
+DEF ADVC_RITE          EQU 10 ; The Dragon Legacy, the Rite of Scales: 1 the Trial of Breath passed
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
 ; flags 0 to 255: story discoveries
@@ -133,6 +134,7 @@ DEF ADVF_HALL_OPENED      EQU 64 ; the sealed hall's door has been opened
 DEF ADVF_HALL_DISTURBED   EQU 65 ; what the player did at the sealed hall (one of three, once)
 DEF ADVF_HALL_LEFT        EQU 66
 DEF ADVF_HALL_LISTENED    EQU 67
+DEF ADVF_BREATH_DONE      EQU 68 ; the Trial of Breath (Dragon's Den lake) passed
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -185,6 +187,7 @@ DEF ADVF_HALL_LISTENED    EQU 67
 	const ADVF_NOTE_HALL_DISTURBED  ; the sealed hall: disturbed
 	const ADVF_NOTE_HALL_LEFT       ; ... left alone
 	const ADVF_NOTE_HALL_LISTENED   ; ... listened to
+	const ADVF_NOTE_BREATH          ; the Trial of Breath
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

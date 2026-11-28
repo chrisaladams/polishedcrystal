@@ -340,6 +340,7 @@ the roamers' random movement and captures, the four movie campaigns, existing sa
 - [x] Slice 9: Goldenrod's lost and found (local adventure) ([`slice9.md`](slice9.md)).
 - [x] Slice 10: Beneath the Whirl Islands part 1: tides, the beacon, the lookout ([`slice10.md`](slice10.md)).
 - [x] Slice 11: Beneath the Whirl Islands part 2: the gap, the tide cave, the sealed hall ([`slice11.md`](slice11.md)).
+- [x] Slice 12: the Rite of Scales' Trial of Breath (a rhythm trial at the Dragon's Den lake) ([`slice12.md`](slice12.md)).
 - [ ] Next: the Alph annex and Archive, the beasts' trails, adventures and Eusine, the sea, the Rocket Station, the Dragon Legacy, the Tin Tower dawn.
 
 ## Phase 15 — Advanced battle AI and competitive simulation (foundation implemented)
