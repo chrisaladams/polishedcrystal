@@ -11,10 +11,14 @@ SlowpokeWellB2F_MapScriptHeader:
 
 	def_bg_events
 	bg_event  6, 11, BGEVENT_READ, SlowpokeWellB2FEdgeScript
+	bg_event 11, 11, BGEVENT_READ, SlowpokeWellB2FGlyphScript
 
 	def_object_events
 	object_event  5,  4, SPRITE_GYM_GUY, SPRITEMOVEDATA_WANDER, 2, 1, -1, 0, OBJECTTYPE_SCRIPT, 1, SlowpokeWellB2FGymGuideScript, -1
 	itemball_event 15,  5, DAMP_ROCK, 1, EVENT_SLOWPOKE_WELL_B2F_DAMP_ROCK
+
+SlowpokeWellB2FGlyphScript:
+	farsjump GlyphRecordWellFar
 
 SlowpokeWellB2FEdgeScript:
 	farsjump WellPastEntryFar

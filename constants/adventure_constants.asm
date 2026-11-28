@@ -57,6 +57,7 @@ DEF ADVC_SIGHT_ENTEI   EQU 49
 DEF ADVC_SIGHT_SUICUNE EQU 50
 DEF ADVC_ECHO_WELL     EQU 5 ; Echoes of the Forest 3, The Well Before the Well: 1 slipped, 2 learned everything, 3 saw the present's answer
 DEF ADVC_ECHO_FIRE     EQU 6 ; Echoes of the Forest 2, The Fire Night: 1 slipped, 2 heard all three viewpoints, 3 saw the present's beam
+DEF ADVC_ALPH_RECORDS  EQU 7 ; Secrets of Alph part 2: how many of the glyph records elsewhere in Johto have been read
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
 ; flags 0 to 255: story discoveries
@@ -103,6 +104,16 @@ DEF ADVF_ECHO2_SAGE       EQU 39 ; the three viewpoints
 DEF ADVF_ECHO2_BOY        EQU 40
 DEF ADVF_ECHO2_TRAINER    EQU 41
 DEF ADVF_ECHO2_PRESENT    EQU 42 ; the present's scorched beam looked at
+DEF ADVF_REC_SPROUT       EQU 43 ; glyph records (contiguous: CountGlyphRecords counts them)
+DEF ADVF_REC_BURNED       EQU 44
+DEF ADVF_REC_WELL         EQU 45
+DEF ADVF_REC_UNION        EQU 46
+DEF ADVF_REC_ILEX         EQU 47
+DEF NUM_GLYPH_RECORDS     EQU 5
+DEF ADVF_ALPH_INTERP      EQU 48 ; Hale and the player compared the records
+DEF ADVF_INTERP_MESSAGE   EQU 49 ; the player's reading of them (one of three)
+DEF ADVF_INTERP_PLACE     EQU 50
+DEF ADVF_INTERP_MEMORY    EQU 51
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -138,6 +149,12 @@ DEF ADVF_ECHO2_PRESENT    EQU 42 ; the present's scorched beam looked at
 	const ADVF_NOTE_ECHO2_BOY       ; ... as the boy saw it
 	const ADVF_NOTE_ECHO2_TRAINER   ; ... as the trainer saw it
 	const ADVF_NOTE_ECHO2_NOW       ; the beam, in the present
+	const ADVF_NOTE_REC_SPROUT      ; glyph records, each from a different point of view
+	const ADVF_NOTE_REC_BURNED
+	const ADVF_NOTE_REC_WELL
+	const ADVF_NOTE_REC_UNION
+	const ADVF_NOTE_REC_ILEX
+	const ADVF_NOTE_ALPH_READING    ; Hale's comparison and the player's reading
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

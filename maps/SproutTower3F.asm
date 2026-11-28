@@ -13,6 +13,7 @@ SproutTower3F_MapScriptHeader:
 
 	def_bg_events
 	bg_event  6,  1, BGEVENT_JUMPTEXT, SproutTower3FStatueText
+	bg_event  4,  0, BGEVENT_READ, SproutTower3FGlyphScript
 	bg_event  9,  1, BGEVENT_READ, SproutBell3Script
 	bg_event  7,  0, BGEVENT_READ, SproutTower3FPaintingScript
 	bg_event  8,  0, BGEVENT_READ, SproutTower3FPaintingScript
@@ -285,6 +286,9 @@ SproutBell3Script:
 
 SproutSageRenScript:
 	farsjump SproutSageRenScriptFar
+
+SproutTower3FGlyphScript:
+	farsjump GlyphRecordSproutFar
 
 SproutTower3FPaintingScript:
 	farsjump SproutTower3FPaintingScriptFar

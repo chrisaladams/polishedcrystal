@@ -15,6 +15,11 @@ AlphHaleScriptFar:
 	advraise ADVC_ALPH, 1
 	end
 .Again:
+	advflagcheck ADVF_ALPH_INTERP
+	iftruefwd .NotYet
+	advatleast ADVC_ALPH_RECORDS, 3
+	iftrue AlphHaleRecordsFar
+.NotYet:
 	advflagcheck ADVF_GLYPH_SEEN
 	iftruefwd .Glyph
 	advflagcheck ADVF_HUM_HEARD

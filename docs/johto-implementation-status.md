@@ -14,8 +14,9 @@ runs and no audio auditioning yet. Update this file with every batch.
 | 4 | **Presence layer v1**: sightings and rumors for Raikou, Entei, Suicune, from the roamers' real positions | [`slice4.md`](slice4.md) | 4 |
 | 5 | Echoes of the Forest 3, The Well Before the Well | [`slice5.md`](slice5.md) | 1 |
 | 6 | Echoes of the Forest 2, The Fire Night | [`slice6.md`](slice6.md) | 1 |
+| 7 | Secrets of Alph part 2: five glyph records elsewhere in Johto and Hale's comparison | [`slice7.md`](slice7.md) | 2 |
 
-`make qa-regression`: **52 of 52** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
+`make qa-regression`: **54 of 54** (suites `general` and `full` carry the same tests). The legacy movie-campaign checks (`test_campaigns`, `test_movie_events`, `test_story`) pass on the build.
 
 ## Resources (after slice 6)
 

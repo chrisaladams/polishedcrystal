@@ -15,6 +15,7 @@ BurnedTowerB1F_MapScriptHeader:
 
 	def_bg_events
 	bg_event 12, 14, BGEVENT_READ, BurnedTowerB1FWallScript
+	bg_event  4,  8, BGEVENT_READ, BurnedTowerB1FGlyphScript
 
 	def_object_events
 	pokemon_event  7,  3, RAIKOU, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, ClearText, EVENT_BURNED_TOWER_B1F_BEASTS_1
@@ -35,6 +36,9 @@ BurnedTowerB1F_MapScriptHeader:
 	const BURNEDTOWERB1F_ENTEI2
 	const BURNEDTOWERB1F_SUICUNE2
 	const BURNEDTOWERB1F_EUSINE
+
+BurnedTowerB1FGlyphScript:
+	farsjump GlyphRecordBurnedFar
 
 BurnedTowerB1FWallScript:
 	farsjump FirePastEntryFar

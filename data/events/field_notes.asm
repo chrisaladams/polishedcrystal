@@ -39,6 +39,12 @@ FieldNotesTable:
 	field_note ADVF_NOTE_ECHO2_BOY, FieldNoteEcho2Boy
 	field_note ADVF_NOTE_ECHO2_TRAINER, FieldNoteEcho2Trainer
 	field_note ADVF_NOTE_ECHO2_NOW, FieldNoteEcho2Now
+	field_note ADVF_NOTE_REC_SPROUT, FieldNoteRecSprout
+	field_note ADVF_NOTE_REC_BURNED, FieldNoteRecBurned
+	field_note ADVF_NOTE_REC_WELL, FieldNoteRecWell
+	field_note ADVF_NOTE_REC_UNION, FieldNoteRecUnion
+	field_note ADVF_NOTE_REC_ILEX, FieldNoteRecIlex
+	field_note ADVF_NOTE_ALPH_READING, FieldNoteAlphReading
 	dw -1
 
 FieldNoteFirstLight:
@@ -591,4 +597,65 @@ FieldNoteEcho2Now:
 
 	para "No one account"
 	line "explains both."
+	done
+
+FieldNoteRecSprout:
+	text "Record: Sprout"
+	line "Tower, at night."
+
+	para "A tower keeper:"
+	line "we are the quiet"
+	cont "between two bell"
+	cont "strokes."
+	done
+
+FieldNoteRecBurned:
+	text "Record: Burned"
+	line "Tower, below."
+
+	para "A watcher in the"
+	line "fire: we are what"
+	cont "is left when a"
+	cont "thing is burned."
+	done
+
+FieldNoteRecWell:
+	text "Record: the Well,"
+	line "the lowest water."
+
+	para "A digger: we are"
+	line "the echo. We come"
+	cont "back after the"
+	cont "sound is gone."
+	done
+
+FieldNoteRecUnion:
+	text "Record: Union"
+	line "Cave, lower floor."
+
+	para "A traveler: we are"
+	line "a road between two"
+	cont "places that never"
+	cont "meet."
+	done
+
+FieldNoteRecIlex:
+	text "Record: Ilex"
+	line "Forest, at dawn."
+
+	para "A forest keeper:"
+	line "we are the names"
+	cont "the forest has for"
+	cont "its own things."
+	done
+
+FieldNoteAlphReading:
+	text "Hale and I put the"
+	line "records side by"
+	cont "side."
+
+	para "No two agree on"
+	line "what Unown are."
+	cont "I wrote down which"
+	cont "reading I trust."
 	done
