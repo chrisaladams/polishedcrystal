@@ -49,6 +49,8 @@ SuicuneSightingScript:
 	showtext SuicuneSightingText
 	advflagset ADVF_SAW_SUICUNE
 	advflagset ADVF_NOTE_SAW_SUICUNE
+	advflagset ADVF_EUSINE_PAGE
+	advflagset ADVF_NOTE_EUSINE_PAGE
 	advraise ADVC_BEASTS, 1
 	setval 2
 	callasm PresenceMoveOn

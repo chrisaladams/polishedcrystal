@@ -15,6 +15,7 @@ LakeOfRage_MapScriptHeader:
 
 	def_bg_events
 	bg_event 21, 27, BGEVENT_JUMPTEXT, LakeOfRageSignText
+	bg_event 24, 26, BGEVENT_READ, LakeOfRageQuietWaterScript
 	bg_event  3, 26, BGEVENT_JUMPTEXT, LakeOfRageAdvancedTipsSignText
 	bg_event 25, 31, BGEVENT_READ, LakeOfRageFishingDudeSign
 	bg_event  4,  4, BGEVENT_ITEM + RARE_CANDY, EVENT_LAKE_OF_RAGE_HIDDEN_RARE_CANDY
@@ -456,3 +457,6 @@ LakeOfRageCooltrainerFText:
 	line "Gyarados were"
 	cont "usually blue?"
 	done
+
+LakeOfRageQuietWaterScript:
+	farsjump QuietWaterFar

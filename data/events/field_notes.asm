@@ -57,6 +57,9 @@ FieldNotesTable:
 	field_note ADVF_NOTE_HALL_LEFT, FieldNoteHallLeft
 	field_note ADVF_NOTE_HALL_LISTENED, FieldNoteHallListened
 	field_note ADVF_NOTE_BREATH, FieldNoteBreath
+	field_note ADVF_NOTE_EUSINE_PAGE, FieldNoteEusinePage
+	field_note ADVF_NOTE_QUIET_WATER, FieldNoteQuietWater
+	field_note ADVF_NOTE_EUSINE_MORNING, FieldNoteEusineMorning
 	dw -1
 
 FieldNoteFirstLight:
@@ -805,4 +808,37 @@ FieldNoteBreath:
 	cont "my own hands. It"
 	cont "is about listening"
 	cont "and not force."
+	done
+
+FieldNoteEusinePage:
+	text "A page of Eusine's"
+	line "notebook, sent on"
+	cont "by Elm."
+
+	para "I chased it for"
+	line "years. It never"
+	cont "came. It only came"
+	cont "on the mornings I"
+	cont "stopped."
+	done
+
+FieldNoteQuietWater:
+	text "A lake, at dawn."
+
+	para "I stood still."
+	line "The water went"
+	cont "clear to the"
+	cont "bottom, and I did"
+	cont "nothing at all."
+	done
+
+FieldNoteEusineMorning:
+	text "Eusine would know"
+	line "this morning."
+
+	para "He taught me, by"
+	line "his page, that"
+	cont "some things come"
+	cont "only to those who"
+	cont "stop."
 	done

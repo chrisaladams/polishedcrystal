@@ -62,6 +62,7 @@ DEF ADVC_ALPH_RECORDS  EQU 7 ; Secrets of Alph part 2: how many of the glyph rec
 DEF ADVC_GOLDENROD     EQU 18 ; Goldenrod, the lost and found: 1 a first clue, 3 all three clues, 4 solved
 DEF ADVC_SEA           EQU 9 ; Beneath the Whirl Islands, part 1: 1 the beacon lit, 2 its answer seen, 3 the shadow seen from the lookout
 DEF ADVC_RITE          EQU 10 ; The Dragon Legacy, the Rite of Scales: 1 the Trial of Breath passed
+DEF ADVC_QUIET         EQU 11 ; The Quiet Water (Suicune): 1 the water has cleared for the player
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
 
 ; flags 0 to 255: story discoveries
@@ -135,6 +136,8 @@ DEF ADVF_HALL_DISTURBED   EQU 65 ; what the player did at the sealed hall (one o
 DEF ADVF_HALL_LEFT        EQU 66
 DEF ADVF_HALL_LISTENED    EQU 67
 DEF ADVF_BREATH_DONE      EQU 68 ; the Trial of Breath (Dragon's Den lake) passed
+DEF ADVF_EUSINE_PAGE      EQU 69 ; a page of Eusine's notebook reached the player (after a Suicune sighting)
+DEF ADVF_QUIET_DONE       EQU 70 ; the water cleared for the player
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -188,6 +191,9 @@ DEF ADVF_BREATH_DONE      EQU 68 ; the Trial of Breath (Dragon's Den lake) passe
 	const ADVF_NOTE_HALL_LEFT       ; ... left alone
 	const ADVF_NOTE_HALL_LISTENED   ; ... listened to
 	const ADVF_NOTE_BREATH          ; the Trial of Breath
+	const ADVF_NOTE_EUSINE_PAGE     ; Eusine's notebook page: it comes when I stop
+	const ADVF_NOTE_QUIET_WATER     ; the water clearing
+	const ADVF_NOTE_EUSINE_MORNING  ; Eusine's morning, as the player imagines it (told by what they own)
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
