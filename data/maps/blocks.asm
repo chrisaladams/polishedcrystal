@@ -1870,6 +1870,10 @@ SECTION "StormHollow_BlockData", ROMX
 StormHollow_BlockData:
 	INCBIN "maps/StormHollow.ablk.lzp"
 
+SECTION "SuicuneCove_BlockData", ROMX
+SuicuneCove_BlockData:
+	INCBIN "maps/SuicuneCove.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

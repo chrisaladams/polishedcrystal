@@ -15,18 +15,18 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
 | expansion | colour, flash and sound over a static screen | 31 | 65 | 12.3 |
-| expansion | staged: camera, picture, silhouette or title | 8 | 176 | 14.6 |
+| expansion | staged: camera, picture, silhouette or title | 9 | 171 | 17.1 |
 | expansion | staging by text and walking only | 2 | 0 | 0.0 |
 
 ## Techniques used (scenes using each)
 
 | Technique | Base game | Expansion |
 |---|---:|---:|
-| Pokemon picture | 9 | 6 |
+| Pokemon picture | 9 | 7 |
 | camera | 5 | 2 |
 | character movement | 60 | 1 |
-| colour | 18 | 39 |
-| emote/particles | 56 | 13 |
+| colour | 18 | 40 |
+| emote/particles | 56 | 14 |
 | flash | 10 | 19 |
 | shake | 29 | 13 |
 | silhouette | 7 | 0 |
@@ -54,7 +54,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `presence.asm` | `EnteiSightingScript` | Pokemon picture, colour, shake | 94 | 7 | staged: camera, picture, silhouette or title |
 | `presence.asm` | `RaikouSightingScript` | Pokemon picture, colour, flash, shake | 103 | 6 | staged: camera, picture, silhouette or title |
 | `presence.asm` | `SuicuneSightingScript` | Pokemon picture, colour, emote/particles | 64 | 6 | staged: camera, picture, silhouette or title |
-| `quiet_water.asm` | `QuietWaterFar` | Pokemon picture, colour, emote/particles | 140 | 32 | staged: camera, picture, silhouette or title |
+| `quiet_water.asm` | `QuietWaterFar` | Pokemon picture, colour, emote/particles | 140 | 38 | staged: camera, picture, silhouette or title |
 | `rite.asm` | `DragonLakeFar` | colour, emote/particles | 100 | 18 | colour, flash and sound over a static screen |
 | `sea.asm` | `LighthouseWindowFar` | colour, flash | 112 | 13 | colour, flash and sound over a static screen |
 | `sea.asm` | `LookoutFar` | colour | 64 | 29 | colour, flash and sound over a static screen |
@@ -66,6 +66,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `station.asm` | `StationTankOpened` | colour | 44 | 5 | colour, flash and sound over a static screen |
 | `storm_hollow.asm` | `StormPad4Far` | Pokemon picture, character movement, colour, flash, shake, weather | 219 | 11 | staged: camera, picture, silhouette or title |
 | `storm_hollow.asm` | `StormSeeFar` | colour, flash, shake | 200 | 33 | colour, flash and sound over a static screen |
+| `suicune_cove.asm` | `CoveSuicuneFar` | Pokemon picture, colour, emote/particles | 130 | 31 | staged: camera, picture, silhouette or title |
 | `vigil.asm` | `TinTowerDawnVigilFar` | camera, colour, flash, shake | 409 | 24 | staged: camera, picture, silhouette or title |
 | `whirl.asm` | `WhirlGapFar` | colour, flash, shake | 38 | 8 | colour, flash and sound over a static screen |
 | `whirl.asm` | `WhirlHallDoorFar` | colour, flash, shake | 82 | 3 | colour, flash and sound over a static screen |
@@ -145,5 +146,5 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | CeruleanCape | `CeruleanCapeDateInterruptedTrigger3` | character movement, emote/particles | 306 | 13 | staged: characters move |  |
 | TinTower1F | `TinTower1FNPCsCallback` |  | 0 | 1 | staging by text and walking only |  |
 
-Total: 140 scripted scenes found (99 base game, 41 expansion).
+Total: 141 scripted scenes found (99 base game, 42 expansion).
 

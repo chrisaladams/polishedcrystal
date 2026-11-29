@@ -61,6 +61,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_EMBER_ENTEI, FieldNoteEmberEntei, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_STORM_HOLLOW, FieldNoteStormHollow, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_STORM_RAIKOU, FieldNoteStormRaikou, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_COVE, FieldNoteCove, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_COVE_DRINK, FieldNoteCoveDrink, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EUSINE_PAGE, FieldNoteEusinePage, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_QUIET_WATER, FieldNoteQuietWater, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EUSINE_MORNING, FieldNoteEusineMorning, ADVALBUM_BEASTS
@@ -968,6 +970,32 @@ FieldNoteStormRaikou:
 	cont "right past me, and"
 	cont "the storm went"
 	cont "with it."
+	done
+
+FieldNoteCove:
+	text "Behind the Lake of"
+	line "Rage."
+	para "After the water"
+	line "cleared, flat"
+	cont "stones showed"
+	cont "under it, like"
+	cont "steps. They lead"
+	cont "to a hidden cove,"
+	cont "and Suicune is"
+	cont "standing in the"
+	cont "middle of it."
+	done
+
+FieldNoteCoveDrink:
+	text "The cove."
+	para "I gave Suicune a"
+	line "Fresh Water. It"
+	cont "drank, and the"
+	cont "whole cove"
+	cont "shimmered! Eusine's"
+	cont "lunch theory needs"
+	cont "a footnote: bring"
+	cont "a drink."
 	done
 
 FieldNoteStationFound:

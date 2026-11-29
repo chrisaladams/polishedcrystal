@@ -3138,7 +3138,7 @@
 >  looks
 > delighted!
 
-**Pokemaniac** · `maps/GoldenrodUnderground.asm:816`
+**Granny** · `maps/GoldenrodUnderground.asm:816`
 
 > We're not open
 > today.
@@ -5955,7 +5955,7 @@
 > trust you as a
 > trainer.
 
-**Granny** · `maps/DayCare.asm:347`
+**Gramps** · `maps/DayCare.asm:347`
 
 > You have no room
 > for this, even in

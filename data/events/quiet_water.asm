@@ -41,7 +41,20 @@ QuietWait::
 
 QuietWaterFar:
 	advflagcheck ADVF_QUIET_DONE
-	iftrue_jumptext QuietWaterAgainText
+	iffalsefwd .NotYet
+; the water has cleared once: at dawn the flat stones under it lead out to the cove (data/events/suicune_cove.asm)
+	readvar VAR_TIMEOFDAY
+	ifnotequal MORN, .Again
+	opentext
+	writetext QuietWaterPathText
+	yesorno
+	iffalse_endtext
+	closetext
+	warp SUICUNE_COVE, 7, 13
+	end
+.Again:
+	jumptext QuietWaterAgainText
+.NotYet:
 	advflagcheck ADVF_EUSINE_PAGE
 	iffalse_jumptext QuietWaterPlainText
 	readvar VAR_TIMEOFDAY
@@ -157,4 +170,14 @@ QuietWaterOwnedText:
 	para "You wonder what"
 	line "Eusine would ask"
 	cont "it."
+	done
+
+QuietWaterPathText:
+	text "The water lies"
+	line "clear to the"
+	cont "bottom, and flat"
+	cont "stones lead out"
+	cont "into it like"
+	cont "steps."
+	para "Follow them?"
 	done

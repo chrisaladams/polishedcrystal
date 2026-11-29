@@ -537,6 +537,7 @@ ENDM
 	map_attributes RocketStation2F, ROCKET_STATION_2F, $0
 	map_attributes EmberHollow, EMBER_HOLLOW, $0
 	map_attributes StormHollow, STORM_HOLLOW, $0
+	map_attributes SuicuneCove, SUICUNE_COVE, $0
 	map_attributes UnionCave1F, UNION_CAVE_1F, $9
 	map_attributes UnionCaveB1FNorth, UNION_CAVE_B1F_NORTH, $9
 	map_attributes UnionCaveB1FSouth, UNION_CAVE_B1F_SOUTH, $9

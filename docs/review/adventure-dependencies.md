@@ -49,6 +49,8 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Presence layer / the Three Beasts | StormHollow npc (5, 4) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
 | Presence layer / the Three Beasts | StormHollow step (11, 4) | `StormPad4Far` | flag ADVF_STORM_4; flag ADVF_STORM_DONE |  |  |
 | Presence layer / the Three Beasts | StormHollow step (7, 12) | `StormSeeFar` | flag ADVF_STORM_SEEN |  |  |
+| Presence layer / the Three Beasts | SuicuneCove npc (7, 9) | `CoveSuicuneFar` | flag ADVF_COVE_DONE |  |  |
+| Presence layer / the Three Beasts | SuicuneCove step (7, 12) | `CoveSeeFar` | flag ADVF_COVE_SEEN |  |  |
 | Rocket Research Station | LakeOfRage bg (18, 28) | `StationEntryFar` | flag ADVF_STATION_FOUND; weather: thunderstorm | a rock face on the lake shore; only a storm opens it | obscure |
 | Rocket Research Station | RocketStation1F bg (0, 13) | `StationSwitchCFar` | (none) |  |  |
 | Rocket Research Station | RocketStation1F bg (0, 2) | `StationSwitchAFar` | (none) |  |  |
@@ -83,7 +85,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Sprout Tower bells | SproutTower3F npc (11, 3) | `SproutSageRenScriptFar` | ADVC_SPROUT_BELLS ≥ 3 | sages in the tower | signposted |
 | Tin Tower dawn | TinTowerRoof step (6, 8) | `TinTowerDawnVigilFar` | flag ADVF_VIGIL_DONE; flag ADVF_FEATHER_RAIN; flag ADVF_NOTE_LYRA_SAW; ADVC_FEATHER ≥ 1; ADVC_SPROUT_BELLS ≥ 3; ADVC_ECHO_FIRE ≥ 2; ADVC_ECHOES ≥ 2; ADVC_ALPH_RECORDS ≥ 1; ADVC_BEASTS ≥ 1; ADVC_ELM_RESEARCH ≥ 1; EVENT_FOUGHT_HO_OH; key item RAINBOW_WING; time of day: MORN | feather in the rain, then dawn on the roof: no hint | obscure |
 
-**Ratings across 72 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 39.
+**Ratings across 74 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 41.
 
 ## Dependencies between adventures
 
@@ -158,6 +160,8 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_BEACON_ANSWER` | sea.asm | sea.asm | once-only guard (read only where set) |
 | `ADVF_BEACON_LIT` | sea.asm | sea.asm | once-only guard (read only where set) |
 | `ADVF_BREATH_DONE` | rite.asm | rite.asm | once-only guard (read only where set) |
+| `ADVF_COVE_DONE` | suicune_cove.asm | suicune_cove.asm | once-only guard (read only where set) |
+| `ADVF_COVE_SEEN` | suicune_cove.asm | suicune_cove.asm | once-only guard (read only where set) |
 | `ADVF_DAWN_SEEN` | Route29.asm | Route29.asm, elm_research.asm | read by other content |
 | `ADVF_ECHO1_ASH` | IlexForestPast.asm | IlexForestPast.asm | once-only guard (read only where set) |
 | `ADVF_ECHO1_BELL` | IlexForestPast.asm | IlexForestPast.asm | once-only guard (read only where set) |
@@ -252,5 +256,5 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
 
-**17 of 112 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**17 of 114 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 

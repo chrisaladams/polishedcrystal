@@ -190,6 +190,9 @@ DEF ADVF_STORM_3          EQU 112
 DEF ADVF_STORM_4          EQU 113
 DEF ADVF_STORM_DONE       EQU 114 ; Raikou has crossed the hill and the storm has been found
 DEF ADVF_STORM_SEEN       EQU 115 ; the hollow has been seen from the way in
+; Suicune's cove (data/events/suicune_cove.asm)
+DEF ADVF_COVE_SEEN        EQU 116 ; the cove has been seen from the way in
+DEF ADVF_COVE_DONE        EQU 117 ; Suicune has been given something clean to drink
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -259,6 +262,8 @@ DEF ADVF_STORM_SEEN       EQU 115 ; the hollow has been seen from the way in
 	const ADVF_NOTE_EMBER_ENTEI     ; the hearths lit and Entei at the fire
 	const ADVF_NOTE_STORM_HOLLOW    ; the stormy hill under the Burned Tower
 	const ADVF_NOTE_STORM_RAIKOU    ; following the lightning, and Raikou
+	const ADVF_NOTE_COVE            ; the hidden cove behind the clear water
+	const ADVF_NOTE_COVE_DRINK      ; Suicune drinks
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

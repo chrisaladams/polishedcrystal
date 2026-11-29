@@ -15,7 +15,7 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | J2 Badge 2 (Bugsy): Goldenrod | 12 | 3 | 5 | 2 | 2 | 40 |
 | J3 Badge 3 (Whitney): Ecruteak | 18 | 1 | 2 | 2 | 4 | 52 |
 | J4 Badge 4 (Morty): the western sea | 84 | 5 | 30 | 2 | 6 | 89 |
-| J5 Badges 5-6: Mahogany and the Lake | 50 | 3 | 8 | 0 | 0 | 109 |
+| J5 Badges 5-6: Mahogany and the Lake | 52 | 3 | 8 | 0 | 1 | 110 |
 | J6 Badges 7-8: Blackthorn and the road to the League | 2 | 2 | 1 | 0 | 0 | 17 |
 | K Kanto (after the Johto League) | 84 | 16 | 13 | 4 | 1 | 124 |
 | O Orange Islands | 9 | 0 | 0 | 0 | 1 | 3 |
@@ -130,6 +130,7 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | ShamoutiShrineRuins | 0 | 0 | 2 | 0 | 0 |
 | Route36 | 0 | 2 | 0 | 0 | 0 |
 | data/events/alph_records.asm | 2 | 0 | 0 | 0 | 0 |
+| data/events/quiet_water.asm | 2 | 0 | 0 | 0 | 0 |
 | data/events/storm_hollow.asm | 0 | 0 | 2 | 0 | 0 |
 | UnionCaveB2F | 0 | 1 | 0 | 0 | 0 |
 | IlexForest | 0 | 0 | 1 | 0 | 0 |
@@ -147,10 +148,9 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | Route35 | 1 | 0 | 0 | 0 | 0 |
 | NationalPark | 1 | 0 | 0 | 0 | 0 |
 | data/events/alph.asm | 1 | 0 | 0 | 0 | 0 |
-| data/events/quiet_water.asm | 1 | 0 | 0 | 0 | 0 |
 | data/events/sprout_bells.asm | 1 | 0 | 0 | 0 | 0 |
 | data/events/vigil.asm | 1 | 0 | 0 | 0 | 0 |
-| **Total** | 53 | 40 | 9 | 179 | 27 |
+| **Total** | 54 | 40 | 9 | 179 | 27 |
 
 **Reading the table.** Base-game gates are mostly *cosmetic or scheduling* (NPCs that appear by hour, weekday trades and contests). The expansion's gates are *entry conditions to adventures* (night at the Well, morning at the Ilex shrine, a thunderstorm for the Station, dawn at the lake): the first kind never withholds a story; the second can.
 

@@ -2,7 +2,7 @@
 
 # Adventure: Presence layer / the Three Beasts
 
-48 text blocks, 860 words.
+55 text blocks, 1013 words.
 
 ## `data/events/presence.asm`
 
@@ -145,19 +145,19 @@
 
 ## `data/events/quiet_water.asm`
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:97`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:110`
 
 > The lake's far
 > shore, cold and
 > grey.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:103`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:116`
 
 > The water lies
 > clear to the
 > bottom, and quiet.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:109`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:122`
 
 > The water is dark
 > and busy with the
@@ -165,7 +165,7 @@
 > the hour to wait
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:117`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:130`
 
 > Dawn. The lake is
 > perfectly still.
@@ -177,7 +177,7 @@
 > still and touch
 > nothing. Wait?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:128`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:141`
 
 > You moved! The
 > water ripples and
@@ -185,7 +185,7 @@
 >
 > Try again?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:135`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:148`
 
 > The water goes
 > clear to the
@@ -196,13 +196,13 @@
 > gone in a splash
 > of light!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:146`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:159`
 
 > You can't wait to
 > tell Eusine. He'd
 > go wild over this!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:152`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:165`
 
 > The Suicune you
 > carry stirs. It
@@ -213,6 +213,17 @@
 > You wonder what
 > Eusine would ask
 > it.
+
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:176`
+
+> The water lies
+> clear to the
+> bottom, and flat
+> stones lead out
+> into it like
+> steps.
+>
+> Follow them?
 
 ## `data/events/beast_ends.asm`
 
@@ -472,3 +483,76 @@
 > rain stops. The
 > grass steams in
 > the quiet.
+
+## `data/events/suicune_cove.asm`
+
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:43`
+
+> A hidden cove,
+> bright with early
+> light. The water
+> is so still it
+> looks like glass.
+>
+> Something pale
+> blue is standing
+> on it.
+
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:54`
+
+> The cove is still
+> and bright.
+
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:59`
+
+> Suicune watches
+> you across the
+> water. It isn't
+> afraid.
+>
+> It looks at your
+> bag, and then at
+> the water.
+> Something clean
+> and cold to drink,
+> maybe? You can
+> always come back.
+
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:73`
+
+> Suicune looks at
+> your Fresh Water.
+>
+> Offer it?
+
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:79`
+
+> You set the Fresh
+> Water down at the
+> water's edge.
+> Suicune steps
+> closer and drinks.
+>
+> The water around
+> its paws goes
+> clear and gold,
+> and the whole cove
+> shimmers, ripple
+> after ripple,
+> until the light
+> climbs the trees.
+>
+> Suicune tilts its
+> head at you. Then
+> it goes back to
+> watching the
+> water, calm and
+> content.
+
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:101`
+
+> Suicune is quiet
+> and content. The
+> water around its
+> paws still
+> shimmers.
