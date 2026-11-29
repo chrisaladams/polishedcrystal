@@ -1,6 +1,6 @@
 # R4: whole-game narrative integration, plan and register (decisions D14 to D18)
 
-Status: **plan; first batch under way.** Evidence kinds: STATIC (source and ledgers), JUDGEMENT (the designer's reasoning). R4 comes after the story and adventure refinement (D26, D28) and before the R5 audiovisual pass. Its rules (D14, D18): connections are **natural, generally light and optional**, earlier discoveries stay relevant, characters **remember relevant encounters**, no forced references, no repeated exposition, intentional mysteries are kept; **the Awakening's conclusion must not require completing everything** (D16).
+Status: **plan; R4-1 built as a first pass (batch 29).** Evidence kinds: STATIC (source and ledgers), JUDGEMENT (the designer's reasoning). R4 comes after the story and adventure refinement (D26, D28) and before the R5 audiovisual pass. Its rules (D14, D18): connections are **natural, generally light and optional**, earlier discoveries stay relevant, characters **remember relevant encounters**, no forced references, no repeated exposition, intentional mysteries are kept; **the Awakening's conclusion must not require completing everything** (D16).
 
 ## What R4 is for
 
@@ -25,7 +25,7 @@ Each batch: a short design note in this file's register, the change, a test that
 
 | Item | Batch | State |
 |---|---|---|
-| The Awakening's conclusion: the vigil, then Elm | R4-1 | first pass (see `refinement-log.md`) |
+| The Awakening's conclusion: the vigil, then Elm | R4-1 | **first pass, tested** (batch 29) |
 | C4/C9 Hale, Molly and the *Spell of the Unown* | R4-2 | planned |
 | L59 the Saffron Dojo and the Falls | R4-2 | planned |
 | Jasmine, Chuck, Clair, Lance, Silver, Morty, the Kimono Girls, Lyra, Elm (phone) | R4-2 | planned |
