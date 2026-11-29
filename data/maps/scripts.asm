@@ -1021,6 +1021,7 @@ INCLUDE "maps/RocketStationTower.asm"
 INCLUDE "maps/WhirlIslandTideRun.asm"
 INCLUDE "maps/DanceStage.asm"
 INCLUDE "maps/CherrygroveCove.asm"
+INCLUDE "maps/OlivineWreck.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

@@ -99,6 +99,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_BOTTLES, FieldNoteBottles, ADVALBUM_BOTTLES
 	field_note ADVF_NOTE_BOTTLES_COVE, FieldNoteBottlesCove, ADVALBUM_BOTTLES
 	field_note ADVF_NOTE_PARK, FieldNotePark, ADVALBUM_PARK
+	field_note ADVF_NOTE_WRECK, FieldNoteWreck, ADVALBUM_WRECK
+	field_note ADVF_NOTE_WRECK_DONE, FieldNoteWreckDone, ADVALBUM_WRECK
 	dw -1
 
 FieldNoteFirstLight:
@@ -864,6 +866,31 @@ FieldNotePark:
 	cont "and tell him."
 	done
 
+FieldNoteWreck:
+	text "Jasmine took me"
+	line "down a hatch under"
+	cont "Olivine's pier to a"
+	cont "flooded ship."
+	cont "Amphy's spark wakes"
+	cont "the doors. Amphy"
+	cont "does not like"
+	cont "rust, and Jasmine"
+	cont "asked me not to"
+	cont "make her."
+	done
+
+FieldNoteWreckDone:
+	text "A Staryu in a net,"
+	line "a Shellder in a"
+	cont "crate, a Lanturn"
+	cont "in a dry tank. All"
+	cont "out. Jasmine said"
+	cont "four sentences in"
+	cont "a row, and I did"
+	cont "not interrupt"
+	cont "once."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1365,6 +1392,7 @@ AdvAlbumPages:
 	adv_album_page ADVF_NOTE_THEATRE_SHOW, AlbumHeaderTheatreOpen, AlbumHeaderTheatreDone
 	adv_album_page ADVF_NOTE_BOTTLES_COVE, AlbumHeaderBottlesOpen, AlbumHeaderBottlesDone
 	adv_album_page ADVF_PARK_DONE, AlbumHeaderParkOpen, AlbumHeaderParkDone
+	adv_album_page ADVF_WRECK_DONE, AlbumHeaderWreckOpen, AlbumHeaderWreckDone
 
 AlbumHeaderFeather:
 	text "The Rainbow"
@@ -1617,5 +1645,26 @@ AlbumHeaderParkDone:
 	line "with the Slowpoke"
 	cont "in the middle. It"
 	cont "is a better map."
+	done
+
+AlbumHeaderWreckOpen:
+	text "The Wreck at"
+	line "Olivine"
+	para "Jasmine and Amphy"
+	line "found a ship under"
+	cont "the pier. There"
+	cont "are #mon stuck"
+	cont "in it."
+	done
+
+AlbumHeaderWreckDone:
+	text "The Wreck at"
+	line "Olivine"
+	para "Three #mon"
+	line "freed, and Jasmine"
+	cont "said what she"
+	cont "meant. Amphy"
+	cont "glowed the whole"
+	cont "time."
 	done
 

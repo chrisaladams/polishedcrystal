@@ -11,7 +11,7 @@ Status: **hooks prepared and wired; no reward is given; nothing here is final.**
 
 ## What exists (STATIC)
 
-`reward_point REWARD_*` (macro in `macros/scripts/cinematic.asm`, ids in `constants/adventure_constants.asm`) is called at the end of seventeen adventures. It calls `RewardPointFar` (`data/events/rewards.asm`), which today does nothing (`end`).
+`reward_point REWARD_*` (macro in `macros/scripts/cinematic.asm`, ids in `constants/adventure_constants.asm`) is called at the end of eighteen adventures. It calls `RewardPointFar` (`data/events/rewards.asm`), which today does nothing (`end`).
 
 | Point | Where it is called | The moment |
 |---|---|---|
@@ -26,6 +26,7 @@ Status: **hooks prepared and wired; no reward is given; nothing here is final.**
 | `REWARD_VIGIL` | `data/events/vigil.asm` | the Tin Tower dawn |
 | `REWARD_EUSINE_COVE`, `REWARD_LEGACY_DONE` | `eusine_cove.asm`, `legacy.asm` | Eusine's morning; the Dragon Legacy's festival |
 | `REWARD_ARCHIVE`, `REWARD_SIGNAL` | `archive.asm`, `tower.asm` | the Archive answers; the Station's signal is shut down |
+| `REWARD_WRECK` | `data/events/wreck.asm` | the wreck is emptied |
 | `REWARD_PARK` | `data/events/park.asm` | the cartographer's map is corrected |
 | `REWARD_BOTTLES` | `data/events/bottles.asm` | a bottle sent back from the hidden cove |
 | `REWARD_THEATRE` | `data/events/theatre.asm` | the first performance at the dance theatre |

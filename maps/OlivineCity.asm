@@ -7,6 +7,7 @@ OlivineCity_MapScriptHeader:
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, OlivineCityFlyPoint
 	callback MAPCALLBACK_TILES, OlivineCityLighthouseCallback
+	callback MAPCALLBACK_OBJECTS, OlivineCityWreckObjects
 
 	def_warp_events
 	warp_event 13, 17, OLIVINE_POKECENTER_1F, 1
@@ -33,6 +34,7 @@ OlivineCity_MapScriptHeader:
 	bg_event  1, 21, BGEVENT_JUMPTEXT, OlivineCityBattleTowerSignText
 	bg_event 10, 17, BGEVENT_JUMPTEXT, OlivineCityCafeSignText
 	bg_event 35, 18, BGEVENT_ITEM + RARE_CANDY, EVENT_OLIVINE_CITY_HIDDEN_RARE_CANDY
+	bg_event 23, 24, BGEVENT_READ, OlivineCityWreckHatchScript
 
 	def_object_events
 	object_event 10,  7, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_RIVAL_OLIVINE_CITY
@@ -48,6 +50,7 @@ OlivineCity_MapScriptHeader:
 	object_event 26, 11, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_SPINRANDOM_SLOW, 0, 0, (1 << MORN) | (1 << EVE), PAL_NPC_RED, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCityLass1Text, -1
 	object_event 28, 11, SPRITE_CAMPER, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, (1 << DAY) | (1 << NITE), 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCityYoungster2Text, -1
 	object_event  8, 21, SPRITE_CUTE_GIRL, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, (1 << MORN) | (1 << DAY) | (1 << EVE), PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, OlivineCityLass2Text, -1
+	object_event 24, 23, SPRITE_JASMINE, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivineCityWreckJasmineScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 	smashrock_event 52, 23
 	smashrock_event 55, 26
 
@@ -444,3 +447,12 @@ OlivineCityBattleTowerSignText:
 OlivineCityCafeSignText:
 	text "Olivine Café"
 	done
+
+OlivineCityWreckJasmineScript:
+	farsjump WreckCityJasmineFar
+
+OlivineCityWreckHatchScript:
+	farsjump WreckHatchFar
+
+OlivineCityWreckObjects:
+	farsjump WreckCityObjectsFar

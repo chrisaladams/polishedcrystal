@@ -259,6 +259,14 @@ DEF ADVF_PARK_1           EQU 174 ; the three places on the cartographer's map t
 DEF ADVF_PARK_2           EQU 175
 DEF ADVF_PARK_3           EQU 176
 DEF ADVF_PARK_DONE        EQU 177 ; the map has been corrected
+; Olivine's harbor wreck (maps/OlivineWreck.asm, data/events/wreck.asm)
+DEF ADVF_WRECK_ASKED      EQU 178 ; Jasmine has asked the player to come down to the wreck
+DEF ADVF_WRECK_P1         EQU 179 ; the first plate was powered: the door between the decks stands open
+DEF ADVF_WRECK_P2         EQU 180 ; the second plate was powered: the cabin door stands open
+DEF ADVF_WRECK_S1         EQU 181 ; the three stranded #mon freed (Staryu, Shellder, Lanturn)
+DEF ADVF_WRECK_S2         EQU 182
+DEF ADVF_WRECK_S3         EQU 183
+DEF ADVF_WRECK_DONE       EQU 184 ; the wreck is empty and Jasmine has said her piece
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -359,6 +367,8 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_BOTTLES         ; the bottles on Cherrygrove's shore
 	const ADVF_NOTE_BOTTLES_COVE    ; the hidden cove and its last dusk
 	const ADVF_NOTE_PARK            ; the cartographer's map and what is really there
+	const ADVF_NOTE_WRECK           ; the wreck under Olivine's pier
+	const ADVF_NOTE_WRECK_DONE      ; the stranded #mon, and Amphy's light
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -395,6 +405,7 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const ADVALBUM_THEATRE
 	const ADVALBUM_BOTTLES
 	const ADVALBUM_PARK
+	const ADVALBUM_WRECK
 DEF NUM_ADVALBUM_PAGES EQU const_value
 
 ; reward points: places where an adventure ends and a reward could be attached (data/events/rewards.asm). Every point is a no-op until the
@@ -418,4 +429,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_THEATRE          ; the first performance at the dance theatre
 	const REWARD_BOTTLES          ; a bottle sent from the hidden cove
 	const REWARD_PARK             ; the cartographer's map corrected
+	const REWARD_WRECK            ; the wreck emptied
 DEF NUM_REWARD_POINTS EQU const_value
