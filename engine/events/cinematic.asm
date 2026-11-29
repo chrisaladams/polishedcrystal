@@ -4,10 +4,76 @@
 ; pause do the rest. Nothing here uses a random number, so scenes can't
 ; change battle or link results.
 
+CinematicMoveCheck::
+; hScriptVar = a map object; the two script bytes after the callasm are the movement's NET displacement in squares (dx, dy: signed).
+; Returns hScriptVar = TRUE if the movement can run: the object has a struct, and both the square it stands on and the square the movement
+; ends on lie inside the window where the engine updates objects (IsObjectOnScreen's window around the player, measured in
+; docs/offscreen-movement.md). A movement that starts or ends outside it never completes and the script would wait for it forever (ledger
+; L50), so scene_move skips it instead. A path that detours outside the window between two squares inside it is the author's to avoid.
+	call GetScriptByte
+	ld d, a ; dx
+	call GetScriptByte
+	ld e, a ; dy
+	ldh a, [hScriptVar]
+	push de
+	call CheckObjectVisibility ; carry: no object struct (bc = the struct otherwise)
+	pop de
+	jr c, .no
+	ld hl, OBJECT_MAP_X
+	add hl, bc
+	ld a, [hl]
+	inc a
+	push af ; x + 1
+	ld hl, OBJECT_MAP_Y
+	add hl, bc
+	ld a, [hl]
+	inc a
+	ld c, a ; y + 1
+	pop af
+	ld b, a ; x + 1
+	call .in_window
+	jr c, .no
+	ld a, b
+	add d
+	ld b, a
+	ld a, c
+	add e
+	ld c, a
+	call .in_window
+	jr c, .no
+	ld a, TRUE
+	ldh [hScriptVar], a
+	ret
+.no
+	xor a
+	ldh [hScriptVar], a
+	ret
+
+.in_window
+; carry if the square (b = x + 1, c = y + 1, in map object coordinates) is outside the update window around the player
+	ld a, [wXCoord]
+	ld l, a
+	ld a, b
+	sub l
+	jr c, .out
+	cp MAPOBJECT_SCREEN_WIDTH
+	jr nc, .out
+	ld a, [wYCoord]
+	ld l, a
+	ld a, c
+	sub l
+	jr c, .out
+	cp MAPOBJECT_SCREEN_HEIGHT
+	jr nc, .out
+	and a
+	ret
+.out
+	scf
+	ret
+
 CinematicObjectOnScreen::
-; hScriptVar = a map object. Returns hScriptVar = TRUE if it can take a scripted step: it has an object struct AND lies inside the
-; window where the engine updates objects (IsObjectOnScreen, about 5 squares around the player). A scripted movement given to an object
-; outside that window never advances, and the script waits for it forever (ledger L50, docs/offscreen-movement.md).
+; hScriptVar = a map object. Returns hScriptVar = TRUE if it has an object struct AND lies inside the update window (the start-only test,
+; kept as a utility and for the measurement in qa/tests/test_offscreen.py; scene_move uses CinematicMoveCheck, which also tests the destination).
 	ldh a, [hScriptVar]
 	call CheckObjectVisibility ; carry: no object struct (bc = the struct otherwise)
 	jr c, .no

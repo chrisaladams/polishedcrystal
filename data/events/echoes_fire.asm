@@ -18,7 +18,8 @@ DEF FIRERESCUE_SHAPE2 EQU 12
 DEF FIRERESCUE_SHAPE3 EQU 13
 
 MACRO fire_rescue
-; \1 = who (flag), \2 = their object, \3 = the text before, \4 = the text as they run, \5 = their path, \6 = the fire that spreads
+; \1 = who (flag), \2 = their object, \3 = the text before, \4 = the text as they run, \5 = their path, \6 = the fire that spreads,
+; \7, \8 = the path's net displacement (scene_move skips the run, and they leave unseen, if the player stands where it would leave the update window)
 	faceplayer
 	advflagcheck \1
 	iftrue_jumptextfaceplayer FireRescueGoneText
@@ -26,7 +27,7 @@ MACRO fire_rescue
 	scene_begin
 	scene_tint TINT_RED
 	pause 10
-	applymovement \2, \5
+	scene_move \2, \5, \7, \8
 	scene_flash 1
 	disappear \2
 	scene_end
@@ -45,13 +46,13 @@ MACRO fire_rescue
 ENDM
 
 FireRescueBoyFar:
-	fire_rescue ADVF_ECHO2_BOY, FIRERESCUE_BOY, FireRescueBoyText, FireRescueBoyRunText, FireRescueBoyPath, FIRERESCUE_SPREAD1
+	fire_rescue ADVF_ECHO2_BOY, FIRERESCUE_BOY, FireRescueBoyText, FireRescueBoyRunText, FireRescueBoyPath, FIRERESCUE_SPREAD1, 3, 2
 
 FireRescueSageFar:
-	fire_rescue ADVF_ECHO2_SAGE, FIRERESCUE_SAGE, FireRescueSageText, FireRescueSageRunText, FireRescueSagePath, FIRERESCUE_SPREAD2
+	fire_rescue ADVF_ECHO2_SAGE, FIRERESCUE_SAGE, FireRescueSageText, FireRescueSageRunText, FireRescueSagePath, FIRERESCUE_SPREAD2, -5, 2
 
 FireRescueTrainerFar:
-	fire_rescue ADVF_ECHO2_TRAINER, FIRERESCUE_TRAINER, FireRescueTrainerText, FireRescueTrainerRunText, FireRescueTrainerPath, FIRERESCUE_SPREAD3
+	fire_rescue ADVF_ECHO2_TRAINER, FIRERESCUE_TRAINER, FireRescueTrainerText, FireRescueTrainerRunText, FireRescueTrainerPath, FIRERESCUE_SPREAD3, 0, 5
 
 FireRescueBoyPath:
 	step_right
@@ -105,9 +106,9 @@ FireRescueCheckAllOut:
 	cry RAIKOU
 	pause 10
 	cry SUICUNE
-	applymovement FIRERESCUE_SHAPE1, FireRescueShapeLeft
-	applymovement FIRERESCUE_SHAPE2, FireRescueShapeUp
-	applymovement FIRERESCUE_SHAPE3, FireRescueShapeRight
+	scene_move FIRERESCUE_SHAPE1, FireRescueShapeLeft, -3, 0
+	scene_move FIRERESCUE_SHAPE2, FireRescueShapeUp, 0, -3
+	scene_move FIRERESCUE_SHAPE3, FireRescueShapeRight, 4, 0
 	disappear FIRERESCUE_SHAPE1
 	disappear FIRERESCUE_SHAPE2
 	disappear FIRERESCUE_SHAPE3
@@ -125,11 +126,9 @@ FireRescueShapeLeft:
 	big_step_left
 	big_step_left
 	big_step_left
-	big_step_left
 	step_end
 
 FireRescueShapeUp:
-	big_step_up
 	big_step_up
 	big_step_up
 	big_step_up

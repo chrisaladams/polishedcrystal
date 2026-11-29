@@ -88,7 +88,7 @@ StormPad4Far:
 	scene_pulse TINT_PURPLE
 	waitsfx
 	closepokepic
-	applymovement STORM_RAIKOU, StormRaikouRunMovement
+	scene_move STORM_RAIKOU, StormRaikouRunMovement, -6, 0
 	scene_flash 2
 	disappear STORM_RAIKOU
 	scene_weather OW_WEATHER_NONE
@@ -112,8 +112,6 @@ StormClearSky:
 	farjp SetCurrentWeather
 
 StormRaikouRunMovement:
-	big_step_left
-	big_step_left
 	big_step_left
 	big_step_left
 	big_step_left

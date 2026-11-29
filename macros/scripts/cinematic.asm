@@ -64,11 +64,13 @@ MACRO scene_unshadow
 ENDM
 
 MACRO scene_move
-; Object \1 takes the movement data \2 (as applymovement) only if it can: it has an object struct and is inside the window where the engine updates
-; objects. Otherwise the movement is skipped and the script goes on, instead of waiting for it forever (docs/offscreen-movement.md). Put a
-; scene's cast near the player (scene_place) and this never skips.
+; Object \1 takes the movement data \2 (as applymovement). \3, \4 = the movement's NET displacement in squares (dx, dy: signed). The movement
+; runs only if the object has a struct and both its square and the square it ends on lie inside the window where the engine updates
+; objects; otherwise it is SKIPPED (the object stays where it is) and the script goes on, instead of waiting forever (docs/offscreen-movement.md).
+; So a scene must never depend on where a skipped object ends: follow it with disappear (it leaves either way) or place it afterwards.
 	setval \1
-	callasm CinematicObjectOnScreen
+	callasm CinematicMoveCheck
+	db \3, \4
 	iffalsefwd .skip\@
 	applymovement \1, \2
 .skip\@

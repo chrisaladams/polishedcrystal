@@ -118,7 +118,7 @@ EchoWellPushed:
 	scene_begin
 	scene_place WELLHILL_SLOWPOKE, 0, 2
 	appear WELLHILL_SLOWPOKE
-	applymovement WELLHILL_SLOWPOKE, EchoWellSlowpokeMovement
+	scene_move WELLHILL_SLOWPOKE, EchoWellSlowpokeMovement, -2, 0
 	cry SLOWPOKE
 	scene_end
 	showtext EchoWellSlowpokeText
