@@ -109,6 +109,7 @@ FieldNotesTable:
 	field_note ADVF_NOTE_WRECK_DONE, FieldNoteWreckDone, ADVALBUM_WRECK
 	field_note ADVF_NOTE_MORTAR, FieldNoteMortar, ADVALBUM_MORTAR
 	field_note ADVF_NOTE_MORTAR_DONE, FieldNoteMortarDone, ADVALBUM_MORTAR
+	field_note ADVF_NOTE_AWAKENING, FieldNoteAwakening, ADVALBUM_AWAKENING
 	dw -1
 
 FieldNoteFirstLight:
@@ -1004,6 +1005,19 @@ FieldNoteRing:
 	cont "know who."
 	done
 
+FieldNoteAwakening:
+	text "Elm pinned the"
+	line "Album up beside"
+	cont "the Research Wall"
+	cont "and called it a"
+	cont "field book. He"
+	cont "said nothing is"
+	cont "finished, and that"
+	cont "this is the good"
+	cont "kind of not"
+	cont "finished."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1507,6 +1521,7 @@ AdvAlbumPages:
 	adv_album_page ADVF_PARK_DONE, AlbumHeaderParkOpen, AlbumHeaderParkDone
 	adv_album_page ADVF_WRECK_DONE, AlbumHeaderWreckOpen, AlbumHeaderWreckDone
 	adv_album_page ADVF_NOTE_MORTAR_DONE, AlbumHeaderMortarOpen, AlbumHeaderMortarDone
+	adv_album_page ADVF_NOTE_AWAKENING, AlbumHeaderAwakeningOpen, AlbumHeaderAwakeningDone
 
 AlbumHeaderFeather:
 	text "The Rainbow"
@@ -1801,5 +1816,23 @@ AlbumHeaderMortarDone:
 	cont "better trainer,"
 	cont "and my partner is"
 	cont "a better partner."
+	done
+
+AlbumHeaderAwakeningOpen:
+	text "The Awakening"
+	para "Elm is waiting at"
+	line "the lab, with"
+	cont "something pinned"
+	cont "to the wall."
+	done
+
+AlbumHeaderAwakeningDone:
+	text "The Awakening"
+	para "A dawn on the"
+	line "tower, and Elm"
+	cont "with my Album"
+	cont "pinned up. The"
+	cont "good kind of not"
+	cont "finished."
 	done
 

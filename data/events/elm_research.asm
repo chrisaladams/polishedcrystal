@@ -134,10 +134,19 @@ ElmResearchTalk:
 	advflagcheck ADVF_NOTE_VIGIL
 	iffalsefwd .Lead
 	advflagcheck ADVF_ELM_R_VIGIL
-	iftruefwd .Lead
+	iftruefwd .RAwakening
 	advflagset ADVF_ELM_R_VIGIL
 	writetext ElmReactVigilText
 	sjump .Handled
+.RAwakening:
+; R4-1 (data/events/awakening.asm): after the vigil and his reaction to it, Elm presents the Album, once
+	advflagcheck ADVF_AWAKENING
+	iftruefwd .Lead
+	advflagset ADVF_AWAKENING
+	closetext
+	farscall ElmAwakeningFar
+	setval TRUE
+	end
 
 ; With nothing to react to, Elm points the player at somewhere worth a look: one hint at a time, only once the player is far
 ; enough along to get there, and only for what the player has not found yet.

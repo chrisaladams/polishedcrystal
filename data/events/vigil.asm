@@ -62,6 +62,7 @@ TinTowerDawnVigilFar:
 	iffalsefwd .NoElm
 	showtext VigilElmText
 .NoElm:
+	farscall VigilChordsFar ; (R4-1, data/events/awakening.asm: the sea, the dragons and the quiet places)
 	; --- Ho-Oh ---
 	scene_tint TINT_DARK
 	scene_pan UP, 5

@@ -233,6 +233,37 @@ FieldNotesHeader::
 	ld [wScriptTextAddr + 1], a
 	ret
 
+AwakeningCount::
+; (callasm) hScriptVar = how many of the Album's pages have been concluded (a page with no conclusion flag does not count). The Awakening's
+; conclusion reads this to say how much the player has done, without asking for all of it.
+	xor a
+	ldh [hScriptVar], a
+	ld hl, AdvAlbumPages
+	ld c, NUM_ADVALBUM_PAGES
+.loop
+	push bc
+	push hl
+	ld a, [hli]
+	ld e, a
+	ld a, [hl]
+	ld d, a ; the page's done flag
+	cp $ff
+	jr z, .skip ; -1: no conclusion for this page
+	ld b, CHECK_FLAG
+	call AdvAlbumFlag
+	jr z, .skip
+	ldh a, [hScriptVar]
+	inc a
+	ldh [hScriptVar], a
+.skip
+	pop hl
+	ld bc, 6
+	add hl, bc
+	pop bc
+	dec c
+	jr nz, .loop
+	ret
+
 FieldNotesNoteText::
 ; Points the script's text back at the note being read.
 	call AdvAlbumRecall

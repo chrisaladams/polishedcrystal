@@ -287,6 +287,8 @@ DEF ADVF_OUTLET_SEEN      EQU 197 ; the released #mon have been seen swimming ou
 DEF ADVF_SMOKE_READ       EQU 198 ; the pit's smoke has been read: it leans west, to a gap in the trees
 DEF ADVF_RING_SEEN        EQU 199 ; the old hearth in the clearing has been found
 DEF ADVF_RING_KURT        EQU 200 ; Kurt has been told of the ring
+; The Awakening's conclusion (R4-1; data/events/awakening.asm)
+DEF ADVF_AWAKENING        EQU 201 ; Elm has presented the player's Album after the vigil
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -397,6 +399,7 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_OUTLET          ; the lake's outlet, and what swims there
 	const ADVF_NOTE_SMOKE           ; which way the pit's smoke leans
 	const ADVF_NOTE_RING            ; the old burners' hearth in the forest
+	const ADVF_NOTE_AWAKENING       ; the Album, presented
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -435,6 +438,7 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const ADVALBUM_PARK
 	const ADVALBUM_WRECK
 	const ADVALBUM_MORTAR
+	const ADVALBUM_AWAKENING
 DEF NUM_ADVALBUM_PAGES EQU const_value
 
 ; reward points: places where an adventure ends and a reward could be attached (data/events/rewards.asm). Every point is a no-op until the
@@ -461,4 +465,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_WRECK            ; the wreck emptied
 	const REWARD_MORTAR           ; the training completed (Tyrogue stays Kiyo's existing gift until R5b)
 	const REWARD_OUTLET           ; the released #mon seen swimming out at the lake
+	const REWARD_AWAKENING        ; the Awakening's conclusion (Elm presents the Album)
 DEF NUM_REWARD_POINTS EQU const_value
