@@ -2,6 +2,12 @@
 
 > **Update 2026-11-29: the owner approved the version 2.1 creative direction (decisions D1-D20) and the refinement roadmap R0-R7.** The authoritative record is [`creative-decisions-2.1.md`](creative-decisions-2.1.md); where it differs from anything below, it governs. Order of work (updated 2026-11-29): story and adventure refinement -> whole-game narrative integration (R4) -> audiovisual and cinematic pass (R5) -> whole-game Rewards, Progression and Pacing Review (R5b) -> natural playtesting and content finalization (R6, owner approves finalization) -> comprehensive QA (R7) -> the later 2.1 items in this roadmap (the clock and recurring world activities, the living Pokemon ecosystem, per-zone spawning, natural behavior, sprite allocation, follower personalities, final optimization and hardware validation). The later items remain approved and must not distract from the current phase.
 
+## v1.0 release checkpoint and next milestone
+
+The current release sequence starts with the [v1.0 rewards, progression and pacing review](v1-rewards-progression-review.md) on `d0f54a0`, followed by owner approval, approved rewards and progression implementation, and a separate Story Atlas checkpoint integrating the existing Town Map and Adventure Album. Keep the accepted seamless six-slot overworld baseline. Content finalization, natural play and original hardware and link validation remain release gates.
+
+The deferred 2.1 scope includes Galarian Articuno, Zapdos and Moltres as additional roamers after Kanto, the original beast stories and capture of the original trio. The existing static acquisitions remain available and will need shared capture identity with any future roaming routes. Also deferred are the Shadow Lugia adventure and form, manifestations and dynamic environmental effects across all six legendaries, and ordinary residents retreating from manifestations while preserving their state. Further overworld capacity, the full R5 audiovisual overhaul, the three-hour real-world clock cycle, recurring events, advanced Pokémon ecology and nature-driven follower interactions remain 2.1 milestones.
+
 The owner's consolidated roadmap (November 2026). It brings together the
 original development plan, Claude's implementation, Codex's stabilization work
 and proposed enhancements. Completed functionality is the foundation, not work
