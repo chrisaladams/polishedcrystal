@@ -2006,6 +2006,8 @@ wAdventureStateEnd::
 wAdventureLoaded:: db
 ; volatile helpers (not saved)
 wFieldNotesCursor:: db ; the note being read in the Field Book (ordinal among the known notes), $ff before the first
+wAdvAlbumPage:: db ; the Adventure Album page of the note being read (ALBUM_*)
+wAdvAlbumNote:: dw ; the text of the note being read (the page's header is shown first)
 wFeatherLastMap:: dw   ; the map and time of day the Rainbow Feather was last held up in (engine/events/field_notes.asm)
 wFeatherLastTime:: db
 wBellSequence:: db     ; Sprout Tower bells: how many of the right bells have been rung in a row

@@ -1,74 +1,78 @@
-; Field Notes and the Rainbow Feather: the Field Book's pages for The Awakening of Johto.
+; Field Notes and the Adventure Album: the Field Book's journal for The Awakening of Johto.
 ; (engine/events/field_notes.asm has the routines; the flags are in constants/adventure_constants.asm)
+; A note shows once its flag is set. Notes are grouped into one page per adventure (ALBUM_*): the first
+; known note of a page is preceded by the page's header (AdvAlbumPages): a hint while the adventure is open,
+; its conclusion once the page's flag is set.
 
 MACRO field_note
 	dw \1 ; adventure flag
 	dw \2 ; text
+	db \3 ; page (ALBUM_*)
 ENDM
 
 FieldNotesTable:
-	field_note ADVF_NOTE_FIRST_LIGHT, FieldNoteFirstLight
-	field_note ADVF_NOTE_FEATHER, FieldNoteFeather
-	field_note ADVF_NOTE_LYRA_SAW, FieldNoteLyraSaw
-	field_note ADVF_NOTE_JOURNAL, FieldNoteJournal
-	field_note ADVF_NOTE_FEATHER_LIGHT, FieldNoteFeatherLight
-	field_note ADVF_NOTE_ODD_BIRDS, FieldNoteOddBirds
-	field_note ADVF_NOTE_OLD_TREE, FieldNoteOldTree
-	field_note ADVF_NOTE_SHORE, FieldNoteShore
-	field_note ADVF_NOTE_BELLS_SILENT, FieldNoteBellsSilent
-	field_note ADVF_NOTE_BELLS_ORDER, FieldNoteBellsOrder
-	field_note ADVF_NOTE_BELLS_RESTORED, FieldNoteBellsRestored
-	field_note ADVF_NOTE_FEATHER_TOWER, FieldNoteFeatherTower
-	field_note ADVF_NOTE_HALE, FieldNoteHale
-	field_note ADVF_NOTE_HUM, FieldNoteHum
-	field_note ADVF_NOTE_GLYPH, FieldNoteGlyph
-	field_note ADVF_NOTE_ECHO1_WITNESSES, FieldNoteEcho1Witnesses
-	field_note ADVF_NOTE_ECHO1_CLUES, FieldNoteEcho1Clues
-	field_note ADVF_NOTE_ECHO1_NOW, FieldNoteEcho1Now
-	field_note ADVF_NOTE_KURT_OVEN, FieldNoteKurtOven
-	field_note ADVF_NOTE_KURT_AIR, FieldNoteKurtAir
-	field_note ADVF_NOTE_KURT_FIXED, FieldNoteKurtFixed
-	field_note ADVF_NOTE_WELL_ECHO, FieldNoteWellEcho
-	field_note ADVF_NOTE_SAW_RAIKOU, FieldNoteSawRaikou
-	field_note ADVF_NOTE_SAW_ENTEI, FieldNoteSawEntei
-	field_note ADVF_NOTE_SAW_SUICUNE, FieldNoteSawSuicune
-	field_note ADVF_NOTE_ECHO3_PEOPLE, FieldNoteEcho3People
-	field_note ADVF_NOTE_ECHO3_SHAFT, FieldNoteEcho3Shaft
-	field_note ADVF_NOTE_ECHO3_NOW, FieldNoteEcho3Now
-	field_note ADVF_NOTE_ECHO2_SAGE, FieldNoteEcho2Sage
-	field_note ADVF_NOTE_ECHO2_BOY, FieldNoteEcho2Boy
-	field_note ADVF_NOTE_ECHO2_TRAINER, FieldNoteEcho2Trainer
-	field_note ADVF_NOTE_ECHO2_NOW, FieldNoteEcho2Now
-	field_note ADVF_NOTE_REC_SPROUT, FieldNoteRecSprout
-	field_note ADVF_NOTE_REC_BURNED, FieldNoteRecBurned
-	field_note ADVF_NOTE_REC_WELL, FieldNoteRecWell
-	field_note ADVF_NOTE_REC_UNION, FieldNoteRecUnion
-	field_note ADVF_NOTE_REC_ILEX, FieldNoteRecIlex
-	field_note ADVF_NOTE_ALPH_READING, FieldNoteAlphReading
-	field_note ADVF_NOTE_VIGIL, FieldNoteVigil
-	field_note ADVF_NOTE_LOST_CLUES, FieldNoteLostClues
-	field_note ADVF_NOTE_LOST_SOLVED, FieldNoteLostSolved
-	field_note ADVF_NOTE_TIDES, FieldNoteTides
-	field_note ADVF_NOTE_BEACON, FieldNoteBeacon
-	field_note ADVF_NOTE_ANSWER, FieldNoteAnswer
-	field_note ADVF_NOTE_SHADOW, FieldNoteShadow
-	field_note ADVF_NOTE_REC_WHIRL, FieldNoteRecWhirl
-	field_note ADVF_NOTE_HALL_DISTURBED, FieldNoteHallDisturbed
-	field_note ADVF_NOTE_HALL_LEFT, FieldNoteHallLeft
-	field_note ADVF_NOTE_HALL_LISTENED, FieldNoteHallListened
-	field_note ADVF_NOTE_BREATH, FieldNoteBreath
-	field_note ADVF_NOTE_EUSINE_PAGE, FieldNoteEusinePage
-	field_note ADVF_NOTE_QUIET_WATER, FieldNoteQuietWater
-	field_note ADVF_NOTE_EUSINE_MORNING, FieldNoteEusineMorning
-	field_note ADVF_NOTE_TRACKS_RAIKOU, FieldNoteTracksRaikou
-	field_note ADVF_NOTE_TRACKS_ENTEI, FieldNoteTracksEntei
-	field_note ADVF_NOTE_TRACKS_SUICUNE, FieldNoteTracksSuicune
-	field_note ADVF_NOTE_ENTEI_END, FieldNoteEnteiEnd
-	field_note ADVF_NOTE_RAIKOU_END, FieldNoteRaikouEnd
-	field_note ADVF_NOTE_STATION_FOUND, FieldNoteStationFound
-	field_note ADVF_NOTE_STATION_TANKS, FieldNoteStationTanks
-	field_note ADVF_NOTE_STATION_EXECS, FieldNoteStationExecs
-	field_note ADVF_NOTE_STATION_RECORDS, FieldNoteStationRecords
+	field_note ADVF_NOTE_FIRST_LIGHT, FieldNoteFirstLight, ADVALBUM_FEATHER
+	field_note ADVF_NOTE_FEATHER, FieldNoteFeather, ADVALBUM_FEATHER
+	field_note ADVF_NOTE_LYRA_SAW, FieldNoteLyraSaw, ADVALBUM_FEATHER
+	field_note ADVF_NOTE_JOURNAL, FieldNoteJournal, ADVALBUM_FEATHER
+	field_note ADVF_NOTE_FEATHER_LIGHT, FieldNoteFeatherLight, ADVALBUM_FEATHER
+	field_note ADVF_NOTE_ODD_BIRDS, FieldNoteOddBirds, ADVALBUM_FEATHER
+	field_note ADVF_NOTE_OLD_TREE, FieldNoteOldTree, ADVALBUM_FEATHER
+	field_note ADVF_NOTE_SHORE, FieldNoteShore, ADVALBUM_FEATHER
+	field_note ADVF_NOTE_BELLS_SILENT, FieldNoteBellsSilent, ADVALBUM_BELLS
+	field_note ADVF_NOTE_BELLS_ORDER, FieldNoteBellsOrder, ADVALBUM_BELLS
+	field_note ADVF_NOTE_FEATHER_TOWER, FieldNoteFeatherTower, ADVALBUM_BELLS
+	field_note ADVF_NOTE_BELLS_RESTORED, FieldNoteBellsRestored, ADVALBUM_BELLS
+	field_note ADVF_NOTE_HALE, FieldNoteHale, ADVALBUM_ALPH
+	field_note ADVF_NOTE_HUM, FieldNoteHum, ADVALBUM_ALPH
+	field_note ADVF_NOTE_GLYPH, FieldNoteGlyph, ADVALBUM_ALPH
+	field_note ADVF_NOTE_REC_SPROUT, FieldNoteRecSprout, ADVALBUM_ALPH
+	field_note ADVF_NOTE_REC_BURNED, FieldNoteRecBurned, ADVALBUM_ALPH
+	field_note ADVF_NOTE_REC_WELL, FieldNoteRecWell, ADVALBUM_ALPH
+	field_note ADVF_NOTE_REC_UNION, FieldNoteRecUnion, ADVALBUM_ALPH
+	field_note ADVF_NOTE_REC_ILEX, FieldNoteRecIlex, ADVALBUM_ALPH
+	field_note ADVF_NOTE_REC_WHIRL, FieldNoteRecWhirl, ADVALBUM_ALPH
+	field_note ADVF_NOTE_ALPH_READING, FieldNoteAlphReading, ADVALBUM_ALPH
+	field_note ADVF_NOTE_WELL_ECHO, FieldNoteWellEcho, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO1_WITNESSES, FieldNoteEcho1Witnesses, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO1_CLUES, FieldNoteEcho1Clues, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO1_NOW, FieldNoteEcho1Now, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO3_PEOPLE, FieldNoteEcho3People, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO3_SHAFT, FieldNoteEcho3Shaft, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO3_NOW, FieldNoteEcho3Now, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO2_SAGE, FieldNoteEcho2Sage, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO2_BOY, FieldNoteEcho2Boy, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO2_TRAINER, FieldNoteEcho2Trainer, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO2_NOW, FieldNoteEcho2Now, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_KURT_OVEN, FieldNoteKurtOven, ADVALBUM_KURT
+	field_note ADVF_NOTE_KURT_AIR, FieldNoteKurtAir, ADVALBUM_KURT
+	field_note ADVF_NOTE_KURT_FIXED, FieldNoteKurtFixed, ADVALBUM_KURT
+	field_note ADVF_NOTE_LOST_CLUES, FieldNoteLostClues, ADVALBUM_LOST
+	field_note ADVF_NOTE_LOST_SOLVED, FieldNoteLostSolved, ADVALBUM_LOST
+	field_note ADVF_NOTE_SAW_RAIKOU, FieldNoteSawRaikou, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_SAW_ENTEI, FieldNoteSawEntei, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_SAW_SUICUNE, FieldNoteSawSuicune, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_TRACKS_RAIKOU, FieldNoteTracksRaikou, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_TRACKS_ENTEI, FieldNoteTracksEntei, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_TRACKS_SUICUNE, FieldNoteTracksSuicune, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_ENTEI_END, FieldNoteEnteiEnd, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_RAIKOU_END, FieldNoteRaikouEnd, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_EUSINE_PAGE, FieldNoteEusinePage, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_QUIET_WATER, FieldNoteQuietWater, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_EUSINE_MORNING, FieldNoteEusineMorning, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_VIGIL, FieldNoteVigil, ADVALBUM_VIGIL
+	field_note ADVF_NOTE_TIDES, FieldNoteTides, ADVALBUM_SEA
+	field_note ADVF_NOTE_BEACON, FieldNoteBeacon, ADVALBUM_SEA
+	field_note ADVF_NOTE_ANSWER, FieldNoteAnswer, ADVALBUM_SEA
+	field_note ADVF_NOTE_SHADOW, FieldNoteShadow, ADVALBUM_SEA
+	field_note ADVF_NOTE_HALL_DISTURBED, FieldNoteHallDisturbed, ADVALBUM_SEA
+	field_note ADVF_NOTE_HALL_LEFT, FieldNoteHallLeft, ADVALBUM_SEA
+	field_note ADVF_NOTE_HALL_LISTENED, FieldNoteHallListened, ADVALBUM_SEA
+	field_note ADVF_NOTE_BREATH, FieldNoteBreath, ADVALBUM_DRAGON
+	field_note ADVF_NOTE_STATION_FOUND, FieldNoteStationFound, ADVALBUM_STATION
+	field_note ADVF_NOTE_STATION_TANKS, FieldNoteStationTanks, ADVALBUM_STATION
+	field_note ADVF_NOTE_STATION_EXECS, FieldNoteStationExecs, ADVALBUM_STATION
+	field_note ADVF_NOTE_STATION_RECORDS, FieldNoteStationRecords, ADVALBUM_STATION
 	dw -1
 
 FieldNoteFirstLight:
@@ -221,13 +225,25 @@ FieldBookFieldNotes:
 	iffalse_jumpopenedtext FieldNotesNone
 .Show:
 	callasm FieldNotesNext
+	ifequalfwd 1, .Page
+.Note:
 	repeattext
 	loadmenu .NextMenu
 	verticalmenu
 	closewindow
 	ifequal 1, .Show
+	ifequalfwd 2, .NextPage
 .Close:
 	endtext
+.Page:
+	callasm FieldNotesHeader
+	repeattext
+	promptbutton
+	callasm FieldNotesNoteText
+	sjump .Note
+.NextPage:
+	callasm FieldNotesNextPage
+	sjump .Show
 
 .TopMenu:
 	db MENU_BACKUP_TILES
@@ -242,13 +258,14 @@ FieldBookFieldNotes:
 
 .NextMenu:
 	db MENU_BACKUP_TILES
-	menu_coords 0, 0, 12, 7
+	menu_coords 0, 0, 12, 9
 	dw .NextChoices
 	db 1
 .NextChoices:
 	db STATICMENU_CURSOR
-	db 2
+	db 3
 	db "Next note@"
+	db "Next page@"
 	db "Close@"
 
 FieldBookFeather:
@@ -944,3 +961,186 @@ FieldNoteStationRecords:
 	cont "I did with them is"
 	cont "on me."
 	done
+
+; The Adventure Album's pages: the header shown before a page's first known note.
+; done flag (-1: none), the header while the adventure is open, the header once it is done.
+
+MACRO adv_album_page
+	dw \1 ; done flag
+	dw \2 ; header while open
+	dw \3 ; header when done
+ENDM
+
+AdvAlbumPages:
+	adv_album_page -1, AlbumHeaderFeather, AlbumHeaderFeather
+	adv_album_page ADVF_NOTE_BELLS_RESTORED, AlbumHeaderBellsOpen, AlbumHeaderBellsDone
+	adv_album_page ADVF_NOTE_ALPH_READING, AlbumHeaderAlphOpen, AlbumHeaderAlphDone
+	adv_album_page -1, AlbumHeaderEchoes, AlbumHeaderEchoes
+	adv_album_page ADVF_NOTE_KURT_FIXED, AlbumHeaderKurtOpen, AlbumHeaderKurtDone
+	adv_album_page ADVF_NOTE_LOST_SOLVED, AlbumHeaderLostOpen, AlbumHeaderLostDone
+	adv_album_page -1, AlbumHeaderBeasts, AlbumHeaderBeasts
+	adv_album_page -1, AlbumHeaderVigil, AlbumHeaderVigil
+	adv_album_page -1, AlbumHeaderSea, AlbumHeaderSea
+	adv_album_page ADVF_NOTE_BREATH, AlbumHeaderDragonOpen, AlbumHeaderDragonDone
+	adv_album_page ADVF_NOTE_STATION_RECORDS, AlbumHeaderStationOpen, AlbumHeaderStationDone
+
+AlbumHeaderFeather:
+	text "The Rainbow"
+	line "Feather"
+	para "A rainbow, a"
+	line "shadow and a"
+	cont "feather. Elm is"
+	cont "collecting small"
+	cont "facts, and he"
+	cont "phones when he has"
+	cont "a question."
+	done
+
+AlbumHeaderBellsOpen:
+	text "Sprout Tower's"
+	line "Bells"
+	para "The tower's bells"
+	line "have gone silent."
+	cont "The sages might"
+	cont "know why. Mornings"
+	cont "seem to matter."
+	done
+
+AlbumHeaderBellsDone:
+	text "Sprout Tower's"
+	line "Bells"
+	para "The three bells"
+	line "ring together"
+	cont "again. The sages"
+	cont "say the tower"
+	cont "sounds like"
+	cont "itself."
+	done
+
+AlbumHeaderAlphOpen:
+	text "The Ruins of Alph"
+	para "Prof. Hale wants"
+	line "to know what the"
+	cont "ruins do at night,"
+	cont "and where writing"
+	cont "turns up scratched"
+	cont "on walls. Other"
+	cont "old places may"
+	cont "have some."
+	done
+
+AlbumHeaderAlphDone:
+	text "The Ruins of Alph"
+	para "Hale and I"
+	line "compared every"
+	cont "record. Nobody"
+	cont "agrees what the"
+	cont "Unown are, and"
+	cont "Hale couldn't be"
+	cont "happier about it."
+	done
+
+AlbumHeaderEchoes:
+	text "Echoes"
+	para "Some old places"
+	line "seem to remember."
+	cont "The feather may"
+	cont "help you listen,"
+	cont "at the right hour."
+	done
+
+AlbumHeaderKurtOpen:
+	text "Kurt's Oven"
+	para "Kurt's oven burns"
+	line "cold. A charcoal"
+	cont "pit in Ilex Forest"
+	cont "might explain why."
+	done
+
+AlbumHeaderKurtDone:
+	text "Kurt's Oven"
+	para "The oven burns"
+	line "gold again. Kurt"
+	cont "acts like he knew"
+	cont "all along."
+	done
+
+AlbumHeaderLostOpen:
+	text "Lost and Found"
+	para "Things keep"
+	line "vanishing in"
+	cont "Goldenrod, each"
+	cont "with a neat bite"
+	cont "out of it. Time to"
+	cont "play detective."
+	done
+
+AlbumHeaderLostDone:
+	text "Lost and Found"
+	para "Case closed. The"
+	line "thief was a"
+	cont "Meowth, and a very"
+	cont "good nest-builder."
+	done
+
+AlbumHeaderBeasts:
+	text "The Three Beasts"
+	para "Raikou, Entei and"
+	line "Suicune roam"
+	cont "Johto. People"
+	cont "trade rumors about"
+	cont "them, and the"
+	cont "ground shows where"
+	cont "they have been."
+	done
+
+AlbumHeaderVigil:
+	text "The Dawn Vigil"
+	para "After the rain,"
+	line "from the top of"
+	cont "the Tin Tower, at"
+	cont "first light."
+	done
+
+AlbumHeaderSea:
+	text "Whirl Islands"
+	para "The sea around"
+	line "Olivine and"
+	cont "Cianwood keeps odd"
+	cont "hours. Watch the"
+	cont "tide and the"
+	cont "lighthouse."
+	done
+
+AlbumHeaderDragonOpen:
+	text "The Rite of Scales"
+	para "The Dragon's Den"
+	line "lake answers"
+	cont "patience, not"
+	cont "power."
+	done
+
+AlbumHeaderDragonDone:
+	text "The Rite of Scales"
+	para "The lake answered."
+	line "Listening beat"
+	cont "force."
+	done
+
+AlbumHeaderStationOpen:
+	text "Rocket Station"
+	para "A hidden Rocket"
+	line "station behind the"
+	cont "Lake of Rage."
+	cont "There is more in"
+	cont "here to find."
+	done
+
+AlbumHeaderStationDone:
+	text "Rocket Station"
+	para "The records are"
+	line "read, and what I"
+	cont "did with them is"
+	cont "on me."
+	done
+

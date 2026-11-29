@@ -38,7 +38,7 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 - [Dragon Legacy](adventures/dragon-legacy.md): 5 blocks, 78 words
 - [Echoes of the Forest](adventures/echoes-of-the-forest.md): 33 blocks, 547 words
 - [Elm research](adventures/elm-research.md): 5 blocks, 181 words
-- [Field Notes](adventures/field-notes.md): 70 blocks, 1601 words
+- [Field Notes](adventures/field-notes.md): 87 blocks, 1903 words
 - [Goldenrod lost and found](adventures/goldenrod-lost-and-found.md): 9 blocks, 161 words
 - [Kurt's season](adventures/kurt-s-season.md): 8 blocks, 144 words
 - [Presence layer / the Three Beasts](adventures/presence-layer-the-three-beasts.md): 28 blocks, 451 words
@@ -52,7 +52,7 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 Origin is found by comparing each text block with the repository at its first commit (Polished Crystal upstream, `2085c5f`) and at the last commit before the Awakening of Johto began (`ffb01cb`): *base* = already there at the start; *link* = added by the Link Edition 2.0 work (movie campaigns, Orange League presentation, cups, Field Book, cameos...); *awakening* = added since. A block edited slightly counts as new.
 
 - [Link Edition 2.0 additions](by-origin/link.md): 271 blocks, 3287 words
-- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 277 blocks, 4966 words
+- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 294 blocks, 5268 words
 
 - [Phone calls](phone.md): 768 blocks
 

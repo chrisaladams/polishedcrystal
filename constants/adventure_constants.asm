@@ -242,3 +242,18 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const SPROUT_BELL_RIGHT_2
 	const SPROUT_BELL_COMPLETE
 	const SPROUT_BELL_DONE
+
+; the Adventure Album's pages, one per adventure, in the order the album shows them (AdvAlbumPages, data/events/field_notes.asm)
+	const_def
+	const ADVALBUM_FEATHER
+	const ADVALBUM_BELLS
+	const ADVALBUM_ALPH
+	const ADVALBUM_ECHOES
+	const ADVALBUM_KURT
+	const ADVALBUM_LOST
+	const ADVALBUM_BEASTS
+	const ADVALBUM_VIGIL
+	const ADVALBUM_SEA
+	const ADVALBUM_DRAGON
+	const ADVALBUM_STATION
+DEF NUM_ADVALBUM_PAGES EQU const_value

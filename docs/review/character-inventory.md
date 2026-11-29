@@ -136,9 +136,9 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Fisher | 109 | 1220 | 11.2 |
 | Pokefan F | 107 | 1355 | 12.7 |
 | Fat Guy | 104 | 1431 | 13.8 |
+| Gramps | 104 | 1852 | 17.8 |
 | Gentleman | 101 | 1394 | 13.8 |
 | Swimmer Guy | 100 | 927 | 9.3 |
-| Gramps | 99 | 1787 | 18.1 |
 | Cute Girl | 97 | 1473 | 15.2 |
 | Rocket | 92 | 1056 | 11.5 |
 | Swimmer Girl | 91 | 809 | 8.9 |
@@ -149,8 +149,8 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Super Nerd | 76 | 838 | 11.0 |
 | Black Belt | 74 | 992 | 13.4 |
 | Picnicker | 73 | 699 | 9.6 |
-| Granny | 71 | 881 | 12.4 |
 | Camper | 70 | 763 | 10.9 |
+| Granny | 70 | 877 | 12.5 |
 | Psychic | 66 | 653 | 9.9 |
 | Youngster | 66 | 722 | 10.9 |
 | Cool Dude | 66 | 856 | 13.0 |

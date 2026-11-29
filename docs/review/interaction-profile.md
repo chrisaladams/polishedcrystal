@@ -12,7 +12,7 @@ Evidence: **STATIC** command counts in each adventure's scripts. It shows the *m
 | Dragon Legacy | 18 | 2 | 0 | 0 | 0 | 0 | 3 | 2 |
 | Echoes of the Forest | 132 | 6 | 0 | 0 | 0 | 7 | 18 | 0 |
 | Elm research | 49 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Field Notes | 453 | 4 | 0 | 0 | 0 | 0 | 6 | 0 |
+| Field Notes | 542 | 4 | 0 | 0 | 0 | 0 | 6 | 0 |
 | Goldenrod lost and found | 44 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
 | Kurt's season | 34 | 1 | 0 | 1 | 0 | 0 | 5 | 0 |
 | Presence layer / the Three Beasts | 118 | 2 | 0 | 0 | 0 | 6 | 20 | 7 |
@@ -20,7 +20,7 @@ Evidence: **STATIC** command counts in each adventure's scripts. It shows the *m
 | Secrets of Alph | 161 | 2 | 0 | 0 | 0 | 0 | 6 | 1 |
 | Sprout Tower bells | 48 | 0 | 0 | 0 | 0 | 0 | 3 | 1 |
 | Tin Tower dawn | 24 | 0 | 0 | 0 | 0 | 3 | 14 | 0 |
-| **Total** | 1228 | 24 | 0 | 2 | 0 | 21 | 110 | 16 |
+| **Total** | 1317 | 24 | 0 | 2 | 0 | 21 | 110 | 16 |
 
 ## Base-game and Link Edition arcs, for comparison (the adventure catalogue's maps)
 

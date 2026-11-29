@@ -3138,7 +3138,7 @@
 >  looks
 > delighted!
 
-**Granny** · `maps/GoldenrodUnderground.asm:816`
+**Gramps** · `maps/GoldenrodUnderground.asm:816`
 
 > We're not open
 > today.

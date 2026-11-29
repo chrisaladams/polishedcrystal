@@ -814,8 +814,6 @@ SECTION "Adventure State Code", ROMX
 
 INCLUDE "engine/events/adventure_state.asm"
 INCLUDE "engine/events/presence.asm"
-INCLUDE "engine/events/field_notes.asm"
-INCLUDE "data/events/field_notes.asm"
 INCLUDE "data/events/elm_research.asm"
 INCLUDE "data/events/sprout_bells.asm"
 INCLUDE "data/events/alph.asm"
@@ -827,6 +825,12 @@ INCLUDE "data/events/vigil.asm"
 INCLUDE "data/events/lost_found.asm"
 INCLUDE "data/events/sea.asm"
 INCLUDE "data/events/whirl.asm"
+
+
+SECTION "Adventure Album", ROMX
+
+INCLUDE "engine/events/field_notes.asm"
+INCLUDE "data/events/field_notes.asm"
 
 
 SECTION "Adventure Content 2", ROMX
