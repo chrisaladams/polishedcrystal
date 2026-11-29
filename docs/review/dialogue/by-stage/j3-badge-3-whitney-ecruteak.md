@@ -2,7 +2,7 @@
 
 # J3 Badge 3 (Whitney): Ecruteak
 
-320 text blocks, 4820 words.
+321 text blocks, 4828 words.
 
 ## BellchimeTrail _(landmark BELLCHIME_TRAIL)_
 
@@ -467,15 +467,25 @@
 >
 > Go home?
 
+## DanceStage _(landmark ECRUTEAK_CITY)_
+
+**Gastly** · `maps/DanceStage.asm:48`
+
+> Gastly: Gas-
+> tly!
+>
+> (It applauds, with
+> no hands.)
+
 ## DanceTheatre _(landmark ECRUTEAK_CITY)_
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:33`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:34`
 
 > I enjoyed that
 > bout. I would like
 > to see you again.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:45`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:46`
 
 > Rhythm is impor-
 > tant for both
@@ -483,13 +493,13 @@
 > dancing and #-
 > mon.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:59`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:60`
 
 > I put a different
 > flower in my bar-
 > rette every month.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:71`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:72`
 
 > I trained a lot,
 > so I thought I was
@@ -497,7 +507,7 @@
 > a capable trainer.
 > I guess I'm not.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:85`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:86`
 
 > I can keep dancing
 > because there are
@@ -508,7 +518,7 @@
 > My #mon keep my
 > spirits up too.
 
-**Gentleman** · `maps/DanceTheatre.asm:118`
+**Gentleman** · `maps/DanceTheatre.asm:119`
 
 > That's Surf.
 >
@@ -516,7 +526,7 @@
 > lets #mon swim
 > across water.
 
-**Gentleman** · `maps/DanceTheatre.asm:128`
+**Gentleman** · `maps/DanceTheatre.asm:129`
 
 > Kiddo! If you can
 > defeat all the
@@ -524,24 +534,24 @@
 > Kimono Girls, I'll
 > give you a gift.
 
-**Sign / inspected thing** _(sign)_ · `maps/DanceTheatre.asm:138`
+**Sign / inspected thing** _(sign)_ · `maps/DanceTheatre.asm:139`
 
 > It's a fancy panel
 > that's decorated
 > with flowers.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:144`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:145`
 
 > You have lovely
 > #mon. May I see
 > them in battle?
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:150`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:151`
 
 > Oh, you are very
 > strong.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:155`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:156`
 
 > I always dance
 > with my #mon.
@@ -549,12 +559,12 @@
 > Of course, I also
 > train them.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:163`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:164`
 
 > Oh, so close!
 > I almost had you.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:168`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:169`
 
 > Isn't my barrette
 > pretty?
@@ -562,34 +572,34 @@
 > Oh. A #mon
 > battle?
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:176`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:177`
 
 > I don't have any
 > #mon left…
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:181`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:182`
 
 > Oh, you're a cute
 > trainer. Would you
 > like to battle?
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:187`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:188`
 
 > You're stronger
 > than you look.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:192`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:193`
 
 > Do you like my
 > dancing? I'm good
 > at #mon too.
 
-**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:198`
+**Kimono Girl** _(trainer)_ · `maps/DanceTheatre.asm:199`
 
 > Ooh, you're good
 > at #mon too.
 
-**Gentleman** · `maps/DanceTheatre.asm:203`
+**Gentleman** · `maps/DanceTheatre.asm:204`
 
 > Not only are the
 > Kimono Girls great
@@ -604,7 +614,7 @@
 > never even left a
 > scratch…
 
-**Gentleman** · `maps/DanceTheatre.asm:218`
+**Gentleman** · `maps/DanceTheatre.asm:219`
 
 > The way you bat-
 > tled, it was like
@@ -617,18 +627,18 @@
 > this. Don't worry
 > --take it!
 
-**Gentleman** · `maps/DanceTheatre.asm:231`
+**Gentleman** · `maps/DanceTheatre.asm:232`
 
 > I wish my #mon
 > were as elegant as
 > the Kimono Girls.
 
-**Rhydon** · `maps/DanceTheatre.asm:237`
+**Rhydon** · `maps/DanceTheatre.asm:238`
 
 > Rhydon: Gugooh
 > gugogooh!
 
-**Ace Trainer M** · `maps/DanceTheatre.asm:242`
+**Ace Trainer M** · `maps/DanceTheatre.asm:243`
 
 > That man's always
 > with his Rhydon.
@@ -642,7 +652,7 @@
 > nized swimming
 > #mon?
 
-**Granny** · `maps/DanceTheatre.asm:256`
+**Granny** · `maps/DanceTheatre.asm:257`
 
 > The Kimono Girls
 > are so beautiful…
@@ -661,7 +671,7 @@
 > something, any-
 > thing is possible.
 
-**Lady** · `maps/DanceTheatre.asm:275`
+**Lady** · `maps/DanceTheatre.asm:276`
 
 > Eevee can evolve
 > into Leafeon, Gla-
@@ -676,7 +686,7 @@
 > use them are
 > somewhere else?
 
-**Granny** · `maps/DanceTheatre.asm:394`
+**Granny** · `maps/DanceTheatre.asm:395`
 
 > Welcome to the
 > Kimono Cup!
@@ -686,7 +696,7 @@
 > <value>
 > .
 
-**Granny** · `maps/DanceTheatre.asm:404`
+**Granny** · `maps/DanceTheatre.asm:405`
 
 > You've won with
 > @
@@ -701,13 +711,13 @@
 > <value>
 >  day(s) away.
 
-**Granny** · `maps/DanceTheatre.asm:419`
+**Granny** · `maps/DanceTheatre.asm:420`
 
 > You've won with
 > every type. A true
 > Kimono master!
 
-**Granny** · `maps/DanceTheatre.asm:425`
+**Granny** · `maps/DanceTheatre.asm:426`
 
 > Enter three
 > #mon of that
@@ -719,17 +729,17 @@
 > No penalty if you
 > lose. Enter?
 
-**Granny** · `maps/DanceTheatre.asm:437`
+**Granny** · `maps/DanceTheatre.asm:438`
 
 > The stage is
 > always open!
 
-**Granny** · `maps/DanceTheatre.asm:442`
+**Granny** · `maps/DanceTheatre.asm:443`
 
 > Choose three
 > #mon to enter.
 
-**Granny** · `maps/DanceTheatre.asm:447`
+**Granny** · `maps/DanceTheatre.asm:448`
 
 > Sorry, today all
 > three must be
@@ -737,39 +747,39 @@
 > <value>
 > -type.
 
-**Granny** · `maps/DanceTheatre.asm:455`
+**Granny** · `maps/DanceTheatre.asm:456`
 
 > Sorry, that team
 > can't enter.
 
-**Granny** · `maps/DanceTheatre.asm:460`
+**Granny** · `maps/DanceTheatre.asm:461`
 
 > Round one: Sayo!
 
-**Granny** · `maps/DanceTheatre.asm:464`
+**Granny** · `maps/DanceTheatre.asm:465`
 
 > Round two: Zuki!
 
-**Granny** · `maps/DanceTheatre.asm:468`
+**Granny** · `maps/DanceTheatre.asm:469`
 
 > The final round:
 > Miki!
 
-**Granny** · `maps/DanceTheatre.asm:473`
+**Granny** · `maps/DanceTheatre.asm:474`
 
 > A graceful win!
 
-**Granny** · `maps/DanceTheatre.asm:477`
+**Granny** · `maps/DanceTheatre.asm:478`
 
 > The dance is
 > over…
 
-**Granny** · `maps/DanceTheatre.asm:482`
+**Granny** · `maps/DanceTheatre.asm:483`
 
 > <PLAYER> won the
 > Kimono Cup!
 
-**Granny** · `maps/DanceTheatre.asm:487`
+**Granny** · `maps/DanceTheatre.asm:488`
 
 > Oh, you've no room
 > for your prize.
@@ -777,7 +787,7 @@
 > I'll hold it here
 > until you return.
 
-**Granny** · `maps/DanceTheatre.asm:495`
+**Granny** · `maps/DanceTheatre.asm:496`
 
 > You've won with
 > @
@@ -787,7 +797,7 @@
 > Come back for
 > another type!
 
-**Granny** · `maps/DanceTheatre.asm:505`
+**Granny** · `maps/DanceTheatre.asm:506`
 
 > You've won with
 > all 18 types!
@@ -796,12 +806,12 @@
 > will remember
 > your dance!
 
-**Granny** · `maps/DanceTheatre.asm:514`
+**Granny** · `maps/DanceTheatre.asm:515`
 
 > Come back for
 > another type!
 
-**Granny** · `maps/DanceTheatre.asm:519`
+**Granny** · `maps/DanceTheatre.asm:520`
 
 > That's the end of
 > the dance for now.
@@ -1085,7 +1095,7 @@
 
 ## EcruteakGym _(landmark ECRUTEAK_CITY)_
 
-**Morty** · `maps/EcruteakGym.asm:112`
+**Morty** · `maps/EcruteakGym.asm:119`
 
 > It's Shadow Ball.
 > It causes damage
@@ -1096,12 +1106,12 @@
 > Use it if it
 > appeals to you.
 
-**Sage** _(trainer)_ · `maps/EcruteakGym.asm:137`
+**Sage** _(trainer)_ · `maps/EcruteakGym.asm:144`
 
 > Where did #mon
 > come from?
 
-**Sage** _(trainer)_ · `maps/EcruteakGym.asm:144`
+**Sage** _(trainer)_ · `maps/EcruteakGym.asm:151`
 
 > We use only Ghost-
 > type #mon.
@@ -1110,12 +1120,12 @@
 > attack can harm
 > them!
 
-**Granny** _(trainer)_ · `maps/EcruteakGym.asm:155`
+**Granny** _(trainer)_ · `maps/EcruteakGym.asm:162`
 
 > The one who wants
 > to win most--will!
 
-**Granny** _(trainer)_ · `maps/EcruteakGym.asm:162`
+**Granny** _(trainer)_ · `maps/EcruteakGym.asm:169`
 
 > Fine. I shall tell
 > you the secret of
@@ -1126,7 +1136,7 @@
 > The path is right
 > before our eyes!
 
-**Gym Guy** · `maps/EcruteakGym.asm:177`
+**Gym Guy** · `maps/EcruteakGym.asm:184`
 
 > The trainers here
 > have secret mo-
@@ -1138,7 +1148,7 @@
 > deep secrets about
 > Ecruteak.
 
-**Morty** · `maps/EcruteakGym.asm:207`
+**Morty** · `maps/EcruteakGym.asm:214`
 
 > Good of you to
 > have come.
@@ -1179,7 +1189,7 @@
 > help me reach that
 > level!
 
-**Morty** · `maps/EcruteakGym.asm:248`
+**Morty** · `maps/EcruteakGym.asm:255`
 
 > I'm not good
 > enough yet…
@@ -1187,7 +1197,7 @@
 > All right. This
 > Badge is yours.
 
-**Morty** · `maps/EcruteakGym.asm:256`
+**Morty** · `maps/EcruteakGym.asm:263`
 
 > By having the Fog
 > Badge, #mon up
@@ -1204,7 +1214,7 @@
 > I want you to have
 > this too.
 
-**Morty** · `maps/EcruteakGym.asm:274`
+**Morty** · `maps/EcruteakGym.asm:281`
 
 > I see…
 >
@@ -1219,7 +1229,7 @@
 > I envy you for
 > that…
 
-**Sage** _(trainer)_ · `maps/EcruteakGym.asm:289`
+**Sage** _(trainer)_ · `maps/EcruteakGym.asm:296`
 
 > I spent the spring
 > with my #mon.
@@ -1233,30 +1243,30 @@
 > lived together
 > for a long time.
 
-**Sage** _(trainer)_ · `maps/EcruteakGym.asm:303`
+**Sage** _(trainer)_ · `maps/EcruteakGym.asm:310`
 
 > Wins and losses, I
 > experienced both.
 
-**Sage** _(trainer)_ · `maps/EcruteakGym.asm:308`
+**Sage** _(trainer)_ · `maps/EcruteakGym.asm:315`
 
 > Can you inflict
 > any damage on our
 > #mon?
 
-**Sage** _(trainer)_ · `maps/EcruteakGym.asm:314`
+**Sage** _(trainer)_ · `maps/EcruteakGym.asm:321`
 
 > Ah! Well done!
 
-**Granny** _(trainer)_ · `maps/EcruteakGym.asm:318`
+**Granny** _(trainer)_ · `maps/EcruteakGym.asm:325`
 
 > I shall win!
 
-**Granny** _(trainer)_ · `maps/EcruteakGym.asm:322`
+**Granny** _(trainer)_ · `maps/EcruteakGym.asm:329`
 
 > I, I, I lost!
 
-**Granny** _(trainer)_ · `maps/EcruteakGym.asm:326`
+**Granny** _(trainer)_ · `maps/EcruteakGym.asm:333`
 
 > Stumped by our in-
 > visible floor?
@@ -1264,11 +1274,11 @@
 > Defeat me if you
 > want a hint!
 
-**Granny** _(trainer)_ · `maps/EcruteakGym.asm:334`
+**Granny** _(trainer)_ · `maps/EcruteakGym.asm:341`
 
 > Wha-what?
 
-**Gym Guy** · `maps/EcruteakGym.asm:339`
+**Gym Guy** · `maps/EcruteakGym.asm:346`
 
 > Whew, <PLAYER>.
 > You did great!
@@ -1277,7 +1287,7 @@
 > the corner out of
 > pure terror!
 
-**Scene / narration** _(scene)_ · `maps/EcruteakGym.asm:348`
+**Scene / narration** _(scene)_ · `maps/EcruteakGym.asm:355`
 
 > Morty, the Gym
 > Leader, is absent.

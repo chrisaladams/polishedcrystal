@@ -2,49 +2,64 @@
 
 # Character: Luana
 
-7 text blocks, 64 words, in 1 places. Order: by progression stage, then map.
+7 text blocks, 111 words, in 1 places. Order: by progression stage, then map.
 
 **Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:95`
 
-> I'm Luana of the
-> Orange Crew.
->
+> Luana: I'm Luana of
+> the Orange Crew.
 > My son learned to
 > battle with just
-> two partners.
+> two partners, and
+> he says it made
+> him braver.
 >
-> Let's each pick
+> Each of us picks
 > two for singles,
-> at Lv.50. Ready?
+> at level 50.
+> Ready?
 
-**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:106`
+**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:109`
 
 > Pick your lead,
 > then one partner.
+> Trust them to
+> cover for each
+> other.
 
-**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:111`
+**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:117`
 
 > Please pick two
 > different #mon.
 >
 > Eggs sit this out.
+> Mine would have,
+> too, if they'd been
+> allowed.
 
-**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:117`
+**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:126`
 
-> You and your
-> #mon move as
-> one!
+> Luana: You and
+> your #mon move
+> as one! My son
+> would like you.
 
-**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:123`
+**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:133`
 
 > My pair held on!
+> They are very
+> stubborn. They get
+> it from the
+> family.
 
-**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:127`
+**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:141`
 
-> Come back anytime.
-> Try a new pair!
+> Come back any
+> time, and try a
+> new pair. I'll put
+> the kettle on.
 
-**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:132`
+**Luana** · ValenciaHouse · `maps/ValenciaHouse.asm:148`
 
 > <PLAYER> received
 > the Jade Star

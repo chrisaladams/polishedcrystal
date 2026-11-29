@@ -4,7 +4,7 @@
 
 7 text blocks, 144 words, in 2 places. Order: by progression stage, then map.
 
-**Surge** · FightingDojo · `maps/FightingDojo.asm:400`
+**Surge** · FightingDojo · `maps/FightingDojo.asm:404`
 
 > I can feel great
 > electric power
@@ -16,7 +16,7 @@
 > an electrifying
 > battle!
 
-**Surge** · FightingDojo · `maps/FightingDojo.asm:617`
+**Surge** · FightingDojo · `maps/FightingDojo.asm:621`
 
 > You're very
 > strong!

@@ -2,7 +2,7 @@
 
 # J1 Badge 1 (Falkner): Alph to Azalea
 
-424 text blocks, 6154 words.
+430 text blocks, 6376 words.
 
 ## AzaleaGym _(landmark AZALEA_TOWN)_
 
@@ -954,7 +954,7 @@
 
 ## IlexForest _(landmark ILEX_FOREST)_
 
-**Schoolboy** · `maps/IlexForest.asm:170`
+**Schoolboy** · `maps/IlexForest.asm:171`
 
 > Oh, man… My boss
 > is going to be
@@ -973,11 +973,11 @@
 > It's too big, dark
 > and scary for me…
 
-**Rocker** · `maps/IlexForest.asm:449`
+**Rocker** · `maps/IlexForest.asm:450`
 
 > Alright then.
 
-**Rocker** · `maps/IlexForest.asm:455`
+**Rocker** · `maps/IlexForest.asm:456`
 
 > Oh, but you don't
 > have any Silver
@@ -989,14 +989,14 @@
 > Oddish, or lying
 > on the ground.
 
-**Rocker** · `maps/IlexForest.asm:470`
+**Rocker** · `maps/IlexForest.asm:471`
 
 > Rattle trees with
 > Headbutt. Some-
 > times, sleeping
 > #mon fall out.
 
-**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:479`
+**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:480`
 
 > A #mon I've
 > never seen before
@@ -1009,7 +1009,7 @@
 > Headbutt in other
 > places too.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:519`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:520`
 
 > Tracks run up to
 > the shrine, then
@@ -1021,7 +1021,7 @@
 >
 > Call back?
 
-**Schoolboy** · `maps/IlexForest.asm:921`
+**Schoolboy** · `maps/IlexForest.asm:922`
 
 > Wow! Thanks a
 > whole bunch!
@@ -1031,16 +1031,16 @@
 > cause I don't have
 > a Badge.
 
-**Farfetch D** · `maps/IlexForest.asm:931`
+**Farfetch D** · `maps/IlexForest.asm:932`
 
 > It's the missing
 > #mon!
 
-**Farfetch D** · `maps/IlexForest.asm:936`
+**Farfetch D** · `maps/IlexForest.asm:937`
 
 > Farfetch'd: Kwaa!
 
-**Black Belt** · `maps/IlexForest.asm:940`
+**Black Belt** · `maps/IlexForest.asm:941`
 
 > Ah! My Farfetch'd!
 >
@@ -1061,7 +1061,7 @@
 > I know! Here, take
 > this.
 
-**Black Belt** · `maps/IlexForest.asm:961`
+**Black Belt** · `maps/IlexForest.asm:962`
 
 > That's the Cut HM.
 > Any #mon you
@@ -1086,7 +1086,7 @@
 > Azalea to use it
 > outside of battle.
 
-**Black Belt** · `maps/IlexForest.asm:986`
+**Black Belt** · `maps/IlexForest.asm:987`
 
 > Do you want to
 > apprentice as a
@@ -1097,7 +1097,7 @@
 > You'll be first-
 > rate in ten years!
 
-**Rocker** · `maps/IlexForest.asm:997`
+**Rocker** · `maps/IlexForest.asm:998`
 
 > What am I doing?
 >
@@ -1124,7 +1124,7 @@
 > Case to hold any
 > delicate Wings…
 
-**Rocker** · `maps/IlexForest.asm:1024`
+**Rocker** · `maps/IlexForest.asm:1025`
 
 > Oh, and if none
 > of your #mon
@@ -1132,7 +1132,7 @@
 >
 > No problem!
 
-**Rocker** · `maps/IlexForest.asm:1032`
+**Rocker** · `maps/IlexForest.asm:1033`
 
 > I can teach your
 > #mon to use
@@ -1141,19 +1141,19 @@
 > change for a
 > Silver Leaf.
 
-**Rocker** · `maps/IlexForest.asm:1042`
+**Rocker** · `maps/IlexForest.asm:1043`
 
 > Should I teach
 > your #mon
 > Headbutt?
 
-**Picnicker** · `maps/IlexForest.asm:1050`
+**Picnicker** · `maps/IlexForest.asm:1051`
 
 > Did something
 > happen to the
 > forest's guardian?
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1056`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1057`
 
 > The rock is cover-
 > ed in moss.
@@ -1161,7 +1161,7 @@
 > It feels pleasant-
 > ly cool.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1070`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1071`
 
 > Fresh scratches:
 > The same footsteps
@@ -1171,7 +1171,7 @@
 > today, meet me at
 > the shrine. -Lyra
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1079`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1080`
 
 > Ilex Forest is
 > so overgrown with
@@ -1183,7 +1183,7 @@
 > for items that may
 > have been dropped.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1091`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1092`
 
 > Trainer Tips
 >
@@ -1203,7 +1203,7 @@
 > You don't even
 > have to teach it!
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1111`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1112`
 
 > Ilex Forest
 > Shrine…
@@ -1212,7 +1212,7 @@
 > the forest's
 > protector…
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1120`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1121`
 
 > Ilex Forest
 > Shrine…
@@ -1232,12 +1232,12 @@
 > Want to put the GS
 > Ball here?
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1140`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1141`
 
 > <PLAYER> put in the
 > GS Ball.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1145`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1146`
 
 > Whew, wasn't that
 > something!
@@ -1264,12 +1264,12 @@
 >
 > I'm going!
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1172`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1173`
 
 > Celebi danced
 > beautifully!
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1177`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1178`
 
 > Lyra: Hi, <PLAYER>.
 > Have you heard of
@@ -1283,12 +1283,12 @@
 > when they tamper
 > with it.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1191`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1192`
 
 > Lyra: …
 > What was that?
 
-**Lyra** · `maps/IlexForest.asm:1196`
+**Lyra** · `maps/IlexForest.asm:1197`
 
 > Lyra: …<PLAYER>?
 > You're really back?
@@ -1309,7 +1309,7 @@
 > both safely back
 > to our time.
 
-**Lyra** · `maps/IlexForest.asm:1217`
+**Lyra** · `maps/IlexForest.asm:1218`
 
 > Lyra: What strange
 > adventure did you
@@ -1319,7 +1319,7 @@
 > thing when Celebi
 > brought you back…
 
-**Lyra** · `maps/IlexForest.asm:1227`
+**Lyra** · `maps/IlexForest.asm:1228`
 
 > Lyra: This sure
 > was a bizarre day.
@@ -1333,7 +1333,7 @@
 >
 > See you!
 
-**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:1241`
+**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:1242`
 
 > Don't sneak up on
 > me like that!
@@ -1341,16 +1341,16 @@
 > You frightened a
 > #mon away!
 
-**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:1249`
+**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:1250`
 
 > I hadn't seen that
 > #mon before…
 
-**Schoolboy** · `maps/IlexForest.asm:1254`
+**Schoolboy** · `maps/IlexForest.asm:1255`
 
 > I'm slathering
 
-**Iron Mask** · `maps/IlexForest.asm:1317`
+**Iron Mask** · `maps/IlexForest.asm:1318`
 
 > In Celebi's eyes
 > you see a cave.
@@ -1367,7 +1367,7 @@
 > changes to a diary
 > marked Cinnabar.
 
-**Iron Mask** · `maps/IlexForest.asm:1331`
+**Iron Mask** · `maps/IlexForest.asm:1332`
 
 > Heh heh heh…
 >
@@ -1390,17 +1390,17 @@
 > every fight I ever
 > lost. Start here.
 
-**Iron Mask** · `maps/IlexForest.asm:1353`
+**Iron Mask** · `maps/IlexForest.asm:1354`
 
 > No! My Dark Ball
 > Celebi…!
 
-**Iron Mask** · `maps/IlexForest.asm:1358`
+**Iron Mask** · `maps/IlexForest.asm:1359`
 
 > The ball cracked?
 > No. Stay with me!
 
-**Iron Mask** · `maps/IlexForest.asm:1363`
+**Iron Mask** · `maps/IlexForest.asm:1364`
 
 > One by one, the
 > #mon step back
@@ -1410,7 +1410,7 @@
 > This time its song
 > doesn't repeat.
 
-**Iron Mask** · `maps/IlexForest.asm:1372`
+**Iron Mask** · `maps/IlexForest.asm:1373`
 
 > The forest feels
 > peaceful again.
@@ -1418,20 +1418,20 @@
 > The Marauder
 > dropped something!
 
-**Mon Icon** · `maps/IlexForest.asm:1400`
+**Mon Icon** · `maps/IlexForest.asm:1401`
 
 > Its eyes glint
 > like the black
 > ball. It attacks!
 
-**Mon Icon** · `maps/IlexForest.asm:1406`
+**Mon Icon** · `maps/IlexForest.asm:1407`
 
 > The glint fades
 > from its eyes. It
 > flees into the
 > trees.
 
-**Iron Mask** · `maps/IlexForest.asm:1475`
+**Iron Mask** · `maps/IlexForest.asm:1480`
 
 > Celebi drifts out
 > of the shrine.
@@ -1440,13 +1440,13 @@
 > The Dark Ball hurt
 > it.
 
-**Iron Mask** · `maps/IlexForest.asm:1484`
+**Iron Mask** · `maps/IlexForest.asm:1489`
 
 > The shrine's water
 > shines. Celebi's
 > glow comes back!
 
-**Iron Mask** · `maps/IlexForest.asm:1490`
+**Iron Mask** · `maps/IlexForest.asm:1495`
 
 > You can hear me
 > now? I'm Sammy!
@@ -1474,7 +1474,23 @@
 > Thank you. I'll
 > never forget you!
 
-**Iron Mask** · `maps/IlexForest.asm:1518`
+**Iron Mask** · `maps/IlexForest.asm:1523`
+
+> Sammy: Celebi
+> keeps looking at
+> you like it
+> already knows you.
+>
+> Has it taken you
+> back, to somewhere
+> old? It did that
+> to me, too.
+>
+> It isn't scary. It
+> just wants someone
+> to come along.
+
+**Iron Mask** · `maps/IlexForest.asm:1536`
 
 > Sammy and Celebi
 > vanish into the
@@ -1552,6 +1568,24 @@
 > It seems ready to
 > take you home.
 > Go back?
+
+## IlexKilnRing _(landmark ILEX_FOREST)_
+
+**Boulder Rock** · `maps/IlexKilnRing.asm:36`
+
+> A stone black with
+> a century of
+> smoke.
+
+**Mon Icon** · `maps/IlexKilnRing.asm:42`
+
+> A Slugma sleeps in
+> the cold hearth,
+> warm as a loaf.
+>
+> It does not know
+> it is the kiln
+> now.
 
 ## Route32 _(landmark ROUTE_32)_
 
@@ -3227,7 +3261,7 @@
 > Mysteries of the
 > Ancients…
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:620`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:636`
 
 > I'm Molly. Papa
 > went into the
@@ -3251,7 +3285,7 @@
 > Will you play
 > with us?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:641`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:657`
 
 > Molly: Oh! It's
 > you! Papa said you
@@ -3274,7 +3308,81 @@
 > Will you play
 > with us?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:662`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:678`
+
+> Molly: Oh! It's
+> you! You said the
+> Unown were a
+> message. Papa went
+> to read it.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:701`
+
+> Molly: Oh! It's
+> you! You said they
+> point at a place.
+> Papa went to find
+> it.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:724`
+
+> Molly: Oh! It's
+> you! You said they
+> remember. Papa
+> went to ask them.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:746`
 
 > Molly: Last night
 > Papa knocked on my
@@ -3286,32 +3394,32 @@
 > Want to battle my
 > dream team again?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:673`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:757`
 
 > Come play again!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:677`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:761`
 
 > Molly: Entei!
 > Come play!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:682`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:766`
 
 > Molly: Then don't
 > come into my
 > dream!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:688`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:772`
 
 > Molly: Entei, my
 > Papa, help me!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:693`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:777`
 
 > The Unown's spell
 > is fading…
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:698`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:782`
 
 > Molly: I made a
 > world just for me,
@@ -3325,14 +3433,14 @@
 > this behind.
 > Take it!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:712`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:796`
 
 > Molly: I'm going
 > to be a #mon
 > trainer one day,
 > just like you!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:719`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:803`
 
 > Molly: Listen! The
 > knocking is real!
@@ -3342,7 +3450,7 @@
 > the nearer statue
 > on its left!
 
-**Sign / inspected thing** _(sign)_ · `maps/RuinsOfAlphResearchCenter.asm:732`
+**Sign / inspected thing** _(sign)_ · `maps/RuinsOfAlphResearchCenter.asm:816`
 
 > Hale's field notes
 >

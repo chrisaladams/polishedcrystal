@@ -2,7 +2,7 @@
 
 # Character: Morty
 
-8 text blocks, 231 words, in 3 places. Order: by progression stage, then map.
+15 text blocks, 356 words, in 4 places. Order: by progression stage, then map.
 
 **Morty** · BurnedTower1F · `maps/BurnedTower1F.asm:295`
 
@@ -22,7 +22,7 @@
 > investigate the
 > Tower with him.
 
-**Morty** · EcruteakGym · `maps/EcruteakGym.asm:112`
+**Morty** · EcruteakGym · `maps/EcruteakGym.asm:119`
 
 > It's Shadow Ball.
 > It causes damage
@@ -33,7 +33,7 @@
 > Use it if it
 > appeals to you.
 
-**Morty** · EcruteakGym · `maps/EcruteakGym.asm:207`
+**Morty** · EcruteakGym · `maps/EcruteakGym.asm:214`
 
 > Good of you to
 > have come.
@@ -74,7 +74,7 @@
 > help me reach that
 > level!
 
-**Morty** · EcruteakGym · `maps/EcruteakGym.asm:248`
+**Morty** · EcruteakGym · `maps/EcruteakGym.asm:255`
 
 > I'm not good
 > enough yet…
@@ -82,7 +82,7 @@
 > All right. This
 > Badge is yours.
 
-**Morty** · EcruteakGym · `maps/EcruteakGym.asm:256`
+**Morty** · EcruteakGym · `maps/EcruteakGym.asm:263`
 
 > By having the Fog
 > Badge, #mon up
@@ -99,7 +99,7 @@
 > I want you to have
 > this too.
 
-**Morty** · EcruteakGym · `maps/EcruteakGym.asm:274`
+**Morty** · EcruteakGym · `maps/EcruteakGym.asm:281`
 
 > I see…
 >
@@ -114,7 +114,7 @@
 > I envy you for
 > that…
 
-**Morty** · FightingDojo · `maps/FightingDojo.asm:482`
+**Morty** · FightingDojo · `maps/FightingDojo.asm:486`
 
 > The legendary
 > #mon did not
@@ -126,10 +126,76 @@
 > out on my future.
 > Let's battle!
 
-**Morty** · FightingDojo · `maps/FightingDojo.asm:675`
+**Morty** · FightingDojo · `maps/FightingDojo.asm:679`
 
 > I've lost again…
 > You have something
 >
 > more than just
 > strength.
+
+**Morty** · (expansion script) · `data/events/theatre.asm:600`
+
+> Morty: Five
+> dancers and no
+> complaints. That
+> is a first in my
+> lifetime. Gastly,
+> the lanterns!
+
+**Morty** · (expansion script) · `data/events/theatre.asm:702`
+
+> Morty: Each sister
+> knows what she
+> needs. Ask them
+> one at a time. And
+> keep Gastly away
+> from the lanterns.
+
+**Morty** · (expansion script) · `data/events/theatre.asm:711`
+
+> Morty: The old
+> dance has always
+> grown. It
+> remembers who
+> watched. Ask any
+> sister.
+
+**Morty** · (expansion script) · `data/events/theatre.asm:720`
+
+> Morty: Ah. The
+> sisters are
+> rehearsing the old
+> dance and cannot
+> agree where anyone
+> stands. The legend
+> says it has five
+> dancers and an
+> audience. Today
+> the audience is me
+> and a Gastly.
+> Would you help?
+
+**Morty** · (expansion script) · `data/events/theatre.asm:735`
+
+> Morty: The sisters
+> are still arguing
+> about where to
+> stand. Will you
+> come and help?
+
+**Morty** · (expansion script) · `data/events/theatre.asm:743`
+
+> Morty: The sisters
+> are rehearsing.
+> They dance
+> whenever someone
+> watches. Shall I
+> take you
+> backstage?
+
+**Morty** · (expansion script) · `data/events/theatre.asm:753`
+
+> Morty: Of course.
+> They will still be
+> arguing later.

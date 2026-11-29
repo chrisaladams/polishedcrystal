@@ -2,9 +2,9 @@
 
 # Character: Molly
 
-16 text blocks, 298 words, in 2 places. Order: by progression stage, then map.
+27 text blocks, 568 words, in 2 places. Order: by progression stage, then map.
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:620`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:636`
 
 > I'm Molly. Papa
 > went into the
@@ -28,7 +28,7 @@
 > Will you play
 > with us?
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:641`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:657`
 
 > Molly: Oh! It's
 > you! Papa said you
@@ -51,7 +51,81 @@
 > Will you play
 > with us?
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:662`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:678`
+
+> Molly: Oh! It's
+> you! You said the
+> Unown were a
+> message. Papa went
+> to read it.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:701`
+
+> Molly: Oh! It's
+> you! You said they
+> point at a place.
+> Papa went to find
+> it.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:724`
+
+> Molly: Oh! It's
+> you! You said they
+> remember. Papa
+> went to ask them.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:746`
 
 > Molly: Last night
 > Papa knocked on my
@@ -63,32 +137,32 @@
 > Want to battle my
 > dream team again?
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:673`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:757`
 
 > Come play again!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:677`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:761`
 
 > Molly: Entei!
 > Come play!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:682`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:766`
 
 > Molly: Then don't
 > come into my
 > dream!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:688`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:772`
 
 > Molly: Entei, my
 > Papa, help me!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:693`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:777`
 
 > The Unown's spell
 > is fading…
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:698`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:782`
 
 > Molly: I made a
 > world just for me,
@@ -102,14 +176,14 @@
 > this behind.
 > Take it!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:712`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:796`
 
 > Molly: I'm going
 > to be a #mon
 > trainer one day,
 > just like you!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:719`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:803`
 
 > Molly: Listen! The
 > knocking is real!
@@ -119,7 +193,31 @@
 > the nearer statue
 > on its left!
 
-**Molly** · (expansion script) · `data/events/alph.asm:175`
+**Molly** · (expansion script) · `data/events/alph_archive_texts.asm:38`
+
+> Molly: It said
+> thank you! To you,
+> and to me, a
+> little. I said it
+> first, Papa.
+
+**Molly** · (expansion script) · `data/events/alph_archive_texts.asm:46`
+
+> Molly: The road
+> goes on! Papa says
+> after lunch, but
+> now it's after
+> lunch, so.
+
+**Molly** · (expansion script) · `data/events/alph_archive_texts.asm:54`
+
+> Molly: I told it a
+> joke while you
+> were walking. It
+> hummed back.
+> Mostly.
+
+**Molly** · (expansion script) · `data/events/alph.asm:214`
 
 > Molly: Papa says
 > the Unown are just
@@ -130,7 +228,7 @@
 > louder at night.
 > Honest!
 
-**Molly** · (expansion script) · `data/events/alph.asm:185`
+**Molly** · (expansion script) · `data/events/alph.asm:224`
 
 > Molly: You heard
 > it?! Really?!
@@ -139,7 +237,7 @@
 > believes me! Thank
 > you, thank you!
 
-**Molly** · (expansion script) · `data/events/alph.asm:295`
+**Molly** · (expansion script) · `data/events/alph.asm:334`
 
 > Molly: Papa says
 > the Unown are
@@ -151,7 +249,7 @@
 > be for everyone. I
 > said, me first.
 
-**Molly** · (expansion script) · `data/events/alph.asm:306`
+**Molly** · (expansion script) · `data/events/alph.asm:345`
 
 > Molly: Papa thinks
 > the Unown are
@@ -163,7 +261,7 @@
 > He keeps saying
 > “after lunch.”
 
-**Molly** · (expansion script) · `data/events/alph.asm:317`
+**Molly** · (expansion script) · `data/events/alph.asm:356`
 
 > Molly: A memory!
 > Mine are mostly
@@ -172,3 +270,41 @@
 > Do you think the
 > Unown remember
 > snacks?
+
+**Molly** · (expansion script) · `data/events/archive.asm:477`
+
+> Molly: Which one
+> sends? Which one
+> reads? I would
+> read it. Hurry!
+
+**Molly** · (expansion script) · `data/events/archive.asm:484`
+
+> Molly: A name, a
+> road and an echo.
+> You can't get lost
+> with those.
+> Probably!
+
+**Molly** · (expansion script) · `data/events/archive.asm:492`
+
+> Molly: What is
+> left, who keeps
+> it, what comes
+> back. That's snacks
+> too, a little.
+
+**Molly** · (expansion script) · `data/events/archive.asm:500`
+
+> Molly: It opened!
+> Papa is pretending
+> he isn't scared. I'm
+> going down first.
+> Maybe second.
+
+**Molly** · (expansion script) · `data/events/archive.asm:741`
+
+> Molly: They aren't
+> whispering, they're
+> asking! Quiet,
+> Papa!

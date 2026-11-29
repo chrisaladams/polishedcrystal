@@ -2,15 +2,15 @@
 
 # Character: Lance
 
-40 text blocks, 950 words, in 8 places. Order: by progression stage, then map.
+43 text blocks, 965 words, in 8 places. Order: by progression stage, then map.
 
-**Lance** · LakeOfRage · `maps/LakeOfRage.asm:146`
+**Lance** · LakeOfRage · `maps/LakeOfRage.asm:147`
 
 > Oh… Well, if you
 > change your mind,
 > please help me.
 
-**Lance** · LakeOfRage · `maps/LakeOfRage.asm:160`
+**Lance** · LakeOfRage · `maps/LakeOfRage.asm:161`
 
 > This lake is full
 > of Gyarados but
@@ -20,7 +20,7 @@
 > are being forced
 > to evolve…
 
-**Lance** · LakeOfRage · `maps/LakeOfRage.asm:170`
+**Lance** · LakeOfRage · `maps/LakeOfRage.asm:171`
 
 > Did you come here
 > because of the
@@ -48,7 +48,7 @@
 > could you help me
 > investigate?
 
-**Lance** · LakeOfRage · `maps/LakeOfRage.asm:198`
+**Lance** · LakeOfRage · `maps/LakeOfRage.asm:199`
 
 > Lance: Excellent!
 >
@@ -67,7 +67,7 @@
 > I'll be waiting
 > for you, <PLAYER>.
 
-**Lance** · LakeOfRage · `maps/LakeOfRage.asm:218`
+**Lance** · LakeOfRage · `maps/LakeOfRage.asm:219`
 
 > Lance: Hm? Are you
 > going to help me?
@@ -569,3 +569,18 @@
 **Lance** · (expansion script) · `data/events/legacy.asm:422`
 
 > Lance: Begin.
+
+**Lance** · (expansion script) · `data/events/tower.asm:481`
+
+> Lance: The Lake. I
+> remember you.
+
+**Lance** · (expansion script) · `data/events/tower.asm:496`
+
+> Lance: Already
+> done. Good. Go
+> home.
+
+**Lance** · (expansion script) · `data/events/tower.asm:502`
+
+> Lance: Quiet now.

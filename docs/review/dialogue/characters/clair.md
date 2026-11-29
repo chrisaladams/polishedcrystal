@@ -4,7 +4,7 @@
 
 26 text blocks, 482 words, in 5 places. Order: by progression stage, then map.
 
-**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:79`
+**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:86`
 
 > I am Clair.
 >
@@ -29,7 +29,7 @@
 > power against any
 > opponent!
 
-**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:104`
+**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:111`
 
 > I lost?
 >
@@ -37,7 +37,7 @@
 > it. There must be
 > some mistake…
 
-**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:112`
+**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:119`
 
 > I won't admit
 > this.
@@ -71,14 +71,14 @@
 > worthy of a Gym
 > Badge!
 
-**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:146`
+**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:153`
 
 > What's the matter?
 >
 > Is it too much to
 > expect of you?
 
-**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:153`
+**Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:160`
 
 > What's the matter?
 >
@@ -164,13 +164,13 @@
 > it, you don't have
 > to take it.
 
-**Clair** · FightingDojo · `maps/FightingDojo.asm:519`
+**Clair** · FightingDojo · `maps/FightingDojo.asm:523`
 
 > …So you are here.
 >
 > Now let's battle!
 
-**Clair** · FightingDojo · `maps/FightingDojo.asm:698`
+**Clair** · FightingDojo · `maps/FightingDojo.asm:702`
 
 > Way to go.
 > …

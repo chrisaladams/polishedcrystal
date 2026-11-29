@@ -2,7 +2,7 @@
 
 # Character: Silver
 
-4 text blocks, 35 words, in 2 places. Order: by progression stage, then map.
+7 text blocks, 46 words, in 2 places. Order: by progression stage, then map.
 
 **Silver** · HallOfFame · `maps/HallOfFame.asm:175`
 
@@ -13,6 +13,20 @@
 
 > Silver Trophy
 > was sent home.
+
+**Silver** · (expansion script) · `data/events/tower.asm:362`
+
+> Silver: I found
+> them.
+
+**Silver** · (expansion script) · `data/events/tower.asm:377`
+
+> Silver: No.
+
+**Silver** · (expansion script) · `data/events/tower.asm:433`
+
+> Silver: Talk to
+> him first.
 
 **Silver** · (expansion script) · `data/events/legacy.asm:550`
 

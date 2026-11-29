@@ -2,38 +2,47 @@
 
 # Character: Danny
 
-4 text blocks, 64 words, in 1 places. Order: by progression stage, then map.
+4 text blocks, 91 words, in 1 places. Order: by progression stage, then map.
 
 **Danny** · RockyBeach · `maps/RockyBeach.asm:265`
 
-> You made it all
-> the way up!
+> Danny: You made it
+> all the way up!
+> ...Well, around.
+> Mostly up.
 >
 > Now let's see how
 > you handle a team.
 
-**Danny** · RockyBeach · `maps/RockyBeach.asm:272`
+**Danny** · RockyBeach · `maps/RockyBeach.asm:274`
 
-> I'm Danny. See the
-> ridge up north?
->
-> Follow the path up
-> to the cave.
+> Danny: I'm Danny.
+> See the ridge up
+> north? Follow the
+> path up to the
+> cave.
 >
 > Let the ice carry
-> you. Use the rocks
-> to stop and turn.
+> you, and use the
+> rocks to stop and
+> turn. They're the
+> brakes. Trust me,
+> I tested them with
+> my face.
 >
 > Find the dry shelf
 > at the top, then
 > come back to me.
 
-**Danny** · RockyBeach · `maps/RockyBeach.asm:285`
+**Danny** · RockyBeach · `maps/RockyBeach.asm:292`
 
-> You're tougher
+> Danny: Tougher
 > than the rocks!
+> And the rocks have
+> never once let me
+> win.
 
-**Danny** · RockyBeach · `maps/RockyBeach.asm:290`
+**Danny** · RockyBeach · `maps/RockyBeach.asm:300`
 
 > <PLAYER> received
 > the Sea Ruby

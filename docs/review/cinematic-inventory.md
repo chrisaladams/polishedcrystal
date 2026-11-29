@@ -10,30 +10,30 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 
 | Origin | Category | Scenes | Average effect frames | Average text presses |
 |---|---|---:|---:|---:|
-| base | colour, flash and sound over a static screen | 17 | 102 | 10.6 |
-| base | staged: camera, picture, silhouette or title | 23 | 86 | 16.4 |
+| base | colour, flash and sound over a static screen | 17 | 102 | 11.1 |
+| base | staged: camera, picture, silhouette or title | 23 | 86 | 20.7 |
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
-| expansion | colour, flash and sound over a static screen | 41 | 61 | 11.2 |
-| expansion | staged: camera, picture, silhouette or title | 13 | 155 | 25.2 |
-| expansion | staged: characters move | 2 | 70 | 14.0 |
-| expansion | staging by text and walking only | 3 | 0 | 0.0 |
+| expansion | colour, flash and sound over a static screen | 66 | 60 | 15.1 |
+| expansion | staged: camera, picture, silhouette or title | 15 | 188 | 27.1 |
+| expansion | staged: characters move | 4 | 140 | 23.2 |
+| expansion | staging by text and walking only | 7 | 0 | 0.1 |
 
 ## Techniques used (scenes using each)
 
 | Technique | Base game | Expansion |
 |---|---:|---:|
-| Pokemon picture | 9 | 10 |
+| Pokemon picture | 9 | 11 |
 | camera | 5 | 2 |
-| character movement | 60 | 0 |
-| colour | 18 | 56 |
-| emote/particles | 56 | 21 |
-| flash | 10 | 25 |
-| shake | 29 | 14 |
-| silhouette | 7 | 1 |
-| staging | 7 | 3 |
+| character movement | 60 | 1 |
+| colour | 18 | 83 |
+| emote/particles | 56 | 26 |
+| flash | 10 | 32 |
+| shake | 29 | 18 |
+| silhouette | 7 | 2 |
+| staging | 7 | 5 |
 | title card | 9 | 0 |
-| weather | 3 | 1 |
+| weather | 3 | 2 |
 
 ## The expansion's scenes
 
@@ -41,8 +41,19 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 |---|---|---|---:|---:|---|
 | `alph.asm` | `AlphGlyphWallScriptFar` | colour, emote/particles, flash, shake | 40 | 13 | colour, flash and sound over a static screen |
 | `alph.asm` | `AlphHumSpotScriptFar` | colour, emote/particles | 36 | 14 | colour, flash and sound over a static screen |
+| `archive.asm` | `AnnexTableFar` | colour, emote/particles, flash, shake | 66 | 95 | colour, flash and sound over a static screen |
+| `archive.asm` | `ArchiveAnswerFar` | colour, emote/particles, flash, shake | 40 | 27 | colour, flash and sound over a static screen |
+| `archive.asm` | `ArchiveHumStoneFar` | colour, emote/particles | 128 | 22 | colour, flash and sound over a static screen |
+| `archive.asm` | `ArchivePedestalFar` | colour | 36 | 23 | colour, flash and sound over a static screen |
+| `archive.asm` | `ArchiveRoadFar` | colour | 36 | 18 | colour, flash and sound over a static screen |
+| `awakening.asm` | `ElmAwakeningFar` | colour | 84 | 39 | colour, flash and sound over a static screen |
+| `awakening.asm` | `VigilChordsFar` | colour | 108 | 45 | colour, flash and sound over a static screen |
 | `beast_ends.asm` | `EnteiEndFar` | colour, shake | 84 | 12 | colour, flash and sound over a static screen |
 | `beast_ends.asm` | `RaikouEndFar` | colour, flash, shake | 123 | 17 | colour, flash and sound over a static screen |
+| `bottles.asm` | `BottleCheck` | staging | 20 | 14 | staged: characters move |
+| `bottles.asm` | `BottlesObjectsFar` |  | 0 | 0 | staging by text and walking only |
+| `bottles.asm` | `CoveOldBottleFar` | colour | 122 | 18 | colour, flash and sound over a static screen |
+| `bottles.asm` | `CoveOldSeeFar` | colour, silhouette | 154 | 29 | staged: camera, picture, silhouette or title |
 | `echoes.asm` | `EchoesShrineCheck` | colour, emote/particles | 16 | 6 | colour, flash and sound over a static screen |
 | `echoes.asm` | `FirePastEntryFar` | colour, emote/particles | 16 | 12 | colour, flash and sound over a static screen |
 | `echoes.asm` | `WellPastEntryFar` | colour, emote/particles | 16 | 13 | colour, flash and sound over a static screen |
@@ -56,7 +67,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `ember_hollow.asm` | `EmberSourceFar` | colour, flash | 67 | 23 | colour, flash and sound over a static screen |
 | `eusine_cove.asm` | `EusineCoveFar` | Pokemon picture, colour, emote/particles | 124 | 26 | staged: camera, picture, silhouette or title |
 | `field_notes.asm` | `FieldBookFeather` | colour, flash | 188 | 25 | colour, flash and sound over a static screen |
-| `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 35 | colour, flash and sound over a static screen |
+| `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 34 | colour, flash and sound over a static screen |
 | `kurt.asm` | `WellEchoFar` | colour | 64 | 3 | colour, flash and sound over a static screen |
 | `legacy.asm` | `LegacyClairFar` | Pokemon picture, colour, flash | 156 | 81 | staged: camera, picture, silhouette or title |
 | `legacy.asm` | `LegacyDemoRite` | colour | 183 | 0 | colour, flash and sound over a static screen |
@@ -64,11 +75,19 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `legacy.asm` | `LegacyTorchSolved` | colour, flash, staging | 60 | 9 | staged: characters move |
 | `legacy.asm` | `LegacyTorchWrong` | colour | 23 | 6 | colour, flash and sound over a static screen |
 | `lost_found.asm` | `LostFind` | colour, emote/particles | 36 | 9 | colour, flash and sound over a static screen |
+| `mortar.asm` | `MortarSignFar` | colour | 36 | 15 | colour, flash and sound over a static screen |
+| `park.asm` | `ParkCartographerFar` | colour | 76 | 55 | colour, flash and sound over a static screen |
 | `presence.asm` | `EnteiSightingScript` | Pokemon picture, colour, shake | 94 | 11 | staged: camera, picture, silhouette or title |
 | `presence.asm` | `RaikouSightingScript` | Pokemon picture, colour, flash, shake | 103 | 11 | staged: camera, picture, silhouette or title |
 | `presence.asm` | `SuicuneSightingScript` | Pokemon picture, colour, emote/particles | 64 | 10 | staged: camera, picture, silhouette or title |
 | `quiet_water.asm` | `QuietWaterFar` | Pokemon picture, colour, emote/particles | 140 | 38 | staged: camera, picture, silhouette or title |
+| `rescue.asm` | `OutletSeeFar` | colour | 72 | 12 | colour, flash and sound over a static screen |
+| `rescue.asm` | `RescueOpened` | colour | 44 | 6 | colour, flash and sound over a static screen |
+| `rescue.asm` | `RescueTank2Far` | colour | 112 | 24 | colour, flash and sound over a static screen |
+| `rescue.asm` | `RescueTank3Far` | colour | 36 | 13 | colour, flash and sound over a static screen |
 | `rite.asm` | `DragonLakeFar` | colour, emote/particles | 116 | 18 | colour, flash and sound over a static screen |
+| `route.asm` | `RouteLamp1Far` | colour | 48 | 13 | colour, flash and sound over a static screen |
+| `route.asm` | `RouteLamp2Far` | colour | 48 | 13 | colour, flash and sound over a static screen |
 | `sea.asm` | `LighthouseWindowFar` | colour, flash | 112 | 13 | colour, flash and sound over a static screen |
 | `sea.asm` | `LookoutFar` | colour | 64 | 29 | colour, flash and sound over a static screen |
 | `sea.asm` | `MirrorCommon` | colour, flash | 88 | 11 | colour, flash and sound over a static screen |
@@ -80,10 +99,24 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `storm_hollow.asm` | `StormPad4Far` | Pokemon picture, colour, flash, shake, weather | 155 | 11 | staged: camera, picture, silhouette or title |
 | `storm_hollow.asm` | `StormSeeFar` | colour, flash, shake | 200 | 33 | colour, flash and sound over a static screen |
 | `suicune_cove.asm` | `CoveSuicuneFar` | Pokemon picture, colour, emote/particles | 130 | 31 | staged: camera, picture, silhouette or title |
+| `theatre.asm` | `TheatreObjectsFar` |  | 0 | 0 | staging by text and walking only |
+| `theatre.asm` | `TheatrePerformanceBody` | Pokemon picture, character movement, colour, emote/particles, flash | 660 | 53 | staged: camera, picture, silhouette or title |
+| `theatre.asm` | `TheatreReplace` |  | 0 | 1 | staging by text and walking only |
+| `tide_run.asm` | `TideLugiaFar` | colour, emote/particles, flash, shake, staging, weather | 398 | 51 | staged: characters move |
+| `tower.asm` | `TowerLanceFar` | colour | 44 | 13 | colour, flash and sound over a static screen |
+| `tower.asm` | `TowerLeverFar` | colour, shake | 74 | 20 | colour, flash and sound over a static screen |
+| `tower.asm` | `TowerObjectsFar` |  | 0 | 0 | staging by text and walking only |
 | `vigil.asm` | `TinTowerDawnVigilFar` | camera, colour, flash, shake | 409 | 24 | staged: camera, picture, silhouette or title |
 | `whirl.asm` | `WhirlGapFar` | colour, flash, shake | 38 | 8 | colour, flash and sound over a static screen |
 | `whirl.asm` | `WhirlHallDoorFar` | colour, flash, shake | 82 | 3 | colour, flash and sound over a static screen |
-| `whirl.asm` | `WhirlHallPoolFar` | camera, colour, flash, shake | 264 | 15 | staged: camera, picture, silhouette or title |
+| `whirl.asm` | `WhirlHallPoolFar` | camera, colour, flash, shake | 264 | 12 | staged: camera, picture, silhouette or title |
+| `wreck.asm` | `WreckFreedCheck` | colour | 64 | 13 | colour, flash and sound over a static screen |
+| `wreck.asm` | `WreckLanturnFar` | colour | 36 | 11 | colour, flash and sound over a static screen |
+| `wreck.asm` | `WreckRustedPlateFar` | flash | 8 | 12 | colour, flash and sound over a static screen |
+| `wreck.asm` | `WreckShellderFar` | colour | 36 | 9 | colour, flash and sound over a static screen |
+| `wreck.asm` | `WreckSparkOne` | colour, flash | 52 | 7 | colour, flash and sound over a static screen |
+| `wreck.asm` | `WreckSparkTwo` | colour, flash | 52 | 7 | colour, flash and sound over a static screen |
+| `wreck.asm` | `WreckStaryuFar` | colour | 36 | 10 | colour, flash and sound over a static screen |
 | `BurnedTowerPast.asm` | `FirePastBoyScript` | colour | 64 | 6 | colour, flash and sound over a static screen |
 | `BurnedTowerPast.asm` | `FirePastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `BurnedTowerPast.asm` | `FirePastSageScript` | colour, flash, shake | 103 | 9 | colour, flash and sound over a static screen |
@@ -106,7 +139,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | ShamoutiShrineRuins | `ShamoutiRestoreBeacons` | camera, colour, flash, shake, silhouette, staging, weather | 196 | 18 | staged: camera, picture, silhouette or title | The Power of One (Shamouti beacons) |
 | RuinsOfAlphInnerChamber | `HaleStatueScript` | colour, emote/particles, flash, shake, silhouette, staging | 84 | 15 | staged: camera, picture, silhouette or title | Unown dream illusions (the movie) |
 | CeruleanCaveB1F | `CeruleanCaveCloneBattle` | camera, colour, emote/particles, flash, shake, silhouette, staging | 100 | 15 | staged: camera, picture, silhouette or title | Mewtwo speaks, clones of your team (the movie) |
-| IlexForest | `IlexForestSammyScene` | camera, character movement, colour, emote/particles, flash, silhouette, weather | 314 | 21 | staged: camera, picture, silhouette or title | the forest, Celebi, the Marauder (the movie) |
+| IlexForest | `IlexForestSammyScene` | camera, character movement, colour, emote/particles, flash, silhouette, weather | 314 | 29 | staged: camera, picture, silhouette or title | the forest, Celebi, the Marauder (the movie) |
 | PalletTown | `CameoAshScript` | camera, colour, emote/particles, flash, staging, title card | 46 | 25 | staged: camera, picture, silhouette or title | the Pallet finals |
 | Route29 | `Route29DawnScene` | camera, character movement, colour, emote/particles, flash, silhouette, staging | 142 | 9 | staged: camera, picture, silhouette or title |  |
 | ShamoutiHouse | `OrangeLeagueDrakeScript` | colour, emote/particles, flash, shake, silhouette, staging, title card | 39 | 18 | staged: camera, picture, silhouette or title | The Power of One (Shamouti beacons) |
@@ -120,7 +153,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | IlexForest | `IlexForestShrineScript` | character movement, emote/particles | 767 | 32 | staged: characters move | the forest, Celebi, the Marauder (the movie) |
 | AzaleaGym | `SpinarakCart4Script` | character movement | 1280 | 0 | staged: characters move |  |
 | Route22Past | `Route22PastSilverGiovanniScene` | character movement, emote/particles | 1065 | 64 | staged: characters move | Celebi: Voice of the Forest, Pokemon League / Indigo |
-| BeautifulBeach | `OrangeCrewRudyScript` | colour, title card | 108 | 20 | staged: camera, picture, silhouette or title | Orange League |
+| BeautifulBeach | `OrangeCrewRudyScript` | colour, title card | 108 | 39 | staged: camera, picture, silhouette or title | Orange League |
 | BurnedTowerB1F | `ReleaseTheBeasts` | character movement | 490 | 0 | staged: characters move |  |
 | IlexForest | `IlexForestIronMaskScript` | colour, flash, shake, title card | 26 | 30 | staged: camera, picture, silhouette or title | the forest, Celebi, the Marauder (the movie) |
 | MountMoonSquare | `ClefairyDance` | character movement, emote/particles | 326 | 0 | staged: characters move |  |
@@ -133,7 +166,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | IndigoPlateauPokecenter1F | `PlateauRivalBattleTrigger2` | character movement, emote/particles | 286 | 38 | staged: characters move | Pokemon League / Indigo |
 | NavelRockRoof | `Leaf` | character movement | 179 | 3 | staged: characters move | The Power of One (Shamouti beacons) |
 | Route10North | `Route10NorthLawrenceEncounter2Script` | character movement, emote/particles | 316 | 20 | staged: characters move |  |
-| RuinsOfAlphResearchCenter | `RuinsOfAlphResearchCenterMollyScript` | colour, emote/particles, shake, title card | 20 | 42 | staged: camera, picture, silhouette or title | Spell of the Unown |
+| RuinsOfAlphResearchCenter | `RuinsOfAlphResearchCenterMollyScript` | colour, emote/particles, shake, title card | 20 | 74 | staged: camera, picture, silhouette or title | Spell of the Unown |
 | Route36NationalParkGate | `Route36NationalParkGateLeaveContestEarlyScene` | character movement | 79 | 2 | staged: characters move |  |
 | SproutTower3F | `SproutTower3FRivalScene` | character movement, emote/particles, shake | 331 | 18 | staged: characters move |  |
 | GiovannisCave | `GiovannisCavePastBattleScene` | character movement, emote/particles | 410 | 67 | staged: characters move |  |
@@ -159,10 +192,10 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | ElmsLab | `ChikoritaPokeBallScript` | Pokemon picture, character movement | 207 | 13 | staged: camera, picture, silhouette or title |  |
 | ElmsLab | `CopScript` | character movement | 350 | 19 | staged: characters move |  |
 | Route10North | `Route10NorthLawrenceScene` | character movement, emote/particles | 173 | 14 | staged: characters move |  |
-| WarmBeach | `OrangeCrewCissyScript` | colour, title card | 36 | 16 | staged: camera, picture, silhouette or title | Orange League |
-| RockyBeach | `OrangeCrewDannyScript` | colour, title card | 8 | 11 | staged: camera, picture, silhouette or title | Orange League |
+| WarmBeach | `OrangeCrewCissyScript` | colour, title card | 36 | 28 | staged: camera, picture, silhouette or title | Orange League |
+| RockyBeach | `OrangeCrewDannyScript` | colour, title card | 8 | 22 | staged: camera, picture, silhouette or title | Orange League |
 | CeruleanCape | `CeruleanCapeDateInterruptedTrigger3` | character movement, emote/particles | 306 | 13 | staged: characters move |  |
 | TinTower1F | `TinTower1FNPCsCallback` |  | 0 | 1 | staging by text and walking only |  |
 
-Total: 158 scripted scenes found (99 base game, 59 expansion).
+Total: 191 scripted scenes found (99 base game, 92 expansion).
 

@@ -2,7 +2,7 @@
 
 # Character: Oak
 
-25 text blocks, 566 words, in 2 places. Order: by progression stage, then map.
+26 text blocks, 599 words, in 2 places. Order: by progression stage, then map.
 
 **Oak** · MrPokemonsHouse · `maps/MrPokemonsHouse.asm:275`
 
@@ -17,13 +17,13 @@
 > complete that
 > #dex!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:154`
+**Oak** · OaksLab · `maps/OaksLab.asm:160`
 
 > If you're in the
 > area, I hope you
 > come visit again.
 
-**Oak** · OaksLab · `maps/OaksLab.asm:226`
+**Oak** · OaksLab · `maps/OaksLab.asm:232`
 
 > Oak: Ah, <PLAYER>!
 > It's good of you
@@ -37,7 +37,7 @@
 > out here?
 > Pretty tough, huh?
 
-**Oak** · OaksLab · `maps/OaksLab.asm:240`
+**Oak** · OaksLab · `maps/OaksLab.asm:246`
 
 > Oak: Oh, so Prof.
 > Ivy says hello?
@@ -57,20 +57,20 @@
 > #mon very often
 > in Kanto or Johto.
 
-**Oak** · OaksLab · `maps/OaksLab.asm:260`
+**Oak** · OaksLab · `maps/OaksLab.asm:266`
 
 > Hm, you don't have
 > room for it, and
 > your Box is full.
 
-**Oak** · OaksLab · `maps/OaksLab.asm:266`
+**Oak** · OaksLab · `maps/OaksLab.asm:272`
 
 > How is your #-
 > dex coming?
 >
 > Let's see…
 
-**Oak** · OaksLab · `maps/OaksLab.asm:273`
+**Oak** · OaksLab · `maps/OaksLab.asm:279`
 
 > I want to thank
 > you for being of
@@ -83,7 +83,7 @@
 > reward for your
 > hard work!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:286`
+**Oak** · OaksLab · `maps/OaksLab.asm:292`
 
 > Holding a Catch
 > Charm will improve
@@ -98,7 +98,7 @@
 > and is more likely
 > to succeed!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:301`
+**Oak** · OaksLab · `maps/OaksLab.asm:307`
 
 > You've been meeting
 > new #mon at a
@@ -110,7 +110,7 @@
 > reward for your
 > hard work!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:313`
+**Oak** · OaksLab · `maps/OaksLab.asm:319`
 
 > Holding an Oval
 > Charm will improve
@@ -119,7 +119,7 @@
 > finding an Egg at
 > the Day-Care.
 
-**Oak** · OaksLab · `maps/OaksLab.asm:322`
+**Oak** · OaksLab · `maps/OaksLab.asm:328`
 
 > I was completely
 > justified in
@@ -142,7 +142,7 @@
 > reward for your
 > hard work!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:345`
+**Oak** · OaksLab · `maps/OaksLab.asm:351`
 
 > Holding a Shiny
 > Charm will improve
@@ -151,7 +151,7 @@
 > finding a shiny
 > #mon!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:355`
+**Oak** · OaksLab · `maps/OaksLab.asm:361`
 
 > Oak: Incredible,
 > <PLAYER>!
@@ -164,7 +164,7 @@
 > ready to ascend
 > Mt.Silver.
 
-**Oak** · OaksLab · `maps/OaksLab.asm:368`
+**Oak** · OaksLab · `maps/OaksLab.asm:374`
 
 > Oak: Mt.Silver is
 > a tall mountain
@@ -185,23 +185,23 @@
 > Are you ready for
 > a battle?
 
-**Oak** · OaksLab · `maps/OaksLab.asm:389`
+**Oak** · OaksLab · `maps/OaksLab.asm:395`
 
 > Oak: Come back
 > when you're ready.
 
-**Oak** · OaksLab · `maps/OaksLab.asm:394`
+**Oak** · OaksLab · `maps/OaksLab.asm:400`
 
 > Oak: Put every-
 > thing you have
 > into this battle!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:400`
+**Oak** · OaksLab · `maps/OaksLab.asm:406`
 
 > I was right in my
 > assessment of you!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:405`
+**Oak** · OaksLab · `maps/OaksLab.asm:411`
 
 > Oak: Spectacular,
 > <PLAYER>!
@@ -235,7 +235,7 @@
 > But he hasn't
 > come back…
 
-**Oak** · OaksLab · `maps/OaksLab.asm:439`
+**Oak** · OaksLab · `maps/OaksLab.asm:445`
 
 > Oak: Hmm? You're
 > not collecting
@@ -251,7 +251,7 @@
 > you challenge
 > them.
 
-**Oak** · OaksLab · `maps/OaksLab.asm:455`
+**Oak** · OaksLab · `maps/OaksLab.asm:461`
 
 > Oak: Wow! That's
 > excellent!
@@ -269,7 +269,7 @@
 > Keep trying hard,
 > <PLAYER>!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:473`
+**Oak** · OaksLab · `maps/OaksLab.asm:479`
 
 > Oak: Ah, you're
 > collecting Kanto
@@ -291,7 +291,7 @@
 > Keep trying hard,
 > <PLAYER>!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:674`
+**Oak** · OaksLab · `maps/OaksLab.asm:680`
 
 > Oak: <PLAYER>,
 > you look like
@@ -303,7 +303,7 @@
 > Celebi, in Ilex
 > Forest?
 
-**Oak** · OaksLab · `maps/OaksLab.asm:686`
+**Oak** · OaksLab · `maps/OaksLab.asm:692`
 
 > Ha! So it was you!
 >
@@ -322,7 +322,22 @@
 > life! Here, with
 > my thanks!
 
-**Oak** · OaksLab · `maps/OaksLab.asm:705`
+**Oak** · OaksLab · `maps/OaksLab.asm:711`
+
+> Oak: ...And Celebi
+> has taken you into
+> the past as well?
+>
+> Then you know what
+> I know: it isn't
+> running from the
+> world. It's looking
+> for company.
+>
+> Keep it good
+> company, will you?
+
+**Oak** · OaksLab · `maps/OaksLab.asm:724`
 
 > That day is why I
 > became a #mon

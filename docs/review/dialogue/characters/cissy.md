@@ -2,55 +2,66 @@
 
 # Character: Cissy
 
-6 text blocks, 88 words, in 1 places. Order: by progression stage, then map.
+6 text blocks, 122 words, in 1 places. Order: by progression stage, then map.
 
 **Cissy** · WarmBeach · `maps/WarmBeach.asm:259`
 
-> Smooth sailing!
+> Cissy: Smooth
+> sailing! You read
+> the sea like you
+> were born in it.
 >
-> You read the sea.
-> Now read my team!
+> Now read my team.
+> It's trickier than
+> tide tables, and
+> it bites.
 
-**Cissy** · WarmBeach · `maps/WarmBeach.asm:265`
+**Cissy** · WarmBeach · `maps/WarmBeach.asm:270`
 
-> I'm Cissy. I teach
-> the island's kids
-> to read the waves.
+> Cissy: I'm Cissy. I
+> teach the island's
+> kids to read
+> waves, and to
+> laugh when they
+> fall in.
 >
 > Surf at the west
-> end of this beach.
-> Start in the deep
-> corner.
->
-> Go south of the
-> first buoy line,
-> then north of the
+> end of this beach
+> and start in the
+> deep corner. Go
+> south of the first
+> buoy line, then
+> north of the
 > second.
 >
-> Stay in the water.
-> Finish at the east
-> end. I'll wait on
-> shore.
+> Stay in the water,
+> and finish at the
+> east end. I'll be
+> on shore, with
+> towels.
 
-**Cissy** · WarmBeach · `maps/WarmBeach.asm:283`
+**Cissy** · WarmBeach · `maps/WarmBeach.asm:292`
 
-> You rode those
-> waves perfectly!
+> Cissy: Ha! You
+> rode every wave.
+> My students will
+> be unbearable
+> about this.
 
-**Cissy** · WarmBeach · `maps/WarmBeach.asm:288`
+**Cissy** · WarmBeach · `maps/WarmBeach.asm:300`
 
 > <PLAYER> received
 > the Coral-Eye
 > Badge!
 
-**Cissy** · WarmBeach · `maps/WarmBeach.asm:320`
+**Cissy** · WarmBeach · `maps/WarmBeach.asm:332`
 
 > Course clear!
 >
 > Return to Cissy on
 > the beach.
 
-**Cissy** · WarmBeach · `maps/WarmBeach.asm:338`
+**Cissy** · WarmBeach · `maps/WarmBeach.asm:350`
 
 > Back on shore!
 >

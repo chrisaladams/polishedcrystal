@@ -4186,7 +4186,7 @@
 
 ## NationalPark _(landmark NATIONAL_PARK)_
 
-**Bug Maniac** _(trainer)_ · `maps/NationalPark.asm:77`
+**Bug Maniac** _(trainer)_ · `maps/NationalPark.asm:82`
 
 > I used to be just
 > a Bug Catcher,
@@ -4194,19 +4194,19 @@
 > but I evolved into
 > a Bug Maniac!
 
-**Schoolgirl** _(trainer)_ · `maps/NationalPark.asm:87`
+**Schoolgirl** _(trainer)_ · `maps/NationalPark.asm:92`
 
 > I don't care!
 > I still love
 > Oddish.
 
-**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:95`
+**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:100`
 
 > Yeah, well, I
 > still prefer
 > Bellsprout.
 
-**Pokefan M** _(trainer)_ · `maps/NationalPark.asm:217`
+**Pokefan M** _(trainer)_ · `maps/NationalPark.asm:222`
 
 > I lost the battle,
 > but my #mon win
@@ -4214,7 +4214,7 @@
 > the prize for
 > being most lovely.
 
-**Pokefan F** _(trainer)_ · `maps/NationalPark.asm:266`
+**Pokefan F** _(trainer)_ · `maps/NationalPark.asm:271`
 
 > My friend keeps a
 > Marill!
@@ -4225,13 +4225,13 @@
 > Oh, I wish for a
 > Marill of my own…
 
-**Lass** _(trainer)_ · `maps/NationalPark.asm:303`
+**Lass** _(trainer)_ · `maps/NationalPark.asm:308`
 
 > I thought you were
 > staring at me
 > because I'm cute!
 
-**Picnicker** · `maps/NationalPark.asm:309`
+**Picnicker** · `maps/NationalPark.asm:314`
 
 > Look! Check out my
 > bag!
@@ -4239,13 +4239,13 @@
 > I pinned my Badges
 > onto it.
 
-**Matron** · `maps/NationalPark.asm:317`
+**Matron** · `maps/NationalPark.asm:322`
 
 > This is Mail I got
 > from my daughter.
 > It cheers me up.
 
-**Teacher** · `maps/NationalPark.asm:323`
+**Teacher** · `maps/NationalPark.asm:328`
 
 > Pay attention,
 > please!
@@ -4265,7 +4265,7 @@
 > want you to have
 > this.
 
-**Teacher** · `maps/NationalPark.asm:343`
+**Teacher** · `maps/NationalPark.asm:348`
 
 > Let a #mon hold
 > that Quick Claw.
@@ -4274,29 +4274,29 @@
 > strike first
 > during battle.
 
-**Schoolgirl** _(trainer)_ · `maps/NationalPark.asm:352`
+**Schoolgirl** _(trainer)_ · `maps/NationalPark.asm:357`
 
 > Oddish is just
 > the cutest!
 >
 > Don't you agree?
 
-**Schoolgirl** _(trainer)_ · `maps/NationalPark.asm:359`
+**Schoolgirl** _(trainer)_ · `maps/NationalPark.asm:364`
 
 > My poor Oddish…
 
-**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:363`
+**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:368`
 
 > Bellsprout is just
 > the coolest!
 >
 > Aren't I right?
 
-**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:370`
+**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:375`
 
 > Bellsprout, no…
 
-**Pokefan F** · `maps/NationalPark.asm:374`
+**Pokefan F** · `maps/NationalPark.asm:379`
 
 > Those kids should
 > battle inside the
@@ -4305,11 +4305,11 @@
 > They're disturbing
 > my quiet walk…
 
-**Persian** · `maps/NationalPark.asm:383`
+**Persian** · `maps/NationalPark.asm:388`
 
 > Persian: Fufushaa!
 
-**Gameboy Kid** · `maps/NationalPark.asm:387`
+**Gameboy Kid** · `maps/NationalPark.asm:392`
 
 > I'm studying my
 > #dex.
@@ -4320,7 +4320,7 @@
 > dex with one of
 > each #mon.
 
-**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:398`
+**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:403`
 
 > The world of
 > #mon is deep.
@@ -4332,11 +4332,11 @@
 > But I know more
 > than you do!
 
-**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:410`
+**Schoolboy** _(trainer)_ · `maps/NationalPark.asm:415`
 
 > Wha-wha-what?
 
-**Scene / narration** _(scene)_ · `maps/NationalPark.asm:414`
+**Scene / narration** _(scene)_ · `maps/NationalPark.asm:419`
 
 > There is a lot
 > to learn.
@@ -4349,7 +4349,7 @@
 > Traded #mon
 > level up faster.
 
-**Pokefan F** _(trainer)_ · `maps/NationalPark.asm:427`
+**Pokefan F** _(trainer)_ · `maps/NationalPark.asm:432`
 
 > My #mon are
 > simply darling.
@@ -4358,18 +4358,18 @@
 > how proud my
 > darlings make me.
 
-**Pokefan F** _(trainer)_ · `maps/NationalPark.asm:436`
+**Pokefan F** _(trainer)_ · `maps/NationalPark.asm:441`
 
 > I can beat you in
 > pride, but…
 
-**Pokefan F** _(trainer)_ · `maps/NationalPark.asm:441`
+**Pokefan F** _(trainer)_ · `maps/NationalPark.asm:446`
 
 > I must say, your
 > #mon are quite
 > cute, too.
 
-**Pokefan M** _(trainer)_ · `maps/NationalPark.asm:447`
+**Pokefan M** _(trainer)_ · `maps/NationalPark.asm:452`
 
 > We adore our #-
 > mon, even if they
@@ -4378,43 +4378,43 @@
 > That's what being
 > a fan is about.
 
-**Pokefan M** _(trainer)_ · `maps/NationalPark.asm:456`
+**Pokefan M** _(trainer)_ · `maps/NationalPark.asm:461`
 
 > M-my #mon!
 
-**Lass** _(trainer)_ · `maps/NationalPark.asm:461`
+**Lass** _(trainer)_ · `maps/NationalPark.asm:466`
 
 > Hello? Why are you
 > staring at me?
 >
 > Oh, a battle?
 
-**Lass** _(trainer)_ · `maps/NationalPark.asm:468`
+**Lass** _(trainer)_ · `maps/NationalPark.asm:473`
 
 > …Hmmm…
 
-**Bug Maniac** _(trainer)_ · `maps/NationalPark.asm:472`
+**Bug Maniac** _(trainer)_ · `maps/NationalPark.asm:477`
 
 > Nobody can beat
 > my passion for
 > bug #mon!
 
-**Bug Maniac** _(trainer)_ · `maps/NationalPark.asm:478`
+**Bug Maniac** _(trainer)_ · `maps/NationalPark.asm:483`
 
 > How can this be?!
 
-**Officer** · `maps/NationalPark.asm:482`
+**Officer** · `maps/NationalPark.asm:487`
 
 > Halt! What are
 > you doing out
 > this late?
 
-**Officer** · `maps/NationalPark.asm:488`
+**Officer** · `maps/NationalPark.asm:493`
 
 > You know how to
 > defend yourself!
 
-**Officer** · `maps/NationalPark.asm:493`
+**Officer** · `maps/NationalPark.asm:498`
 
 > The park stays
 > open at night,
@@ -4423,7 +4423,7 @@
 > like me keep it
 > safe!
 
-**Officer** · `maps/NationalPark.asm:502`
+**Officer** · `maps/NationalPark.asm:507`
 
 > Enjoying the
 > park, are you?
@@ -4434,12 +4434,12 @@
 > if you go in the
 > tall grass!
 
-**Sign / inspected thing** _(sign)_ · `maps/NationalPark.asm:513`
+**Sign / inspected thing** _(sign)_ · `maps/NationalPark.asm:518`
 
 > Relaxation Square
 > National Park
 
-**Sign / inspected thing** _(sign)_ · `maps/NationalPark.asm:518`
+**Sign / inspected thing** _(sign)_ · `maps/NationalPark.asm:523`
 
 > What is this
 > notice?
@@ -4450,7 +4450,7 @@
 > National Park
 > Warden's Office
 
-**Sign / inspected thing** _(sign)_ · `maps/NationalPark.asm:529`
+**Sign / inspected thing** _(sign)_ · `maps/NationalPark.asm:534`
 
 > Trainer Tips
 >
@@ -4461,7 +4461,7 @@
 > ings, photographs,
 > and other treats.
 
-**Picnicker** · `maps/NationalPark.asm:567`
+**Picnicker** · `maps/NationalPark.asm:572`
 
 > I'm Casey, the
 > biggest fan of
@@ -4469,17 +4469,17 @@
 >
 > Let's play ball!
 
-**Picnicker** · `maps/NationalPark.asm:574`
+**Picnicker** · `maps/NationalPark.asm:579`
 
 > A rain delay?
 > Aww…
 
-**Picnicker** · `maps/NationalPark.asm:579`
+**Picnicker** · `maps/NationalPark.asm:584`
 
 > Strike three…
 > I'm out!
 
-**Picnicker** · `maps/NationalPark.asm:584`
+**Picnicker** · `maps/NationalPark.asm:589`
 
 > Win or lose, I'll
 > always root for
@@ -5955,7 +5955,7 @@
 > trust you as a
 > trainer.
 
-**Granny** · `maps/DayCare.asm:347`
+**Gramps** · `maps/DayCare.asm:347`
 
 > You have no room
 > for this, even in

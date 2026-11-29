@@ -32,5 +32,5 @@ Each batch: a short design note in this file's register, the change, a test that
 | C7 the Orange Crew's voices | R4-3 | **first pass, text** (batch 31); staged introductions remain (R5) |
 | C8 Rudy's rules text | R4-3 | **resolved** (batch 31) |
 | C5 Celebi and the movie campaigns | R4-4 | **done** (Sammy and Oak, batch 32; the Cinnabar event deliberately unchanged); Celebi's beats inside the Echoes are R5 staging |
-| D17 distribution and pacing | R4-5 | planned (analysis first) |
+| D17 distribution and pacing | R4-5 | **analysis done** (batch 33, `pacing-analysis.md`): no gate moves recommended now; candidates recorded |
 | The endgame's closure and the character endings | R4-6 | planned |

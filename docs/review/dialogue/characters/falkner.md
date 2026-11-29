@@ -174,7 +174,7 @@
 > of a battle, so
 > stay back!
 
-**Falkner** · FightingDojo · `maps/FightingDojo.asm:457`
+**Falkner** · FightingDojo · `maps/FightingDojo.asm:461`
 
 > I'm in top form
 > today.
@@ -183,7 +183,7 @@
 > be able to battle
 > you again!
 
-**Falkner** · FightingDojo · `maps/FightingDojo.asm:655`
+**Falkner** · FightingDojo · `maps/FightingDojo.asm:659`
 
 > Mmm… It's still a
 > long way to become

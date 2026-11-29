@@ -94,7 +94,7 @@
 > I can battle some
 > skilled trainers.
 
-**Misty** · FightingDojo · `maps/FightingDojo.asm:389`
+**Misty** · FightingDojo · `maps/FightingDojo.asm:393`
 
 > I've heard a lot
 > of good things
@@ -105,7 +105,7 @@
 > Let me test how
 > good you are!
 
-**Misty** · FightingDojo · `maps/FightingDojo.asm:611`
+**Misty** · FightingDojo · `maps/FightingDojo.asm:615`
 
 > Wow! You're
 > getting stronger

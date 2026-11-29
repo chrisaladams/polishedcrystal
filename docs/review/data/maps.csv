@@ -12,7 +12,7 @@ BattleTowerBattleRoom,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,2,0
 BattleTowerElevator,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,1,0,0,2,0,0,Cups and tournaments,4
 BattleTowerHallway,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,1,0,0,6,1,4,Cups and tournaments,6
 BattleTowerOutside,johto,J4 Badge 4 (Morty): the western sea,BATTLE_TOWER,7,1,2,4,12,165,Cups and tournaments,1
-BeautifulBeach,orange-islands,O Orange Islands,BEAUTIFUL_BEACH,10,2,0,3,30,273,Orange League,7
+BeautifulBeach,orange-islands,O Orange Islands,BEAUTIFUL_BEACH,10,2,0,3,30,327,Orange League,7
 BeautifulBeachVilla,orange-islands,O Orange Islands,BEAUTIFUL_BEACH,5,0,0,2,5,93,Orange League,0
 BellchimeTrail,johto,J3 Badge 3 (Whitney): Ecruteak,BELLCHIME_TRAIL,1,3,1,4,11,252,,3
 BillsHouse,kanto,K Kanto (after the Johto League),CERULEAN_CAPE,1,3,0,2,6,133,,0
@@ -93,7 +93,8 @@ CeruleanTradeSpeechHouse,kanto,K Kanto (after the Johto League),CERULEAN_CITY,4,
 CeruleanWaterShowSpeechHouse,kanto,K Kanto (after the Johto League),CERULEAN_CITY,2,0,0,2,2,34,,0
 CharcoalKiln,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,3,1,0,2,7,121,,0
 CherrygroveBay,johto,J0 Start to Violet (0 badges),CHERRYGROVE_BAY,15,3,0,1,24,253,,3
-CherrygroveCity,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,6,4,3,5,23,344,,21
+CherrygroveCity,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,13,5,3,5,23,344,,21
+CherrygroveCove,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,5,0,0,0,0,0,,0
 CherrygroveEvolutionSpeechHouse,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,2,0,0,2,2,20,,0
 CherrygroveGymSpeechHouse,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,2,0,0,2,2,47,,0
 CherrygroveMart,johto,J0 Start to Violet (0 badges),CHERRYGROVE_CITY,3,0,0,2,3,53,,0
@@ -116,7 +117,8 @@ CliffEdgeGate,johto,J4 Badge 4 (Morty): the western sea,CLIFF_EDGE_GATE,3,1,0,2,
 Colosseum,johto,X Other and special,SPECIAL_MAP,2,2,0,2,1,4,Cups and tournaments,0
 CopycatsHouse1F,kanto,K Kanto (after the Johto League),SAFFRON_CITY,3,0,0,3,4,53,,0
 CopycatsHouse2F,kanto,K Kanto (after the Johto League),SAFFRON_CITY,6,0,0,1,16,268,,21
-DanceTheatre,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,11,2,0,2,44,489,Cups and tournaments,0
+DanceStage,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,7,0,0,2,1,8,Cups and tournaments,0
+DanceTheatre,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,12,2,0,2,44,489,Cups and tournaments,0
 DarkCaveBlackthornEntrance,johto,J6 Badges 7-8: Blackthorn and the road to the League,DARK_CAVE,3,0,0,2,2,51,,0
 DarkCaveVioletEntrance,johto,J6 Badges 7-8: Blackthorn and the road to the League,DARK_CAVE,11,1,1,3,7,114,,8
 DayCare,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_34,3,1,0,4,14,238,,6
@@ -219,9 +221,10 @@ IcePathB2FBlackthornSide,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,1,1
 IcePathB2FMahoganySide,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,6,1,0,6,1,5,,0
 IcePathB3F,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,3,1,0,2,14,213,,0
 IlexClearingPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,7,2,0,0,1,11,Celebi: Voice of the Forest,4
-IlexForest,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,20,15,1,4,46,885,Celebi: Voice of the Forest,74
+IlexForest,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,20,16,1,4,47,920,Celebi: Voice of the Forest,74
 IlexForestAzaleaGate,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_34,3,0,0,4,7,115,,0
 IlexForestPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,4,3,0,0,7,139,Celebi: Voice of the Forest,4
+IlexKilnRing,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,7,0,0,0,2,28,,0
 IndigoPlateau,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,0,1,0,2,1,10,Pokemon League / Indigo,0
 IndigoPlateauPokecenter1F,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,6,1,2,4,39,544,Pokemon League / Indigo,11
 IvysHouse,orange-islands,O Orange Islands,VALENCIA_ISLAND,2,0,0,2,2,54,,0
@@ -229,9 +232,10 @@ IvysLab,orange-islands,O Orange Islands,VALENCIA_ISLAND,3,14,0,2,16,172,,3
 KarensRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,1,0,0,4,5,129,Pokemon League / Indigo,2
 KogasRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,1,0,0,4,5,124,Pokemon League / Indigo,2
 KurtsHouse,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,5,8,0,2,26,397,,8
-LakeOfRage,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,19,10,0,3,32,403,,1
+LakeOfRage,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,19,11,0,3,33,427,,1
 LakeOfRageHiddenPowerHouse,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,1,3,0,2,8,97,,0
 LakeOfRageMagikarpHouse,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,1,1,0,2,9,173,,0
+LakeOfRageOutlet,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,5,0,0,0,2,33,,0
 LancesRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,3,0,2,4,11,322,Pokemon League / Indigo,16
 LavRadioTower1F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,5,2,0,3,11,242,,0
 LavRadioTower2F,kanto,K Kanto (after the Johto League),LAV_RADIO_TOWER,0,0,0,2,0,0,,0
@@ -274,16 +278,16 @@ MrPokemonsHouse,johto,J0 Start to Violet (0 badges),ROUTE_30,3,6,0,2,20,268,,7
 MrPsychicsHouse,kanto,K Kanto (after the Johto League),SAFFRON_CITY,1,1,0,2,6,47,,0
 MurkySwamp,johto,J2 Badge 2 (Bugsy): Goldenrod,MURKY_SWAMP,15,4,0,3,26,308,,2
 MystriStage,johto,X Other and special,MYSTRI_STAGE,3,0,2,2,15,322,,5
-NationalPark,johto,J2 Badge 2 (Bugsy): Goldenrod,NATIONAL_PARK,17,4,0,4,40,417,,1
+NationalPark,johto,J2 Badge 2 (Bugsy): Goldenrod,NATIONAL_PARK,19,6,0,4,40,417,,1
 NationalParkBugContest,johto,J2 Badge 2 (Bugsy): Goldenrod,NATIONAL_PARK,12,4,0,4,10,116,,0
 NavelRockInside,orange-islands,O Orange Islands,NAVEL_ROCK,2,0,0,14,0,0,The Power of One (Shamouti beacons),0
 NavelRockOutside,orange-islands,O Orange Islands,NAVEL_ROCK,0,0,0,3,0,0,The Power of One (Shamouti beacons),0
 NavelRockRoof,orange-islands,O Orange Islands,NAVEL_ROCK,5,0,0,1,3,0,The Power of One (Shamouti beacons),1
 NewBarkTown,johto,J0 Start to Violet (0 badges),NEW_BARK_TOWN,5,5,7,5,20,284,,19
 NoisyForest,orange-islands,O Orange Islands,NOISY_FOREST,15,5,0,4,26,207,The Power of One (Shamouti beacons),2
-OaksLab,kanto,K Kanto (after the Johto League),PALLET_TOWN,7,15,0,2,41,787,Celebi: Voice of the Forest,4
+OaksLab,kanto,K Kanto (after the Johto League),PALLET_TOWN,7,15,0,2,42,820,Celebi: Voice of the Forest,4
 OlivineCafe,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,7,0,0,2,12,198,,1
-OlivineCity,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,15,7,3,10,22,416,,9
+OlivineCity,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,16,8,3,10,22,416,,9
 OlivineCityRoute35CoastDual,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_35_COAST,0,0,0,0,0,0,,0
 OlivineGoodRodHouse,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,1,0,0,2,5,67,,0
 OlivineGym,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,4,2,0,2,12,235,,0
@@ -298,6 +302,7 @@ OlivinePokeCenter1F,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,4,1,0
 OlivinePort,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,9,1,1,3,29,254,,7
 OlivinePunishmentSpeechHouse,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,2,0,0,2,2,28,,0
 OlivineTimsHouse,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,1,0,0,2,0,0,,0
+OlivineWreck,johto,J4 Badge 4 (Morty): the western sea,OLIVINE_CITY,5,4,0,0,0,0,,0
 PalletTown,kanto,K Kanto (after the Johto League),PALLET_TOWN,7,4,0,3,17,173,Celebi: Voice of the Forest,17
 PewterCity,kanto,K Kanto (after the Johto League),PEWTER_CITY,10,5,0,8,19,271,,0
 PewterGym,kanto,K Kanto (after the Johto League),PEWTER_CITY,4,2,0,2,13,234,,0
@@ -338,8 +343,9 @@ RocketHideoutB3F,kanto,K Kanto (after the Johto League),CELADON_CITY,4,1,0,2,6,4
 RocketHideoutB4F,kanto,K Kanto (after the Johto League),CELADON_CITY,10,1,2,3,36,472,,2
 RocketHideoutElevator,kanto,K Kanto (after the Johto League),CELADON_CITY,0,1,0,1,1,8,,1
 RocketStation1F,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,0,6,0,0,0,0,,0
-RocketStation2F,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,0,9,0,0,0,0,,0
-RockyBeach,orange-islands,O Orange Islands,ROCKY_BEACH,12,2,0,4,25,282,Orange League,3
+RocketStation2F,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,2,11,0,0,0,0,,0
+RocketStationTower,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,5,3,0,0,1,20,,0
+RockyBeach,orange-islands,O Orange Islands,ROCKY_BEACH,12,2,0,4,25,309,Orange League,3
 RockyBeachHouse,orange-islands,O Orange Islands,ROCKY_BEACH,0,0,0,2,0,0,Orange League,0
 RockyPeak,orange-islands,O Orange Islands,ROCKY_BEACH,0,0,0,2,1,16,Orange League,2
 Route1,kanto,K Kanto (after the Johto League),ROUTE_1,5,1,0,1,13,91,,0
@@ -461,6 +467,8 @@ RuggedRoadSouth,johto,J4 Badge 4 (Morty): the western sea,RUGGED_ROAD,12,2,3,2,2
 RuinsOfAlphAerodactylChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,6,0,5,4,26,,6
 RuinsOfAlphAerodactylItemRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,2,0,4,0,0,,0
 RuinsOfAlphAerodactylWordRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,0,0,3,0,0,,0
+RuinsOfAlphAnnex,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,2,4,0,0,0,0,,0
+RuinsOfAlphArchive,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,2,5,0,0,0,0,,0
 RuinsOfAlphEntranceChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,2,0,3,1,8,,0
 RuinsOfAlphHoOhChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,6,0,5,1,9,,6
 RuinsOfAlphHoOhItemRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,2,0,4,0,0,,0
@@ -473,7 +481,7 @@ RuinsOfAlphOmanyteChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_AL
 RuinsOfAlphOmanyteItemRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,2,0,4,0,0,,0
 RuinsOfAlphOmanyteWordRoom,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,0,0,0,3,0,0,,0
 RuinsOfAlphOutside,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,14,12,1,14,18,282,,7
-RuinsOfAlphResearchCenter,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,6,5,0,2,41,681,Spell of the Unown,14
+RuinsOfAlphResearchCenter,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,6,5,0,2,44,840,Spell of the Unown,14
 RuinsOfAlphSinjohChamber,johto,J1 Badge 1 (Falkner): Alph to Azalea,RUINS_OF_ALPH,4,3,0,1,1,8,,2
 SafariZoneEast,kanto,K Kanto (after the Johto League),SAFARI_ZONE,4,3,0,5,6,41,,0
 SafariZoneEastRestHouse,kanto,K Kanto (after the Johto League),SAFARI_ZONE,4,4,0,2,4,8,,0
@@ -538,6 +546,7 @@ SlowpokeWellB1F,johto,J1 Badge 1 (Falkner): Alph to Azalea,SLOWPOKE_WELL,9,0,0,2
 SlowpokeWellB2F,johto,J1 Badge 1 (Falkner): Alph to Azalea,SLOWPOKE_WELL,2,2,0,1,2,52,,0
 SlowpokeWellEntrance,johto,J1 Badge 1 (Falkner): Alph to Azalea,SLOWPOKE_WELL,1,1,0,2,1,60,,0
 SlowpokeWellPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,SLOWPOKE_WELL,4,1,0,0,6,112,Celebi: Voice of the Forest,6
+SmugglersRoute,johto,J5 Badges 5-6: Mahogany and the Lake,LAKE_OF_RAGE,4,3,0,0,0,0,,0
 SnowtopMountainInside,johto,J4 Badge 4 (Morty): the western sea,SNOWTOP_MOUNTAIN,5,2,0,3,10,118,,0
 SnowtopMountainOutside,johto,J4 Badge 4 (Morty): the western sea,SNOWTOP_MOUNTAIN,14,9,23,2,2,14,,3
 SnowtopPokeCenter1F,johto,J4 Badge 4 (Morty): the western sea,SNOWTOP_MOUNTAIN,0,1,0,2,1,29,,0
@@ -569,6 +578,7 @@ TohjoFalls,kanto,K Kanto (after the Johto League),TOHJO_FALLS,1,0,0,3,0,0,,0
 TradeCenter,johto,X Other and special,SPECIAL_MAP,2,2,0,2,0,0,,0
 TrainerHouse1F,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,5,7,0,3,9,186,,0
 TrainerHouseB1F,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,2,0,1,1,9,79,,4
+TrainingFalls,johto,J5 Badges 5-6: Mahogany and the Lake,MT_MORTAR,13,7,0,0,1,12,,0
 UndergroundPath,kanto,K Kanto (after the Johto League),UNDERGROUND_PATH,1,2,0,2,0,0,,0
 UnionCave1F,johto,J1 Badge 1 (Falkner): Alph to Azalea,UNION_CAVE,10,3,0,4,17,167,,0
 UnionCaveB1FNorth,johto,J1 Badge 1 (Falkner): Alph to Azalea,UNION_CAVE,5,2,0,3,6,57,,0
@@ -576,7 +586,7 @@ UnionCaveB1FSouth,johto,J1 Badge 1 (Falkner): Alph to Azalea,UNION_CAVE,14,3,0,4
 UnionCaveB2F,johto,J1 Badge 1 (Falkner): Alph to Azalea,UNION_CAVE,7,3,0,1,9,101,,1
 UragaChannelEast,kanto,K Kanto (after the Johto League),URAGA_CHANNEL,5,6,0,1,11,79,,0
 UragaChannelWest,kanto,K Kanto (after the Johto League),URAGA_CHANNEL,1,2,0,1,2,33,,0
-ValenciaHouse,orange-islands,O Orange Islands,VALENCIA_ISLAND,2,0,0,2,8,77,Orange League,3
+ValenciaHouse,orange-islands,O Orange Islands,VALENCIA_ISLAND,2,0,0,2,8,124,Orange League,3
 ValenciaIsland,orange-islands,O Orange Islands,VALENCIA_ISLAND,2,5,0,3,7,61,Orange League,0
 ValenciaPort,orange-islands,O Orange Islands,ROUTE_49,2,1,0,2,2,21,Orange League,0
 ValeriesHouse,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,2,1,0,2,9,136,,0
@@ -610,7 +620,7 @@ ViridianMart,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,2,0,0,2,2,33,,
 ViridianNicknameSpeechHouse,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,4,0,0,2,4,35,,0
 ViridianPokeCenter1F,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,3,1,0,3,5,76,,0
 ViridianSchoolHouse,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,6,3,0,2,9,140,,0
-WarmBeach,orange-islands,O Orange Islands,WARM_BEACH,8,4,0,3,24,275,Orange League,3
+WarmBeach,orange-islands,O Orange Islands,WARM_BEACH,8,4,0,3,24,309,Orange League,3
 WarmBeachHouse,orange-islands,O Orange Islands,WARM_BEACH,3,0,0,2,4,115,Orange League,0
 WarmBeachShack,orange-islands,O Orange Islands,WARM_BEACH,2,0,0,2,8,84,Orange League,0
 WellHillPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,13,1,0,0,1,11,Celebi: Voice of the Forest,4
@@ -624,6 +634,7 @@ WhirlIslandSE,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,0,0,0,2,0,
 WhirlIslandSW,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,1,0,0,5,0,0,,0
 WhirlIslandSealedHall,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,1,1,0,0,0,0,,0
 WhirlIslandTideCave,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,0,2,0,0,0,0,,0
+WhirlIslandTideRun,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,5,3,0,0,0,0,,0
 WillsRoom,kanto,K Kanto (after the Johto League),INDIGO_PLATEAU,1,0,0,3,5,119,Pokemon League / Indigo,2
 WiseTriosRoom,johto,J3 Badge 3 (Whitney): Ecruteak,ECRUTEAK_CITY,6,0,1,3,15,278,,6
 YellowForest,johto,J4 Badge 4 (Morty): the western sea,YELLOW_FOREST,17,6,8,3,30,432,,1

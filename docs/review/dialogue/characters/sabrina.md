@@ -60,14 +60,14 @@
 
 > I admit defeat!
 
-**Sabrina** · FightingDojo · `maps/FightingDojo.asm:434`
+**Sabrina** · FightingDojo · `maps/FightingDojo.asm:438`
 
 > I knew you'd come
 > battle me again.
 >
 > I had a feeling.
 
-**Sabrina** · FightingDojo · `maps/FightingDojo.asm:635`
+**Sabrina** · FightingDojo · `maps/FightingDojo.asm:639`
 
 > I know… we will
 > meet again some-

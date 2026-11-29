@@ -175,18 +175,18 @@
 
 ## CherrygroveCity _(landmark CHERRYGROVE_CITY)_
 
-**Youngster** · `maps/CherrygroveCity.asm:160`
+**Youngster** · `maps/CherrygroveCity.asm:170`
 
 > Mr.#mon's house
 > is still farther
 > up ahead.
 
-**Fisher** · `maps/CherrygroveCity.asm:177`
+**Fisher** · `maps/CherrygroveCity.asm:187`
 
 > Back to fishing
 > for me, then.
 
-**Gramps** · `maps/CherrygroveCity.asm:270`
+**Gramps** · `maps/CherrygroveCity.asm:280`
 
 > You're a rookie
 > trainer, aren't
@@ -200,7 +200,7 @@
 > a few things.
 > Follow me!
 
-**Gramps** · `maps/CherrygroveCity.asm:284`
+**Gramps** · `maps/CherrygroveCity.asm:294`
 
 > This is a #mon
 > Center. They heal
@@ -214,7 +214,7 @@
 > you better learn
 > about them.
 
-**Gramps** · `maps/CherrygroveCity.asm:298`
+**Gramps** · `maps/CherrygroveCity.asm:308`
 
 > This is a #mon
 > Mart, or just
@@ -226,7 +226,7 @@
 > #mon and other
 > useful items.
 
-**Gramps** · `maps/CherrygroveCity.asm:310`
+**Gramps** · `maps/CherrygroveCity.asm:320`
 
 > Route 30 is out
 > this way.
@@ -237,7 +237,7 @@
 > prized #mon
 > there.
 
-**Gramps** · `maps/CherrygroveCity.asm:321`
+**Gramps** · `maps/CherrygroveCity.asm:331`
 
 > Advanced Tips
 > signs have this
@@ -246,7 +246,7 @@
 > They're full of
 > helpful advice.
 
-**Gramps** · `maps/CherrygroveCity.asm:330`
+**Gramps** · `maps/CherrygroveCity.asm:340`
 
 > This is the sea,
 > as you can see.
@@ -254,7 +254,7 @@
 > Route 32 is just
 > across the bay.
 
-**Gramps** · `maps/CherrygroveCity.asm:338`
+**Gramps** · `maps/CherrygroveCity.asm:348`
 
 > Here…
 >
@@ -265,12 +265,12 @@
 > Let me give you a
 > small gift.
 
-**Gramps** · `maps/CherrygroveCity.asm:349`
+**Gramps** · `maps/CherrygroveCity.asm:359`
 
 > <PLAYER>'s #gear
 > now has a Map!
 
-**Gramps** · `maps/CherrygroveCity.asm:354`
+**Gramps** · `maps/CherrygroveCity.asm:364`
 
 > #gear becomes
 > more useful as you
@@ -287,7 +287,7 @@
 > I wish you luck on
 > your journey!
 
-**Rival** · `maps/CherrygroveCity.asm:369`
+**Rival** · `maps/CherrygroveCity.asm:379`
 
 > …… …… ……
 >
@@ -308,17 +308,17 @@
 > I'll show you
 > what I mean!
 
-**Rival** · `maps/CherrygroveCity.asm:390`
+**Rival** · `maps/CherrygroveCity.asm:400`
 
 > Humph. Are you
 > happy you won?
 
-**Rival** · `maps/CherrygroveCity.asm:395`
+**Rival** · `maps/CherrygroveCity.asm:405`
 
 > Humph. That was a
 > waste of time.
 
-**Rival** · `maps/CherrygroveCity.asm:400`
+**Rival** · `maps/CherrygroveCity.asm:410`
 
 > …… …… ……
 >
@@ -330,7 +330,7 @@
 > est #mon
 > trainer.
 
-**Rival** · `maps/CherrygroveCity.asm:412`
+**Rival** · `maps/CherrygroveCity.asm:422`
 
 > I dropped my
 > Trainer Card…
@@ -341,13 +341,13 @@
 > Oh no… You saw
 > my name…
 
-**Pokefan F** · `maps/CherrygroveCity.asm:423`
+**Pokefan F** · `maps/CherrygroveCity.asm:433`
 
 > When you're with
 > #mon, going
 > anywhere is fun.
 
-**Youngster** · `maps/CherrygroveCity.asm:429`
+**Youngster** · `maps/CherrygroveCity.asm:439`
 
 > I battled the
 > trainers on the
@@ -359,7 +359,7 @@
 > must take them to
 > a #mon Center.
 
-**Fisher** · `maps/CherrygroveCity.asm:441`
+**Fisher** · `maps/CherrygroveCity.asm:451`
 
 > A #mon I caught
 > had an item.
@@ -370,22 +370,22 @@
 > I don't need it,
 > so do you want it?
 
-**Pidgey** · `maps/CherrygroveCity.asm:452`
+**Pidgey** · `maps/CherrygroveCity.asm:462`
 
 > Pidgey: Pijji!
 
-**Sign / inspected thing** _(sign)_ · `maps/CherrygroveCity.asm:456`
+**Sign / inspected thing** _(sign)_ · `maps/CherrygroveCity.asm:466`
 
 > Cherrygrove City
 >
 > The City of Cute,
 > Fragrant Flowers
 
-**Sign / inspected thing** _(sign)_ · `maps/CherrygroveCity.asm:463`
+**Sign / inspected thing** _(sign)_ · `maps/CherrygroveCity.asm:473`
 
 > Guide Gent's House
 
-**Sign / inspected thing** _(sign)_ · `maps/CherrygroveCity.asm:467`
+**Sign / inspected thing** _(sign)_ · `maps/CherrygroveCity.asm:477`
 
 > Advanced Tips!
 >

@@ -88,7 +88,7 @@
 > Cherish your time
 > together!
 
-**Pryce** · FightingDojo · `maps/FightingDojo.asm:511`
+**Pryce** · FightingDojo · `maps/FightingDojo.asm:515`
 
 > No need for words.
 > A #mon battle
@@ -96,6 +96,6 @@
 > is the way for us
 > to communicate.
 
-**Pryce** · FightingDojo · `maps/FightingDojo.asm:694`
+**Pryce** · FightingDojo · `maps/FightingDojo.asm:698`
 
 > Mmm… Impressive!

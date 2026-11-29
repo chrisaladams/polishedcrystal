@@ -210,68 +210,84 @@
 
 **Rudy** · `maps/BeautifulBeach.asm:276`
 
-> I'm Rudy of the
-> Orange Crew.
+> Rudy: I'm Rudy of
+> the Orange Crew. I
+> teach dancing here
+> by the docks, and
+> I battle the same
+> way: with rhythm.
 >
-> I teach dancing
-> here by the docks.
->
-> Three solo rounds.
-> Grass, Fire, Water
-> Each at level 50.
->
-> Pick one of the
+> Three solo rounds:
+> Grass, Fire,
+> Water. Each at
+> level 50. Pick one
+> #mon of the
 > right type each
-> round.
->
-> Win all three.
+> round. Win all
+> three.
 >
 > Shall we dance?
 
-**Rudy** · `maps/BeautifulBeach.asm:291`
+**Rudy** · `maps/BeautifulBeach.asm:294`
 
-> Round one. Pick a
+> Round one: the
+> Grass step. Pick a
 > Grass #mon.
-
-**Rudy** · `maps/BeautifulBeach.asm:295`
-
-> Round two. Pick a
-> Fire-type #mon.
 
 **Rudy** · `maps/BeautifulBeach.asm:299`
 
-> Final. Pick a
+> Round two: the
+> Fire step, hot and
+> quick. Pick a
+> Fire-type #mon.
+
+**Rudy** · `maps/BeautifulBeach.asm:305`
+
+> Final round: the
+> Water step, slow
+> and long. Pick a
 > Water #mon.
 
-**Rudy** · `maps/BeautifulBeach.asm:303`
+**Rudy** · `maps/BeautifulBeach.asm:311`
 
-> Pick a #mon of
-> the round's type.
+> Wrong partner for
+> this step! Pick a
+> #mon of the
+> round's type.
 >
-> Eggs sit this out.
-
-**Rudy** · `maps/BeautifulBeach.asm:308`
-
-> What graceful
-> footwork!
-
-**Rudy** · `maps/BeautifulBeach.asm:312`
-
-> I take this round!
-
-**Rudy** · `maps/BeautifulBeach.asm:315`
-
-> Take a breather.
->
-> We'll start from
-> round one anytime.
+> Eggs sit this one
+> out. They're still
+> learning to dance.
 
 **Rudy** · `maps/BeautifulBeach.asm:320`
 
-> Three clean rounds
-> You kept the beat!
+> Rudy: What
+> graceful footwork!
+> I would applaud,
+> but I'm still out
+> of breath.
 
-**Rudy** · `maps/BeautifulBeach.asm:325`
+**Rudy** · `maps/BeautifulBeach.asm:327`
+
+> I take this round!
+> Rhythm wins, dear.
+
+**Rudy** · `maps/BeautifulBeach.asm:331`
+
+> Take a breather.
+>
+> We start again
+> from round one,
+> any time.
+
+**Rudy** · `maps/BeautifulBeach.asm:337`
+
+> Three clean
+> rounds! You kept
+> the beat, every
+> beat.
+
+**Rudy** · `maps/BeautifulBeach.asm:344`
 
 > <PLAYER> received
 > the Spike Shell
@@ -416,51 +432,62 @@
 
 **Cissy** · `maps/WarmBeach.asm:259`
 
-> Smooth sailing!
+> Cissy: Smooth
+> sailing! You read
+> the sea like you
+> were born in it.
 >
-> You read the sea.
-> Now read my team!
+> Now read my team.
+> It's trickier than
+> tide tables, and
+> it bites.
 
-**Cissy** · `maps/WarmBeach.asm:265`
+**Cissy** · `maps/WarmBeach.asm:270`
 
-> I'm Cissy. I teach
-> the island's kids
-> to read the waves.
+> Cissy: I'm Cissy. I
+> teach the island's
+> kids to read
+> waves, and to
+> laugh when they
+> fall in.
 >
 > Surf at the west
-> end of this beach.
-> Start in the deep
-> corner.
->
-> Go south of the
-> first buoy line,
-> then north of the
+> end of this beach
+> and start in the
+> deep corner. Go
+> south of the first
+> buoy line, then
+> north of the
 > second.
 >
-> Stay in the water.
-> Finish at the east
-> end. I'll wait on
-> shore.
+> Stay in the water,
+> and finish at the
+> east end. I'll be
+> on shore, with
+> towels.
 
-**Cissy** · `maps/WarmBeach.asm:283`
+**Cissy** · `maps/WarmBeach.asm:292`
 
-> You rode those
-> waves perfectly!
+> Cissy: Ha! You
+> rode every wave.
+> My students will
+> be unbearable
+> about this.
 
-**Cissy** · `maps/WarmBeach.asm:288`
+**Cissy** · `maps/WarmBeach.asm:300`
 
 > <PLAYER> received
 > the Coral-Eye
 > Badge!
 
-**Cissy** · `maps/WarmBeach.asm:320`
+**Cissy** · `maps/WarmBeach.asm:332`
 
 > Course clear!
 >
 > Return to Cissy on
 > the beach.
 
-**Cissy** · `maps/WarmBeach.asm:338`
+**Cissy** · `maps/WarmBeach.asm:350`
 
 > Back on shore!
 >
@@ -631,34 +658,43 @@
 
 **Danny** · `maps/RockyBeach.asm:265`
 
-> You made it all
-> the way up!
+> Danny: You made it
+> all the way up!
+> ...Well, around.
+> Mostly up.
 >
 > Now let's see how
 > you handle a team.
 
-**Danny** · `maps/RockyBeach.asm:272`
+**Danny** · `maps/RockyBeach.asm:274`
 
-> I'm Danny. See the
-> ridge up north?
->
-> Follow the path up
-> to the cave.
+> Danny: I'm Danny.
+> See the ridge up
+> north? Follow the
+> path up to the
+> cave.
 >
 > Let the ice carry
-> you. Use the rocks
-> to stop and turn.
+> you, and use the
+> rocks to stop and
+> turn. They're the
+> brakes. Trust me,
+> I tested them with
+> my face.
 >
 > Find the dry shelf
 > at the top, then
 > come back to me.
 
-**Danny** · `maps/RockyBeach.asm:285`
+**Danny** · `maps/RockyBeach.asm:292`
 
-> You're tougher
+> Danny: Tougher
 > than the rocks!
+> And the rocks have
+> never once let me
+> win.
 
-**Danny** · `maps/RockyBeach.asm:290`
+**Danny** · `maps/RockyBeach.asm:300`
 
 > <PLAYER> received
 > the Sea Ruby
@@ -927,45 +963,60 @@
 
 **Luana** · `maps/ValenciaHouse.asm:95`
 
-> I'm Luana of the
-> Orange Crew.
->
+> Luana: I'm Luana of
+> the Orange Crew.
 > My son learned to
 > battle with just
-> two partners.
+> two partners, and
+> he says it made
+> him braver.
 >
-> Let's each pick
+> Each of us picks
 > two for singles,
-> at Lv.50. Ready?
+> at level 50.
+> Ready?
 
-**Luana** · `maps/ValenciaHouse.asm:106`
+**Luana** · `maps/ValenciaHouse.asm:109`
 
 > Pick your lead,
 > then one partner.
+> Trust them to
+> cover for each
+> other.
 
-**Luana** · `maps/ValenciaHouse.asm:111`
+**Luana** · `maps/ValenciaHouse.asm:117`
 
 > Please pick two
 > different #mon.
 >
 > Eggs sit this out.
+> Mine would have,
+> too, if they'd been
+> allowed.
 
-**Luana** · `maps/ValenciaHouse.asm:117`
+**Luana** · `maps/ValenciaHouse.asm:126`
 
-> You and your
-> #mon move as
-> one!
+> Luana: You and
+> your #mon move
+> as one! My son
+> would like you.
 
-**Luana** · `maps/ValenciaHouse.asm:123`
+**Luana** · `maps/ValenciaHouse.asm:133`
 
 > My pair held on!
+> They are very
+> stubborn. They get
+> it from the
+> family.
 
-**Luana** · `maps/ValenciaHouse.asm:127`
+**Luana** · `maps/ValenciaHouse.asm:141`
 
-> Come back anytime.
-> Try a new pair!
+> Come back any
+> time, and try a
+> new pair. I'll put
+> the kettle on.
 
-**Luana** · `maps/ValenciaHouse.asm:132`
+**Luana** · `maps/ValenciaHouse.asm:148`
 
 > <PLAYER> received
 > the Jade Star

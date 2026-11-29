@@ -2,11 +2,11 @@
 
 # Adventure: Secrets of Alph
 
-33 text blocks, 773 words.
+95 text blocks, 1811 words.
 
 ## `data/events/alph.asm`
 
-**Prof. Hale** · `data/events/alph.asm:101`
+**Prof. Hale** · `data/events/alph.asm:140`
 
 > Prof. Hale: Mind
 > the cables! I keep
@@ -41,7 +41,7 @@
 > not carved!) come
 > and tell me where.
 
-**Prof. Hale** · `data/events/alph.asm:133`
+**Prof. Hale** · `data/events/alph.asm:172`
 
 > Prof. Hale: The
 > hum is faint, and
@@ -53,7 +53,7 @@
 > And watch the
 > cables!
 
-**Prof. Hale** · `data/events/alph.asm:144`
+**Prof. Hale** · `data/events/alph.asm:183`
 
 > Prof. Hale: You
 > heard it too?! And
@@ -69,7 +69,7 @@
 > Now, about that
 > writing…
 
-**Prof. Hale** · `data/events/alph.asm:158`
+**Prof. Hale** · `data/events/alph.asm:197`
 
 > Prof. Hale:
 > Letters floating
@@ -88,7 +88,7 @@
 > it. Someone else
 > may know more.
 
-**Molly** · `data/events/alph.asm:175`
+**Molly** · `data/events/alph.asm:214`
 
 > Molly: Papa says
 > the Unown are just
@@ -99,7 +99,7 @@
 > louder at night.
 > Honest!
 
-**Molly** · `data/events/alph.asm:185`
+**Molly** · `data/events/alph.asm:224`
 
 > Molly: You heard
 > it?! Really?!
@@ -108,26 +108,26 @@
 > believes me! Thank
 > you, thank you!
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:193`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:232`
 
 > A weathered stone,
 > warm from the sun.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:198`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:237`
 
 > You listen again.
 > The low, patient
 > hum is still
 > there.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:205`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:244`
 
 > The stone is
 > silent in the
 > daylight. Maybe at
 > night?
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:212`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:251`
 
 > You stand beside
 > the stone and
@@ -140,26 +140,26 @@
 > when you stop
 > moving.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:224`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:263`
 
 > Old stone, cool
 > to the touch.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:229`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:268`
 
 > The scratches look
 > like plain stone
 > again. But you
 > remember them.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:236`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:275`
 
 > Faint scratches in
 > the wall. They
 > almost look like
 > letters.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:243`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:282`
 
 > Letters lift off
 > the stone and hold
@@ -171,7 +171,7 @@
 > them. But you can
 > remember them.
 
-**Prof. Hale** · `data/events/alph.asm:254`
+**Prof. Hale** · `data/events/alph.asm:293`
 
 > Prof. Hale: A
 > message, you said.
@@ -186,7 +186,7 @@
 > what I do all day
 > anyway.
 
-**Prof. Hale** · `data/events/alph.asm:268`
+**Prof. Hale** · `data/events/alph.asm:307`
 
 > Prof. Hale: A
 > place, you said.
@@ -201,7 +201,7 @@
 > follow it. I said,
 > after lunch.
 
-**Prof. Hale** · `data/events/alph.asm:282`
+**Prof. Hale** · `data/events/alph.asm:321`
 
 > Prof. Hale: A
 > memory, you said.
@@ -215,7 +215,7 @@
 > an Unown anything
 > politely.
 
-**Molly** · `data/events/alph.asm:295`
+**Molly** · `data/events/alph.asm:334`
 
 > Molly: Papa says
 > the Unown are
@@ -227,7 +227,7 @@
 > be for everyone. I
 > said, me first.
 
-**Molly** · `data/events/alph.asm:306`
+**Molly** · `data/events/alph.asm:345`
 
 > Molly: Papa thinks
 > the Unown are
@@ -239,7 +239,7 @@
 > He keeps saying
 > “after lunch.”
 
-**Molly** · `data/events/alph.asm:317`
+**Molly** · `data/events/alph.asm:356`
 
 > Molly: A memory!
 > Mine are mostly
@@ -251,7 +251,7 @@
 
 ## `data/events/alph_records.asm`
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:155`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:157`
 
 > Salt-crusted
 > scratches by the
@@ -266,26 +266,26 @@
 > dropped far from
 > where it began.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:169`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:171`
 
 > Scratches in the
 > stone. Old, and
 > meaningless.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:175`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:177`
 
 > Scratches in the
 > stone. They almost
 > look like letters,
 > but not right now.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:182`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:184`
 
 > The letters lie
 > quiet in the
 > stone.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:188`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:190`
 
 > In the dark,
 > scratches near the
@@ -299,7 +299,7 @@
 > between two bell
 > strokes.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:201`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:203`
 
 > Scorch marks on
 > the wall rearrange
@@ -312,7 +312,7 @@
 > is left when a
 > thing is burned.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:213`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:215`
 
 > Scratches near the
 > water drift up as
@@ -326,7 +326,7 @@
 > back after the
 > sound is gone.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:226`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:228`
 
 > The scratches in
 > the cave wall
@@ -339,7 +339,7 @@
 > places that never
 > meet.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:238`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:240`
 
 > Dawn light catches
 > the scratches, and
@@ -352,7 +352,7 @@
 > the forest has for
 > its own things.
 
-**Prof. Hale** · `data/events/alph_records.asm:250`
+**Prof. Hale** · `data/events/alph_records.asm:252`
 
 > Prof. Hale: You've
 > been reading the
@@ -370,7 +370,7 @@
 > So which reading
 > do you trust?
 
-**Prof. Hale** · `data/events/alph_records.asm:266`
+**Prof. Hale** · `data/events/alph_records.asm:268`
 
 > Prof. Hale: A
 > message! Then who
@@ -380,7 +380,7 @@
 > the wall, along
 > with the question.
 
-**Prof. Hale** · `data/events/alph_records.asm:275`
+**Prof. Hale** · `data/events/alph_records.asm:277`
 
 > Prof. Hale: A
 > place! Then where?
@@ -390,7 +390,7 @@
 > the road and the
 > echo.
 
-**Prof. Hale** · `data/events/alph_records.asm:284`
+**Prof. Hale** · `data/events/alph_records.asm:286`
 
 > Prof. Hale: A
 > memory! Whose?
@@ -400,3 +400,548 @@
 > find out, or we
 > won't. Either way,
 > marvelous!
+
+## `data/events/archive.asm`
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:294`
+
+> A table carved
+> with six hollows,
+> one for each
+> record. Three
+> places to fill, in
+> order. Wrong
+> orders cost
+> nothing.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:305`
+
+> A message begins
+> with a sender.
+> Which record
+> sends?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:312`
+
+> Something must
+> carry it. Which
+> record carries?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:318`
+
+> And someone it is
+> for. Which record
+> reads?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:324`
+
+> A place begins
+> with what names
+> it. Which record
+> names?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:331`
+
+> Then the way to
+> it. Which record
+> is the way?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:337`
+
+> And what answers
+> there. Which
+> record answers?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:343`
+
+> A memory begins
+> with what is left.
+> Which record is
+> left?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:350`
+
+> Then where it is
+> kept. Which record
+> keeps?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:356`
+
+> And how it comes
+> back. Which record
+> returns?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:362`
+
+> The letters jostle
+> in their hollows,
+> then settle back.
+> Not quite.
+
+**Prof. Hale** · `data/events/archive.asm:369`
+
+> Prof. Hale: A
+> message needs a
+> sender, a carrier
+> and a reader.
+> Think what each
+> record said: who
+> was quiet, who
+> carried things
+> far, who was
+> named.
+
+**Prof. Hale** · `data/events/archive.asm:382`
+
+> Prof. Hale: A
+> place needs a
+> name, a way in,
+> and something that
+> answers when you
+> arrive. Think what
+> each record said:
+> the names, the
+> road, the echo.
+
+**Prof. Hale** · `data/events/archive.asm:394`
+
+> Prof. Hale: A
+> memory needs what
+> is left, somewhere
+> to keep it, and a
+> way back. Think
+> what each record
+> said: the remnant,
+> the quiet, the
+> echo.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:406`
+
+> The letters lie in
+> their hollows:
+> FROM THE QUIET, BY
+> THE CURRENT, TO
+> THE NAMES.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:414`
+
+> The letters lie in
+> their hollows: THE
+> NAMES, THE ROAD,
+> THE ECHO THAT
+> ANSWERS.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:422`
+
+> The letters lie in
+> their hollows:
+> WHAT REMAINS, KEPT
+> IN THE QUIET,
+> COMES BACK AS AN
+> ECHO.
+
+**Prof. Hale** · `data/events/archive.asm:431`
+
+> Prof. Hale: A
+> message, from the
+> quiet, by the
+> current, to the
+> names! To whom,
+> exactly? Somebody
+> has to be named.
+> The floor under
+> the stairs has
+> slid open. Shall
+> we?
+
+**Prof. Hale** · `data/events/archive.asm:445`
+
+> Prof. Hale: A
+> place, with a
+> name, a road and
+> an echo! We will
+> have to go there.
+> The floor under
+> the stairs has
+> slid open. After
+> lunch, perhaps?
+
+**Prof. Hale** · `data/events/archive.asm:457`
+
+> Prof. Hale: What
+> remains, kept in
+> the quiet, coming
+> back! Someone
+> remembers us! The
+> floor under the
+> stairs has slid
+> open. Politely,
+> now.
+
+**Prof. Hale** · `data/events/archive.asm:469`
+
+> Prof. Hale: Down
+> the corner stairs!
+> I'll follow. Mind
+> the cables. Mind
+> everything.
+
+**Molly** · `data/events/archive.asm:477`
+
+> Molly: Which one
+> sends? Which one
+> reads? I would
+> read it. Hurry!
+
+**Molly** · `data/events/archive.asm:484`
+
+> Molly: A name, a
+> road and an echo.
+> You can't get lost
+> with those.
+> Probably!
+
+**Molly** · `data/events/archive.asm:492`
+
+> Molly: What is
+> left, who keeps
+> it, what comes
+> back. That's snacks
+> too, a little.
+
+**Molly** · `data/events/archive.asm:500`
+
+> Molly: It opened!
+> Papa is pretending
+> he isn't scared. I'm
+> going down first.
+> Maybe second.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:508`
+
+> The stone is
+> quiet. Whatever it
+> asked, it has been
+> answered.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:515`
+
+> Letters surface in
+> the stone: WHERE
+> DOES IT GO? A
+> corner of the
+> hall, to the
+> north-west, glows
+> faintly.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:525`
+
+> Letters surface in
+> the stone: WHERE
+> IS IT? A corner of
+> the hall, to the
+> north-west, glows
+> faintly.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:534`
+
+> Letters surface in
+> the stone: WHERE
+> WAS IT KEPT? A
+> corner of the
+> hall, to the
+> north-west, glows
+> faintly.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:544`
+
+> At the corner the
+> letters spell out
+> an address, in
+> your own
+> handwriting: FOR
+> WHOEVER WALKED
+> THIS FAR.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:554`
+
+> At the corner the
+> floor is worn into
+> a road, running
+> out of the wall.
+> It leads to places
+> you have already
+> been.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:564`
+
+> At the corner
+> there is a
+> footprint worn
+> deep in the stone,
+> by feet that are
+> not yours. It fits
+> yours exactly.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:574`
+
+> A stone with a
+> hole worn through
+> it. A hum comes
+> from inside. Wait
+> and listen?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:582`
+
+> You leave the
+> stone to its hum.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:587`
+
+> The hum drops into
+> words, once:
+> SOMEONE IS
+> LISTENING. Then it
+> stops, as if
+> relieved.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:596`
+
+> The hum has a
+> direction. It
+> leans north-east,
+> towards the cave
+> where you read the
+> road.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:605`
+
+> The hum is slow,
+> like someone
+> humming a tune
+> they have not
+> hummed in years.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:613`
+
+> A stand holds a
+> letter folded
+> small and sealed
+> with a glyph. Take
+> it?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:621`
+
+> You leave the
+> letter where it
+> lies.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:627`
+
+> You take the
+> letter. It weighs
+> next to nothing.
+> Something to carry
+> across the hall.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:635`
+
+> You are already
+> carrying the
+> letter.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:641`
+
+> The stand is
+> empty. The letter
+> has been
+> delivered.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:648`
+
+> A pedestal with a
+> hollow the shape
+> of a folded
+> letter, far across
+> the hall.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:656`
+
+> The letter sinks
+> into the pedestal.
+> The glyph on its
+> seal turns the
+> right way up. It
+> was for you after
+> all.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:666`
+
+> The letter sinks
+> into the pedestal.
+> The seal turns,
+> and the glyph on
+> it becomes a map
+> of this hall.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:675`
+
+> The letter sinks
+> into the pedestal.
+> The seal opens,
+> and the hall
+> remembers being
+> full.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:684`
+
+> A tall stone in
+> the middle of the
+> hall. It is
+> waiting for three
+> answers: a place
+> walked to, a sound
+> waited at, a
+> letter carried.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:695`
+
+> The tall stone has
+> been waiting. When
+> the last answer
+> settles, every
+> glyph in the hall
+> turns to face you.
+
+**The glyphs** · `data/events/archive.asm:704`
+
+> The glyphs: WE ARE
+> THE MESSAGE. YOU
+> WERE THE ADDRESS.
+> THANK YOU FOR
+> WALKING THIS FAR
+> TO READ IT.
+
+**The glyphs** · `data/events/archive.asm:713`
+
+> The glyphs: WE ARE
+> A PLACE. IT IS THE
+> ONE YOU ARE
+> STANDING IN. THANK
+> YOU FOR FOLLOWING
+> THE ROAD.
+
+**The glyphs** · `data/events/archive.asm:722`
+
+> The glyphs: WE ARE
+> WHAT WAS NOT LEFT
+> BEHIND. THANK YOU
+> FOR KEEPING US,
+> FOR THE LENGTH OF
+> A WALK.
+
+**Prof. Hale** · `data/events/archive.asm:731`
+
+> Prof. Hale: Three
+> questions: a
+> place, a sound, a
+> letter. The stones
+> will tell you what
+> they want. I'll
+> hold the cables.
+
+**Molly** · `data/events/archive.asm:741`
+
+> Molly: They aren't
+> whispering, they're
+> asking! Quiet,
+> Papa!
+
+## `data/events/alph_archive_texts.asm`
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:5`
+
+> Prof. Hale: A
+> message, and it
+> was addressed! I
+> have written back.
+> I don't know where
+> to post it, but it
+> is written.
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:15`
+
+> Prof. Hale: A
+> place, and we
+> stood in it! I
+> have asked the
+> Research Center to
+> put the road on
+> the wall of the
+> annex. Molly has
+> drawn the first
+> part of it.
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:28`
+
+> Prof. Hale: A
+> memory, and it
+> remembered us
+> back. It makes the
+> cables seem rude.
+> I am tidying them.
+> Slowly.
+
+**Molly** · `data/events/alph_archive_texts.asm:38`
+
+> Molly: It said
+> thank you! To you,
+> and to me, a
+> little. I said it
+> first, Papa.
+
+**Molly** · `data/events/alph_archive_texts.asm:46`
+
+> Molly: The road
+> goes on! Papa says
+> after lunch, but
+> now it's after
+> lunch, so.
+
+**Molly** · `data/events/alph_archive_texts.asm:54`
+
+> Molly: I told it a
+> joke while you
+> were walking. It
+> hummed back.
+> Mostly.
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:62`
+
+> Prof. Hale: I've
+> set the records
+> out in the annex,
+> on the old table.
+> It is carved with
+> six hollows, and I
+> think they want
+> the records in an
+> order. Shall we
+> try?
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:75`
+
+> Prof. Hale: Of
+> course, of course.
+> Take your time.
+> The table isn't
+> going anywhere. I
+> checked.
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:84`
+
+> Prof. Hale: The
+> Archive is down
+> the stairs in the
+> annex. I'll wait.
+> Mind the cables.

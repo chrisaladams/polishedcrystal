@@ -2,7 +2,7 @@
 
 # Adventure: Beneath the Whirl Islands
 
-30 text blocks, 334 words.
+53 text blocks, 1011 words.
 
 ## `data/events/sea.asm`
 
@@ -144,12 +144,12 @@
 
 ## `data/events/whirl.asm`
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:114`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:118`
 
 > Wet stone, black
 > with age.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:119`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:123`
 
 > The wall is wet to
 > here. Something
@@ -157,21 +157,21 @@
 > the water: not
 > now.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:127`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:131`
 
 > The water draws
 > back from the wall
 > and a gap shows,
 > just wide enough.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:134`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:138`
 
 > A slab of stone
 > that was never a
 > door slides aside.
 > Light spills out.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:141`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:145`
 
 > A pool, black and
 > still, in a hall
@@ -181,7 +181,7 @@
 > Something sleeps
 > under it.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:151`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:155`
 
 > Something vast
 > rises, white and
@@ -190,24 +190,305 @@
 > unkindly, and
 > leaves.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:160`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:164`
 
 > You turn away and
 > let it sleep.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:165`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:169`
 
 > Far below, a slow
 > breath, in time
 > with the tide.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:171`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:175`
 
 > The pool is empty
 > and still.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:176`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:180`
 
 > The pool, black
 > and still. It
 > sleeps.
+
+## `data/events/tide_run.asm`
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:285`
+
+> The pool is empty.
+> Where Lugia lay
+> there is a stair
+> of wet stone going
+> down, and the roar
+> of a storm at its
+> foot.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:295`
+
+> The pool lies
+> still. Under it a
+> stair of wet stone
+> has appeared, and
+> at its foot the
+> sound of rain on
+> water.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:305`
+
+> The pool hums, low
+> and steady. Under
+> it a stair of wet
+> stone has
+> appeared, and at
+> its foot, the sea.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:314`
+
+> The current shoves
+> you back the way
+> you came.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:320`
+
+> A bronze sluice
+> wheel, green with
+> salt. Turning it
+> would change which
+> way the water runs
+> in the channels.
+> Turn it?
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:330`
+
+> The wheel groans
+> round. Far below,
+> gates open, and
+> the sea comes in.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:337`
+
+> The wheel groans
+> round. Far below,
+> gates close, and
+> the sea draws out.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:344`
+
+> The sluice wheel
+> spins freely.
+> There is no water
+> left to turn.
+
+**Student** · `data/events/tide_run.asm:351`
+
+> Student: Master
+> Chuck said not to
+> panic. I'm
+> panicking
+> politely. Thank
+> you! I'll swim back
+> along the rope!
+
+**Chuck** · `data/events/tide_run.asm:361`
+
+> Chuck: Whatever
+> you woke up in
+> that hall, the sea
+> hasn't forgiven us.
+> It's been like this
+> since. My three
+> students went out
+> after a #mon
+> and the tide took
+> them. One on each
+> rock, one in each
+> pool. HAH! I'd go,
+> but the rope won't
+> reach twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · `data/events/tide_run.asm:384`
+
+> Chuck: Whatever
+> you let sleep down
+> here, the sea's
+> kept steady for
+> it. It's my
+> students who aren't
+> steady. Three of
+> them went out
+> after a #mon
+> and the tide took
+> them, one on each
+> rock, one in each
+> pool. HAH! The
+> rope won't reach
+> twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · `data/events/tide_run.asm:408`
+
+> Chuck: You heard
+> something in that
+> hall? The sea's
+> been humming all
+> day. My students
+> think it's me. They
+> went out after a
+> #mon and the
+> tide took them,
+> one on each rock,
+> one in each pool.
+> HAH! The rope won't
+> reach twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · `data/events/tide_run.asm:430`
+
+> Chuck: One in each
+> pool, three in
+> all. The channels
+> run one way in a
+> flood and the
+> other in an ebb.
+> If a pool's shut to
+> you, find its
+> wheel. They're on
+> the rocks, and
+> here.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:444`
+
+> Chuck, from far
+> off: Something's
+> under you! Hold
+> still! Don't you
+> dare make a sound!
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:452`
+
+> The sea heaves.
+> Lugia rises out of
+> the storm, wings
+> spread, and the
+> thunder cracks as
+> if it had been
+> waiting for this.
+> Its eye finds
+> yours.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:464`
+
+> It does not
+> strike. It looks
+> at what you did to
+> its sleep, and for
+> a long moment you
+> feel every bit of
+> it. Then it dives,
+> and the wave that
+> follows lifts you
+> and sets you
+> gently down.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:478`
+
+> The water stills.
+> Lugia rises under
+> you slowly, white
+> and enormous, rain
+> running off its
+> wings in sheets of
+> light.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:488`
+
+> It lowers its head
+> until its eye is
+> level with yours.
+> It knows what you
+> left alone. Then
+> it sinks back into
+> the dark, and the
+> rain stops.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:499`
+
+> A note, long and
+> low, comes up
+> through the water.
+> Lugia rises under
+> you, and the note
+> rises with it, and
+> everything in the
+> Run goes quiet to
+> hear it.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:511`
+
+> The song ends. The
+> water draws back
+> from the channels
+> like a held
+> breath, and does
+> not return. Lugia
+> dips beneath the
+> surface, and is
+> gone.
+
+**Chuck** · `data/events/tide_run.asm:523`
+
+> Chuck: It looked
+> at you. Not at me.
+> I've fought #mon
+> all my life, and I
+> have never been so
+> glad to be
+> ignored. HAH! My
+> students are fine.
+> The storm's gone.
+> So's my nerve.
+
+**Chuck** · `data/events/tide_run.asm:536`
+
+> Chuck: It looked
+> at you and went.
+> Whatever you did
+> in that hall, you
+> did it right. I've
+> been a trainer all
+> my life and I
+> wanted to bow.
+> HAH! I didn't. Not
+> quite.
+
+**Chuck** · `data/events/tide_run.asm:549`
+
+> Chuck: The sea
+> parted. The sea.
+> I'll be telling
+> that to students
+> for years, and
+> none of them will
+> believe me. HAH!
+> Go on. You earned
+> the quiet.

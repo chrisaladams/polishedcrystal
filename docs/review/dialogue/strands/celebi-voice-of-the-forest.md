@@ -2,11 +2,11 @@
 
 # Strand: Celebi: Voice of the Forest
 
-142 text blocks.
+144 text blocks.
 
 ## IlexForest
 
-**Schoolboy** · `maps/IlexForest.asm:170`
+**Schoolboy** · `maps/IlexForest.asm:171`
 
 > Oh, man… My boss
 > is going to be
@@ -25,11 +25,11 @@
 > It's too big, dark
 > and scary for me…
 
-**Rocker** · `maps/IlexForest.asm:449`
+**Rocker** · `maps/IlexForest.asm:450`
 
 > Alright then.
 
-**Rocker** · `maps/IlexForest.asm:455`
+**Rocker** · `maps/IlexForest.asm:456`
 
 > Oh, but you don't
 > have any Silver
@@ -41,14 +41,14 @@
 > Oddish, or lying
 > on the ground.
 
-**Rocker** · `maps/IlexForest.asm:470`
+**Rocker** · `maps/IlexForest.asm:471`
 
 > Rattle trees with
 > Headbutt. Some-
 > times, sleeping
 > #mon fall out.
 
-**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:479`
+**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:480`
 
 > A #mon I've
 > never seen before
@@ -61,7 +61,7 @@
 > Headbutt in other
 > places too.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:519`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:520`
 
 > Tracks run up to
 > the shrine, then
@@ -73,7 +73,7 @@
 >
 > Call back?
 
-**Schoolboy** · `maps/IlexForest.asm:921`
+**Schoolboy** · `maps/IlexForest.asm:922`
 
 > Wow! Thanks a
 > whole bunch!
@@ -83,16 +83,16 @@
 > cause I don't have
 > a Badge.
 
-**Farfetch D** · `maps/IlexForest.asm:931`
+**Farfetch D** · `maps/IlexForest.asm:932`
 
 > It's the missing
 > #mon!
 
-**Farfetch D** · `maps/IlexForest.asm:936`
+**Farfetch D** · `maps/IlexForest.asm:937`
 
 > Farfetch'd: Kwaa!
 
-**Black Belt** · `maps/IlexForest.asm:940`
+**Black Belt** · `maps/IlexForest.asm:941`
 
 > Ah! My Farfetch'd!
 >
@@ -113,7 +113,7 @@
 > I know! Here, take
 > this.
 
-**Black Belt** · `maps/IlexForest.asm:961`
+**Black Belt** · `maps/IlexForest.asm:962`
 
 > That's the Cut HM.
 > Any #mon you
@@ -138,7 +138,7 @@
 > Azalea to use it
 > outside of battle.
 
-**Black Belt** · `maps/IlexForest.asm:986`
+**Black Belt** · `maps/IlexForest.asm:987`
 
 > Do you want to
 > apprentice as a
@@ -149,7 +149,7 @@
 > You'll be first-
 > rate in ten years!
 
-**Rocker** · `maps/IlexForest.asm:997`
+**Rocker** · `maps/IlexForest.asm:998`
 
 > What am I doing?
 >
@@ -176,7 +176,7 @@
 > Case to hold any
 > delicate Wings…
 
-**Rocker** · `maps/IlexForest.asm:1024`
+**Rocker** · `maps/IlexForest.asm:1025`
 
 > Oh, and if none
 > of your #mon
@@ -184,7 +184,7 @@
 >
 > No problem!
 
-**Rocker** · `maps/IlexForest.asm:1032`
+**Rocker** · `maps/IlexForest.asm:1033`
 
 > I can teach your
 > #mon to use
@@ -193,19 +193,19 @@
 > change for a
 > Silver Leaf.
 
-**Rocker** · `maps/IlexForest.asm:1042`
+**Rocker** · `maps/IlexForest.asm:1043`
 
 > Should I teach
 > your #mon
 > Headbutt?
 
-**Picnicker** · `maps/IlexForest.asm:1050`
+**Picnicker** · `maps/IlexForest.asm:1051`
 
 > Did something
 > happen to the
 > forest's guardian?
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1056`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1057`
 
 > The rock is cover-
 > ed in moss.
@@ -213,7 +213,7 @@
 > It feels pleasant-
 > ly cool.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1070`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1071`
 
 > Fresh scratches:
 > The same footsteps
@@ -223,7 +223,7 @@
 > today, meet me at
 > the shrine. -Lyra
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1079`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1080`
 
 > Ilex Forest is
 > so overgrown with
@@ -235,7 +235,7 @@
 > for items that may
 > have been dropped.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1091`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1092`
 
 > Trainer Tips
 >
@@ -255,7 +255,7 @@
 > You don't even
 > have to teach it!
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1111`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1112`
 
 > Ilex Forest
 > Shrine…
@@ -264,7 +264,7 @@
 > the forest's
 > protector…
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1120`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1121`
 
 > Ilex Forest
 > Shrine…
@@ -284,12 +284,12 @@
 > Want to put the GS
 > Ball here?
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1140`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1141`
 
 > <PLAYER> put in the
 > GS Ball.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1145`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1146`
 
 > Whew, wasn't that
 > something!
@@ -316,12 +316,12 @@
 >
 > I'm going!
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1172`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1173`
 
 > Celebi danced
 > beautifully!
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1177`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1178`
 
 > Lyra: Hi, <PLAYER>.
 > Have you heard of
@@ -335,12 +335,12 @@
 > when they tamper
 > with it.
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1191`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1192`
 
 > Lyra: …
 > What was that?
 
-**Lyra** · `maps/IlexForest.asm:1196`
+**Lyra** · `maps/IlexForest.asm:1197`
 
 > Lyra: …<PLAYER>?
 > You're really back?
@@ -361,7 +361,7 @@
 > both safely back
 > to our time.
 
-**Lyra** · `maps/IlexForest.asm:1217`
+**Lyra** · `maps/IlexForest.asm:1218`
 
 > Lyra: What strange
 > adventure did you
@@ -371,7 +371,7 @@
 > thing when Celebi
 > brought you back…
 
-**Lyra** · `maps/IlexForest.asm:1227`
+**Lyra** · `maps/IlexForest.asm:1228`
 
 > Lyra: This sure
 > was a bizarre day.
@@ -385,7 +385,7 @@
 >
 > See you!
 
-**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:1241`
+**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:1242`
 
 > Don't sneak up on
 > me like that!
@@ -393,16 +393,16 @@
 > You frightened a
 > #mon away!
 
-**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:1249`
+**Bug Catcher** _(trainer)_ · `maps/IlexForest.asm:1250`
 
 > I hadn't seen that
 > #mon before…
 
-**Schoolboy** · `maps/IlexForest.asm:1254`
+**Schoolboy** · `maps/IlexForest.asm:1255`
 
 > I'm slathering
 
-**Iron Mask** · `maps/IlexForest.asm:1317`
+**Iron Mask** · `maps/IlexForest.asm:1318`
 
 > In Celebi's eyes
 > you see a cave.
@@ -419,7 +419,7 @@
 > changes to a diary
 > marked Cinnabar.
 
-**Iron Mask** · `maps/IlexForest.asm:1331`
+**Iron Mask** · `maps/IlexForest.asm:1332`
 
 > Heh heh heh…
 >
@@ -442,17 +442,17 @@
 > every fight I ever
 > lost. Start here.
 
-**Iron Mask** · `maps/IlexForest.asm:1353`
+**Iron Mask** · `maps/IlexForest.asm:1354`
 
 > No! My Dark Ball
 > Celebi…!
 
-**Iron Mask** · `maps/IlexForest.asm:1358`
+**Iron Mask** · `maps/IlexForest.asm:1359`
 
 > The ball cracked?
 > No. Stay with me!
 
-**Iron Mask** · `maps/IlexForest.asm:1363`
+**Iron Mask** · `maps/IlexForest.asm:1364`
 
 > One by one, the
 > #mon step back
@@ -462,7 +462,7 @@
 > This time its song
 > doesn't repeat.
 
-**Iron Mask** · `maps/IlexForest.asm:1372`
+**Iron Mask** · `maps/IlexForest.asm:1373`
 
 > The forest feels
 > peaceful again.
@@ -470,20 +470,20 @@
 > The Marauder
 > dropped something!
 
-**Mon Icon** · `maps/IlexForest.asm:1400`
+**Mon Icon** · `maps/IlexForest.asm:1401`
 
 > Its eyes glint
 > like the black
 > ball. It attacks!
 
-**Mon Icon** · `maps/IlexForest.asm:1406`
+**Mon Icon** · `maps/IlexForest.asm:1407`
 
 > The glint fades
 > from its eyes. It
 > flees into the
 > trees.
 
-**Iron Mask** · `maps/IlexForest.asm:1475`
+**Iron Mask** · `maps/IlexForest.asm:1480`
 
 > Celebi drifts out
 > of the shrine.
@@ -492,13 +492,13 @@
 > The Dark Ball hurt
 > it.
 
-**Iron Mask** · `maps/IlexForest.asm:1484`
+**Iron Mask** · `maps/IlexForest.asm:1489`
 
 > The shrine's water
 > shines. Celebi's
 > glow comes back!
 
-**Iron Mask** · `maps/IlexForest.asm:1490`
+**Iron Mask** · `maps/IlexForest.asm:1495`
 
 > You can hear me
 > now? I'm Sammy!
@@ -526,7 +526,23 @@
 > Thank you. I'll
 > never forget you!
 
-**Iron Mask** · `maps/IlexForest.asm:1518`
+**Iron Mask** · `maps/IlexForest.asm:1523`
+
+> Sammy: Celebi
+> keeps looking at
+> you like it
+> already knows you.
+>
+> Has it taken you
+> back, to somewhere
+> old? It did that
+> to me, too.
+>
+> It isn't scary. It
+> just wants someone
+> to come along.
+
+**Iron Mask** · `maps/IlexForest.asm:1536`
 
 > Sammy and Celebi
 > vanish into the
@@ -665,19 +681,19 @@
 
 ## OaksLab
 
-**Oak** · `maps/OaksLab.asm:154`
+**Oak** · `maps/OaksLab.asm:160`
 
 > If you're in the
 > area, I hope you
 > come visit again.
 
-**Mon Icon** · `maps/OaksLab.asm:220`
+**Mon Icon** · `maps/OaksLab.asm:226`
 
 > Prof.Oak: Set it
 > somewhere you can
 > appreciate it!
 
-**Oak** · `maps/OaksLab.asm:226`
+**Oak** · `maps/OaksLab.asm:232`
 
 > Oak: Ah, <PLAYER>!
 > It's good of you
@@ -691,7 +707,7 @@
 > out here?
 > Pretty tough, huh?
 
-**Oak** · `maps/OaksLab.asm:240`
+**Oak** · `maps/OaksLab.asm:246`
 
 > Oak: Oh, so Prof.
 > Ivy says hello?
@@ -711,20 +727,20 @@
 > #mon very often
 > in Kanto or Johto.
 
-**Oak** · `maps/OaksLab.asm:260`
+**Oak** · `maps/OaksLab.asm:266`
 
 > Hm, you don't have
 > room for it, and
 > your Box is full.
 
-**Oak** · `maps/OaksLab.asm:266`
+**Oak** · `maps/OaksLab.asm:272`
 
 > How is your #-
 > dex coming?
 >
 > Let's see…
 
-**Oak** · `maps/OaksLab.asm:273`
+**Oak** · `maps/OaksLab.asm:279`
 
 > I want to thank
 > you for being of
@@ -737,7 +753,7 @@
 > reward for your
 > hard work!
 
-**Oak** · `maps/OaksLab.asm:286`
+**Oak** · `maps/OaksLab.asm:292`
 
 > Holding a Catch
 > Charm will improve
@@ -752,7 +768,7 @@
 > and is more likely
 > to succeed!
 
-**Oak** · `maps/OaksLab.asm:301`
+**Oak** · `maps/OaksLab.asm:307`
 
 > You've been meeting
 > new #mon at a
@@ -764,7 +780,7 @@
 > reward for your
 > hard work!
 
-**Oak** · `maps/OaksLab.asm:313`
+**Oak** · `maps/OaksLab.asm:319`
 
 > Holding an Oval
 > Charm will improve
@@ -773,7 +789,7 @@
 > finding an Egg at
 > the Day-Care.
 
-**Oak** · `maps/OaksLab.asm:322`
+**Oak** · `maps/OaksLab.asm:328`
 
 > I was completely
 > justified in
@@ -796,7 +812,7 @@
 > reward for your
 > hard work!
 
-**Oak** · `maps/OaksLab.asm:345`
+**Oak** · `maps/OaksLab.asm:351`
 
 > Holding a Shiny
 > Charm will improve
@@ -805,7 +821,7 @@
 > finding a shiny
 > #mon!
 
-**Oak** · `maps/OaksLab.asm:355`
+**Oak** · `maps/OaksLab.asm:361`
 
 > Oak: Incredible,
 > <PLAYER>!
@@ -818,7 +834,7 @@
 > ready to ascend
 > Mt.Silver.
 
-**Oak** · `maps/OaksLab.asm:368`
+**Oak** · `maps/OaksLab.asm:374`
 
 > Oak: Mt.Silver is
 > a tall mountain
@@ -839,23 +855,23 @@
 > Are you ready for
 > a battle?
 
-**Oak** · `maps/OaksLab.asm:389`
+**Oak** · `maps/OaksLab.asm:395`
 
 > Oak: Come back
 > when you're ready.
 
-**Oak** · `maps/OaksLab.asm:394`
+**Oak** · `maps/OaksLab.asm:400`
 
 > Oak: Put every-
 > thing you have
 > into this battle!
 
-**Oak** · `maps/OaksLab.asm:400`
+**Oak** · `maps/OaksLab.asm:406`
 
 > I was right in my
 > assessment of you!
 
-**Oak** · `maps/OaksLab.asm:405`
+**Oak** · `maps/OaksLab.asm:411`
 
 > Oak: Spectacular,
 > <PLAYER>!
@@ -889,7 +905,7 @@
 > But he hasn't
 > come back…
 
-**Oak** · `maps/OaksLab.asm:439`
+**Oak** · `maps/OaksLab.asm:445`
 
 > Oak: Hmm? You're
 > not collecting
@@ -905,7 +921,7 @@
 > you challenge
 > them.
 
-**Oak** · `maps/OaksLab.asm:455`
+**Oak** · `maps/OaksLab.asm:461`
 
 > Oak: Wow! That's
 > excellent!
@@ -923,7 +939,7 @@
 > Keep trying hard,
 > <PLAYER>!
 
-**Oak** · `maps/OaksLab.asm:473`
+**Oak** · `maps/OaksLab.asm:479`
 
 > Oak: Ah, you're
 > collecting Kanto
@@ -945,7 +961,7 @@
 > Keep trying hard,
 > <PLAYER>!
 
-**Aroma Lady** · `maps/OaksLab.asm:495`
+**Aroma Lady** · `maps/OaksLab.asm:501`
 
 > The Prof's #mon
 > Talk radio program
@@ -956,7 +972,7 @@
 > It's a shame--I'd
 > like to hear it.
 
-**Scientist** · `maps/OaksLab.asm:506`
+**Scientist** · `maps/OaksLab.asm:512`
 
 > Thanks to your
 > work on the #-
@@ -965,7 +981,7 @@
 > research is coming
 > along great.
 
-**Scientist** · `maps/OaksLab.asm:515`
+**Scientist** · `maps/OaksLab.asm:521`
 
 > Don't tell anyone,
 > but Prof.Oak's
@@ -973,12 +989,12 @@
 > #mon Talk isn't
 > a live broadcast.
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:523`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:529`
 
 > Press Start to
 > open the Menu.
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:533`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:539`
 
 > A pencil sketch of
 > the Pallet final.
@@ -990,7 +1006,7 @@
 >
 > Signed: Tracey.
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:543`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:549`
 
 > The Save option is
 > on the Menu.
@@ -998,7 +1014,7 @@
 > Use it in a timely
 > manner.
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:551`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:557`
 
 > There's an e-mail
 > message on the PC.
@@ -1024,7 +1040,7 @@
 > Elm in New Bark
 > Town 8-)
 
-**Mon Icon** · `maps/OaksLab.asm:577`
+**Mon Icon** · `maps/OaksLab.asm:583`
 
 > Oak: Oh, are you
 > admiring my
@@ -1034,33 +1050,33 @@
 > to you for an
 > Everstone.
 
-**Mon Icon** · `maps/OaksLab.asm:587`
+**Mon Icon** · `maps/OaksLab.asm:593`
 
 > But you don't have
 > one of those…
 
-**Mon Icon** · `maps/OaksLab.asm:592`
+**Mon Icon** · `maps/OaksLab.asm:598`
 
 > Do you want to
 > trade?
 
-**Mon Icon** · `maps/OaksLab.asm:597`
+**Mon Icon** · `maps/OaksLab.asm:603`
 
 > It will still be
 > here if you change
 > your mind.
 
-**Mon Icon** · `maps/OaksLab.asm:603`
+**Mon Icon** · `maps/OaksLab.asm:609`
 
 > <PLAYER> received
 > Eevee Doll.
 
-**Mon Icon** · `maps/OaksLab.asm:608`
+**Mon Icon** · `maps/OaksLab.asm:614`
 
 > Eevee Doll
 > was sent home.
 
-**Artist** · `maps/OaksLab.asm:641`
+**Artist** · `maps/OaksLab.asm:647`
 
 > I'm Tracey, a
 > #mon Watcher.
@@ -1071,7 +1087,7 @@
 > Can I watch your
 > #mon battle?
 
-**Artist** · `maps/OaksLab.asm:650`
+**Artist** · `maps/OaksLab.asm:656`
 
 > Take a look at the
 > book on the table.
@@ -1079,13 +1095,13 @@
 > Oak writes beside
 > my sketches.
 
-**Artist** · `maps/OaksLab.asm:657`
+**Artist** · `maps/OaksLab.asm:663`
 
 > What a battle!
 > I have to draw
 > this!
 
-**Artist** · `maps/OaksLab.asm:663`
+**Artist** · `maps/OaksLab.asm:669`
 
 > Your #mon are
 > so lively!
@@ -1093,7 +1109,7 @@
 > They're going in
 > my sketchbook.
 
-**Oak** · `maps/OaksLab.asm:674`
+**Oak** · `maps/OaksLab.asm:680`
 
 > Oak: <PLAYER>,
 > you look like
@@ -1105,7 +1121,7 @@
 > Celebi, in Ilex
 > Forest?
 
-**Oak** · `maps/OaksLab.asm:686`
+**Oak** · `maps/OaksLab.asm:692`
 
 > Ha! So it was you!
 >
@@ -1124,7 +1140,22 @@
 > life! Here, with
 > my thanks!
 
-**Oak** · `maps/OaksLab.asm:705`
+**Oak** · `maps/OaksLab.asm:711`
+
+> Oak: ...And Celebi
+> has taken you into
+> the past as well?
+>
+> Then you know what
+> I know: it isn't
+> running from the
+> world. It's looking
+> for company.
+>
+> Keep it good
+> company, will you?
+
+**Oak** · `maps/OaksLab.asm:724`
 
 > That day is why I
 > became a #mon

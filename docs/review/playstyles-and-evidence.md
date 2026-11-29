@@ -15,12 +15,10 @@ No number in this review is a measurement of enjoyment, difficulty or how long a
 
 ## Provenance of the expansion's regression tests (latest full run)
 
-37 passing slice tests. Every one states how its state was reached; none is natural play.
+0 passing slice tests. Every one states how its state was reached; none is natural play.
 
 | Tests | Provenance (as the tests state it) |
 |---:|---|
-| 36 | New Game by button input; the catching tutorial and scenes run by input; the map, position, time of day and story flags are placed directly where a test says so (injected) |
-| 1 | static: reads the ROM tables |
 
 ## Playstyle exposure model for the expansion
 
@@ -28,26 +26,31 @@ MODEL. Which adventures a player of each style *meets*, by the entry rating of e
 
 | Playstyle | Adventures met | Text blocks | Words | Button presses | Reading time (model) |
 |---|---:|---:|---:|---:|---:|
-| Casual: follows the Field Book, talks to who is in the way | 3 of 12 | 157 | 3874 | 1083 | 28 min |
-| Explorer: also follows hints and tries visible things | 9 of 12 | 320 | 6640 | 1807 | 48 min |
-| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 454 | 8912 | 2386 | 64 min |
+| Casual: follows the Field Book, talks to who is in the way | 3 of 17 | 255 | 5890 | 1664 | 43 min |
+| Explorer: also follows hints and tries visible things | 9 of 17 | 452 | 9575 | 2634 | 70 min |
+| Completionist: finds everything, including hidden and obscure entries | 17 of 17 | 793 | 15581 | 4265 | 113 min |
 
 By adventure:
 
 | Adventure | Entry rating | Blocks | Words | Presses | Reading time (model) |
 |---|---|---:|---:|---:|---:|
-| Beneath the Whirl Islands | hinted | 30 | 334 | 80 | 2.3 min |
+| Beneath the Whirl Islands | hinted | 53 | 1011 | 261 | 7.2 min |
+| Cherrygrove bottles | obscure | 21 | 362 | 99 | 2.6 min |
 | Dragon Legacy | hidden | 40 | 690 | 179 | 4.9 min |
 | Echoes of the Forest | obscure | 99 | 1861 | 476 | 13.3 min |
+| Ecruteak dance theatre | obscure | 36 | 536 | 149 | 3.9 min |
 | Elm research | signposted | 23 | 672 | 190 | 4.9 min |
-| Field Notes | signposted | 101 | 2429 | 690 | 17.9 min |
+| Field Notes | signposted | 137 | 3407 | 978 | 25.2 min |
 | Goldenrod lost and found | hidden | 9 | 161 | 44 | 1.2 min |
-| Kurt's season | hinted | 9 | 172 | 43 | 1.2 min |
+| Kurt's season | hinted | 20 | 414 | 108 | 3.0 min |
+| Mt. Mortar training | obscure | 30 | 524 | 151 | 3.9 min |
+| National Park cartographer | obscure | 9 | 230 | 74 | 1.8 min |
+| Olivine harbor wreck | obscure | 29 | 456 | 125 | 3.3 min |
 | Presence layer / the Three Beasts | hinted | 64 | 1227 | 330 | 8.9 min |
-| Rocket Research Station | obscure | 25 | 304 | 79 | 2.2 min |
-| Secrets of Alph | signposted | 33 | 773 | 203 | 5.6 min |
+| Rocket Research Station | obscure | 92 | 1617 | 449 | 11.8 min |
+| Secrets of Alph | signposted | 95 | 1811 | 496 | 13.2 min |
 | Sprout Tower bells | hinted | 11 | 182 | 48 | 1.3 min |
-| Tin Tower dawn | obscure | 10 | 107 | 24 | 0.7 min |
+| Tin Tower dawn | obscure | 25 | 420 | 108 | 3.0 min |
 
 ## The base game's text, as bounds (MODEL)
 
@@ -56,5 +59,5 @@ Whether a player reads an ordinary NPC is their choice, so the base game gets a 
 | Bound | Words | Presses | Reading time (model) |
 |---|---:|---:|---:|
 | Lower: scripted scene triggers only | 3220 | 691 | 22 min |
-| Upper: every base-game text block | 81532 | 17156 | 551 min |
-| The expansion, all of it | 8912 | 2386 | 64 min |
+| Upper: every base-game text block | 81945 | 17268 | 554 min |
+| The expansion, all of it | 15581 | 4265 | 113 min |

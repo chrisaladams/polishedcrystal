@@ -2,9 +2,9 @@
 
 # Character: Chuck
 
-9 text blocks, 146 words, in 2 places. Order: by progression stage, then map.
+16 text blocks, 483 words, in 3 places. Order: by progression stage, then map.
 
-**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:166`
+**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:173`
 
 > That is Dynamic-
 > Punch.
@@ -15,7 +15,7 @@
 > does, it causes
 > confusion!
 
-**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:230`
+**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:237`
 
 > WARRGH!
 >
@@ -38,14 +38,14 @@
 >
 > Watch this!
 
-**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:253`
+**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:260`
 
 > Chuck: Urggh!
 > …
 >
 > Oooarrgh!
 
-**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:260`
+**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:267`
 
 > There! Scared now,
 > are you?
@@ -59,7 +59,7 @@
 > Come on. We shall
 > do battle!
 
-**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:274`
+**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:281`
 
 > Wha? Huh?
 > I lost?
@@ -68,7 +68,7 @@
 > You're worthy of
 > the Storm Badge!
 
-**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:283`
+**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:290`
 
 > The Storm Badge
 > lets your #mon
@@ -80,7 +80,7 @@
 > Here, take this
 > too!
 
-**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:295`
+**Chuck** · CianwoodGym · `maps/CianwoodGym.asm:302`
 
 > WAHAHAH! I enjoyed
 > battling you!
@@ -92,15 +92,139 @@
 > going to train 24
 > hours a day!
 
-**Chuck** · FightingDojo · `maps/FightingDojo.asm:494`
+**Chuck** · FightingDojo · `maps/FightingDojo.asm:498`
 
 > There you are!
 >
 > Taste my 24-hour
 > training!
 
-**Chuck** · FightingDojo · `maps/FightingDojo.asm:683`
+**Chuck** · FightingDojo · `maps/FightingDojo.asm:687`
 
 > Wahaha!
 > A battle with you
 > is never boring!
+
+**Chuck** · (expansion script) · `data/events/tide_run.asm:361`
+
+> Chuck: Whatever
+> you woke up in
+> that hall, the sea
+> hasn't forgiven us.
+> It's been like this
+> since. My three
+> students went out
+> after a #mon
+> and the tide took
+> them. One on each
+> rock, one in each
+> pool. HAH! I'd go,
+> but the rope won't
+> reach twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · (expansion script) · `data/events/tide_run.asm:384`
+
+> Chuck: Whatever
+> you let sleep down
+> here, the sea's
+> kept steady for
+> it. It's my
+> students who aren't
+> steady. Three of
+> them went out
+> after a #mon
+> and the tide took
+> them, one on each
+> rock, one in each
+> pool. HAH! The
+> rope won't reach
+> twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · (expansion script) · `data/events/tide_run.asm:408`
+
+> Chuck: You heard
+> something in that
+> hall? The sea's
+> been humming all
+> day. My students
+> think it's me. They
+> went out after a
+> #mon and the
+> tide took them,
+> one on each rock,
+> one in each pool.
+> HAH! The rope won't
+> reach twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · (expansion script) · `data/events/tide_run.asm:430`
+
+> Chuck: One in each
+> pool, three in
+> all. The channels
+> run one way in a
+> flood and the
+> other in an ebb.
+> If a pool's shut to
+> you, find its
+> wheel. They're on
+> the rocks, and
+> here.
+
+**Chuck** · (expansion script) · `data/events/tide_run.asm:523`
+
+> Chuck: It looked
+> at you. Not at me.
+> I've fought #mon
+> all my life, and I
+> have never been so
+> glad to be
+> ignored. HAH! My
+> students are fine.
+> The storm's gone.
+> So's my nerve.
+
+**Chuck** · (expansion script) · `data/events/tide_run.asm:536`
+
+> Chuck: It looked
+> at you and went.
+> Whatever you did
+> in that hall, you
+> did it right. I've
+> been a trainer all
+> my life and I
+> wanted to bow.
+> HAH! I didn't. Not
+> quite.
+
+**Chuck** · (expansion script) · `data/events/tide_run.asm:549`
+
+> Chuck: The sea
+> parted. The sea.
+> I'll be telling
+> that to students
+> for years, and
+> none of them will
+> believe me. HAH!
+> Go on. You earned
+> the quiet.

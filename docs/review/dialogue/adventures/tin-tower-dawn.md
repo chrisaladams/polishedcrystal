@@ -2,11 +2,11 @@
 
 # Adventure: Tin Tower dawn
 
-10 text blocks, 107 words.
+25 text blocks, 420 words.
 
 ## `data/events/vigil.asm`
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:95`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:96`
 
 > Dawn, after rain.
 > The feather in
@@ -16,54 +16,54 @@
 > You wait at the
 > top of the tower.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:105`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:106`
 
 > The feather shim-
 > mers in the light.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:110`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:111`
 
 > Far below, the
 > Sprout Tower bells
 > ring together.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:116`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:117`
 
 > You remember the
 > fire night, and
 > three tellings.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:122`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:123`
 
 > A leaf drifts up
 > from Ilex, green
 > in the gold.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:128`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:129`
 
 > Letters from the
 > records float in
 > the light, then
 > fade.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:135`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:136`
 
 > Three shapes cross
 > the far roads,
 > small as sparks.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:141`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:142`
 
 > You think of Lyra,
 > who saw it too.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:146`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:147`
 
 > Elm's note comes
 > to mind: keep
 > looking.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:152`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:153`
 
 > A vast shape
 > crosses the rising
@@ -73,3 +73,149 @@
 >
 > Then it is gone.
 > It never said why.
+
+## `data/events/awakening.asm`
+
+**The deep** · `data/events/awakening.asm:124`
+
+> The deep: a sea
+> that rose when you
+> woke it, and a
+> great shape that
+> looked at you, and
+> did not strike.
+
+**The deep** · `data/events/awakening.asm:133`
+
+> The deep: a sea
+> gone still for
+> you, and a great
+> shape that lowered
+> its head until its
+> eye met yours.
+
+**The deep** · `data/events/awakening.asm:142`
+
+> The deep: a song,
+> and a sea that
+> parted to let it
+> by.
+
+**The harbor** · `data/events/awakening.asm:149`
+
+> The harbor: a
+> light in a ship's
+> dark, and a bottle
+> on the tide.
+
+**The dragons** · `data/events/awakening.asm:156`
+
+> The dragons: a
+> seat taken,
+> torches lit in an
+> order only the
+> patient find, and
+> a girl who chose
+> to stay.
+
+**The dragons** · `data/events/awakening.asm:166`
+
+> The dragons: a
+> seat offered,
+> torches lit in an
+> order only the
+> patient find, and
+> a girl who chose
+> to go on.
+
+**The falls** · `data/events/awakening.asm:176`
+
+> The falls: rocks
+> that moved, a
+> stance that fit,
+> and a partner that
+> learned to read a
+> head.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:185`
+
+> Quiet places keep
+> a little of you: a
+> stone that
+> answered, a lever
+> put down, a map
+> redrawn.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:194`
+
+> Many quiet places
+> keep a little of
+> you now: letters
+> that said thank
+> you, a dance that
+> remembers, a
+> hearth in the
+> forest.
+
+**Prof. Elm** · `data/events/awakening.asm:205`
+
+> Prof. Elm: Sit
+> down. I've pinned
+> your Album up
+> beside the
+> Research Wall,
+> page by page.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:214`
+
+> A dawn, and a
+> feather, and a
+> short list. That
+> is how every field
+> book starts. The
+> rest is out there
+> when you want it.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:224`
+
+> A few pages, and
+> every one of them
+> true. That is more
+> than most of my
+> papers. The rest
+> will keep.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:233`
+
+> Look at it. A
+> whole shelf of
+> places that
+> remember you. I
+> could not have
+> done this with a
+> hundred students.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:243`
+
+> I don't have a word
+> for this much.
+> Johto has been
+> writing itself
+> into your book for
+> months. I think it
+> was waiting for
+> someone to read
+> it.
+
+**Prof. Elm** · `data/events/awakening.asm:255`
+
+> Prof. Elm: The
+> dawn is behind us,
+> but nothing is
+> finished. There
+> will always be a
+> page you haven't
+> written. Go and
+> write it, or don't.
+> Either way, thank
+> you.

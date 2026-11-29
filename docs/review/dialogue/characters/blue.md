@@ -35,7 +35,7 @@
 > I'll take you on
 > then.
 
-**Blue** · FightingDojo · `maps/FightingDojo.asm:449`
+**Blue** · FightingDojo · `maps/FightingDojo.asm:453`
 
 > Good! You're
 > here too.
@@ -43,7 +43,7 @@
 > Thanks for coming
 > to lose to me!
 
-**Blue** · FightingDojo · `maps/FightingDojo.asm:646`
+**Blue** · FightingDojo · `maps/FightingDojo.asm:650`
 
 > Just as I
 > expected!

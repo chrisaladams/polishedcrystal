@@ -2,7 +2,7 @@
 
 # Character: Lyra
 
-83 text blocks, 1501 words, in 14 places. Order: by progression stage, then map.
+93 text blocks, 1661 words, in 15 places. Order: by progression stage, then map.
 
 **Lyra** · ElmsLab · `maps/ElmsLab.asm:734`
 
@@ -235,7 +235,7 @@
 > my mom. You grab
 > it!
 
-**Lyra** · IlexForest · `maps/IlexForest.asm:1196`
+**Lyra** · IlexForest · `maps/IlexForest.asm:1197`
 
 > Lyra: …<PLAYER>?
 > You're really back?
@@ -256,7 +256,7 @@
 > both safely back
 > to our time.
 
-**Lyra** · IlexForest · `maps/IlexForest.asm:1217`
+**Lyra** · IlexForest · `maps/IlexForest.asm:1218`
 
 > Lyra: What strange
 > adventure did you
@@ -266,7 +266,7 @@
 > thing when Celebi
 > brought you back…
 
-**Lyra** · IlexForest · `maps/IlexForest.asm:1227`
+**Lyra** · IlexForest · `maps/IlexForest.asm:1228`
 
 > Lyra: This sure
 > was a bizarre day.
@@ -784,6 +784,91 @@
 >
 > It's Celebi's
 > Time Travel!
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:221`
+
+> Lyra: A bottle! A
+> MESSAGE! And you've
+> got three?! Show
+> me, show me!
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:228`
+
+> Lyra: 'Sent at
+> dusk.' 'Come
+> home.' 'Under the
+> rock that looks
+> asleep.' ...It's a
+> treasure map! Or a
+> very sad poem.
+> Both! It's both!
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:239`
+
+> Lyra: A sleepy
+> rock, a sleepy
+> rock... Race you
+> to it! Winner
+> doesn't tell Elm!
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:247`
+
+> Lyra: This one! It
+> looks asleep, and
+> look, there's a gap
+> behind it! Ready?
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:254`
+
+> Lyra: Okay, okay.
+> But I'm not
+> leaving. Not for a
+> second. Okay, one
+> second.
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:277`
+
+> Lyra: A cove! A
+> real hidden cove!
+> Behind a rock! I'm
+> never telling
+> anyone. ...I'm
+> telling everyone.
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:318`
+
+> Lyra: ...Okay.
+> That was very sad
+> AND very cool.
+> Somebody should
+> answer them!
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:326`
+
+> Lyra: Look, a
+> clean bottle by
+> the water!
+> Somebody should
+> answer them.
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:334`
+
+> Lyra: The sea's got
+> our message. I'm
+> going to tell
+> people about the
+> cove. Not
+> everyone. Some
+> people.
+
+**Lyra** · (expansion script) · `data/events/bottles.asm:369`
+
+> Lyra: Yay! What
+> did you write?
+> ...No, don't tell
+> me. It's better if
+> only the sea
+> knows.
 
 **Lyra (phone)** _(phone)_ · (phone) · `data/phone/text/lyra.asm:2`
 

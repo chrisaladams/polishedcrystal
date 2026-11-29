@@ -4,7 +4,7 @@
 
 7 text blocks, 160 words, in 2 places. Order: by progression stage, then map.
 
-**Brock** · FightingDojo · `maps/FightingDojo.asm:374`
+**Brock** · FightingDojo · `maps/FightingDojo.asm:378`
 
 > I like Rock-type
 > #mon best.
@@ -19,7 +19,7 @@
 > rock #mon have
 > become!
 
-**Brock** · FightingDojo · `maps/FightingDojo.asm:603`
+**Brock** · FightingDojo · `maps/FightingDojo.asm:607`
 
 > I've lost again…
 >

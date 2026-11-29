@@ -8,19 +8,24 @@ Evidence: **STATIC** command counts in each adventure's scripts. It shows the *m
 
 | Adventure | Text boxes (presses) | Choices (yes/no, menus) | Battles started | Items or Pokemon given | Character movement | Pokemon seen or heard | Effects (tint, flash, shake, pan) | Puzzle or timing routines |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Beneath the Whirl Islands | 80 | 2 | 0 | 0 | 0 | 3 | 25 | 4 |
+| Beneath the Whirl Islands | 261 | 3 | 0 | 0 | 4 | 9 | 37 | 5 |
+| Cherrygrove bottles | 99 | 2 | 0 | 0 | 0 | 16 | 7 | 1 |
 | Dragon Legacy | 179 | 7 | 2 | 0 | 1 | 9 | 15 | 2 |
 | Echoes of the Forest | 476 | 16 | 0 | 0 | 0 | 33 | 46 | 3 |
+| Ecruteak dance theatre | 149 | 4 | 0 | 0 | 5 | 20 | 17 | 0 |
 | Elm research | 190 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Field Notes | 690 | 4 | 0 | 0 | 0 | 0 | 6 | 0 |
+| Field Notes | 978 | 4 | 0 | 0 | 0 | 0 | 6 | 0 |
 | Goldenrod lost and found | 44 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
-| Kurt's season | 43 | 1 | 0 | 1 | 0 | 0 | 5 | 0 |
+| Kurt's season | 108 | 1 | 0 | 1 | 0 | 0 | 5 | 0 |
+| Mt. Mortar training | 151 | 7 | 2 | 1 | 0 | 0 | 1 | 0 |
+| National Park cartographer | 74 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Olivine harbor wreck | 125 | 7 | 0 | 0 | 0 | 12 | 12 | 0 |
 | Presence layer / the Three Beasts | 330 | 7 | 0 | 0 | 0 | 31 | 48 | 7 |
-| Rocket Research Station | 79 | 5 | 0 | 0 | 0 | 1 | 9 | 1 |
-| Secrets of Alph | 203 | 2 | 0 | 0 | 0 | 0 | 6 | 1 |
+| Rocket Research Station | 449 | 13 | 10 | 0 | 0 | 8 | 23 | 1 |
+| Secrets of Alph | 496 | 7 | 0 | 0 | 0 | 0 | 16 | 1 |
 | Sprout Tower bells | 48 | 0 | 0 | 0 | 0 | 0 | 3 | 1 |
-| Tin Tower dawn | 24 | 0 | 0 | 0 | 0 | 3 | 14 | 0 |
-| **Total** | 2386 | 44 | 2 | 2 | 1 | 81 | 178 | 19 |
+| Tin Tower dawn | 108 | 0 | 0 | 0 | 0 | 3 | 19 | 1 |
+| **Total** | 4265 | 78 | 14 | 3 | 10 | 142 | 257 | 22 |
 
 ## Base-game and Link Edition arcs, for comparison (the adventure catalogue's maps)
 
@@ -47,7 +52,7 @@ Counts are over the whole map files of the arc (so they include shared maps and 
 | P-02 Celebi: Voice of the Forest | 411 | 6 | 13 | 11 | 52 | 26 | 13 | 0 |
 | P-03 Mewtwo Strikes Back | 155 | 2 | 13 | 1 | 18 | 28 | 18 | 0 |
 | P-04 The Power of One (the Shamouti beacons) | 152 | 0 | 9 | 1 | 0 | 13 | 25 | 0 |
-| P-05 The Orange League | 215 | 6 | 33 | 2 | 0 | 3 | 9 | 0 |
+| P-05 The Orange League | 162 | 6 | 33 | 2 | 0 | 3 | 9 | 0 |
 | P-06 The Whirl Cup and the Pallet finals | 251 | 8 | 16 | 9 | 8 | 5 | 4 | 0 |
 | P-07 Anime cameos (Ash, Tracey, Ritchie, Harrison, Casey) | 306 | 8 | 35 | 9 | 1 | 3 | 4 | 0 |
 | C-01 Regional cups (six solo cups) | 382 | 15 | 43 | 17 | 6 | 15 | 0 | 0 |

@@ -2,7 +2,7 @@
 
 # K Kanto (after the Johto League)
 
-2590 text blocks, 32276 words.
+2591 text blocks, 32309 words.
 
 ## CeladonCafe _(landmark CELADON_CITY)_
 
@@ -2931,7 +2931,7 @@
 
 > I choked!
 
-**Blanche** · `maps/RocketHideoutB4F.asm:576`
+**Candela** · `maps/RocketHideoutB4F.asm:576`
 
 > Candela: You're
 > stronger than I
@@ -3362,7 +3362,7 @@
 > Take this as a
 > memento!
 
-**Ace Trainer M** · `maps/CeladonUniversityCafeteria.asm:147`
+**Schoolboy** · `maps/CeladonUniversityCafeteria.asm:147`
 
 > You can't carry it.
 
@@ -10163,19 +10163,19 @@
 
 ## OaksLab _(landmark PALLET_TOWN)_
 
-**Oak** · `maps/OaksLab.asm:154`
+**Oak** · `maps/OaksLab.asm:160`
 
 > If you're in the
 > area, I hope you
 > come visit again.
 
-**Mon Icon** · `maps/OaksLab.asm:220`
+**Mon Icon** · `maps/OaksLab.asm:226`
 
 > Prof.Oak: Set it
 > somewhere you can
 > appreciate it!
 
-**Oak** · `maps/OaksLab.asm:226`
+**Oak** · `maps/OaksLab.asm:232`
 
 > Oak: Ah, <PLAYER>!
 > It's good of you
@@ -10189,7 +10189,7 @@
 > out here?
 > Pretty tough, huh?
 
-**Oak** · `maps/OaksLab.asm:240`
+**Oak** · `maps/OaksLab.asm:246`
 
 > Oak: Oh, so Prof.
 > Ivy says hello?
@@ -10209,20 +10209,20 @@
 > #mon very often
 > in Kanto or Johto.
 
-**Oak** · `maps/OaksLab.asm:260`
+**Oak** · `maps/OaksLab.asm:266`
 
 > Hm, you don't have
 > room for it, and
 > your Box is full.
 
-**Oak** · `maps/OaksLab.asm:266`
+**Oak** · `maps/OaksLab.asm:272`
 
 > How is your #-
 > dex coming?
 >
 > Let's see…
 
-**Oak** · `maps/OaksLab.asm:273`
+**Oak** · `maps/OaksLab.asm:279`
 
 > I want to thank
 > you for being of
@@ -10235,7 +10235,7 @@
 > reward for your
 > hard work!
 
-**Oak** · `maps/OaksLab.asm:286`
+**Oak** · `maps/OaksLab.asm:292`
 
 > Holding a Catch
 > Charm will improve
@@ -10250,7 +10250,7 @@
 > and is more likely
 > to succeed!
 
-**Oak** · `maps/OaksLab.asm:301`
+**Oak** · `maps/OaksLab.asm:307`
 
 > You've been meeting
 > new #mon at a
@@ -10262,7 +10262,7 @@
 > reward for your
 > hard work!
 
-**Oak** · `maps/OaksLab.asm:313`
+**Oak** · `maps/OaksLab.asm:319`
 
 > Holding an Oval
 > Charm will improve
@@ -10271,7 +10271,7 @@
 > finding an Egg at
 > the Day-Care.
 
-**Oak** · `maps/OaksLab.asm:322`
+**Oak** · `maps/OaksLab.asm:328`
 
 > I was completely
 > justified in
@@ -10294,7 +10294,7 @@
 > reward for your
 > hard work!
 
-**Oak** · `maps/OaksLab.asm:345`
+**Oak** · `maps/OaksLab.asm:351`
 
 > Holding a Shiny
 > Charm will improve
@@ -10303,7 +10303,7 @@
 > finding a shiny
 > #mon!
 
-**Oak** · `maps/OaksLab.asm:355`
+**Oak** · `maps/OaksLab.asm:361`
 
 > Oak: Incredible,
 > <PLAYER>!
@@ -10316,7 +10316,7 @@
 > ready to ascend
 > Mt.Silver.
 
-**Oak** · `maps/OaksLab.asm:368`
+**Oak** · `maps/OaksLab.asm:374`
 
 > Oak: Mt.Silver is
 > a tall mountain
@@ -10337,23 +10337,23 @@
 > Are you ready for
 > a battle?
 
-**Oak** · `maps/OaksLab.asm:389`
+**Oak** · `maps/OaksLab.asm:395`
 
 > Oak: Come back
 > when you're ready.
 
-**Oak** · `maps/OaksLab.asm:394`
+**Oak** · `maps/OaksLab.asm:400`
 
 > Oak: Put every-
 > thing you have
 > into this battle!
 
-**Oak** · `maps/OaksLab.asm:400`
+**Oak** · `maps/OaksLab.asm:406`
 
 > I was right in my
 > assessment of you!
 
-**Oak** · `maps/OaksLab.asm:405`
+**Oak** · `maps/OaksLab.asm:411`
 
 > Oak: Spectacular,
 > <PLAYER>!
@@ -10387,7 +10387,7 @@
 > But he hasn't
 > come back…
 
-**Oak** · `maps/OaksLab.asm:439`
+**Oak** · `maps/OaksLab.asm:445`
 
 > Oak: Hmm? You're
 > not collecting
@@ -10403,7 +10403,7 @@
 > you challenge
 > them.
 
-**Oak** · `maps/OaksLab.asm:455`
+**Oak** · `maps/OaksLab.asm:461`
 
 > Oak: Wow! That's
 > excellent!
@@ -10421,7 +10421,7 @@
 > Keep trying hard,
 > <PLAYER>!
 
-**Oak** · `maps/OaksLab.asm:473`
+**Oak** · `maps/OaksLab.asm:479`
 
 > Oak: Ah, you're
 > collecting Kanto
@@ -10443,7 +10443,7 @@
 > Keep trying hard,
 > <PLAYER>!
 
-**Aroma Lady** · `maps/OaksLab.asm:495`
+**Aroma Lady** · `maps/OaksLab.asm:501`
 
 > The Prof's #mon
 > Talk radio program
@@ -10454,7 +10454,7 @@
 > It's a shame--I'd
 > like to hear it.
 
-**Scientist** · `maps/OaksLab.asm:506`
+**Scientist** · `maps/OaksLab.asm:512`
 
 > Thanks to your
 > work on the #-
@@ -10463,7 +10463,7 @@
 > research is coming
 > along great.
 
-**Scientist** · `maps/OaksLab.asm:515`
+**Scientist** · `maps/OaksLab.asm:521`
 
 > Don't tell anyone,
 > but Prof.Oak's
@@ -10471,12 +10471,12 @@
 > #mon Talk isn't
 > a live broadcast.
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:523`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:529`
 
 > Press Start to
 > open the Menu.
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:533`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:539`
 
 > A pencil sketch of
 > the Pallet final.
@@ -10488,7 +10488,7 @@
 >
 > Signed: Tracey.
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:543`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:549`
 
 > The Save option is
 > on the Menu.
@@ -10496,7 +10496,7 @@
 > Use it in a timely
 > manner.
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:551`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:557`
 
 > There's an e-mail
 > message on the PC.
@@ -10522,7 +10522,7 @@
 > Elm in New Bark
 > Town 8-)
 
-**Mon Icon** · `maps/OaksLab.asm:577`
+**Mon Icon** · `maps/OaksLab.asm:583`
 
 > Oak: Oh, are you
 > admiring my
@@ -10532,33 +10532,33 @@
 > to you for an
 > Everstone.
 
-**Mon Icon** · `maps/OaksLab.asm:587`
+**Mon Icon** · `maps/OaksLab.asm:593`
 
 > But you don't have
 > one of those…
 
-**Mon Icon** · `maps/OaksLab.asm:592`
+**Mon Icon** · `maps/OaksLab.asm:598`
 
 > Do you want to
 > trade?
 
-**Mon Icon** · `maps/OaksLab.asm:597`
+**Mon Icon** · `maps/OaksLab.asm:603`
 
 > It will still be
 > here if you change
 > your mind.
 
-**Mon Icon** · `maps/OaksLab.asm:603`
+**Mon Icon** · `maps/OaksLab.asm:609`
 
 > <PLAYER> received
 > Eevee Doll.
 
-**Mon Icon** · `maps/OaksLab.asm:608`
+**Mon Icon** · `maps/OaksLab.asm:614`
 
 > Eevee Doll
 > was sent home.
 
-**Artist** · `maps/OaksLab.asm:641`
+**Artist** · `maps/OaksLab.asm:647`
 
 > I'm Tracey, a
 > #mon Watcher.
@@ -10569,7 +10569,7 @@
 > Can I watch your
 > #mon battle?
 
-**Artist** · `maps/OaksLab.asm:650`
+**Artist** · `maps/OaksLab.asm:656`
 
 > Take a look at the
 > book on the table.
@@ -10577,13 +10577,13 @@
 > Oak writes beside
 > my sketches.
 
-**Artist** · `maps/OaksLab.asm:657`
+**Artist** · `maps/OaksLab.asm:663`
 
 > What a battle!
 > I have to draw
 > this!
 
-**Artist** · `maps/OaksLab.asm:663`
+**Artist** · `maps/OaksLab.asm:669`
 
 > Your #mon are
 > so lively!
@@ -10591,7 +10591,7 @@
 > They're going in
 > my sketchbook.
 
-**Oak** · `maps/OaksLab.asm:674`
+**Oak** · `maps/OaksLab.asm:680`
 
 > Oak: <PLAYER>,
 > you look like
@@ -10603,7 +10603,7 @@
 > Celebi, in Ilex
 > Forest?
 
-**Oak** · `maps/OaksLab.asm:686`
+**Oak** · `maps/OaksLab.asm:692`
 
 > Ha! So it was you!
 >
@@ -10622,7 +10622,22 @@
 > life! Here, with
 > my thanks!
 
-**Oak** · `maps/OaksLab.asm:705`
+**Oak** · `maps/OaksLab.asm:711`
+
+> Oak: ...And Celebi
+> has taken you into
+> the past as well?
+>
+> Then you know what
+> I know: it isn't
+> running from the
+> world. It's looking
+> for company.
+>
+> Keep it good
+> company, will you?
+
+**Oak** · `maps/OaksLab.asm:724`
 
 > That day is why I
 > became a #mon
@@ -17885,7 +17900,7 @@
 
 ## FightingDojo _(landmark SAFFRON_CITY)_
 
-**Black Belt** · `maps/FightingDojo.asm:175`
+**Black Belt** · `maps/FightingDojo.asm:179`
 
 > Hello!
 >
@@ -17896,17 +17911,17 @@
 > cave in Johto for
 > training.
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:237`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:241`
 
 > Saturday: Whitney,
 > Chuck, ???
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:243`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:247`
 
 > Saturday: Whitney,
 > Chuck, Agatha
 
-**Black Belt** · `maps/FightingDojo.asm:248`
+**Black Belt** · `maps/FightingDojo.asm:252`
 
 > Gym Leaders from
 > Kanto and Johto
@@ -17918,17 +17933,17 @@
 > You should join
 > them!
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:260`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:264`
 
 > What goes around
 > comes around!
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:265`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:269`
 
 > Enemies on every
 > side!
 
-**Brock** · `maps/FightingDojo.asm:374`
+**Brock** · `maps/FightingDojo.asm:378`
 
 > I like Rock-type
 > #mon best.
@@ -17943,7 +17958,7 @@
 > rock #mon have
 > become!
 
-**Misty** · `maps/FightingDojo.asm:389`
+**Misty** · `maps/FightingDojo.asm:393`
 
 > I've heard a lot
 > of good things
@@ -17954,7 +17969,7 @@
 > Let me test how
 > good you are!
 
-**Surge** · `maps/FightingDojo.asm:400`
+**Surge** · `maps/FightingDojo.asm:404`
 
 > I can feel great
 > electric power
@@ -17966,7 +17981,7 @@
 > an electrifying
 > battle!
 
-**Erika** · `maps/FightingDojo.asm:412`
+**Erika** · `maps/FightingDojo.asm:416`
 
 > Good to see you
 > again!
@@ -17980,7 +17995,7 @@
 > let's ignore that
 > and battle!
 
-**Janine** · `maps/FightingDojo.asm:426`
+**Janine** · `maps/FightingDojo.asm:430`
 
 > I can't use my
 > ninja technique,
@@ -17988,14 +18003,14 @@
 > but I won't let
 > you win!
 
-**Sabrina** · `maps/FightingDojo.asm:434`
+**Sabrina** · `maps/FightingDojo.asm:438`
 
 > I knew you'd come
 > battle me again.
 >
 > I had a feeling.
 
-**Blaine** · `maps/FightingDojo.asm:441`
+**Blaine** · `maps/FightingDojo.asm:445`
 
 > My Gym is still
 > gone, so let's
@@ -18003,7 +18018,7 @@
 > hold our rematch
 > right here!
 
-**Blue** · `maps/FightingDojo.asm:449`
+**Blue** · `maps/FightingDojo.asm:453`
 
 > Good! You're
 > here too.
@@ -18011,7 +18026,7 @@
 > Thanks for coming
 > to lose to me!
 
-**Falkner** · `maps/FightingDojo.asm:457`
+**Falkner** · `maps/FightingDojo.asm:461`
 
 > I'm in top form
 > today.
@@ -18020,13 +18035,13 @@
 > be able to battle
 > you again!
 
-**Bugsy** · `maps/FightingDojo.asm:466`
+**Bugsy** · `maps/FightingDojo.asm:470`
 
 > Good to see you
 > again! Behold my
 > bug research!
 
-**Whitney** · `maps/FightingDojo.asm:472`
+**Whitney** · `maps/FightingDojo.asm:476`
 
 > Hi, <PLAYER>!
 > Since we're both
@@ -18036,7 +18051,7 @@
 >
 > Are you ready?
 
-**Morty** · `maps/FightingDojo.asm:482`
+**Morty** · `maps/FightingDojo.asm:486`
 
 > The legendary
 > #mon did not
@@ -18048,14 +18063,14 @@
 > out on my future.
 > Let's battle!
 
-**Chuck** · `maps/FightingDojo.asm:494`
+**Chuck** · `maps/FightingDojo.asm:498`
 
 > There you are!
 >
 > Taste my 24-hour
 > training!
 
-**Jasmine** · `maps/FightingDojo.asm:501`
+**Jasmine** · `maps/FightingDojo.asm:505`
 
 > Hello, <PLAYER>…
 > How are you?
@@ -18065,7 +18080,7 @@
 > prepared to
 > battle me again?
 
-**Pryce** · `maps/FightingDojo.asm:511`
+**Pryce** · `maps/FightingDojo.asm:515`
 
 > No need for words.
 > A #mon battle
@@ -18073,13 +18088,13 @@
 > is the way for us
 > to communicate.
 
-**Clair** · `maps/FightingDojo.asm:519`
+**Clair** · `maps/FightingDojo.asm:523`
 
 > …So you are here.
 >
 > Now let's battle!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:525`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:529`
 
 > So, you've come
 > this far!
@@ -18102,7 +18117,7 @@
 > students of
 > #mon!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:548`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:552`
 
 > Hello again,
 > <PLAYER>.
@@ -18112,7 +18127,7 @@
 >
 > I won't lose!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:558`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:562`
 
 > Hello, child.
 >
@@ -18129,7 +18144,7 @@
 > real talent
 > as a trainer!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:575`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:579`
 
 > Hey there,
 > <PLAYER>!
@@ -18143,7 +18158,7 @@
 > How about if we
 > battle instead?
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:589`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:593`
 
 > Hi, <PLAYER>!
 >
@@ -18157,7 +18172,7 @@
 > stronger, but so
 > have I!
 
-**Brock** · `maps/FightingDojo.asm:603`
+**Brock** · `maps/FightingDojo.asm:607`
 
 > I've lost again…
 >
@@ -18165,13 +18180,13 @@
 > turing around
 > for nothing!
 
-**Misty** · `maps/FightingDojo.asm:611`
+**Misty** · `maps/FightingDojo.asm:615`
 
 > Wow! You're
 > getting stronger
 > by the battle!
 
-**Surge** · `maps/FightingDojo.asm:617`
+**Surge** · `maps/FightingDojo.asm:621`
 
 > You're very
 > strong!
@@ -18179,28 +18194,28 @@
 > But I'll repay my
 > debt someday!
 
-**Erika** · `maps/FightingDojo.asm:625`
+**Erika** · `maps/FightingDojo.asm:629`
 
 > You have grown
 > even stronger…
 
-**Janine** · `maps/FightingDojo.asm:630`
+**Janine** · `maps/FightingDojo.asm:634`
 
 > I lost today, but
 > I'll win next time!
 
-**Sabrina** · `maps/FightingDojo.asm:635`
+**Sabrina** · `maps/FightingDojo.asm:639`
 
 > I know… we will
 > meet again some-
 > time.
 
-**Blaine** · `maps/FightingDojo.asm:641`
+**Blaine** · `maps/FightingDojo.asm:645`
 
 > Waaah! I've burned
 > out again!
 
-**Blue** · `maps/FightingDojo.asm:646`
+**Blue** · `maps/FightingDojo.asm:650`
 
 > Just as I
 > expected!
@@ -18209,19 +18224,19 @@
 > become the
 > Champion…
 
-**Falkner** · `maps/FightingDojo.asm:655`
+**Falkner** · `maps/FightingDojo.asm:659`
 
 > Mmm… It's still a
 > long way to become
 > the best trainer…
 
-**Bugsy** · `maps/FightingDojo.asm:661`
+**Bugsy** · `maps/FightingDojo.asm:665`
 
 > You must have
 > studied a lot
 > about #mon!
 
-**Whitney** · `maps/FightingDojo.asm:667`
+**Whitney** · `maps/FightingDojo.asm:671`
 
 > You really are
 > strong!
@@ -18229,7 +18244,7 @@
 > But I won't lose
 > next time!
 
-**Morty** · `maps/FightingDojo.asm:675`
+**Morty** · `maps/FightingDojo.asm:679`
 
 > I've lost again…
 > You have something
@@ -18237,22 +18252,22 @@
 > more than just
 > strength.
 
-**Chuck** · `maps/FightingDojo.asm:683`
+**Chuck** · `maps/FightingDojo.asm:687`
 
 > Wahaha!
 > A battle with you
 > is never boring!
 
-**Jasmine** · `maps/FightingDojo.asm:689`
+**Jasmine** · `maps/FightingDojo.asm:693`
 
 > True to your
 > reputation…
 
-**Pryce** · `maps/FightingDojo.asm:694`
+**Pryce** · `maps/FightingDojo.asm:698`
 
 > Mmm… Impressive!
 
-**Clair** · `maps/FightingDojo.asm:698`
+**Clair** · `maps/FightingDojo.asm:702`
 
 > Way to go.
 > …
@@ -18260,85 +18275,85 @@
 > Now give it
 > your all!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:706`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:710`
 
 > Bravo! I feel
 > inspired in my
 > heart!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:712`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:716`
 
 > How dare you!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:716`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:720`
 
 > Woo-hoo!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:720`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:724`
 
 > I was no match
 > for you!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:725`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:729`
 
 > Hahaha!
 
-**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:749`
+**Scene / narration** _(scene)_ · `maps/FightingDojo.asm:753`
 
 > I'm done battling
 > for today.
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:754`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:758`
 
 > It's a training
 > schedule! Read it?
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:759`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:763`
 
 > Sunday: Jasmine,
 > Erika, Sabrina
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:764`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:768`
 
 > Monday: Falkner,
 > Janine, ???
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:769`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:773`
 
 > Monday: Falkner,
 > Janine, Walker
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:774`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:778`
 
 > Tuesday: Pryce,
 > Blaine, ???
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:779`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:783`
 
 > Tuesday: Pryce,
 > Blaine, Lorelei
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:784`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:788`
 
 > Wednesday: Brock,
 > Misty, Blue
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:789`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:793`
 
 > Thursday: Bugsy,
 > ???, Morty
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:794`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:798`
 
 > Thursday: Bugsy,
 > Palmer, Morty
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:799`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:803`
 
 > Friday: Lt.Surge,
 > ???, Clair
 
-**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:804`
+**Sign / inspected thing** _(sign)_ · `maps/FightingDojo.asm:808`
 
 > Friday: Lt.Surge,
 > Yellow, Clair

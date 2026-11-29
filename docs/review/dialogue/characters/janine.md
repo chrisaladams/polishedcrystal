@@ -4,7 +4,7 @@
 
 7 text blocks, 91 words, in 2 places. Order: by progression stage, then map.
 
-**Janine** · FightingDojo · `maps/FightingDojo.asm:426`
+**Janine** · FightingDojo · `maps/FightingDojo.asm:430`
 
 > I can't use my
 > ninja technique,
@@ -12,7 +12,7 @@
 > but I won't let
 > you win!
 
-**Janine** · FightingDojo · `maps/FightingDojo.asm:630`
+**Janine** · FightingDojo · `maps/FightingDojo.asm:634`
 
 > I lost today, but
 > I'll win next time!

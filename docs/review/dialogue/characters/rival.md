@@ -4,7 +4,7 @@
 
 47 text blocks, 1283 words, in 13 places. Order: by progression stage, then map.
 
-**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:369`
+**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:379`
 
 > …… …… ……
 >
@@ -25,17 +25,17 @@
 > I'll show you
 > what I mean!
 
-**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:390`
+**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:400`
 
 > Humph. Are you
 > happy you won?
 
-**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:395`
+**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:405`
 
 > Humph. That was a
 > waste of time.
 
-**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:400`
+**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:410`
 
 > …… …… ……
 >
@@ -47,7 +47,7 @@
 > est #mon
 > trainer.
 
-**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:412`
+**Rival** · CherrygroveCity · `maps/CherrygroveCity.asm:422`
 
 > I dropped my
 > Trainer Card…
@@ -315,7 +315,7 @@
 >
 > Serves you right!
 
-**Rival** · OlivineCity · `maps/OlivineCity.asm:199`
+**Rival** · OlivineCity · `maps/OlivineCity.asm:202`
 
 > …
 >
@@ -355,7 +355,7 @@
 > make you a bit
 > less weak!
 
-**Rival** · OlivineCity · `maps/OlivineCity.asm:239`
+**Rival** · OlivineCity · `maps/OlivineCity.asm:242`
 
 > …
 >

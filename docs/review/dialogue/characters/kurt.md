@@ -2,7 +2,7 @@
 
 # Character: Kurt
 
-20 text blocks, 392 words, in 4 places. Order: by progression stage, then map.
+22 text blocks, 476 words, in 5 places. Order: by progression stage, then map.
 
 **Kurt** · AzaleaTown · `maps/AzaleaTown.asm:435`
 
@@ -233,3 +233,34 @@
 > <PLAYER>, show them
 > how gutsy you are
 > in my place!
+
+**Kurt** · (expansion script) · `data/events/ring.asm:112`
+
+> Kurt: A ring of
+> stones in the
+> forest, west of my
+> pit? ...Every
+> apprentice I ever
+> had said the smoke
+> goes that way. I
+> thought it was the
+> wind. My master
+> used to say the
+> old burners kept
+> their kiln where
+> the smoke could
+> find it. I'll go
+> and look. In my
+> own time. With a
+> thermos.
+
+**Kurt** · (expansion script) · `data/events/ring.asm:132`
+
+> Kurt: Still
+> thinking about
+> that ring. A kiln
+> that kept its door
+> open for a hundred
+> years, and no one
+> thanked it. I'll
+> bring it a log.

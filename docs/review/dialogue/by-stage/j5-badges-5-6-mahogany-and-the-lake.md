@@ -2,7 +2,7 @@
 
 # J5 Badges 5-6: Mahogany and the Lake
 
-319 text blocks, 4311 words.
+324 text blocks, 4400 words.
 
 ## IcePath1F _(landmark ICE_PATH)_
 
@@ -221,31 +221,31 @@
 
 ## LakeOfRage _(landmark LAKE_OF_RAGE)_
 
-**Sign / inspected thing** _(sign)_ · `maps/LakeOfRage.asm:83`
+**Sign / inspected thing** _(sign)_ · `maps/LakeOfRage.asm:84`
 
 > Lake of Rage,
 > also known as
 > Gyarados Lake.
 
-**Sign / inspected thing** _(sign)_ · `maps/LakeOfRage.asm:89`
+**Sign / inspected thing** _(sign)_ · `maps/LakeOfRage.asm:90`
 
 > Advanced Tips!
 >
 > The Hidden Power
 > move can take on
 
-**Sign / inspected thing** _(sign)_ · `maps/LakeOfRage.asm:116`
+**Sign / inspected thing** _(sign)_ · `maps/LakeOfRage.asm:117`
 
 > Fishing Dude's
 > House
 
-**Lance** · `maps/LakeOfRage.asm:146`
+**Lance** · `maps/LakeOfRage.asm:147`
 
 > Oh… Well, if you
 > change your mind,
 > please help me.
 
-**Lance** · `maps/LakeOfRage.asm:160`
+**Lance** · `maps/LakeOfRage.asm:161`
 
 > This lake is full
 > of Gyarados but
@@ -255,7 +255,7 @@
 > are being forced
 > to evolve…
 
-**Lance** · `maps/LakeOfRage.asm:170`
+**Lance** · `maps/LakeOfRage.asm:171`
 
 > Did you come here
 > because of the
@@ -283,7 +283,7 @@
 > could you help me
 > investigate?
 
-**Lance** · `maps/LakeOfRage.asm:198`
+**Lance** · `maps/LakeOfRage.asm:199`
 
 > Lance: Excellent!
 >
@@ -302,12 +302,12 @@
 > I'll be waiting
 > for you, <PLAYER>.
 
-**Lance** · `maps/LakeOfRage.asm:218`
+**Lance** · `maps/LakeOfRage.asm:219`
 
 > Lance: Hm? Are you
 > going to help me?
 
-**Engineer** · `maps/LakeOfRage.asm:223`
+**Engineer** · `maps/LakeOfRage.asm:224`
 
 > I'm an urban
 > planner.
@@ -320,28 +320,28 @@
 > spot for my next
 > project.
 
-**Big Gyarados** · `maps/LakeOfRage.asm:261`
+**Big Gyarados** · `maps/LakeOfRage.asm:262`
 
 > Gyarados: Gyashaa!
 
-**Big Gyarados** · `maps/LakeOfRage.asm:265`
+**Big Gyarados** · `maps/LakeOfRage.asm:266`
 
 > <PLAYER> found
 > Red Scale.
 
-**Pokemaniac** · `maps/LakeOfRage.asm:288`
+**Pokemaniac** · `maps/LakeOfRage.asm:289`
 
 > Wesley: Black Belt
 > beefs up the power
 > of Fighting moves.
 
-**Pokemaniac** · `maps/LakeOfRage.asm:296`
+**Pokemaniac** · `maps/LakeOfRage.asm:297`
 
 > Wesley: Today's
 > not Wednesday.
 > That's too bad.
 
-**Pokemaniac** · `maps/LakeOfRage.asm:302`
+**Pokemaniac** · `maps/LakeOfRage.asm:303`
 
 > Wesley: Well, how
 > do you do?
@@ -352,13 +352,13 @@
 > I'm Wesley of
 > Wednesday.
 
-**Pokemaniac** · `maps/LakeOfRage.asm:313`
+**Pokemaniac** · `maps/LakeOfRage.asm:314`
 
 > Pleased to meet
 > you. Please take a
 > souvenir.
 
-**Pokemaniac** · `maps/LakeOfRage.asm:319`
+**Pokemaniac** · `maps/LakeOfRage.asm:320`
 
 > Wesley: Since you
 > found me, you must
@@ -369,7 +369,7 @@
 > Or did you just
 > get lucky?
 
-**Ace Trainer M** _(trainer)_ · `maps/LakeOfRage.asm:332`
+**Ace Trainer M** _(trainer)_ · `maps/LakeOfRage.asm:333`
 
 > #mon and their
 > trainer become
@@ -377,7 +377,7 @@
 > powerful through
 > constant battling.
 
-**Ace Trainer M** _(trainer)_ · `maps/LakeOfRage.asm:340`
+**Ace Trainer M** _(trainer)_ · `maps/LakeOfRage.asm:341`
 
 > If a trainer spots
 > another trainer,
@@ -388,18 +388,18 @@
 > That is our
 > destiny.
 
-**Ace Trainer M** _(trainer)_ · `maps/LakeOfRage.asm:351`
+**Ace Trainer M** _(trainer)_ · `maps/LakeOfRage.asm:352`
 
 > Whew…
 > Good battle.
 
-**Ace Trainer F** _(trainer)_ · `maps/LakeOfRage.asm:358`
+**Ace Trainer F** _(trainer)_ · `maps/LakeOfRage.asm:359`
 
 > Come to think of
 > it, I've seen a
 > pink Butterfree.
 
-**Ace Trainer F** _(trainer)_ · `maps/LakeOfRage.asm:364`
+**Ace Trainer F** _(trainer)_ · `maps/LakeOfRage.asm:365`
 
 > What happened to
 > the red Gyarados?
@@ -412,23 +412,23 @@
 > I know--let's
 > battle!
 
-**Ace Trainer F** _(trainer)_ · `maps/LakeOfRage.asm:377`
+**Ace Trainer F** _(trainer)_ · `maps/LakeOfRage.asm:378`
 
 > Good going!
 
-**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:383`
+**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:384`
 
 > I won't lose as an
 > angler! I catch
 > #mon all day.
 
-**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:389`
+**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:390`
 
 > Let me battle with
 > the #mon I just
 > caught!
 
-**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:395`
+**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:396`
 
 > I might be an ex-
 > pert angler, but
@@ -436,12 +436,12 @@
 > I stink as a #-
 > mon trainer…
 
-**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:405`
+**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:406`
 
 > Why can't I catch
 > any good #mon?
 
-**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:410`
+**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:411`
 
 > No matter what I
 > do, all I catch
@@ -449,24 +449,38 @@
 > are the same #-
 > mon…
 
-**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:418`
+**Fisher** _(trainer)_ · `maps/LakeOfRage.asm:419`
 
 > My line's all
 > tangled up…
 
-**Gramps** · `maps/LakeOfRage.asm:427`
+**Gramps** · `maps/LakeOfRage.asm:430`
 
 > The Gyarados are
 > angry!
 >
 > It's a bad omen!
 
-**Gramps** · `maps/LakeOfRage.asm:434`
+**Gramps** · `maps/LakeOfRage.asm:438`
+
+> Funny. The water's
+> gone still. The
+> Gyarados just
+> float, like they're
+> listening for
+> something that
+> stopped.
+>
+> Maybe now they'll
+> listen to the
+> lake instead.
+
+**Gramps** · `maps/LakeOfRage.asm:451`
 
 > Hahah! The Magi-
 > karp are biting!
 
-**Super Nerd** · `maps/LakeOfRage.asm:439`
+**Super Nerd** · `maps/LakeOfRage.asm:456`
 
 > I heard this lake
 > was made by ram-
@@ -478,7 +492,7 @@
 > to their mass out-
 > break now?
 
-**Battle Girl** · `maps/LakeOfRage.asm:451`
+**Battle Girl** · `maps/LakeOfRage.asm:468`
 
 > Did my eyes de-
 > ceive me? I saw a
@@ -666,6 +680,35 @@
 
 > What? That's not a
 > Magikarp!
+
+## LakeOfRageOutlet _(landmark LAKE_OF_RAGE)_
+
+**Mon Icon** · `maps/LakeOfRageOutlet.asm:37`
+
+> A Magikarp, bright
+> red, flipping at
+> the surface for no
+> reason at all.
+
+**Mon Icon** · `maps/LakeOfRageOutlet.asm:44`
+
+> A Gyarados lies in
+> the shallows, eyes
+> half shut. It is
+> not angry. It is
+> not anything.
+> It is resting.
+
+## RocketStationTower _(landmark LAKE_OF_RAGE)_
+
+**Sign / inspected thing** _(sign)_ · `maps/RocketStationTower.asm:37`
+
+> A map of the Lake
+> of Rage, with a
+> red dot at its
+> south shore.
+> Under it: a
+> signal, repeating.
 
 ## MahoganyGym _(landmark MAHOGANY_TOWN)_
 
@@ -2001,7 +2044,7 @@
 > #mon can use
 > Defense Curl!
 
-**Black Belt** · `maps/MountMortarB1F.asm:92`
+**Scene / narration** _(scene)_ · `maps/MountMortarB1F.asm:91`
 
 > Tyrogue is a
 > Fighting-type.
@@ -2015,11 +2058,11 @@
 >
 > Farewell!
 
-**Hiker** · `maps/MountMortarB1F.asm:106`
+**Hiker** · `maps/MountMortarB1F.asm:105`
 
 > My #mon used
 
-**Hiker** · `maps/MountMortarB1F.asm:122`
+**Hiker** · `maps/MountMortarB1F.asm:121`
 
 > I can teach your
 > #mon to use
@@ -2027,13 +2070,13 @@
 > Defense Curl for
 > one Silver Leaf.
 
-**Hiker** · `maps/MountMortarB1F.asm:131`
+**Hiker** · `maps/MountMortarB1F.asm:130`
 
 > Should I teach
 > your #mon
 > Defense Curl?
 
-**Black Belt** · `maps/MountMortarB1F.asm:139`
+**Scene / narration** _(scene)_ · `maps/MountMortarB1F.asm:138`
 
 > Hey!
 >
@@ -2048,12 +2091,12 @@
 >
 > Hwaaarggh!
 
-**Black Belt** · `maps/MountMortarB1F.asm:154`
+**Scene / narration** _(scene)_ · `maps/MountMortarB1F.asm:153`
 
 > Waaaarggh!
 > I'm beaten!
 
-**Black Belt** · `maps/MountMortarB1F.asm:159`
+**Black Belt** · `maps/MountMortarB1F.asm:158`
 
 > I… I'm crushed…
 >
@@ -2069,11 +2112,20 @@
 > give you a rare
 > fighting #mon.
 
-**Black Belt** · `maps/MountMortarB1F.asm:175`
+**Black Belt** · `maps/MountMortarB1F.asm:174`
 
 > You have no room
 > in your party
 > or Box!
+
+## TrainingFalls _(landmark MT_MORTAR)_
+
+**Boulder Rock** · `maps/TrainingFalls.asm:66`
+
+> A rock that does
+> not mean to move.
+> Some rocks are
+> walls.
 
 ## Route42 _(landmark ROUTE_42)_
 

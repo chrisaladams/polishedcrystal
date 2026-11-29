@@ -8,70 +8,77 @@ Organized four ways: by **region and progression stage** (`by-stage/`), by **sto
 ## By region and progression stage
 
 - [J0 Start to Violet (0 badges)](by-stage/j0-start-to-violet-0-badges.md): 430 blocks, 6306 words
-- [J1 Badge 1 (Falkner): Alph to Azalea](by-stage/j1-badge-1-falkner-alph-to-azalea.md): 424 blocks, 6154 words
+- [J1 Badge 1 (Falkner): Alph to Azalea](by-stage/j1-badge-1-falkner-alph-to-azalea.md): 430 blocks, 6376 words
 - [J2 Badge 2 (Bugsy): Goldenrod](by-stage/j2-badge-2-bugsy-goldenrod.md): 876 blocks, 10909 words
-- [J3 Badge 3 (Whitney): Ecruteak](by-stage/j3-badge-3-whitney-ecruteak.md): 320 blocks, 4820 words
+- [J3 Badge 3 (Whitney): Ecruteak](by-stage/j3-badge-3-whitney-ecruteak.md): 321 blocks, 4828 words
 - [J4 Badge 4 (Morty): the western sea](by-stage/j4-badge-4-morty-the-western-sea.md): 649 blocks, 8431 words
-- [J5 Badges 5-6: Mahogany and the Lake](by-stage/j5-badges-5-6-mahogany-and-the-lake.md): 319 blocks, 4311 words
+- [J5 Badges 5-6: Mahogany and the Lake](by-stage/j5-badges-5-6-mahogany-and-the-lake.md): 324 blocks, 4400 words
 - [J6 Badges 7-8: Blackthorn and the road to the League](by-stage/j6-badges-7-8-blackthorn-and-the-road-to-the-league.md): 201 blocks, 2582 words
-- [K Kanto (after the Johto League)](by-stage/k-kanto-after-the-johto-league.md): 2590 blocks, 32276 words
+- [K Kanto (after the Johto League)](by-stage/k-kanto-after-the-johto-league.md): 2591 blocks, 32309 words
 - [S Mt. Silver, Red](by-stage/s-mt-silver-red.md): 18 blocks, 232 words
-- [O Orange Islands](by-stage/o-orange-islands.md): 299 blocks, 3663 words
+- [O Orange Islands](by-stage/o-orange-islands.md): 299 blocks, 3825 words
 - [X Other and special](by-stage/x-other-and-special.md): 204 blocks, 2293 words
 
 ## By story strand (base game)
 
 A strand is the set of maps a story uses; a map can belong to several (the map patterns are in `utils/review/model.py`).
 
-- [Celebi: Voice of the Forest](strands/celebi-voice-of-the-forest.md): 142 blocks
-- [Cups and tournaments](strands/cups-and-tournaments.md): 131 blocks
+- [Celebi: Voice of the Forest](strands/celebi-voice-of-the-forest.md): 144 blocks
+- [Cups and tournaments](strands/cups-and-tournaments.md): 132 blocks
 - [Mewtwo Strikes Back](strands/mewtwo-strikes-back.md): 56 blocks
 - [Mt. Silver / Red](strands/mt-silver-red.md): 18 blocks
 - [Orange League](strands/orange-league.md): 124 blocks
 - [Pokemon League / Indigo](strands/pokemon-league-indigo.md): 231 blocks
-- [Spell of the Unown](strands/spell-of-the-unown.md): 53 blocks
+- [Spell of the Unown](strands/spell-of-the-unown.md): 56 blocks
 - [The Power of One (Shamouti beacons)](strands/the-power-of-one-shamouti-beacons.md): 149 blocks
 
 ## The Awakening of Johto v2, by adventure
 
-- [Beneath the Whirl Islands](adventures/beneath-the-whirl-islands.md): 30 blocks, 334 words
+- [Beneath the Whirl Islands](adventures/beneath-the-whirl-islands.md): 53 blocks, 1011 words
+- [Cherrygrove bottles](adventures/cherrygrove-bottles.md): 21 blocks, 362 words
 - [Dragon Legacy](adventures/dragon-legacy.md): 40 blocks, 690 words
 - [Echoes of the Forest](adventures/echoes-of-the-forest.md): 99 blocks, 1861 words
+- [Ecruteak dance theatre](adventures/ecruteak-dance-theatre.md): 36 blocks, 536 words
 - [Elm research](adventures/elm-research.md): 23 blocks, 672 words
-- [Field Notes](adventures/field-notes.md): 101 blocks, 2429 words
+- [Field Notes](adventures/field-notes.md): 137 blocks, 3407 words
 - [Goldenrod lost and found](adventures/goldenrod-lost-and-found.md): 9 blocks, 161 words
-- [Kurt's season](adventures/kurt-s-season.md): 9 blocks, 172 words
+- [Kurt's season](adventures/kurt-s-season.md): 20 blocks, 414 words
+- [Mt. Mortar training](adventures/mt-mortar-training.md): 30 blocks, 524 words
+- [National Park cartographer](adventures/national-park-cartographer.md): 9 blocks, 230 words
+- [Olivine harbor wreck](adventures/olivine-harbor-wreck.md): 29 blocks, 456 words
 - [Presence layer / the Three Beasts](adventures/presence-layer-the-three-beasts.md): 64 blocks, 1227 words
-- [Rocket Research Station](adventures/rocket-research-station.md): 25 blocks, 304 words
-- [Secrets of Alph](adventures/secrets-of-alph.md): 33 blocks, 773 words
+- [Rocket Research Station](adventures/rocket-research-station.md): 92 blocks, 1617 words
+- [Secrets of Alph](adventures/secrets-of-alph.md): 95 blocks, 1811 words
 - [Sprout Tower bells](adventures/sprout-tower-bells.md): 11 blocks, 182 words
-- [Tin Tower dawn](adventures/tin-tower-dawn.md): 10 blocks, 107 words
+- [Tin Tower dawn](adventures/tin-tower-dawn.md): 25 blocks, 420 words
 
 ## By origin (who wrote it)
 
 Origin is found by comparing each text block with the repository at its first commit (Polished Crystal upstream, `2085c5f`) and at the last commit before the Awakening of Johto began (`ffb01cb`): *base* = already there at the start; *link* = added by the Link Edition 2.0 work (movie campaigns, Orange League presentation, cups, Field Book, cameos...); *awakening* = added since. A block edited slightly counts as new.
 
-- [Link Edition 2.0 additions](by-origin/link.md): 271 blocks, 3287 words
-- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 473 blocks, 9209 words
+- [Link Edition 2.0 additions](by-origin/link.md): 250 blocks, 3018 words
+- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 837 blocks, 16548 words
 
 - [Phone calls](phone.md): 768 blocks
 
 ## By character (named characters; ordinary NPC classes are in the stage files)
 
-- [Lyra](characters/lyra.md): 83 blocks
+- [Lyra](characters/lyra.md): 93 blocks
 - [Elm](characters/elm.md): 80 blocks
 - [Rival](characters/rival.md): 47 blocks
 - [Buena](characters/buena.md): 46 blocks
-- [Lance](characters/lance.md): 40 blocks
+- [Lance](characters/lance.md): 43 blocks
 - [Mom](characters/mom.md): 28 blocks
+- [Molly](characters/molly.md): 27 blocks
 - [Clair](characters/clair.md): 26 blocks
-- [Oak](characters/oak.md): 25 blocks
+- [Oak](characters/oak.md): 26 blocks
+- [Jasmine](characters/jasmine.md): 25 blocks
 - [Bill](characters/bill.md): 23 blocks
+- [Kurt](characters/kurt.md): 22 blocks
 - [Eusine](characters/eusine.md): 21 blocks
-- [Kurt](characters/kurt.md): 20 blocks
-- [Jasmine](characters/jasmine.md): 17 blocks
+- [Chuck](characters/chuck.md): 16 blocks
 - [Sabrina](characters/sabrina.md): 16 blocks
-- [Molly](characters/molly.md): 16 blocks
+- [Morty](characters/morty.md): 15 blocks
 - [Red](characters/red.md): 15 blocks
 - [Falkner](characters/falkner.md): 15 blocks
 - [Giovanni](characters/giovanni.md): 13 blocks
@@ -80,9 +87,8 @@ Origin is found by comparing each text block with the repository at its first co
 - [Blue](characters/blue.md): 11 blocks
 - [Celebi](characters/celebi.md): 10 blocks
 - [Daisy](characters/daisy.md): 10 blocks
+- [Archer](characters/archer.md): 10 blocks
 - [Rudy](characters/rudy.md): 10 blocks
-- [Chuck](characters/chuck.md): 9 blocks
-- [Morty](characters/morty.md): 8 blocks
 - [Misty](characters/misty.md): 8 blocks
 - [Drake](characters/drake.md): 8 blocks
 - [Pryce](characters/pryce.md): 7 blocks
@@ -90,17 +96,19 @@ Origin is found by comparing each text block with the repository at its first co
 - [Bugsy](characters/bugsy.md): 7 blocks
 - [Surge](characters/surge.md): 7 blocks
 - [Brock](characters/brock.md): 7 blocks
+- [Silver](characters/silver.md): 7 blocks
 - [Janine](characters/janine.md): 7 blocks
 - [Erika](characters/erika.md): 7 blocks
 - [Luana](characters/luana.md): 7 blocks
+- [Petrel](characters/petrel.md): 6 blocks
 - [Cissy](characters/cissy.md): 6 blocks
 - [Will](characters/will.md): 5 blocks
 - [Koga](characters/koga.md): 5 blocks
 - [Bruno](characters/bruno.md): 5 blocks
 - [Karen](characters/karen.md): 5 blocks
 - [Mary](characters/mary.md): 4 blocks
-- [Silver](characters/silver.md): 4 blocks
+- [Proton](characters/proton.md): 4 blocks
 - [Danny](characters/danny.md): 4 blocks
-- [Petrel](characters/petrel.md): 3 blocks
 - [Leaf](characters/leaf.md): 3 blocks
 - [Melody](characters/melody.md): 3 blocks
+- [Ariana](characters/ariana.md): 3 blocks

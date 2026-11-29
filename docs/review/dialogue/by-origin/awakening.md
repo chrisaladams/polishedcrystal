@@ -2,11 +2,11 @@
 
 # Awakening of Johto v2 (all new text)
 
-473 text blocks, 9209 words.
+837 text blocks, 16548 words.
 
 ## (expansion script)
 
-**Prof. Hale** · `data/events/alph.asm:101`
+**Prof. Hale** · `data/events/alph.asm:140`
 
 > Prof. Hale: Mind
 > the cables! I keep
@@ -41,7 +41,7 @@
 > not carved!) come
 > and tell me where.
 
-**Prof. Hale** · `data/events/alph.asm:133`
+**Prof. Hale** · `data/events/alph.asm:172`
 
 > Prof. Hale: The
 > hum is faint, and
@@ -53,7 +53,7 @@
 > And watch the
 > cables!
 
-**Prof. Hale** · `data/events/alph.asm:144`
+**Prof. Hale** · `data/events/alph.asm:183`
 
 > Prof. Hale: You
 > heard it too?! And
@@ -69,7 +69,7 @@
 > Now, about that
 > writing…
 
-**Prof. Hale** · `data/events/alph.asm:158`
+**Prof. Hale** · `data/events/alph.asm:197`
 
 > Prof. Hale:
 > Letters floating
@@ -88,7 +88,7 @@
 > it. Someone else
 > may know more.
 
-**Molly** · `data/events/alph.asm:175`
+**Molly** · `data/events/alph.asm:214`
 
 > Molly: Papa says
 > the Unown are just
@@ -99,7 +99,7 @@
 > louder at night.
 > Honest!
 
-**Molly** · `data/events/alph.asm:185`
+**Molly** · `data/events/alph.asm:224`
 
 > Molly: You heard
 > it?! Really?!
@@ -108,26 +108,26 @@
 > believes me! Thank
 > you, thank you!
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:193`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:232`
 
 > A weathered stone,
 > warm from the sun.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:198`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:237`
 
 > You listen again.
 > The low, patient
 > hum is still
 > there.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:205`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:244`
 
 > The stone is
 > silent in the
 > daylight. Maybe at
 > night?
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:212`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:251`
 
 > You stand beside
 > the stone and
@@ -140,26 +140,26 @@
 > when you stop
 > moving.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:224`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:263`
 
 > Old stone, cool
 > to the touch.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:229`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:268`
 
 > The scratches look
 > like plain stone
 > again. But you
 > remember them.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:236`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:275`
 
 > Faint scratches in
 > the wall. They
 > almost look like
 > letters.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:243`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:282`
 
 > Letters lift off
 > the stone and hold
@@ -171,7 +171,7 @@
 > them. But you can
 > remember them.
 
-**Prof. Hale** · `data/events/alph.asm:254`
+**Prof. Hale** · `data/events/alph.asm:293`
 
 > Prof. Hale: A
 > message, you said.
@@ -186,7 +186,7 @@
 > what I do all day
 > anyway.
 
-**Prof. Hale** · `data/events/alph.asm:268`
+**Prof. Hale** · `data/events/alph.asm:307`
 
 > Prof. Hale: A
 > place, you said.
@@ -201,7 +201,7 @@
 > follow it. I said,
 > after lunch.
 
-**Prof. Hale** · `data/events/alph.asm:282`
+**Prof. Hale** · `data/events/alph.asm:321`
 
 > Prof. Hale: A
 > memory, you said.
@@ -215,7 +215,7 @@
 > an Unown anything
 > politely.
 
-**Molly** · `data/events/alph.asm:295`
+**Molly** · `data/events/alph.asm:334`
 
 > Molly: Papa says
 > the Unown are
@@ -227,7 +227,7 @@
 > be for everyone. I
 > said, me first.
 
-**Molly** · `data/events/alph.asm:306`
+**Molly** · `data/events/alph.asm:345`
 
 > Molly: Papa thinks
 > the Unown are
@@ -239,7 +239,7 @@
 > He keeps saying
 > “after lunch.”
 
-**Molly** · `data/events/alph.asm:317`
+**Molly** · `data/events/alph.asm:356`
 
 > Molly: A memory!
 > Mine are mostly
@@ -249,7 +249,94 @@
 > Unown remember
 > snacks?
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:155`
+**Prof. Hale** · `data/events/alph_archive_texts.asm:5`
+
+> Prof. Hale: A
+> message, and it
+> was addressed! I
+> have written back.
+> I don't know where
+> to post it, but it
+> is written.
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:15`
+
+> Prof. Hale: A
+> place, and we
+> stood in it! I
+> have asked the
+> Research Center to
+> put the road on
+> the wall of the
+> annex. Molly has
+> drawn the first
+> part of it.
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:28`
+
+> Prof. Hale: A
+> memory, and it
+> remembered us
+> back. It makes the
+> cables seem rude.
+> I am tidying them.
+> Slowly.
+
+**Molly** · `data/events/alph_archive_texts.asm:38`
+
+> Molly: It said
+> thank you! To you,
+> and to me, a
+> little. I said it
+> first, Papa.
+
+**Molly** · `data/events/alph_archive_texts.asm:46`
+
+> Molly: The road
+> goes on! Papa says
+> after lunch, but
+> now it's after
+> lunch, so.
+
+**Molly** · `data/events/alph_archive_texts.asm:54`
+
+> Molly: I told it a
+> joke while you
+> were walking. It
+> hummed back.
+> Mostly.
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:62`
+
+> Prof. Hale: I've
+> set the records
+> out in the annex,
+> on the old table.
+> It is carved with
+> six hollows, and I
+> think they want
+> the records in an
+> order. Shall we
+> try?
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:75`
+
+> Prof. Hale: Of
+> course, of course.
+> Take your time.
+> The table isn't
+> going anywhere. I
+> checked.
+
+**Prof. Hale** · `data/events/alph_archive_texts.asm:84`
+
+> Prof. Hale: The
+> Archive is down
+> the stairs in the
+> annex. I'll wait.
+> Mind the cables.
+
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:157`
 
 > Salt-crusted
 > scratches by the
@@ -264,26 +351,26 @@
 > dropped far from
 > where it began.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:169`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:171`
 
 > Scratches in the
 > stone. Old, and
 > meaningless.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:175`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:177`
 
 > Scratches in the
 > stone. They almost
 > look like letters,
 > but not right now.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:182`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:184`
 
 > The letters lie
 > quiet in the
 > stone.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:188`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:190`
 
 > In the dark,
 > scratches near the
@@ -297,7 +384,7 @@
 > between two bell
 > strokes.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:201`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:203`
 
 > Scorch marks on
 > the wall rearrange
@@ -310,7 +397,7 @@
 > is left when a
 > thing is burned.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:213`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:215`
 
 > Scratches near the
 > water drift up as
@@ -324,7 +411,7 @@
 > back after the
 > sound is gone.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:226`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:228`
 
 > The scratches in
 > the cave wall
@@ -337,7 +424,7 @@
 > places that never
 > meet.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:238`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:240`
 
 > Dawn light catches
 > the scratches, and
@@ -350,7 +437,7 @@
 > the forest has for
 > its own things.
 
-**Prof. Hale** · `data/events/alph_records.asm:250`
+**Prof. Hale** · `data/events/alph_records.asm:252`
 
 > Prof. Hale: You've
 > been reading the
@@ -368,7 +455,7 @@
 > So which reading
 > do you trust?
 
-**Prof. Hale** · `data/events/alph_records.asm:266`
+**Prof. Hale** · `data/events/alph_records.asm:268`
 
 > Prof. Hale: A
 > message! Then who
@@ -378,7 +465,7 @@
 > the wall, along
 > with the question.
 
-**Prof. Hale** · `data/events/alph_records.asm:275`
+**Prof. Hale** · `data/events/alph_records.asm:277`
 
 > Prof. Hale: A
 > place! Then where?
@@ -388,7 +475,7 @@
 > the road and the
 > echo.
 
-**Prof. Hale** · `data/events/alph_records.asm:284`
+**Prof. Hale** · `data/events/alph_records.asm:286`
 
 > Prof. Hale: A
 > memory! Whose?
@@ -398,6 +485,604 @@
 > find out, or we
 > won't. Either way,
 > marvelous!
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:294`
+
+> A table carved
+> with six hollows,
+> one for each
+> record. Three
+> places to fill, in
+> order. Wrong
+> orders cost
+> nothing.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:305`
+
+> A message begins
+> with a sender.
+> Which record
+> sends?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:312`
+
+> Something must
+> carry it. Which
+> record carries?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:318`
+
+> And someone it is
+> for. Which record
+> reads?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:324`
+
+> A place begins
+> with what names
+> it. Which record
+> names?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:331`
+
+> Then the way to
+> it. Which record
+> is the way?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:337`
+
+> And what answers
+> there. Which
+> record answers?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:343`
+
+> A memory begins
+> with what is left.
+> Which record is
+> left?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:350`
+
+> Then where it is
+> kept. Which record
+> keeps?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:356`
+
+> And how it comes
+> back. Which record
+> returns?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:362`
+
+> The letters jostle
+> in their hollows,
+> then settle back.
+> Not quite.
+
+**Prof. Hale** · `data/events/archive.asm:369`
+
+> Prof. Hale: A
+> message needs a
+> sender, a carrier
+> and a reader.
+> Think what each
+> record said: who
+> was quiet, who
+> carried things
+> far, who was
+> named.
+
+**Prof. Hale** · `data/events/archive.asm:382`
+
+> Prof. Hale: A
+> place needs a
+> name, a way in,
+> and something that
+> answers when you
+> arrive. Think what
+> each record said:
+> the names, the
+> road, the echo.
+
+**Prof. Hale** · `data/events/archive.asm:394`
+
+> Prof. Hale: A
+> memory needs what
+> is left, somewhere
+> to keep it, and a
+> way back. Think
+> what each record
+> said: the remnant,
+> the quiet, the
+> echo.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:406`
+
+> The letters lie in
+> their hollows:
+> FROM THE QUIET, BY
+> THE CURRENT, TO
+> THE NAMES.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:414`
+
+> The letters lie in
+> their hollows: THE
+> NAMES, THE ROAD,
+> THE ECHO THAT
+> ANSWERS.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:422`
+
+> The letters lie in
+> their hollows:
+> WHAT REMAINS, KEPT
+> IN THE QUIET,
+> COMES BACK AS AN
+> ECHO.
+
+**Prof. Hale** · `data/events/archive.asm:431`
+
+> Prof. Hale: A
+> message, from the
+> quiet, by the
+> current, to the
+> names! To whom,
+> exactly? Somebody
+> has to be named.
+> The floor under
+> the stairs has
+> slid open. Shall
+> we?
+
+**Prof. Hale** · `data/events/archive.asm:445`
+
+> Prof. Hale: A
+> place, with a
+> name, a road and
+> an echo! We will
+> have to go there.
+> The floor under
+> the stairs has
+> slid open. After
+> lunch, perhaps?
+
+**Prof. Hale** · `data/events/archive.asm:457`
+
+> Prof. Hale: What
+> remains, kept in
+> the quiet, coming
+> back! Someone
+> remembers us! The
+> floor under the
+> stairs has slid
+> open. Politely,
+> now.
+
+**Prof. Hale** · `data/events/archive.asm:469`
+
+> Prof. Hale: Down
+> the corner stairs!
+> I'll follow. Mind
+> the cables. Mind
+> everything.
+
+**Molly** · `data/events/archive.asm:477`
+
+> Molly: Which one
+> sends? Which one
+> reads? I would
+> read it. Hurry!
+
+**Molly** · `data/events/archive.asm:484`
+
+> Molly: A name, a
+> road and an echo.
+> You can't get lost
+> with those.
+> Probably!
+
+**Molly** · `data/events/archive.asm:492`
+
+> Molly: What is
+> left, who keeps
+> it, what comes
+> back. That's snacks
+> too, a little.
+
+**Molly** · `data/events/archive.asm:500`
+
+> Molly: It opened!
+> Papa is pretending
+> he isn't scared. I'm
+> going down first.
+> Maybe second.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:508`
+
+> The stone is
+> quiet. Whatever it
+> asked, it has been
+> answered.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:515`
+
+> Letters surface in
+> the stone: WHERE
+> DOES IT GO? A
+> corner of the
+> hall, to the
+> north-west, glows
+> faintly.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:525`
+
+> Letters surface in
+> the stone: WHERE
+> IS IT? A corner of
+> the hall, to the
+> north-west, glows
+> faintly.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:534`
+
+> Letters surface in
+> the stone: WHERE
+> WAS IT KEPT? A
+> corner of the
+> hall, to the
+> north-west, glows
+> faintly.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:544`
+
+> At the corner the
+> letters spell out
+> an address, in
+> your own
+> handwriting: FOR
+> WHOEVER WALKED
+> THIS FAR.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:554`
+
+> At the corner the
+> floor is worn into
+> a road, running
+> out of the wall.
+> It leads to places
+> you have already
+> been.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:564`
+
+> At the corner
+> there is a
+> footprint worn
+> deep in the stone,
+> by feet that are
+> not yours. It fits
+> yours exactly.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:574`
+
+> A stone with a
+> hole worn through
+> it. A hum comes
+> from inside. Wait
+> and listen?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:582`
+
+> You leave the
+> stone to its hum.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:587`
+
+> The hum drops into
+> words, once:
+> SOMEONE IS
+> LISTENING. Then it
+> stops, as if
+> relieved.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:596`
+
+> The hum has a
+> direction. It
+> leans north-east,
+> towards the cave
+> where you read the
+> road.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:605`
+
+> The hum is slow,
+> like someone
+> humming a tune
+> they have not
+> hummed in years.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:613`
+
+> A stand holds a
+> letter folded
+> small and sealed
+> with a glyph. Take
+> it?
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:621`
+
+> You leave the
+> letter where it
+> lies.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:627`
+
+> You take the
+> letter. It weighs
+> next to nothing.
+> Something to carry
+> across the hall.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:635`
+
+> You are already
+> carrying the
+> letter.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:641`
+
+> The stand is
+> empty. The letter
+> has been
+> delivered.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:648`
+
+> A pedestal with a
+> hollow the shape
+> of a folded
+> letter, far across
+> the hall.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:656`
+
+> The letter sinks
+> into the pedestal.
+> The glyph on its
+> seal turns the
+> right way up. It
+> was for you after
+> all.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:666`
+
+> The letter sinks
+> into the pedestal.
+> The seal turns,
+> and the glyph on
+> it becomes a map
+> of this hall.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:675`
+
+> The letter sinks
+> into the pedestal.
+> The seal opens,
+> and the hall
+> remembers being
+> full.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:684`
+
+> A tall stone in
+> the middle of the
+> hall. It is
+> waiting for three
+> answers: a place
+> walked to, a sound
+> waited at, a
+> letter carried.
+
+**Scene / narration** _(scene)_ · `data/events/archive.asm:695`
+
+> The tall stone has
+> been waiting. When
+> the last answer
+> settles, every
+> glyph in the hall
+> turns to face you.
+
+**The glyphs** · `data/events/archive.asm:704`
+
+> The glyphs: WE ARE
+> THE MESSAGE. YOU
+> WERE THE ADDRESS.
+> THANK YOU FOR
+> WALKING THIS FAR
+> TO READ IT.
+
+**The glyphs** · `data/events/archive.asm:713`
+
+> The glyphs: WE ARE
+> A PLACE. IT IS THE
+> ONE YOU ARE
+> STANDING IN. THANK
+> YOU FOR FOLLOWING
+> THE ROAD.
+
+**The glyphs** · `data/events/archive.asm:722`
+
+> The glyphs: WE ARE
+> WHAT WAS NOT LEFT
+> BEHIND. THANK YOU
+> FOR KEEPING US,
+> FOR THE LENGTH OF
+> A WALK.
+
+**Prof. Hale** · `data/events/archive.asm:731`
+
+> Prof. Hale: Three
+> questions: a
+> place, a sound, a
+> letter. The stones
+> will tell you what
+> they want. I'll
+> hold the cables.
+
+**Molly** · `data/events/archive.asm:741`
+
+> Molly: They aren't
+> whispering, they're
+> asking! Quiet,
+> Papa!
+
+**The deep** · `data/events/awakening.asm:124`
+
+> The deep: a sea
+> that rose when you
+> woke it, and a
+> great shape that
+> looked at you, and
+> did not strike.
+
+**The deep** · `data/events/awakening.asm:133`
+
+> The deep: a sea
+> gone still for
+> you, and a great
+> shape that lowered
+> its head until its
+> eye met yours.
+
+**The deep** · `data/events/awakening.asm:142`
+
+> The deep: a song,
+> and a sea that
+> parted to let it
+> by.
+
+**The harbor** · `data/events/awakening.asm:149`
+
+> The harbor: a
+> light in a ship's
+> dark, and a bottle
+> on the tide.
+
+**The dragons** · `data/events/awakening.asm:156`
+
+> The dragons: a
+> seat taken,
+> torches lit in an
+> order only the
+> patient find, and
+> a girl who chose
+> to stay.
+
+**The dragons** · `data/events/awakening.asm:166`
+
+> The dragons: a
+> seat offered,
+> torches lit in an
+> order only the
+> patient find, and
+> a girl who chose
+> to go on.
+
+**The falls** · `data/events/awakening.asm:176`
+
+> The falls: rocks
+> that moved, a
+> stance that fit,
+> and a partner that
+> learned to read a
+> head.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:185`
+
+> Quiet places keep
+> a little of you: a
+> stone that
+> answered, a lever
+> put down, a map
+> redrawn.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:194`
+
+> Many quiet places
+> keep a little of
+> you now: letters
+> that said thank
+> you, a dance that
+> remembers, a
+> hearth in the
+> forest.
+
+**Prof. Elm** · `data/events/awakening.asm:205`
+
+> Prof. Elm: Sit
+> down. I've pinned
+> your Album up
+> beside the
+> Research Wall,
+> page by page.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:214`
+
+> A dawn, and a
+> feather, and a
+> short list. That
+> is how every field
+> book starts. The
+> rest is out there
+> when you want it.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:224`
+
+> A few pages, and
+> every one of them
+> true. That is more
+> than most of my
+> papers. The rest
+> will keep.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:233`
+
+> Look at it. A
+> whole shelf of
+> places that
+> remember you. I
+> could not have
+> done this with a
+> hundred students.
+
+**Scene / narration** _(scene)_ · `data/events/awakening.asm:243`
+
+> I don't have a word
+> for this much.
+> Johto has been
+> writing itself
+> into your book for
+> months. I think it
+> was waiting for
+> someone to read
+> it.
+
+**Prof. Elm** · `data/events/awakening.asm:255`
+
+> Prof. Elm: The
+> dawn is behind us,
+> but nothing is
+> finished. There
+> will always be a
+> page you haven't
+> written. Go and
+> write it, or don't.
+> Either way, thank
+> you.
 
 **Scene / narration** _(scene)_ · `data/events/beast_ends.asm:67`
 
@@ -457,6 +1142,189 @@
 > the crack, and the
 > map points through
 > it.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:195`
+
+> A bottle, half
+> buried. The paper
+> inside is damp:
+> SENT AT DUSK, WHEN
+> THE LAMPS CAME ON.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:203`
+
+> A bottle, wedged
+> in the rocks. The
+> paper inside is
+> damp: COME HOME.
+> THE HARBOR IS
+> STILL HERE.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:212`
+
+> A bottle, rolling
+> in the foam. The
+> paper inside is
+> damp: WAIT UNDER
+> THE ROCK THAT
+> LOOKS ASLEEP.
+
+**Lyra** · `data/events/bottles.asm:221`
+
+> Lyra: A bottle! A
+> MESSAGE! And you've
+> got three?! Show
+> me, show me!
+
+**Lyra** · `data/events/bottles.asm:228`
+
+> Lyra: 'Sent at
+> dusk.' 'Come
+> home.' 'Under the
+> rock that looks
+> asleep.' ...It's a
+> treasure map! Or a
+> very sad poem.
+> Both! It's both!
+
+**Lyra** · `data/events/bottles.asm:239`
+
+> Lyra: A sleepy
+> rock, a sleepy
+> rock... Race you
+> to it! Winner
+> doesn't tell Elm!
+
+**Lyra** · `data/events/bottles.asm:247`
+
+> Lyra: This one! It
+> looks asleep, and
+> look, there's a gap
+> behind it! Ready?
+
+**Lyra** · `data/events/bottles.asm:254`
+
+> Lyra: Okay, okay.
+> But I'm not
+> leaving. Not for a
+> second. Okay, one
+> second.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:262`
+
+> A heavy rock on
+> the shore. It does
+> not seem to be
+> doing anything.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:269`
+
+> Behind the rock
+> there is a gap,
+> just wide enough
+> to squeeze
+> through.
+
+**Lyra** · `data/events/bottles.asm:277`
+
+> Lyra: A cove! A
+> real hidden cove!
+> Behind a rock! I'm
+> never telling
+> anyone. ...I'm
+> telling everyone.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:286`
+
+> The light goes the
+> colour of a lamp.
+> Shapes stand on
+> the shore, dark
+> against the water:
+> a woman, a man, a
+> child.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:296`
+
+> The child lets go
+> of a bottle. It
+> rides out on the
+> tide, and the
+> three of them
+> watch it go for a
+> long time.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:306`
+
+> Every dusk this
+> harbor sent word
+> to the sea, so the
+> sea would send its
+> sailors home. When
+> the sailors
+> stopped coming,
+> the bottles did
+> not.
+
+**Lyra** · `data/events/bottles.asm:318`
+
+> Lyra: ...Okay.
+> That was very sad
+> AND very cool.
+> Somebody should
+> answer them!
+
+**Lyra** · `data/events/bottles.asm:326`
+
+> Lyra: Look, a
+> clean bottle by
+> the water!
+> Somebody should
+> answer them.
+
+**Lyra** · `data/events/bottles.asm:334`
+
+> Lyra: The sea's got
+> our message. I'm
+> going to tell
+> people about the
+> cove. Not
+> everyone. Some
+> people.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:344`
+
+> A clean bottle and
+> a pencil stub,
+> left at the water's
+> edge. Send one
+> back?
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:352`
+
+> You leave the
+> bottle where it
+> stands, for now.
+
+**Scene / narration** _(scene)_ · `data/events/bottles.asm:358`
+
+> You write four
+> words and push the
+> bottle out. It
+> rides the tide,
+> small and bright,
+> until you cannot
+> tell it from the
+> light.
+
+**Lyra** · `data/events/bottles.asm:369`
+
+> Lyra: Yay! What
+> did you write?
+> ...No, don't tell
+> me. It's better if
+> only the sea
+> knows.
 
 **Scene / narration** _(scene)_ · `data/events/echoes.asm:87`
 
@@ -1202,7 +2070,7 @@
 > The shaft answers,
 > late and bright.
 
-**Prof. Elm** · `data/events/elm_research.asm:249`
+**Prof. Elm** · `data/events/elm_research.asm:258`
 
 > Prof. Elm:
 > <PLAYER>! Lyra
@@ -1231,7 +2099,7 @@
 > Notes. I'll pin
 > mine to the wall!
 
-**Prof. Elm** · `data/events/elm_research.asm:275`
+**Prof. Elm** · `data/events/elm_research.asm:284`
 
 > Prof. Elm: There!
 > Mine are up. Yours
@@ -1246,7 +2114,7 @@
 > want to wave it
 > around!
 
-**Prof. Elm** · `data/events/elm_research.asm:289`
+**Prof. Elm** · `data/events/elm_research.asm:298`
 
 > Prof. Elm: Hm!
 > Pidgey and Sentret
@@ -1259,7 +2127,7 @@
 > Isn't that
 > fascinating?
 
-**Prof. Elm** · `data/events/elm_research.asm:301`
+**Prof. Elm** · `data/events/elm_research.asm:310`
 
 > Prof. Elm: All the
 > Hoothoot facing
@@ -1271,7 +2139,7 @@
 > Keep writing,
 > <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:312`
+**Prof. Elm** · `data/events/elm_research.asm:321`
 
 > Prof. Elm: Birds,
 > owls, and now a
@@ -1285,7 +2153,7 @@
 > Ask the sages
 > about its bells.
 
-**Prof. Elm** · `data/events/elm_research.asm:325`
+**Prof. Elm** · `data/events/elm_research.asm:334`
 
 > Prof. Elm: The
 > sages of Sprout
@@ -1299,7 +2167,7 @@
 > it is. Wonderful
 > work!
 
-**Prof. Elm** · `data/events/elm_research.asm:338`
+**Prof. Elm** · `data/events/elm_research.asm:347`
 
 > Prof. Elm:
 > Propping a flue
@@ -1313,7 +2181,7 @@
 > grumbling about
 > it!
 
-**Prof. Elm** · `data/events/elm_research.asm:351`
+**Prof. Elm** · `data/events/elm_research.asm:360`
 
 > Prof. Elm: A
 > Meowth with a nest
@@ -1326,7 +2194,7 @@
 > …Don't tell Lyra I
 > said that.
 
-**Prof. Elm** · `data/events/elm_research.asm:363`
+**Prof. Elm** · `data/events/elm_research.asm:372`
 
 > Prof. Elm: Hale
 > wrote that you
@@ -1339,7 +2207,7 @@
 > That's science for
 > you!
 
-**Prof. Elm** · `data/events/elm_research.asm:375`
+**Prof. Elm** · `data/events/elm_research.asm:384`
 
 > Prof. Elm: You
 > woke something
@@ -1353,7 +2221,7 @@
 > one piece,
 > <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:388`
+**Prof. Elm** · `data/events/elm_research.asm:397`
 
 > Prof. Elm: You
 > found a sealed
@@ -1368,7 +2236,7 @@
 > questions can
 > wait.
 
-**Prof. Elm** · `data/events/elm_research.asm:402`
+**Prof. Elm** · `data/events/elm_research.asm:411`
 
 > Prof. Elm: You
 > stood in a sealed
@@ -1381,7 +2249,7 @@
 > whole time. I
 > always do.
 
-**Prof. Elm** · `data/events/elm_research.asm:414`
+**Prof. Elm** · `data/events/elm_research.asm:423`
 
 > Prof. Elm: A lake
 > in the Dragon's Den
@@ -1393,7 +2261,7 @@
 > They'd never
 > believe it.
 
-**Prof. Elm** · `data/events/elm_research.asm:425`
+**Prof. Elm** · `data/events/elm_research.asm:434`
 
 > Prof. Elm:
 > Suicune, at dawn,
@@ -1405,7 +2273,7 @@
 > card. A very large
 > card.
 
-**Prof. Elm** · `data/events/elm_research.asm:436`
+**Prof. Elm** · `data/events/elm_research.asm:445`
 
 > Prof. Elm: The
 > Station records.
@@ -1421,7 +2289,7 @@
 > bringing them to
 > me.
 
-**Prof. Elm** · `data/events/elm_research.asm:451`
+**Prof. Elm** · `data/events/elm_research.asm:460`
 
 > Prof. Elm: You
 > were at the top of
@@ -1434,7 +2302,7 @@
 > very, very
 > jealous.
 
-**Prof. Elm** · `data/events/elm_research.asm:463`
+**Prof. Elm** · `data/events/elm_research.asm:472`
 
 > Prof. Elm: Have
 > you met Prof. Hale
@@ -1447,7 +2315,7 @@
 > a hum at night.
 > Take your journal!
 
-**Prof. Elm** · `data/events/elm_research.asm:475`
+**Prof. Elm** · `data/events/elm_research.asm:484`
 
 > Prof. Elm: The
 > charcoal burners
@@ -1462,7 +2330,7 @@
 > love to know what
 > you see.
 
-**Prof. Elm** · `data/events/elm_research.asm:489`
+**Prof. Elm** · `data/events/elm_research.asm:498`
 
 > Prof. Elm: I hear
 > Kurt's oven in
@@ -1476,7 +2344,7 @@
 > Hunches are
 > allowed.
 
-**Prof. Elm** · `data/events/elm_research.asm:502`
+**Prof. Elm** · `data/events/elm_research.asm:511`
 
 > Prof. Elm: A man
 > at Goldenrod
@@ -1491,7 +2359,7 @@
 > and look,
 > <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:516`
+**Prof. Elm** · `data/events/elm_research.asm:525`
 
 > Prof. Elm: The old
 > Olivine Lighthouse
@@ -1506,7 +2374,7 @@
 > I'd love to know
 > who answers.
 
-**Prof. Elm** · `data/events/elm_research.asm:530`
+**Prof. Elm** · `data/events/elm_research.asm:539`
 
 > Prof. Elm: You've
 > held the feather
@@ -1520,7 +2388,7 @@
 > where I'd want to
 > be.
 
-**Prof. Elm** · `data/events/elm_research.asm:543`
+**Prof. Elm** · `data/events/elm_research.asm:552`
 
 > Prof. Elm: My
 > radio hisses
@@ -1718,7 +2586,7 @@
 > crying. It's
 > pollen.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:93`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:116`
 
 > First light, Route
 > 29.
@@ -1729,7 +2597,7 @@
 > far too big for
 > any bird.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:103`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:126`
 
 > A feather fell
 > where the shadow
@@ -1741,7 +2609,7 @@
 > Definitely keeping
 > it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:114`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:137`
 
 > Lyra saw it too!
 >
@@ -1752,7 +2620,7 @@
 > the rainbow.
 > Typical.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:124`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:147`
 
 > Prof. Elm wants a
 > journal.
@@ -1765,7 +2633,7 @@
 > facts!” He said it
 > twice.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:136`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:159`
 
 > Held up to the
 > sky, the feather's
@@ -1777,7 +2645,7 @@
 > light. Pretty,
 > though!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:147`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:170`
 
 > Routes 29 and 30.
 >
@@ -1789,7 +2657,7 @@
 > they're waiting for
 > something.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:158`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:181`
 
 > Route 30, at
 > night.
@@ -1800,7 +2668,7 @@
 > that way all
 > night.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:168`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:191`
 
 > Route 31, the
 > pond, at night.
@@ -1811,7 +2679,7 @@
 > toward Violet
 > City.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:178`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:201`
 
 > Sprout Tower.
 >
@@ -1823,7 +2691,7 @@
 > feels strange
 > without them.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:189`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:212`
 
 > Sprout Tower.
 >
@@ -1837,7 +2705,7 @@
 > walks. Top floor
 > first!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:202`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:225`
 
 > Sprout Tower.
 >
@@ -1847,7 +2715,7 @@
 > hummed along. Even
 > the sages grinned.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:211`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:234`
 
 > Sprout Tower, in
 > the morning light.
@@ -1859,7 +2727,7 @@
 > It wasn't there
 > before!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:222`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:245`
 
 > Nothing in my
 > notes yet.
@@ -1867,7 +2735,7 @@
 > Elm says it's
 > the small things.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:336`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:359`
 
 > The light hasn't
 > changed since you
@@ -1875,14 +2743,14 @@
 > colors are the
 > same.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:344`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:367`
 
 > Indoors, the
 > feather only holds
 > the dull glow of
 > the room.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:351`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:374`
 
 > In the morning
 > light the colors
@@ -1890,7 +2758,7 @@
 > violet, like a
 > slow breath.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:359`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:382`
 
 > In the open day
 > the feather is
@@ -1898,14 +2766,14 @@
 > edge keeps a pale
 > blue.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:367`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:390`
 
 > At night it gives
 > back a little
 > light of its own,
 > steady and cool.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:374`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:397`
 
 > In the rain the
 > colors scatter
@@ -1913,14 +2781,14 @@
 > then pull back
 > together.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:382`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:405`
 
 > In the storm the
 > feather hums.
 > Every color
 > flickers at once.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:389`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:412`
 
 > Ruins of Alph.
 > Prof. Hale studies
@@ -1936,7 +2804,7 @@
 > into a wall, not
 > carved?
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:404`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:427`
 
 > The ruins hum.
 >
@@ -1948,7 +2816,7 @@
 > Creepy, but kind
 > of nice.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:415`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:438`
 
 > The entrance
 > chamber wall.
@@ -1962,7 +2830,7 @@
 > look straight at
 > them.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:428`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:451`
 
 > Ilex Forest, long
 > ago. Three people,
@@ -1977,7 +2845,7 @@
 > burner says it
 > never rang at all.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:442`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:465`
 
 > Ilex Forest, long
 > ago.
@@ -1995,7 +2863,7 @@
 > but nobody was
 > lying either.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:458`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:481`
 
 > Ilex Forest, now.
 >
@@ -2007,7 +2875,7 @@
 > cloth. I know why
 > now.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:469`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:492`
 
 > Azalea, Kurt's
 > workshop.
@@ -2018,7 +2886,7 @@
 > The flue wheel is
 > turned shut.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:479`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:502`
 
 > Ilex Forest, the
 > charcoal pit.
@@ -2032,7 +2900,7 @@
 > A good fire needs
 > air!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:491`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:514`
 
 > Azalea, Kurt's
 > oven.
@@ -2048,7 +2916,7 @@
 > looked
 > embarrassed.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:506`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:529`
 
 > Slowpoke Well, the
 > lowest water.
@@ -2062,7 +2930,7 @@
 > Just stone and
 > water. Probably.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:519`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:542`
 
 > Raikou, in the
 > storm!
@@ -2075,7 +2943,7 @@
 > gone before the
 > thunder came.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:531`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:554`
 
 > Entei, at night!
 >
@@ -2086,7 +2954,7 @@
 > When it left, the
 > grass stayed warm.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:541`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:564`
 
 > Suicune, at dawn!
 >
@@ -2097,7 +2965,7 @@
 > blue crossed it
 > without a ripple.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:551`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:574`
 
 > The Well, long
 > ago. Three people,
@@ -2114,7 +2982,7 @@
 > came for the water
 > left at the lip.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:567`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:590`
 
 > The Well, long
 > ago.
@@ -2129,7 +2997,7 @@
 > water was still
 > there.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:581`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:604`
 
 > The Well, now.
 >
@@ -2142,7 +3010,7 @@
 > diggers' signal.
 > Neat!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:593`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:616`
 
 > The fire night.
 > The sage's story.
@@ -2153,7 +3021,7 @@
 > down from the
 > roof.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:603`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:626`
 
 > The fire night.
 > The boy's story.
@@ -2163,7 +3031,7 @@
 > tipped over. The
 > fire started low.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:612`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:635`
 
 > The fire night.
 > The trainer's
@@ -2175,7 +3043,7 @@
 > ashes and into the
 > storm.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:623`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:646`
 
 > The Burned Tower,
 > now.
@@ -2188,7 +3056,7 @@
 > both marks. I
 > wonder who's right.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:635`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:658`
 
 > Another scratched
 > record! Sprout
@@ -2200,7 +3068,7 @@
 > Hale will want to
 > see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:646`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:669`
 
 > Another scratched
 > record! The Burned
@@ -2212,7 +3080,7 @@
 > burned.” Hale will
 > want to see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:657`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:680`
 
 > Another scratched
 > record! Slowpoke
@@ -2226,7 +3094,7 @@
 > Hale will want to
 > see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:670`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:693`
 
 > Another scratched
 > record! Union
@@ -2238,7 +3106,7 @@
 > meet.” Hale will
 > want to see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:681`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:704`
 
 > Another scratched
 > record! Ilex
@@ -2251,7 +3119,7 @@
 > will want to see
 > this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:693`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:716`
 
 > Hale and I laid
 > the records side
@@ -2265,7 +3133,300 @@
 > most, and I told
 > him.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:706`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:729`
+
+> We laid the six
+> records in the
+> hollows of the
+> annex table. Only
+> one order reads,
+> and it depends on
+> what you think
+> they are. Mine
+> read.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:741`
+
+> The Archive asked
+> three things:
+> walk, wait, carry.
+> I answered each
+> with my feet and
+> my patience. Then
+> every glyph in the
+> hall turned to
+> face me, and said
+> thank you.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:754`
+
+> I met all four of
+> them in the tower,
+> and none of them
+> fought me. A
+> cleaner who was
+> Petrel, a boaster,
+> a schedule and a
+> man with a very
+> neat desk.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:766`
+
+> I put the lever
+> down. The signal
+> stopped and the
+> lake went quiet.
+> Lance stayed
+> behind at the
+> tanks, and I let
+> him.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:777`
+
+> Under the hall's
+> pool: three pools,
+> two channels, and
+> a wheel in every
+> pool. A channel
+> runs one way in a
+> flood and the
+> other in an ebb.
+> The wheels turn
+> the tide.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:790`
+
+> Chuck's students
+> each sat on a rock
+> in a different
+> pool, and each
+> thanked me
+> politely. One
+> apologised to the
+> rock.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:801`
+
+> Lugia rose under
+> me once, and what
+> it did, it did
+> because of what I
+> did in the hall. I
+> will be a long
+> time forgetting
+> it.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:812`
+
+> Five sisters, five
+> needs, one stage.
+> Naoko leads from
+> an edge, Sayo
+> keeps her beat,
+> Zuki shows her
+> hairpin, Kuni
+> copies Zuki and
+> Miki must stay
+> awake. They all
+> stood still at
+> once, and Naoko
+> checked for rain.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:828`
+
+> Each time I watch,
+> the dance has a
+> figure more. It
+> dances what I have
+> seen: the fire,
+> the three roads,
+> the dawn, the
+> deep. Morty says
+> it has always
+> grown.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:841`
+
+> Bottles on
+> Cherrygrove's
+> shore: SENT AT
+> DUSK. COME HOME.
+> WAIT UNDER THE
+> ROCK THAT LOOKS
+> ASLEEP. Lyra says
+> it is a treasure
+> map or a sad poem.
+> Both.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:854`
+
+> Behind the sleepy
+> rock there was a
+> cove, and at dusk
+> the old harbor
+> sent its bottles
+> out one more time.
+> I wrote four words
+> and sent one back.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:865`
+
+> The National Park's
+> cartographer draws
+> what he wishes was
+> there. A fountain
+> that is a sleeping
+> Slowpoke, a
+> reserved bench
+> that is a
+> Snubbull. I am to
+> check four places
+> and tell him.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:879`
+
+> Jasmine took me
+> down a hatch under
+> Olivine's pier to a
+> flooded ship.
+> Amphy's spark wakes
+> the doors. Amphy
+> does not like
+> rust, and Jasmine
+> asked me not to
+> make her.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:892`
+
+> A Staryu in a net,
+> a Shellder in a
+> crate, a Lanturn
+> in a dry tank. All
+> out. Jasmine said
+> four sentences in
+> a row, and I did
+> not interrupt
+> once.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:904`
+
+> Kiyo trains behind
+> Mt. Mortar's falls.
+> Boulders to push,
+> three stones to
+> raise with the
+> right stance, and
+> a Machop who
+> telegraphs. The
+> head turns before
+> the fist.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:917`
+
+> I fought Kiyo
+> after the training
+> and won. He
+> admitted it
+> loudly. He says a
+> boulder beat him
+> once, and he will
+> not let a trainer
+> do it as well.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:929`
+
+> A freight hatch in
+> the cliff south of
+> Lake of Rage opens
+> into a tunnel to
+> the Station. Four
+> guards, two lamp
+> breakers, and
+> sight lines with
+> gaps in them. I
+> could fight, or I
+> could sneak.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:943`
+
+> The route's
+> logbook: tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. What the
+> logbook says about
+> the records
+> depends on what I
+> did with them.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:956`
+
+> Each tank needed
+> something
+> different: a
+> soothing word, a
+> cable cut or a
+> valve turned, a
+> Magikarp carried
+> square by square.
+> Not one of them
+> was angry. They
+> were all
+> frightened.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:971`
+
+> The drain runs out
+> to the lake.
+> Magikarp flip at
+> the surface and a
+> Gyarados rests in
+> the shallows. A
+> fisherman says the
+> run hasn't come in
+> years. Maybe it
+> will.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:984`
+
+> Now that Kurt's
+> oven burns, the
+> pit in Ilex Forest
+> smolders and its
+> smoke leans west,
+> through a gap in
+> the trees. It
+> leans there every
+> time.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:996`
+
+> Behind the gap: a
+> ring of old
+> stones, black with
+> smoke, and a
+> Slugma asleep in
+> the hearth. The
+> third stone leans
+> where somebody
+> once leaned. I
+> know who.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1009`
+
+> Elm pinned the
+> Album up beside
+> the Research Wall
+> and called it a
+> field book. He
+> said nothing is
+> finished, and that
+> this is the good
+> kind of not
+> finished.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1022`
 
 > The Tin Tower, at
 > dawn.
@@ -2280,7 +3441,7 @@
 > say a word. It
 > didn't have to.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:720`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1036`
 
 > Goldenrod, lost
 > and found.
@@ -2292,7 +3453,7 @@
 > bitten off.
 > Neatly.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:731`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1047`
 
 > Goldenrod, case
 > closed!
@@ -2306,7 +3467,7 @@
 > behind. Honest
 > thief.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:744`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1060`
 
 > Cianwood lookout.
 > The tides.
@@ -2317,7 +3478,7 @@
 > day. The sea
 > routes follow it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:754`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1070`
 
 > Olivine
 > Lighthouse.
@@ -2331,7 +3492,7 @@
 >
 > Sky, sea, lamp.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:766`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1082`
 
 > Olivine
 > Lighthouse, at
@@ -2344,7 +3505,7 @@
 > out there is
 > signaling back!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:778`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1094`
 
 > Cianwood lookout,
 > at night.
@@ -2355,7 +3516,7 @@
 > moving with the
 > tide.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:788`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1104`
 
 > Another scratched
 > record! The Whirl
@@ -2370,7 +3531,7 @@
 > Hale will want to
 > see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:802`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1118`
 
 > The sealed hall.
 >
@@ -2382,7 +3543,7 @@
 > now. I hope that
 > was okay.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:813`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1129`
 
 > The sealed hall.
 >
@@ -2392,7 +3553,7 @@
 > down there is
 > still sleeping.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:822`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1138`
 
 > The sealed hall.
 >
@@ -2402,7 +3563,7 @@
 > far below, in step
 > with the tide.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:831`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1147`
 
 > Dragon's Den, the
 > lake. The Trial of
@@ -2415,7 +3576,7 @@
 > about listening,
 > not about force.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:843`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1159`
 
 > A page from
 > Eusine's notebook,
@@ -2432,7 +3593,7 @@
 > Pack more
 > sandwiches.”
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:858`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1174`
 
 > A lake at dawn.
 >
@@ -2446,7 +3607,7 @@
 > sandwich theory
 > holds up.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:871`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1187`
 
 > Suicune!
 >
@@ -2456,7 +3617,7 @@
 > probably also say
 > “I told you so.”
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:880`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1196`
 
 > Raikou's tracks.
 >
@@ -2468,7 +3629,7 @@
 > hair is standing
 > up.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:891`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1207`
 
 > Entei's tracks.
 >
@@ -2479,7 +3640,7 @@
 > warm long after it
 > passed.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:901`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1217`
 
 > Suicune's tracks.
 >
@@ -2488,7 +3649,7 @@
 > don't dry, even on
 > dry ground.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:909`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1225`
 
 > Entei's place.
 >
@@ -2502,7 +3663,7 @@
 > It runs back to
 > where it was made.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:921`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1237`
 
 > Raikou's ledger.
 >
@@ -2514,7 +3675,7 @@
 > lower hall, fused
 > into glass.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:932`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1248`
 
 > Under the Burned
 > Tower.
@@ -2527,7 +3688,7 @@
 > and three cold
 > stone hearths.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:944`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1260`
 
 > The Ember Hollow.
 >
@@ -2543,7 +3704,7 @@
 > someone to bring
 > the warmth back.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:959`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1275`
 
 > Under the Burned
 > Tower.
@@ -2556,7 +3717,7 @@
 > thunderstorm. Don't
 > ask me how.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:971`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1287`
 
 > The Storm Hollow.
 >
@@ -2570,7 +3731,7 @@
 > the storm went
 > with it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:984`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1300`
 
 > Behind the Lake of
 > Rage.
@@ -2585,7 +3746,7 @@
 > standing in the
 > middle of it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:998`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1314`
 
 > The cove.
 >
@@ -2598,7 +3759,7 @@
 > a footnote: bring
 > a drink.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1010`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1326`
 
 > The Dragon's Den,
 > long ago.
@@ -2615,7 +3776,7 @@
 > answered, a
 > Dratini rose.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1026`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1342`
 
 > The Dragon's Den,
 > now.
@@ -2630,7 +3791,7 @@
 > I never looked. I
 > know whose it is.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1040`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1356`
 
 > Ilex, long ago.
 >
@@ -2647,7 +3808,7 @@
 > Farfetch'd wanted a
 > cut.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1056`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1372`
 
 > The Well, long
 > ago.
@@ -2664,7 +3825,7 @@
 > ages more to look
 > pleased.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1072`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1388`
 
 > The Fire Night.
 >
@@ -2682,7 +3843,7 @@
 > think I know who
 > they became.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1089`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1405`
 
 > Eusine's morning.
 >
@@ -2699,7 +3860,7 @@
 > notebook. The last
 > page is blank.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1105`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1421`
 
 > The Elders' Hall.
 >
@@ -2715,7 +3876,7 @@
 > writing it down
 > just in case.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1120`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1436`
 
 > The Dragon Legacy.
 >
@@ -2731,7 +3892,7 @@
 > Silver pretended
 > he wasn't there.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1135`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1451`
 
 > Behind the Lake of
 > Rage.
@@ -2745,7 +3906,7 @@
 > experiments were
 > run here.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1148`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1464`
 
 > The Station's tanks
 > held #mon made
@@ -2757,7 +3918,7 @@
 > disturbance in
 > Johto is nature's.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1159`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1475`
 
 > The executives, by
 > what they left
@@ -2771,7 +3932,7 @@
 > costumes. So many
 > costumes.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1172`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1488`
 
 > The Station's
 > records.
@@ -2783,7 +3944,7 @@
 > I did with them is
 > on me.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1205`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1527`
 
 > The Rainbow
 > Feather
@@ -2796,7 +3957,7 @@
 > phones when he has
 > a question.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1217`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1539`
 
 > Sprout Tower's
 > Bells
@@ -2807,7 +3968,7 @@
 > know why. Mornings
 > seem to matter.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1227`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1549`
 
 > Sprout Tower's
 > Bells
@@ -2819,7 +3980,7 @@
 > sounds like
 > itself.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1238`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1560`
 
 > The Ruins of Alph
 >
@@ -2832,19 +3993,22 @@
 > old places may
 > have some.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1250`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1572`
 
 > The Ruins of Alph
 >
-> Hale and I
-> compared every
-> record. Nobody
-> agrees what the
-> Unown are, and
-> Hale couldn't be
-> happier about it.
+> We laid the
+> records in an
+> order that reads,
+> and then went down
+> to the Archive. It
+> asked three
+> things, and
+> answered. Hale
+> could not be
+> happier.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1261`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1586`
 
 > Echoes
 >
@@ -2854,7 +4018,7 @@
 > help you listen,
 > at the right hour.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1270`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1595`
 
 > Kurt's Oven
 >
@@ -2863,7 +4027,7 @@
 > pit in Ilex Forest
 > might explain why.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1278`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1603`
 
 > Kurt's Oven
 >
@@ -2872,7 +4036,7 @@
 > acts like he knew
 > all along.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1286`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1611`
 
 > Lost and Found
 >
@@ -2883,7 +4047,7 @@
 > out of it. Time to
 > play detective.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1296`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1621`
 
 > Lost and Found
 >
@@ -2892,7 +4056,7 @@
 > Meowth, and a very
 > good nest-builder.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1304`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1629`
 
 > The Three Beasts
 >
@@ -2904,7 +4068,7 @@
 > ground shows where
 > they have been.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1315`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1640`
 
 > The Dawn Vigil
 >
@@ -2913,7 +4077,7 @@
 > the Tin Tower, at
 > first light.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1323`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1648`
 
 > Whirl Islands
 >
@@ -2924,7 +4088,21 @@
 > tide and the
 > lighthouse.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1333`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1658`
+
+> Beneath the Whirl
+> Islands
+>
+> I read the tides,
+> lit the beacon,
+> listened at the
+> hall, and went
+> down to the Run.
+> Lugia rose under
+> me once, and
+> answered.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1671`
 
 > The Rite of Scales
 >
@@ -2936,7 +4114,7 @@
 > the rite, for
 > those who listen.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1344`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1682`
 
 > The Dragon Legacy
 >
@@ -2948,7 +4126,7 @@
 > knows what she is
 > doing.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1355`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1693`
 
 > Rocket Station
 >
@@ -2958,16 +4136,158 @@
 > There is more in
 > here to find.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1364`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1702`
 
 > Rocket Station
 >
 > The records are
 > read, and what I
 > did with them is
-> on me.
+> on me. The signal
+> is off, the lake
+> is quiet, and the
+> people who ran it
+> have gone.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:80`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1714`
+
+> Ecruteak's Dance
+> Theatre
+>
+> The sisters are
+> rehearsing an old
+> dance and cannot
+> agree where anyone
+> stands. Morty is
+> watching, with a
+> Gastly.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1726`
+
+> Ecruteak's Dance
+> Theatre
+>
+> The dance has
+> grown to hold what
+> I have seen. The
+> sisters will
+> perform it
+> whenever someone
+> watches.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1738`
+
+> Messages in
+> Bottles
+>
+> Bottles keep
+> washing up on
+> Cherrygrove's
+> shore, each with a
+> line of old
+> handwriting. Lyra
+> has opinions.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1750`
+
+> Messages in
+> Bottles
+>
+> The bottles led to
+> a hidden cove and
+> a harbor's last
+> dusk. I sent one
+> back.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1760`
+
+> The Cartographer
+>
+> A man in the
+> National Park
+> draws it from
+> memory, and gets
+> it wrong in
+> interesting ways.
+> He wants four
+> places checked.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1772`
+
+> The Cartographer
+>
+> The map is redrawn
+> with the Slowpoke
+> in the middle. It
+> is a better map.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1780`
+
+> The Wreck at
+> Olivine
+>
+> Jasmine and Amphy
+> found a ship under
+> the pier. There
+> are #mon stuck
+> in it.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1790`
+
+> The Wreck at
+> Olivine
+>
+> Three #mon
+> freed, and Jasmine
+> said what she
+> meant. Amphy
+> glowed the whole
+> time.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1801`
+
+> Kiyo's Training
+>
+> The Karate King
+> trains behind the
+> falls on Mt.
+> Mortar. He wants a
+> trainer who will
+> do it properly.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1811`
+
+> Kiyo's Training
+>
+> Rocks, stones and
+> a sparring Machop,
+> and then the
+> battle. I am a
+> better trainer,
+> and my partner is
+> a better partner.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1822`
+
+> The Awakening
+>
+> Elm is waiting at
+> the lab, with
+> something pinned
+> to the wall.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1830`
+
+> The Awakening
+>
+> A dawn on the
+> tower, and Elm
+> with my Album
+> pinned up. The
+> good kind of not
+> finished.
+
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:84`
 
 > Kurt's oven. The
 > flame burns pale
@@ -2979,7 +4299,7 @@
 > turned shut and
 > stuck.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:91`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:95`
 
 > The flue wheel is
 > stuck shut, and
@@ -2990,7 +4310,7 @@
 > something. But
 > what?
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:101`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:105`
 
 > The flue wheel is
 > stuck, but a stick
@@ -3001,7 +4321,7 @@
 >
 > Prop it open?
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:111`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:115`
 
 > The flame turns
 > gold and roars!
@@ -3017,12 +4337,12 @@
 > It came out of the
 > first batch.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:125`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:129`
 
 > The oven roars,
 > gold and steady.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:130`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:134`
 
 > A charcoal pit.
 > Its door is held
@@ -3032,12 +4352,12 @@
 > inside is black
 > and fine.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:139`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:143`
 
 > The pit's door,
 > propped open.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:144`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:148`
 
 > A drip falls into
 > the dark water.
@@ -3046,7 +4366,7 @@
 > back late, after
 > it has stopped.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:152`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:156`
 
 > You think of the
 > burner in the
@@ -3466,6 +4786,377 @@
 > pleased with
 > itself.
 
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:207`
+
+> Hey!
+>
+> I am the Karate
+> King! I train
+> alone here in the
+> dark! ...Mostly
+> alone. The falls
+> are very good
+> company.
+>
+> You! Trainer! Come
+> behind the falls.
+> I'll show you how I
+> train, and then
+> you can battle me.
+> Hwaaarggh!
+
+**Kiyo** · `data/events/mortar.asm:224`
+
+> Kiyo: The falls,
+> the rocks, the
+> stones, the
+> sparring. THEN the
+> battle. Shortcuts
+> are for people
+> with bad knees.
+> Coming?
+
+**Kiyo** · `data/events/mortar.asm:235`
+
+> Kiyo: You again!
+> How is that
+> Tyrogue? Training?
+> Good! The falls
+> are open. Want to
+> train, for the fun
+> of it?
+
+**Kiyo** · `data/events/mortar.asm:245`
+
+> Kiyo: Hwaaarggh!
+> ...That's a no.
+> Fine. The falls
+> aren't going
+> anywhere. I tried
+> to move them once.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:254`
+
+> A board nailed to
+> the rock, in
+> thick, cheerful
+> strokes: THICK
+> WATER, STAND WIDE.
+> THIN WATER, STAND
+> NARROW. SPRAY,
+> STAND LOW. - KIYO.
+> (BELOW, SMALLER: I
+> FELL IN TWICE.)
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:267`
+
+> The falls here
+> pour in a thick
+> rope, loud enough
+> to feel in your
+> teeth. A stone
+> would sit here, if
+> it were asked
+> right.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:278`
+
+> The water here is
+> thin, a bright
+> sheet no wider
+> than a hand. A
+> stone would sit
+> here, if it were
+> asked right.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:288`
+
+> Here the falls
+> break into spray
+> that hangs in the
+> air. A stone would
+> sit here, if it
+> were asked right.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:297`
+
+> Your partner takes
+> the wrong stance
+> and the water has
+> an opinion about
+> it. SPLASH. Try
+> again.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:306`
+
+> Your partner
+> plants itself
+> wide, and the
+> stone rises under
+> it, as if it had
+> been waiting to be
+> asked.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:316`
+
+> Your partner
+> narrows, steady as
+> a post, and the
+> second stone rises
+> out of the thin
+> water.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:325`
+
+> Your partner drops
+> low in the spray,
+> and the third
+> stone comes up.
+> The way across is
+> made.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:334`
+
+> The stone holds,
+> wet and sure.
+
+**Machop** · `data/events/mortar.asm:339`
+
+> Machop: Ma-chop!
+> (It has been
+> waiting all
+> morning to hit
+> something.)
+
+**Kiyo** · `data/events/mortar.asm:347`
+
+> Kiyo: Hwaaarggh!
+> You made it
+> across! Now:
+> Machop spars with
+> your partner. One
+> rule: the head
+> turns before the
+> fist. Read it, and
+> answer. Ready?
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:359`
+
+> Machop's head turns
+> up. Its fist is
+> coming high.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:365`
+
+> Machop's head turns
+> to the side. Its
+> shoulder is
+> coming.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:372`
+
+> Machop's head turns
+> down. Its leg is
+> coming low.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:378`
+
+> What does your
+> partner do?
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:383`
+
+> Your partner does
+> exactly the wrong
+> thing,
+> beautifully, and
+> ends up in a heap.
+> Machop looks
+> sorry. Kiyo laughs
+> so hard he has to
+> sit down. Again!
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:395`
+
+> Your partner
+> ducks. The punch
+> passes overhead
+> and Machop punches
+> the falls.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:403`
+
+> Your partner
+> braces, and the
+> shoulder charge
+> bounces off it.
+> Machop sits down,
+> puzzled.
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:412`
+
+> Your partner hops,
+> and the sweeping
+> leg goes under it.
+> Machop spins in a
+> full circle.
+
+**Kiyo** · `data/events/mortar.asm:420`
+
+> Kiyo: Three
+> trials, and your
+> partner learned
+> all three. Now the
+> real thing! You
+> and me! KIAI!
+
+**Scene / narration** _(scene)_ · `data/events/mortar.asm:434`
+
+> I... I'm crushed...
+>
+> My training is
+> still not
+> enough... But a
+> loss is a loss. I
+> admit it.
+>
+> As proof that you
+> defeated me, I'll
+> give you a rare
+> fighting #mon.
+
+**Kiyo** · `data/events/mortar.asm:453`
+
+> Kiyo: Keep
+> training. I will
+> too. ...A boulder
+> beat me once. I'm
+> not going to let a
+> trainer do it as
+> well. Farewell!
+
+**Kiyo** · `data/events/mortar.asm:463`
+
+> Kiyo: Come back
+> any time. The
+> falls like
+> company. Machop
+> likes losing to
+> someone who isn't
+> me.
+
+**Cartographer** · `data/events/park.asm:64`
+
+> Cartographer:
+> Behold! The
+> National Park,
+> from memory! Every
+> path, every bench,
+> every... fountain.
+>
+> Someone said my
+> map looks
+> different from the
+> park. Nonsense!
+> But humor me:
+> check three
+> places, by the
+> south gate, to the
+> south-east and to
+> the north, and
+> tell me what you
+> find.
+
+**Cartographer** · `data/events/park.asm:85`
+
+> Cartographer:
+> Three places,
+> remember: by the
+> south gate, to the
+> south-east, and to
+> the north. Take
+> your time. The
+> park isn't going
+> anywhere. That is
+> rather the point
+> of a park.
+
+**Cartographer** · `data/events/park.asm:99`
+
+> Cartographer:
+> Well? ...A
+> fountain? A
+> SLOWPOKE? A
+> Snubbull for a
+> bench? Pidgey for
+> a meadow?
+
+**Cartographer** · `data/events/park.asm:109`
+
+> Cartographer: I
+> have drawn a
+> fountain around a
+> Slowpoke for six
+> years. ...I'll
+> redraw it.
+> Honestly, the
+> Slowpoke is
+> better. Thank you.
+> I'll sign it in the
+> corner, small.
+
+**Cartographer** · `data/events/park.asm:123`
+
+> Cartographer:
+> Redrawn! The
+> Slowpoke is in the
+> middle, where it
+> belongs. People
+> keep stopping to
+> look at the map,
+> and then at the
+> Slowpoke, and then
+> at each other. It's
+> a good park.
+
+**Scene / narration** _(scene)_ · `data/events/park.asm:137`
+
+> A Pokemon is going
+> about its day, not
+> at all bothered by
+> the park.
+
+**Scene / narration** _(scene)_ · `data/events/park.asm:144`
+
+> A Slowpoke is
+> asleep in the
+> middle of the
+> path, and everyone
+> walks round it. On
+> the cartographer's
+> map this spot is a
+> FOUNTAIN.
+
+**Scene / narration** _(scene)_ · `data/events/park.asm:155`
+
+> A Snubbull guards
+> a bench like a
+> very small
+> bouncer. On the
+> cartographer's map
+> this is QUIET
+> SEATING
+> (RESERVED).
+
+**Scene / narration** _(scene)_ · `data/events/park.asm:166`
+
+> A flock of Pidgey
+> argue over a
+> single crumb. On
+> the cartographer's
+> map this is MEADOW
+> (PEACEFUL).
+
 **Scene / narration** _(scene)_ · `data/events/presence.asm:108`
 
 > A flash, and in it
@@ -3708,6 +5399,276 @@
 >
 > Follow them?
 
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:190`
+
+> An empty tank, the
+> glass still wet.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:195`
+
+> A tank of green
+> water. A Gyarados,
+> scarred, thrashes
+> against the glass.
+> It is not angry.
+> It is frightened.
+> What do you do?
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:205`
+
+> Your lead partner
+> steps up to the
+> glass and answers
+> the Gyarados, low
+> and slow. The
+> thrashing stops. A
+> great eye turns to
+> you. The tank
+> gates open.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:217`
+
+> You throw the
+> lever. The
+> Gyarados thrashes
+> harder and the
+> glass groans. You
+> close the lever
+> again. Rushing is
+> not an answer.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:228`
+
+> You wait. The
+> Gyarados thrashes
+> harder, and
+> harder. Waiting is
+> not an answer
+> either.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:237`
+
+> A tank of dim
+> water. A
+> half-evolved
+> Gyarados is
+> tangled in a
+> tangle of old
+> cables, turning
+> slowly, tired.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:248`
+
+> Nothing in your
+> party can cut the
+> cables. The valve
+> wheel is still
+> there.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:256`
+
+> A quick slash from
+> your partner, and
+> the cables part.
+> The Gyarados is
+> free, and very
+> glad of it.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:265`
+
+> The valve wheel is
+> stiff and slow.
+> Turn after turn,
+> the water level
+> falls, the cables
+> go slack, and the
+> Gyarados slides
+> loose.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:276`
+
+> A tank with a lone
+> Magikarp, thin and
+> pale. It is too
+> small to swim the
+> drain by itself.
+> Carry it to the
+> grating?
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:286`
+
+> You walk the
+> Magikarp, one
+> careful square at
+> a time, to the
+> grating. It flops
+> once, in thanks,
+> and is gone.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:296`
+
+> The gates open and
+> the tank drains in
+> a rush. The
+> Pokemon slides out
+> through the
+> grating toward the
+> lake, and is gone.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:306`
+
+> The drain grating
+> is wide open now,
+> and the water in
+> it runs bright
+> toward the lake.
+> You follow it.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:315`
+
+> A drain grating,
+> bolted down. Water
+> under it, going
+> nowhere.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:322`
+
+> The tank water
+> runs out here into
+> the lake, and with
+> it, one by one,
+> the ones you set
+> free. Magikarp,
+> bright red, flip
+> at the surface for
+> no reason at all.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:334`
+
+> A Gyarados lies in
+> the shallows, eyes
+> half shut,
+> resting. The lake
+> beyond is clear.
+
+**Fisher** · `data/events/rescue.asm:342`
+
+> Fisher: Magikarp,
+> here! I haven't
+> seen a run in
+> years. Old-timers
+> say the season
+> used to start when
+> the leaves turned.
+> Maybe it starts
+> again. Maybe I can
+> sit here until it
+> does.
+
+**Fisher** · `data/events/rescue.asm:356`
+
+> Fisher: Nothing's
+> biting. The whole
+> lake is on edge,
+> somehow. It's like
+> it's listening for
+> something.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:48`
+
+> The pit smolders
+> now, and its smoke
+> does not rise
+> straight. It leans
+> west, thin and
+> steady, through a
+> gap in the trees,
+> as if it knew a
+> way.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:60`
+
+> The smoke leans
+> west, through the
+> gap in the trees.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:66`
+
+> Trees, close
+> together. Nothing
+> here is asking to
+> be gone through.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:73`
+
+> You push through
+> the gap, the way
+> the smoke went.
+> Beyond it, a
+> clearing, and the
+> smell of very old
+> fires.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:83`
+
+> A ring of old
+> stones, black with
+> a century of
+> smoke. The third
+> one leans toward
+> the middle, worn
+> smooth where
+> something once
+> leaned on it.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:95`
+
+> The third stone
+> leans toward the
+> middle. You know
+> why: a burner
+> leaned on it every
+> dusk, shouting
+> 'Wider!' at a kiln
+> that was not
+> listening.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:107`
+
+> The oven roars,
+> gold and steady.
+
+**Kurt** · `data/events/ring.asm:112`
+
+> Kurt: A ring of
+> stones in the
+> forest, west of my
+> pit? ...Every
+> apprentice I ever
+> had said the smoke
+> goes that way. I
+> thought it was the
+> wind. My master
+> used to say the
+> old burners kept
+> their kiln where
+> the smoke could
+> find it. I'll go
+> and look. In my
+> own time. With a
+> thermos.
+
+**Kurt** · `data/events/ring.asm:132`
+
+> Kurt: Still
+> thinking about
+> that ring. A kiln
+> that kept its door
+> open for a hundred
+> years, and no one
+> thanked it. I'll
+> bring it a log.
+
 **Scene / narration** _(scene)_ · `data/events/rite.asm:167`
 
 > The lake is black
@@ -3749,6 +5710,144 @@
 > Breath is done. It
 > was never about
 > force.
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:102`
+
+> A freight hatch in
+> the cliff, welded
+> shut. Someone has
+> been very
+> thorough.
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:110`
+
+> The hatch is not
+> welded after all.
+> Below it: a long,
+> dark tunnel, and
+> the smell of oil
+> and fish.
+
+**Grunt** · `data/events/route.asm:119`
+
+> Grunt: Hey! You!
+> Nobody comes down
+> the freight line!
+> Not even me,
+> officially!
+
+**Grunt** · `data/events/route.asm:127`
+
+> Grunt: Intruder!
+> Wait, was that the
+> boss's schedule?
+> No. INTRUDER!
+
+**Grunt** · `data/events/route.asm:134`
+
+> Grunt: Halt! The
+> tanks are not a
+> tourist
+> attraction!
+
+**Grunt** · `data/events/route.asm:141`
+
+> Grunt: I was told
+> to watch the lamps
+> and I watched the
+> lamps! You are not
+> a lamp!
+
+**Grunt** · `data/events/route.asm:149`
+
+> Grunt: Grunt down!
+> Tell no one I said
+> that!
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:155`
+
+> A heavy switch
+> panel, with a row
+> of lamp breakers.
+> Switch off the
+> lamps in this
+> stretch?
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:164`
+
+> You leave the
+> lamps alone.
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:169`
+
+> The lamps are out.
+> The tunnel is dark
+> and smells of old
+> oil.
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:176`
+
+> The lamps go out,
+> one after another.
+> In the dark, the
+> guards will see
+> nothing.
+
+**LOGBOOK** · `data/events/route.asm:184`
+
+> LOGBOOK: Freight,
+> Mahogany to the
+> Station. Tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. Every
+> entry is signed
+> with a lamp.
+
+**LOGBOOK** · `data/events/route.asm:196`
+
+> LOGBOOK: Freight,
+> Mahogany to the
+> Station. Tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. A copy of
+> every page has
+> been made. Elm has
+> it. These pages
+> are only the
+> original.
+
+**LOGBOOK** · `data/events/route.asm:211`
+
+> LOGBOOK: Freight,
+> Mahogany to the
+> Station. Tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. One page,
+> the one for the
+> tanks, has been
+> torn out. Nobody
+> tore it. It is
+> just not there.
+
+**LOGBOOK** · `data/events/route.asm:226`
+
+> LOGBOOK: Freight,
+> Mahogany to the
+> Station. Tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. In the
+> margin of the last
+> page, a
+> thumbprint, clean,
+> small and careful.
 
 **Scene / narration** _(scene)_ · `data/events/sea.asm:218`
 
@@ -4171,7 +6270,7 @@
 > The records wait,
 > untouched.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:124`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:147`
 
 > Wind, rain and
 > thunder! A bare
@@ -4184,12 +6283,12 @@
 > there, something
 > fast is running.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:136`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:159`
 
 > The storm rolls on
 > over the hill.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:141`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:164`
 
 > CRACK! A bolt hits
 > the hill to the
@@ -4199,7 +6298,7 @@
 > showing you the
 > way!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:151`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:174`
 
 > CRACK! Another
 > bolt, far to the
@@ -4208,7 +6307,7 @@
 > It wants you to
 > keep coming!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:160`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:183`
 
 > CRACK! This one
 > hits a long way to
@@ -4219,7 +6318,7 @@
 > hair is standing
 > on end.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:171`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:194`
 
 > CRACK! The last
 > bolt hits to the
@@ -4230,21 +6329,21 @@
 > Something is
 > waiting there.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:182`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:205`
 
 > A burning scar in
 > the grass. The
 > lightning has more
 > to say.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:189`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:212`
 
 > The fire has
 > burned down to
 > glowing glass. It's
 > still warm.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:196`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:219`
 
 > A yellow streak
 > crosses the hill,
@@ -4332,7 +6431,871 @@
 > paws still
 > shimmers.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:95`
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:472`
+
+> Where should she
+> stand?
+
+**Naoko** · `data/events/theatre.asm:477`
+
+> Naoko: I lead from
+> the edge. I always
+> have. A leader in
+> the middle gets
+> trodden on.
+
+**Naoko** · `data/events/theatre.asm:485`
+
+> Naoko: The edge.
+> Adequate.
+
+**Naoko** · `data/events/theatre.asm:490`
+
+> Naoko: Straight
+> backs, everyone.
+> We have a guest.
+
+**Sayo** · `data/events/theatre.asm:496`
+
+> Sayo: I keep
+> Naoko's beat, so I
+> stand next to her.
+> Anywhere else and
+> the beat gets lost
+> between us.
+> Honestly.
+
+**Sayo** · `data/events/theatre.asm:506`
+
+> Sayo: Tap, tap.
+> There. The beat is
+> back.
+
+**Sayo** · `data/events/theatre.asm:512`
+
+> Sayo: One, two.
+> One, two. Don't
+> smile on the beat.
+
+**Zuki** · `data/events/theatre.asm:518`
+
+> Zuki: My hairpin
+> only shows from
+> the edge. I
+> changed it for
+> this dance. The
+> edge, please.
+
+**Zuki** · `data/events/theatre.asm:527`
+
+> Zuki: The edge!
+> Now everyone can
+> see it. The dance,
+> I mean.
+
+**Zuki** · `data/events/theatre.asm:534`
+
+> Zuki: Camellia,
+> this month. Did
+> you notice? Don't
+> answer.
+
+**Kuni** · `data/events/theatre.asm:541`
+
+> Kuni: I copy Zuki,
+> but I trip if I'm
+> on her right. Left
+> of her, please! I
+> trained a lot. It's
+> the stage that's
+> wrong.
+
+**Kuni** · `data/events/theatre.asm:551`
+
+> Kuni: On her left!
+> Look, I'm not
+> tripping! Yet.
+
+**Kuni** · `data/events/theatre.asm:557`
+
+> Kuni: I trained a
+> lot, and it shows.
+> Mostly. Sometimes.
+
+**Miki** · `data/events/theatre.asm:563`
+
+> Miki: The middle,
+> or I fall asleep
+> against the wall.
+> ...I'm not asleep.
+> I'm resting my
+> eyes. In the
+> middle.
+
+**Miki** · `data/events/theatre.asm:573`
+
+> Miki: Mmm. The
+> middle. Warm. I'm
+> awake. Truly.
+
+**Miki** · `data/events/theatre.asm:579`
+
+> Miki: Zzz... oh.
+> Are we dancing?
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:584`
+
+> The sisters wait,
+> fans closed. Shall
+> they dance?
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:590`
+
+> The five stand
+> still, each where
+> she wants to be.
+> Nobody complains.
+> Naoko checks the
+> sky for rain, out
+> of habit.
+
+**Morty** · `data/events/theatre.asm:600`
+
+> Morty: Five
+> dancers and no
+> complaints. That
+> is a first in my
+> lifetime. Gastly,
+> the lanterns!
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:609`
+
+> The lanterns dim.
+> Five fans rise,
+> together, like a
+> held breath.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:616`
+
+> The Figure of the
+> Two Towers: one
+> fan bright, one
+> dark. Nobody moves
+> for a long moment.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:624`
+
+> The Figure of the
+> Fire Night: red
+> fans rise and
+> fall, and three
+> shapes climb out
+> of them into the
+> rain.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:634`
+
+> The Figure of the
+> Three Roads: each
+> sister crosses the
+> stage by a
+> different path.
+> Where she stops,
+> something waits.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:644`
+
+> The Figure of the
+> Dawn: gold fans
+> open all together,
+> and something with
+> a rainbow in its
+> wings crosses the
+> stage.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:654`
+
+> The Figure of the
+> Deep: the fans
+> snap shut like
+> thunder, and a
+> great shape rises
+> through the floor
+> with a storm
+> behind it.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:665`
+
+> The Figure of
+> Still Water: the
+> fans lower,
+> slowly, until the
+> whole stage is
+> quiet and
+> something vast
+> looks in.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:676`
+
+> The Figure of the
+> Song: the sisters
+> hum one note
+> together, and the
+> floor seems to
+> answer.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:685`
+
+> Naoko adds a new
+> figure to the
+> dance without a
+> word. It looks as
+> if they had been
+> waiting for it.
+
+**Scene / narration** _(scene)_ · `data/events/theatre.asm:694`
+
+> The lanterns come
+> up. Morty
+> applauds, and so
+> does the Gastly,
+> with no hands.
+
+**Morty** · `data/events/theatre.asm:702`
+
+> Morty: Each sister
+> knows what she
+> needs. Ask them
+> one at a time. And
+> keep Gastly away
+> from the lanterns.
+
+**Morty** · `data/events/theatre.asm:711`
+
+> Morty: The old
+> dance has always
+> grown. It
+> remembers who
+> watched. Ask any
+> sister.
+
+**Morty** · `data/events/theatre.asm:720`
+
+> Morty: Ah. The
+> sisters are
+> rehearsing the old
+> dance and cannot
+> agree where anyone
+> stands. The legend
+> says it has five
+> dancers and an
+> audience. Today
+> the audience is me
+> and a Gastly.
+> Would you help?
+
+**Morty** · `data/events/theatre.asm:735`
+
+> Morty: The sisters
+> are still arguing
+> about where to
+> stand. Will you
+> come and help?
+
+**Morty** · `data/events/theatre.asm:743`
+
+> Morty: The sisters
+> are rehearsing.
+> They dance
+> whenever someone
+> watches. Shall I
+> take you
+> backstage?
+
+**Morty** · `data/events/theatre.asm:753`
+
+> Morty: Of course.
+> They will still be
+> arguing later.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:285`
+
+> The pool is empty.
+> Where Lugia lay
+> there is a stair
+> of wet stone going
+> down, and the roar
+> of a storm at its
+> foot.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:295`
+
+> The pool lies
+> still. Under it a
+> stair of wet stone
+> has appeared, and
+> at its foot the
+> sound of rain on
+> water.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:305`
+
+> The pool hums, low
+> and steady. Under
+> it a stair of wet
+> stone has
+> appeared, and at
+> its foot, the sea.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:314`
+
+> The current shoves
+> you back the way
+> you came.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:320`
+
+> A bronze sluice
+> wheel, green with
+> salt. Turning it
+> would change which
+> way the water runs
+> in the channels.
+> Turn it?
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:330`
+
+> The wheel groans
+> round. Far below,
+> gates open, and
+> the sea comes in.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:337`
+
+> The wheel groans
+> round. Far below,
+> gates close, and
+> the sea draws out.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:344`
+
+> The sluice wheel
+> spins freely.
+> There is no water
+> left to turn.
+
+**Student** · `data/events/tide_run.asm:351`
+
+> Student: Master
+> Chuck said not to
+> panic. I'm
+> panicking
+> politely. Thank
+> you! I'll swim back
+> along the rope!
+
+**Chuck** · `data/events/tide_run.asm:361`
+
+> Chuck: Whatever
+> you woke up in
+> that hall, the sea
+> hasn't forgiven us.
+> It's been like this
+> since. My three
+> students went out
+> after a #mon
+> and the tide took
+> them. One on each
+> rock, one in each
+> pool. HAH! I'd go,
+> but the rope won't
+> reach twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · `data/events/tide_run.asm:384`
+
+> Chuck: Whatever
+> you let sleep down
+> here, the sea's
+> kept steady for
+> it. It's my
+> students who aren't
+> steady. Three of
+> them went out
+> after a #mon
+> and the tide took
+> them, one on each
+> rock, one in each
+> pool. HAH! The
+> rope won't reach
+> twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · `data/events/tide_run.asm:408`
+
+> Chuck: You heard
+> something in that
+> hall? The sea's
+> been humming all
+> day. My students
+> think it's me. They
+> went out after a
+> #mon and the
+> tide took them,
+> one on each rock,
+> one in each pool.
+> HAH! The rope won't
+> reach twice.
+>
+> The channels run
+> one way in a flood
+> and the other in
+> an ebb. The wheels
+> turn the tide.
+> Read the water.
+
+**Chuck** · `data/events/tide_run.asm:430`
+
+> Chuck: One in each
+> pool, three in
+> all. The channels
+> run one way in a
+> flood and the
+> other in an ebb.
+> If a pool's shut to
+> you, find its
+> wheel. They're on
+> the rocks, and
+> here.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:444`
+
+> Chuck, from far
+> off: Something's
+> under you! Hold
+> still! Don't you
+> dare make a sound!
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:452`
+
+> The sea heaves.
+> Lugia rises out of
+> the storm, wings
+> spread, and the
+> thunder cracks as
+> if it had been
+> waiting for this.
+> Its eye finds
+> yours.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:464`
+
+> It does not
+> strike. It looks
+> at what you did to
+> its sleep, and for
+> a long moment you
+> feel every bit of
+> it. Then it dives,
+> and the wave that
+> follows lifts you
+> and sets you
+> gently down.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:478`
+
+> The water stills.
+> Lugia rises under
+> you slowly, white
+> and enormous, rain
+> running off its
+> wings in sheets of
+> light.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:488`
+
+> It lowers its head
+> until its eye is
+> level with yours.
+> It knows what you
+> left alone. Then
+> it sinks back into
+> the dark, and the
+> rain stops.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:499`
+
+> A note, long and
+> low, comes up
+> through the water.
+> Lugia rises under
+> you, and the note
+> rises with it, and
+> everything in the
+> Run goes quiet to
+> hear it.
+
+**Scene / narration** _(scene)_ · `data/events/tide_run.asm:511`
+
+> The song ends. The
+> water draws back
+> from the channels
+> like a held
+> breath, and does
+> not return. Lugia
+> dips beneath the
+> surface, and is
+> gone.
+
+**Chuck** · `data/events/tide_run.asm:523`
+
+> Chuck: It looked
+> at you. Not at me.
+> I've fought #mon
+> all my life, and I
+> have never been so
+> glad to be
+> ignored. HAH! My
+> students are fine.
+> The storm's gone.
+> So's my nerve.
+
+**Chuck** · `data/events/tide_run.asm:536`
+
+> Chuck: It looked
+> at you and went.
+> Whatever you did
+> in that hall, you
+> did it right. I've
+> been a trainer all
+> my life and I
+> wanted to bow.
+> HAH! I didn't. Not
+> quite.
+
+**Chuck** · `data/events/tide_run.asm:549`
+
+> Chuck: The sea
+> parted. The sea.
+> I'll be telling
+> that to students
+> for years, and
+> none of them will
+> believe me. HAH!
+> Go on. You earned
+> the quiet.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:208`
+
+> A service ladder
+> bolted to the
+> wall, up to a
+> hatch. The hatch
+> is shut, and the
+> ladder is cold.
+> Nothing up there
+> is yours to decide
+> yet.
+
+**Petrel** · `data/events/tower.asm:220`
+
+> Petrel: Oh, thank
+> goodness, the new
+> cleaner! Finally.
+> The mop is there,
+> the bucket is not,
+> and please don't
+> touch the glass.
+> The glass is
+> Archer's.
+
+**Petrel** · `data/events/tower.asm:232`
+
+> Petrel: ...You're
+> not on the staff
+> list. Hm. Neither
+> is this coat, now
+> that I think of
+> it. I'm Petrel,
+> this week. Archer
+> is at the console.
+> He wants to meet
+> everybody, one at
+> a time. I must
+> change.
+
+**Proton** · `data/events/tower.asm:247`
+
+> Proton: Heh heh
+> heh! You look at
+> those numbers?
+> Number one in
+> evolution, and I
+> did the sums
+> myself. Archer
+> only did the
+> filing. Everyone
+> forgets that.
+
+**Proton** · `data/events/tower.asm:260`
+
+> Proton: You think
+> that signal will
+> stop because you
+> are standing in a
+> room? It has run
+> since before I was
+> promoted! ...I
+> have a meeting. In
+> a different room.
+> Archer, a visitor!
+
+**Ariana** · `data/events/tower.asm:273`
+
+> Ariana: You're
+> early. The
+> schedule had
+> intruders at
+> three-fifteen. It
+> is three-twelve.
+> Mind the carpet,
+> please. It is not
+> insured against
+> sorrow.
+
+**Ariana** · `data/events/tower.asm:286`
+
+> Ariana: Subjects
+> are inventory. You
+> are a disruption
+> to inventory, and
+> I am updating the
+> schedule. The
+> console is behind
+> me, if you insist.
+> Archer will see
+> you now.
+
+**Archer** · `data/events/tower.asm:299`
+
+> Archer: Prof. Elm.
+> A professor with a
+> library card. The
+> records left this
+> building in your
+> bag, and I made no
+> mistake. I only
+> forgot that paper
+> travels.
+
+**Archer** · `data/events/tower.asm:311`
+
+> Archer: The lever
+> is behind me. If
+> you stop the
+> signal you will be
+> the first to.
+> Whoever holds the
+> paper holds the
+> story, and it is
+> not me. Go on. It
+> is evidence now,
+> not mine.
+
+**Archer** · `data/events/tower.asm:325`
+
+> Archer: The
+> terminal is blank.
+> All of it. Every
+> tank, every page,
+> every name.
+> Someone has done
+> me a kindness and
+> ruined me in the
+> same stroke.
+
+**Archer** · `data/events/tower.asm:337`
+
+> Archer: A file
+> with no files. The
+> signal is the last
+> thing here with my
+> name on it. Break
+> it, then, and I
+> have no name at
+> all. Go on. I will
+> not stand in the
+> way of a clean
+> desk.
+
+**Archer** · `data/events/tower.asm:351`
+
+> Archer: Silver.
+> You are early too.
+> And you read the
+> records, I assume,
+> since someone left
+> them on a screen
+> like a letter on a
+> doormat.
+
+**Silver** · `data/events/tower.asm:362`
+
+> Silver: I found
+> them.
+
+**Archer** · `data/events/tower.asm:367`
+
+> Archer: Then you
+> know who signed
+> them. A man in a
+> long coat. He
+> would be proud of
+> you, you know. Of
+> the way you read.
+
+**Silver** · `data/events/tower.asm:377`
+
+> Silver: No.
+
+**Archer** · `data/events/tower.asm:381`
+
+> Archer: ...No. I
+> suppose not. The
+> lever is yours,
+> then. Both of you.
+> I have a desk to
+> tidy.
+
+**Petrel** · `data/events/tower.asm:390`
+
+> Petrel: Hm. You
+> fight better than
+> you clean. I'll put
+> that in the
+> report. Under a
+> different name.
+
+**Proton** · `data/events/tower.asm:399`
+
+> Proton: Number one
+> in evolution,
+> number two in
+> losing to you! I'll
+> be at my meeting!
+
+**Ariana** · `data/events/tower.asm:407`
+
+> Ariana: Noted.
+> Three-seventeen:
+> intruder defeats
+> Ariana. I'll update
+> the schedule.
+
+**Archer** · `data/events/tower.asm:415`
+
+> Archer: I will not
+> stop you. But if
+> you want to know
+> what you are
+> dealing with, we
+> can settle it the
+> old way. A battle?
+
+**Archer** · `data/events/tower.asm:425`
+
+> Archer: ...A clean
+> desk. A clean
+> defeat. He would
+> have called this a
+> mistake.
+
+**Silver** · `data/events/tower.asm:433`
+
+> Silver: Talk to
+> him first.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:438`
+
+> A heavy lever.
+> Archer stands
+> beside it,
+> watching you. You
+> should talk to him
+> first.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:447`
+
+> The lever is down.
+> The signal is off.
+> The tower hums
+> with nothing at
+> all.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:455`
+
+> You take the lever
+> in both hands. It
+> resists, as if it
+> had never been
+> asked.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:463`
+
+> The signal stops.
+> Far below, through
+> the stone, a long
+> low cry crosses
+> the lake. Then the
+> water goes quiet,
+> and stays that
+> way.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:474`
+
+> Lance stands
+> before the tanks
+> and says nothing
+> for a long time.
+
+**Lance** · `data/events/tower.asm:481`
+
+> Lance: The Lake. I
+> remember you.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:486`
+
+> Lance opens the
+> last tank gates,
+> one by one. What
+> was in them slides
+> out toward the
+> lake. He says
+> nothing more.
+
+**Lance** · `data/events/tower.asm:496`
+
+> Lance: Already
+> done. Good. Go
+> home.
+
+**Lance** · `data/events/tower.asm:502`
+
+> Lance: Quiet now.
+
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:96`
 
 > Dawn, after rain.
 > The feather in
@@ -4342,54 +7305,54 @@
 > You wait at the
 > top of the tower.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:105`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:106`
 
 > The feather shim-
 > mers in the light.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:110`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:111`
 
 > Far below, the
 > Sprout Tower bells
 > ring together.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:116`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:117`
 
 > You remember the
 > fire night, and
 > three tellings.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:122`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:123`
 
 > A leaf drifts up
 > from Ilex, green
 > in the gold.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:128`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:129`
 
 > Letters from the
 > records float in
 > the light, then
 > fade.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:135`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:136`
 
 > Three shapes cross
 > the far roads,
 > small as sparks.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:141`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:142`
 
 > You think of Lyra,
 > who saw it too.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:146`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:147`
 
 > Elm's note comes
 > to mind: keep
 > looking.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:152`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:153`
 
 > A vast shape
 > crosses the rising
@@ -4400,12 +7363,12 @@
 > Then it is gone.
 > It never said why.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:114`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:118`
 
 > Wet stone, black
 > with age.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:119`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:123`
 
 > The wall is wet to
 > here. Something
@@ -4413,21 +7376,21 @@
 > the water: not
 > now.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:127`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:131`
 
 > The water draws
 > back from the wall
 > and a gap shows,
 > just wide enough.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:134`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:138`
 
 > A slab of stone
 > that was never a
 > door slides aside.
 > Light spills out.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:141`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:145`
 
 > A pool, black and
 > still, in a hall
@@ -4437,7 +7400,7 @@
 > Something sleeps
 > under it.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:151`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:155`
 
 > Something vast
 > rises, white and
@@ -4446,27 +7409,351 @@
 > unkindly, and
 > leaves.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:160`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:164`
 
 > You turn away and
 > let it sleep.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:165`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:169`
 
 > Far below, a slow
 > breath, in time
 > with the tide.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:171`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:175`
 
 > The pool is empty
 > and still.
 
-**Scene / narration** _(scene)_ · `data/events/whirl.asm:176`
+**Scene / narration** _(scene)_ · `data/events/whirl.asm:180`
 
 > The pool, black
 > and still. It
 > sleeps.
+
+**Jasmine** · `data/events/wreck.asm:249`
+
+> Jasmine: ...Hello.
+> Your light... the
+> beacon... it
+> brought something
+> up. Under the
+> pier. A ship.
+>
+> Amphy says there
+> are #mon in it.
+> Stuck. ...Would
+> you come? Please?
+
+**Jasmine** · `data/events/wreck.asm:262`
+
+> Jasmine: ...The
+> ship. Amphy is
+> waiting. Will you
+> come?
+
+**Jasmine** · `data/events/wreck.asm:269`
+
+> Jasmine: ...Yes.
+> Of course. I'll...
+> wait. Amphy will
+> wait too.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:276`
+
+> A hatch in the
+> rocks under the
+> pier, rusted shut
+> and very wet. It
+> would take someone
+> with a reason to
+> open it.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:286`
+
+> The hatch swings
+> in. Below it, dark
+> water, and a
+> faint, steady
+> glow.
+
+**Jasmine** · `data/events/wreck.asm:294`
+
+> Jasmine: ...The
+> doors are dead.
+> Amphy can wake
+> them, from a
+> plate. Amphy
+> doesn't like rust.
+> ...Please don't
+> make her.
+
+**Jasmine** · `data/events/wreck.asm:305`
+
+> Jasmine: One door.
+> ...Amphy is a
+> little tired. She
+> says it's fine.
+
+**Jasmine** · `data/events/wreck.asm:312`
+
+> Jasmine: The
+> cabin. ...There's
+> someone in the dry
+> tank. I can hear
+> it.
+
+**Jasmine** · `data/events/wreck.asm:320`
+
+> Jasmine: ...Thank
+> you. I'll tell the
+> others. In a very
+> small voice. They
+> will have to lean
+> in.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:329`
+
+> A brass plate,
+> worn bright by
+> hands. Ask Amphy
+> to wake it?
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:336`
+
+> A copper plate,
+> polished by years
+> of use. Ask Amphy
+> to wake it?
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:343`
+
+> A bronze plate,
+> green with rust.
+> Amphy would not
+> like this. Ask her
+> anyway?
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:351`
+
+> You leave the
+> plate alone.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:356`
+
+> The plate is warm.
+> The door beyond it
+> stands open.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:362`
+
+> Amphy touches the
+> plate, yelps, and
+> gives you a look
+> of great dignity.
+> The plate was
+> dead. So is her
+> trust, for a
+> moment.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:373`
+
+> Jasmine, from
+> behind you, barely
+> audible: Amphy...
+> please.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:380`
+
+> The plate flares
+> gold. Far above, a
+> door groans, and
+> the water in the
+> doorway is still.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:388`
+
+> The plate flares
+> gold. A hatch to
+> the cabin swings
+> open, and dry air
+> rushes out.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:396`
+
+> A Staryu is
+> tangled in an old
+> fishing net, its
+> gem pinging
+> weakly. Free it?
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:404`
+
+> The net comes
+> loose. The Staryu
+> spins once and
+> shoots out through
+> a hole in the
+> hull.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:413`
+
+> A Shellder is
+> jammed in a split
+> crate, clapping
+> its shell in
+> protest. Free it?
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:421`
+
+> The crate gives.
+> The Shellder pops
+> out like a cork
+> and floats away,
+> very offended.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:429`
+
+> A Lanturn is shut
+> in a dry tank, its
+> lure dim. The
+> latch is stiff but
+> not rusted. Open
+> it?
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:438`
+
+> The tank opens
+> onto a drain. The
+> Lanturn slides
+> through, and its
+> lure lights, once,
+> as it goes.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:447`
+
+> You leave it, for
+> now.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:452`
+
+> Jasmine comes up
+> through the hatch
+> with Amphy, and
+> stands in the
+> empty cabin for a
+> moment.
+
+**Jasmine** · `data/events/wreck.asm:461`
+
+> Jasmine: Amphy was
+> the only voice I
+> trusted, for a
+> long time. Today
+> she spoke for both
+> of us. ...Thank
+> you for being
+> quiet enough to
+> hear her.
+
+**Scene / narration** _(scene)_ · `data/events/wreck.asm:473`
+
+> A ship's log,
+> swollen shut with
+> water. You cannot
+> read it from here.
+
+**The log** · `data/events/wreck.asm:480`
+
+> The log: THE
+> LAMP-KEEPER'S LAMP
+> WENT OUT IN THE
+> STORM. WE KEPT THE
+> LANTURN IN THE DRY
+> TANK TO LIGHT THE
+> WAY HOME. IT DID.
+> WE DID NOT.
+
+## BeautifulBeach
+
+**Rudy** · `maps/BeautifulBeach.asm:276`
+
+> Rudy: I'm Rudy of
+> the Orange Crew. I
+> teach dancing here
+> by the docks, and
+> I battle the same
+> way: with rhythm.
+>
+> Three solo rounds:
+> Grass, Fire,
+> Water. Each at
+> level 50. Pick one
+> #mon of the
+> right type each
+> round. Win all
+> three.
+>
+> Shall we dance?
+
+**Rudy** · `maps/BeautifulBeach.asm:294`
+
+> Round one: the
+> Grass step. Pick a
+> Grass #mon.
+
+**Rudy** · `maps/BeautifulBeach.asm:299`
+
+> Round two: the
+> Fire step, hot and
+> quick. Pick a
+> Fire-type #mon.
+
+**Rudy** · `maps/BeautifulBeach.asm:305`
+
+> Final round: the
+> Water step, slow
+> and long. Pick a
+> Water #mon.
+
+**Rudy** · `maps/BeautifulBeach.asm:311`
+
+> Wrong partner for
+> this step! Pick a
+> #mon of the
+> round's type.
+>
+> Eggs sit this one
+> out. They're still
+> learning to dance.
+
+**Rudy** · `maps/BeautifulBeach.asm:320`
+
+> Rudy: What
+> graceful footwork!
+> I would applaud,
+> but I'm still out
+> of breath.
+
+**Rudy** · `maps/BeautifulBeach.asm:327`
+
+> I take this round!
+> Rhythm wins, dear.
+
+**Rudy** · `maps/BeautifulBeach.asm:331`
+
+> Take a breather.
+>
+> We start again
+> from round one,
+> any time.
+
+**Rudy** · `maps/BeautifulBeach.asm:337`
+
+> Three clean
+> rounds! You kept
+> the beat, every
+> beat.
 
 ## BurnedTowerPast
 
@@ -4537,6 +7824,16 @@
 > take you home.
 > Go back?
 
+## DanceStage
+
+**Gastly** · `maps/DanceStage.asm:48`
+
+> Gastly: Gas-
+> tly!
+>
+> (It applauds, with
+> no hands.)
+
 ## DragonsDenPast
 
 **Celebi** · `maps/DragonsDenPast.asm:69`
@@ -4606,6 +7903,24 @@
 > in the dusk.
 >
 > Go home?
+
+## IlexForest
+
+**Iron Mask** · `maps/IlexForest.asm:1523`
+
+> Sammy: Celebi
+> keeps looking at
+> you like it
+> already knows you.
+>
+> Has it taken you
+> back, to somewhere
+> old? It did that
+> to me, too.
+>
+> It isn't scary. It
+> just wants someone
+> to come along.
 
 ## IlexForestPast
 
@@ -4679,6 +7994,126 @@
 > It seems ready to
 > take you home.
 > Go back?
+
+## IlexKilnRing
+
+**Boulder Rock** · `maps/IlexKilnRing.asm:36`
+
+> A stone black with
+> a century of
+> smoke.
+
+**Mon Icon** · `maps/IlexKilnRing.asm:42`
+
+> A Slugma sleeps in
+> the cold hearth,
+> warm as a loaf.
+>
+> It does not know
+> it is the kiln
+> now.
+
+## LakeOfRage
+
+**Gramps** · `maps/LakeOfRage.asm:438`
+
+> Funny. The water's
+> gone still. The
+> Gyarados just
+> float, like they're
+> listening for
+> something that
+> stopped.
+>
+> Maybe now they'll
+> listen to the
+> lake instead.
+
+## LakeOfRageOutlet
+
+**Mon Icon** · `maps/LakeOfRageOutlet.asm:37`
+
+> A Magikarp, bright
+> red, flipping at
+> the surface for no
+> reason at all.
+
+**Mon Icon** · `maps/LakeOfRageOutlet.asm:44`
+
+> A Gyarados lies in
+> the shallows, eyes
+> half shut. It is
+> not angry. It is
+> not anything.
+> It is resting.
+
+## OaksLab
+
+**Oak** · `maps/OaksLab.asm:711`
+
+> Oak: ...And Celebi
+> has taken you into
+> the past as well?
+>
+> Then you know what
+> I know: it isn't
+> running from the
+> world. It's looking
+> for company.
+>
+> Keep it good
+> company, will you?
+
+## RocketStationTower
+
+**Sign / inspected thing** _(sign)_ · `maps/RocketStationTower.asm:37`
+
+> A map of the Lake
+> of Rage, with a
+> red dot at its
+> south shore.
+> Under it: a
+> signal, repeating.
+
+## RockyBeach
+
+**Danny** · `maps/RockyBeach.asm:265`
+
+> Danny: You made it
+> all the way up!
+> ...Well, around.
+> Mostly up.
+>
+> Now let's see how
+> you handle a team.
+
+**Danny** · `maps/RockyBeach.asm:274`
+
+> Danny: I'm Danny.
+> See the ridge up
+> north? Follow the
+> path up to the
+> cave.
+>
+> Let the ice carry
+> you, and use the
+> rocks to stop and
+> turn. They're the
+> brakes. Trust me,
+> I tested them with
+> my face.
+>
+> Find the dry shelf
+> at the top, then
+> come back to me.
+
+**Danny** · `maps/RockyBeach.asm:292`
+
+> Danny: Tougher
+> than the rocks!
+> And the rocks have
+> never once let me
+> win.
 
 ## Route29
 
@@ -4822,7 +8257,7 @@
 
 ## RuinsOfAlphResearchCenter
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:641`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:657`
 
 > Molly: Oh! It's
 > you! Papa said you
@@ -4831,6 +8266,80 @@
 > Papa went into the
 > Ruins to study the
 > Unown…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:678`
+
+> Molly: Oh! It's
+> you! You said the
+> Unown were a
+> message. Papa went
+> to read it.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:701`
+
+> Molly: Oh! It's
+> you! You said they
+> point at a place.
+> Papa went to find
+> it.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:724`
+
+> Molly: Oh! It's
+> you! You said they
+> remember. Papa
+> went to ask them.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
 >
 > …and he never came
 > back.
@@ -4906,6 +8415,118 @@
 > It seems ready to
 > take you home.
 > Go back?
+
+## TrainingFalls
+
+**Boulder Rock** · `maps/TrainingFalls.asm:66`
+
+> A rock that does
+> not mean to move.
+> Some rocks are
+> walls.
+
+## ValenciaHouse
+
+**Luana** · `maps/ValenciaHouse.asm:95`
+
+> Luana: I'm Luana of
+> the Orange Crew.
+> My son learned to
+> battle with just
+> two partners, and
+> he says it made
+> him braver.
+>
+> Each of us picks
+> two for singles,
+> at level 50.
+> Ready?
+
+**Luana** · `maps/ValenciaHouse.asm:109`
+
+> Pick your lead,
+> then one partner.
+> Trust them to
+> cover for each
+> other.
+
+**Luana** · `maps/ValenciaHouse.asm:117`
+
+> Please pick two
+> different #mon.
+>
+> Eggs sit this out.
+> Mine would have,
+> too, if they'd been
+> allowed.
+
+**Luana** · `maps/ValenciaHouse.asm:126`
+
+> Luana: You and
+> your #mon move
+> as one! My son
+> would like you.
+
+**Luana** · `maps/ValenciaHouse.asm:133`
+
+> My pair held on!
+> They are very
+> stubborn. They get
+> it from the
+> family.
+
+**Luana** · `maps/ValenciaHouse.asm:141`
+
+> Come back any
+> time, and try a
+> new pair. I'll put
+> the kettle on.
+
+## WarmBeach
+
+**Cissy** · `maps/WarmBeach.asm:259`
+
+> Cissy: Smooth
+> sailing! You read
+> the sea like you
+> were born in it.
+>
+> Now read my team.
+> It's trickier than
+> tide tables, and
+> it bites.
+
+**Cissy** · `maps/WarmBeach.asm:270`
+
+> Cissy: I'm Cissy. I
+> teach the island's
+> kids to read
+> waves, and to
+> laugh when they
+> fall in.
+>
+> Surf at the west
+> end of this beach
+> and start in the
+> deep corner. Go
+> south of the first
+> buoy line, then
+> north of the
+> second.
+>
+> Stay in the water,
+> and finish at the
+> east end. I'll be
+> on shore, with
+> towels.
+
+**Cissy** · `maps/WarmBeach.asm:292`
+
+> Cissy: Ha! You
+> rode every wave.
+> My students will
+> be unbearable
+> about this.
 
 ## WellHillPast
 

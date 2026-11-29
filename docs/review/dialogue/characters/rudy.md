@@ -2,72 +2,88 @@
 
 # Character: Rudy
 
-10 text blocks, 95 words, in 1 places. Order: by progression stage, then map.
+10 text blocks, 149 words, in 1 places. Order: by progression stage, then map.
 
 **Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:276`
 
-> I'm Rudy of the
-> Orange Crew.
+> Rudy: I'm Rudy of
+> the Orange Crew. I
+> teach dancing here
+> by the docks, and
+> I battle the same
+> way: with rhythm.
 >
-> I teach dancing
-> here by the docks.
->
-> Three solo rounds.
-> Grass, Fire, Water
-> Each at level 50.
->
-> Pick one of the
+> Three solo rounds:
+> Grass, Fire,
+> Water. Each at
+> level 50. Pick one
+> #mon of the
 > right type each
-> round.
->
-> Win all three.
+> round. Win all
+> three.
 >
 > Shall we dance?
 
-**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:291`
+**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:294`
 
-> Round one. Pick a
+> Round one: the
+> Grass step. Pick a
 > Grass #mon.
-
-**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:295`
-
-> Round two. Pick a
-> Fire-type #mon.
 
 **Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:299`
 
-> Final. Pick a
+> Round two: the
+> Fire step, hot and
+> quick. Pick a
+> Fire-type #mon.
+
+**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:305`
+
+> Final round: the
+> Water step, slow
+> and long. Pick a
 > Water #mon.
 
-**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:303`
+**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:311`
 
-> Pick a #mon of
-> the round's type.
+> Wrong partner for
+> this step! Pick a
+> #mon of the
+> round's type.
 >
-> Eggs sit this out.
-
-**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:308`
-
-> What graceful
-> footwork!
-
-**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:312`
-
-> I take this round!
-
-**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:315`
-
-> Take a breather.
->
-> We'll start from
-> round one anytime.
+> Eggs sit this one
+> out. They're still
+> learning to dance.
 
 **Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:320`
 
-> Three clean rounds
-> You kept the beat!
+> Rudy: What
+> graceful footwork!
+> I would applaud,
+> but I'm still out
+> of breath.
 
-**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:325`
+**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:327`
+
+> I take this round!
+> Rhythm wins, dear.
+
+**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:331`
+
+> Take a breather.
+>
+> We start again
+> from round one,
+> any time.
+
+**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:337`
+
+> Three clean
+> rounds! You kept
+> the beat, every
+> beat.
+
+**Rudy** · BeautifulBeach · `maps/BeautifulBeach.asm:344`
 
 > <PLAYER> received
 > the Spike Shell

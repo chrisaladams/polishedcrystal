@@ -8,18 +8,20 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 
 | Character | Blocks | Words | Maps | Regions | First stage | Last stage | In the expansion | Phone | Longest line (words) |
 |---|---:|---:|---:|---|---|---|---:|---:|---:|
-| Lyra | 67 | 1235 | 13 | johto, kanto | J0 | K  | 0 | 16 | 74 |
+| Lyra | 77 | 1395 | 14 | johto, kanto | J0 | K  | 10 | 16 | 74 |
 | Rival | 47 | 1283 | 13 | johto, kanto | J0 | K  | 0 | 0 | 91 |
 | Elm | 44 | 718 | 1 | johto | J0 | J0 | 0 | 36 | 55 |
-| Lance | 40 | 950 | 8 | johto, kanto | J5 | K  | 5 | 0 | 60 |
+| Lance | 43 | 965 | 8 | johto, kanto | J5 | K  | 8 | 0 | 60 |
+| Molly | 27 | 568 | 2 | johto | J1 | J1 | 13 | 0 | 54 |
+| Oak | 26 | 599 | 2 | johto, kanto | J0 | K  | 0 | 0 | 57 |
 | Clair | 26 | 482 | 5 | johto, kanto | J6 | K  | 12 | 0 | 67 |
-| Oak | 25 | 566 | 2 | johto, kanto | J0 | K  | 0 | 0 | 57 |
+| Jasmine | 25 | 387 | 4 | johto, kanto | J4 | K  | 8 | 0 | 51 |
+| Kurt | 22 | 476 | 5 | johto | J1 | J1 | 2 | 0 | 81 |
 | Eusine | 21 | 621 | 6 | johto, kanto | J3 | K  | 5 | 0 | 75 |
-| Kurt | 20 | 392 | 4 | johto | J1 | J1 | 0 | 0 | 81 |
 | Buena | 20 | 314 | 1 | johto | J2 | J2 | 0 | 26 | 54 |
-| Jasmine | 17 | 250 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
-| Molly | 16 | 298 | 2 | johto | J1 | J1 | 5 | 0 | 47 |
+| Chuck | 16 | 483 | 3 | johto, kanto | J4 | K  | 7 | 0 | 70 |
 | Sabrina | 16 | 233 | 3 | johto, kanto | J3 | K  | 0 | 0 | 53 |
+| Morty | 15 | 356 | 4 | johto, kanto | J3 | K  | 7 | 0 | 83 |
 | Falkner | 15 | 303 | 3 | johto, kanto | J0 | K  | 0 | 0 | 52 |
 | Red | 15 | 174 | 5 | johto, kanto | J0 | X  | 0 | 0 | 24 |
 | Giovanni | 13 | 298 | 3 | kanto | K  | K  | 0 | 0 | 51 |
@@ -27,37 +29,36 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Whitney | 11 | 179 | 3 | johto, kanto | J2 | K  | 0 | 0 | 27 |
 | Blue | 11 | 257 | 3 | kanto | K  | K  | 0 | 0 | 84 |
 | Mom | 10 | 171 | 1 | johto | J0 | J0 | 0 | 18 | 38 |
-| Rudy | 10 | 95 | 1 | orange-islands | O  | O  | 0 | 0 | 37 |
+| Rudy | 10 | 149 | 1 | orange-islands | O  | O  | 0 | 0 | 47 |
+| Archer | 10 | 261 | 2 | johto | J4 | J4 | 9 | 0 | 41 |
 | Bill | 10 | 230 | 2 | johto, kanto | J3 | K  | 0 | 13 | 43 |
 | Celebi | 10 | 105 | 9 | johto, kanto | J1 | K  | 7 | 0 | 15 |
 | Daisy | 10 | 154 | 2 | johto, kanto | J2 | K  | 0 | 0 | 31 |
-| Chuck | 9 | 146 | 2 | johto, kanto | J4 | K  | 0 | 0 | 36 |
-| Morty | 8 | 231 | 3 | johto, kanto | J3 | K  | 0 | 0 | 83 |
 | Misty | 8 | 189 | 3 | kanto | K  | K  | 0 | 0 | 66 |
 | Drake | 8 | 77 | 1 | orange-islands | O  | O  | 0 | 0 | 18 |
+| Silver | 7 | 46 | 2 | johto, kanto | K  | K  | 5 | 0 | 14 |
 | Bugsy | 7 | 149 | 2 | johto, kanto | J1 | K  | 0 | 0 | 45 |
 | Pryce | 7 | 163 | 2 | johto, kanto | J5 | K  | 0 | 0 | 57 |
-| Luana | 7 | 64 | 1 | orange-islands | O  | O  | 0 | 0 | 25 |
+| Luana | 7 | 111 | 1 | orange-islands | O  | O  | 0 | 0 | 34 |
 | Blaine | 7 | 131 | 2 | kanto | K  | K  | 0 | 0 | 50 |
 | Janine | 7 | 91 | 2 | kanto | K  | K  | 0 | 0 | 21 |
 | Erika | 7 | 158 | 2 | kanto | K  | K  | 0 | 0 | 55 |
 | Surge | 7 | 144 | 2 | kanto | K  | K  | 0 | 0 | 51 |
 | Brock | 7 | 160 | 2 | kanto | K  | K  | 0 | 0 | 44 |
-| Cissy | 6 | 88 | 1 | orange-islands | O  | O  | 0 | 0 | 49 |
+| Cissy | 6 | 122 | 1 | orange-islands | O  | O  | 0 | 0 | 60 |
+| Petrel | 6 | 150 | 2 | johto | J2 | J2 | 3 | 0 | 39 |
 | Will | 5 | 119 | 1 | kanto | K  | K  | 0 | 0 | 48 |
 | Koga | 5 | 124 | 1 | kanto | K  | K  | 0 | 0 | 48 |
 | Bruno | 5 | 110 | 1 | kanto | K  | K  | 0 | 0 | 58 |
 | Karen | 5 | 129 | 1 | kanto | K  | K  | 0 | 0 | 42 |
-| Silver | 4 | 35 | 2 | johto, kanto | K  | K  | 2 | 0 | 14 |
-| Danny | 4 | 64 | 1 | orange-islands | O  | O  | 0 | 0 | 38 |
+| Danny | 4 | 91 | 1 | orange-islands | O  | O  | 0 | 0 | 51 |
+| Proton | 4 | 101 | 2 | johto | J1 | J1 | 3 | 0 | 33 |
 | Mary | 4 | 48 | 1 | johto | J2 | J2 | 0 | 0 | 13 |
 | Leaf | 3 | 0 | 1 | orange-islands | O  | O  | 0 | 0 | 0 |
-| Petrel | 3 | 67 | 1 | johto | J2 | J2 | 0 | 0 | 34 |
+| Ariana | 3 | 64 | 1 | johto |  |  | 3 | 0 | 29 |
 | Melody | 3 | 69 | 1 | orange-islands | O  | O  | 0 | 0 | 38 |
 | Mewtwo | 1 | 1 | 1 | kanto | K  | K  | 0 | 0 | 1 |
 | Ash | 1 | 41 | 1 | johto | J5 | J5 | 0 | 0 | 41 |
-| Proton | 1 | 25 | 1 | johto | J1 | J1 | 0 | 0 | 25 |
-| Archer | 1 | 17 | 1 | johto | J4 | J4 | 0 | 0 | 17 |
 
 ## Continuity: where each recurring character appears, in progression order
 
@@ -68,14 +69,14 @@ A row is a stage; the number is how many text blocks the character speaks there.
 | Rival | 9 | 4 | 4 | 5 | 2 | 1 | 5 | 17 |  |  |  |
 | Lyra | 20 | 9 | 15 |  | 2 | 5 |  | 16 |  |  |  |
 | Elm | 44 |  |  |  |  |  |  |  |  |  |  |
-| Oak | 2 |  |  |  |  |  |  | 23 |  |  |  |
+| Oak | 2 |  |  |  |  |  |  | 24 |  |  |  |
 | Mom | 10 |  |  |  |  |  |  |  |  |  |  |
 | Lance |  |  |  |  |  | 20 | 1 | 14 |  |  |  |
 | Red | 1 |  |  |  |  |  |  | 11 | 2 |  | 1 |
 | Blue |  |  |  |  |  |  |  | 11 |  |  |  |
 | Eusine |  |  |  | 5 | 4 |  |  | 7 |  |  |  |
 | Kurt |  | 20 |  |  |  |  |  |  |  |  |  |
-| Molly |  | 11 |  |  |  |  |  |  |  |  |  |
+| Molly |  | 14 |  |  |  |  |  |  |  |  |  |
 | Giovanni |  |  |  |  |  |  |  | 13 |  |  |  |
 | Misty |  |  |  |  |  |  |  | 8 |  |  |  |
 | Morty |  |  |  | 6 |  |  |  | 2 |  |  |  |
@@ -103,19 +104,19 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 
 **Rival** (47 blocks, 13 places): CherrygroveCity ×5 [J0] → NewBarkTown ×2 [J0] → SproutTower3F ×2 [J0] → AzaleaTown ×4 [J1] → GoldenrodUndergroundSwitchRoom ×4 [J2] → BurnedTower1F ×5 [J3] → OlivineCity ×2 [J4] → TeamRocketBaseB3F [J5] → DragonsDenB1F ×5 [J6] → IndigoPlateauPokecenter1F ×4 [K ] → MountMoon1F ×4 [K ] → Route22Past ×5 [K ] → VictoryRoad2F ×4 [K ]
 
-**Lyra** (67 blocks, 13 places): ElmsLab ×9 [J0] → LyrasHouse2F [J0] → NewBarkTown ×5 [J0] → Route29 ×5 [J0] → IlexForest ×3 [J1] → Route32 ×6 [J1] → DayCare ×7 [J2] → Route34 ×8 [J2] → OlivineCafe ×2 [J4] → Route42 ×5 [J5] → GiovannisCave ×4 [K ] → IndigoPlateauPokecenter1F ×5 [K ] → Route22Past ×7 [K ]
+**Lyra** (77 blocks, 14 places): ElmsLab ×9 [J0] → LyrasHouse2F [J0] → NewBarkTown ×5 [J0] → Route29 ×5 [J0] → IlexForest ×3 [J1] → Route32 ×6 [J1] → DayCare ×7 [J2] → Route34 ×8 [J2] → OlivineCafe ×2 [J4] → Route42 ×5 [J5] → GiovannisCave ×4 [K ] → IndigoPlateauPokecenter1F ×5 [K ] → Route22Past ×7 [K ] → (expansion script) ×10
 
 **Elm** (44 blocks, 1 places): ElmsLab ×44 [J0]
 
 **Eusine** (21 blocks, 6 places): BurnedTower1F ×2 [J3] → BurnedTowerB1F [J3] → TinTower1F ×2 [J3] → CianwoodCity ×4 [J4] → EusinesHouse ×7 [K ] → (expansion script) ×5
 
-**Lance** (40 blocks, 8 places): LakeOfRage ×5 [J5] → MahoganyMart1F ×4 [J5] → TeamRocketBaseB2F ×10 [J5] → TeamRocketBaseB3F [J5] → DragonShrine [J6] → HallOfFame ×3 [K ] → LancesRoom ×11 [K ] → (expansion script) ×5
+**Lance** (43 blocks, 8 places): LakeOfRage ×5 [J5] → MahoganyMart1F ×4 [J5] → TeamRocketBaseB2F ×10 [J5] → TeamRocketBaseB3F [J5] → DragonShrine [J6] → HallOfFame ×3 [K ] → LancesRoom ×11 [K ] → (expansion script) ×8
 
-**Kurt** (20 blocks, 4 places): AzaleaTown [J1] → KurtsHouse ×17 [J1] → SlowpokeWellB1F [J1] → SlowpokeWellEntrance [J1]
+**Kurt** (22 blocks, 5 places): AzaleaTown [J1] → KurtsHouse ×17 [J1] → SlowpokeWellB1F [J1] → SlowpokeWellEntrance [J1] → (expansion script) ×2
 
-**Molly** (16 blocks, 2 places): RuinsOfAlphResearchCenter ×11 [J1] → (expansion script) ×5
+**Molly** (27 blocks, 2 places): RuinsOfAlphResearchCenter ×14 [J1] → (expansion script) ×13
 
-**Oak** (25 blocks, 2 places): MrPokemonsHouse ×2 [J0] → OaksLab ×23 [K ]
+**Oak** (26 blocks, 2 places): MrPokemonsHouse ×2 [J0] → OaksLab ×24 [K ]
 
 **Red** (15 blocks, 5 places): NewBarkTown [J0] → LavenderTown [K ] → PalletTown ×10 [K ] → SilverCaveRoom3 ×2 [S ] → PokeCenter2F [X ]
 
@@ -126,9 +127,9 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Class | Blocks | Words | Avg words |
 |---|---:|---:|---:|
 | Hiker | 154 | 1619 | 10.5 |
-| Ace Trainer M | 139 | 1798 | 12.9 |
+| Ace Trainer M | 138 | 1794 | 13.0 |
 | Scientist | 125 | 2019 | 16.2 |
-| Schoolboy | 123 | 1473 | 12.0 |
+| Schoolboy | 124 | 1477 | 11.9 |
 | Pokemaniac | 123 | 1504 | 12.2 |
 | Ace Trainer F | 115 | 1298 | 11.3 |
 | Pokefan M | 113 | 1429 | 12.6 |
@@ -137,8 +138,8 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Pokefan F | 107 | 1355 | 12.7 |
 | Fat Guy | 104 | 1431 | 13.8 |
 | Gentleman | 101 | 1394 | 13.8 |
+| Gramps | 101 | 1821 | 18.0 |
 | Swimmer Guy | 100 | 927 | 9.3 |
-| Gramps | 99 | 1787 | 18.1 |
 | Cute Girl | 97 | 1473 | 15.2 |
 | Rocket | 92 | 1056 | 11.5 |
 | Swimmer Girl | 91 | 809 | 8.9 |
@@ -147,16 +148,16 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Bird Keeper | 84 | 782 | 9.3 |
 | Lass | 77 | 826 | 10.7 |
 | Super Nerd | 76 | 838 | 11.0 |
-| Black Belt | 74 | 992 | 13.4 |
 | Picnicker | 73 | 699 | 9.6 |
+| Black Belt | 71 | 950 | 13.4 |
 | Camper | 70 | 763 | 10.9 |
-| Granny | 70 | 877 | 12.5 |
+| Granny | 69 | 867 | 12.6 |
 | Psychic | 66 | 653 | 9.9 |
 | Youngster | 66 | 722 | 10.9 |
 | Cool Dude | 66 | 856 | 13.0 |
 | Clerk | 58 | 442 | 7.6 |
 | Beauty | 57 | 624 | 10.9 |
-| Mon Icon | 57 | 423 | 7.4 |
+| Mon Icon | 56 | 421 | 7.5 |
 | Gym Guy | 53 | 1128 | 21.3 |
 | Twin | 52 | 403 | 7.8 |
 | Receptionist | 52 | 689 | 13.2 |
@@ -172,11 +173,11 @@ A strand is a set of maps (patterns in `model.py`). Blocks and words are the str
 
 | Strand | Maps | Blocks | Words | Characters (most lines) |
 |---|---:|---:|---:|---|
-| Celebi: Voice of the Forest | 11 | 142 | 2561 | Oak (23), Lyra (10), Red (10), Celebi (7) |
-| Cups and tournaments | 9 | 131 | 1630 |  |
+| Celebi: Voice of the Forest | 11 | 144 | 2629 | Oak (24), Lyra (10), Red (10), Celebi (7) |
+| Cups and tournaments | 10 | 132 | 1638 |  |
 | Mewtwo Strikes Back | 9 | 56 | 721 | Giovanni (5), Mewtwo (1), Celebi (1) |
 | Mt. Silver / Red | 6 | 18 | 232 | Red (2) |
-| Orange League | 12 | 124 | 1376 | Rudy (10), Luana (7), Cissy (6), Danny (4) |
+| Orange League | 12 | 124 | 1538 | Rudy (10), Luana (7), Cissy (6), Danny (4) |
 | Pokemon League / Indigo | 25 | 231 | 3608 | Lance (14), Rival (13), Lyra (12), Will (5) |
-| Spell of the Unown | 2 | 53 | 856 | Molly (11) |
+| Spell of the Unown | 2 | 56 | 1015 | Molly (14) |
 | The Power of One (Shamouti beacons) | 28 | 149 | 1957 | Drake (8), Leaf (3), Melody (3) |

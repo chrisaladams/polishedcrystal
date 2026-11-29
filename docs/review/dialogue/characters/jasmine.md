@@ -2,15 +2,15 @@
 
 # Character: Jasmine
 
-17 text blocks, 250 words, in 3 places. Order: by progression stage, then map.
+25 text blocks, 387 words, in 4 places. Order: by progression stage, then map.
 
-**Jasmine** · OlivineGym · `maps/OlivineGym.asm:48`
+**Jasmine** · OlivineGym · `maps/OlivineGym.asm:55`
 
 > …You could use
 > that TM to teach
 > Iron Tail.
 
-**Jasmine** · OlivineGym · `maps/OlivineGym.asm:150`
+**Jasmine** · OlivineGym · `maps/OlivineGym.asm:157`
 
 > …Thank you for
 > your help at the
@@ -35,7 +35,7 @@
 >
 > …Um… May I begin?
 
-**Jasmine** · OlivineGym · `maps/OlivineGym.asm:175`
+**Jasmine** · OlivineGym · `maps/OlivineGym.asm:182`
 
 > …You are a better
 > trainer than me,
@@ -49,7 +49,7 @@
 > confer upon you
 > this Badge.
 
-**Jasmine** · OlivineGym · `maps/OlivineGym.asm:189`
+**Jasmine** · OlivineGym · `maps/OlivineGym.asm:196`
 
 > With that Badge,
 > all #mon up
@@ -63,7 +63,7 @@
 > …Um… Please take
 > this too…
 
-**Jasmine** · OlivineGym · `maps/OlivineGym.asm:203`
+**Jasmine** · OlivineGym · `maps/OlivineGym.asm:210`
 
 > Um… I don't know
 > how to say this,
@@ -155,7 +155,7 @@
 > Amphy: Palu!
 > Palulu!
 
-**Jasmine** · FightingDojo · `maps/FightingDojo.asm:501`
+**Jasmine** · FightingDojo · `maps/FightingDojo.asm:505`
 
 > Hello, <PLAYER>…
 > How are you?
@@ -165,7 +165,82 @@
 > prepared to
 > battle me again?
 
-**Jasmine** · FightingDojo · `maps/FightingDojo.asm:689`
+**Jasmine** · FightingDojo · `maps/FightingDojo.asm:693`
 
 > True to your
 > reputation…
+
+**Jasmine** · (expansion script) · `data/events/wreck.asm:249`
+
+> Jasmine: ...Hello.
+> Your light... the
+> beacon... it
+> brought something
+> up. Under the
+> pier. A ship.
+>
+> Amphy says there
+> are #mon in it.
+> Stuck. ...Would
+> you come? Please?
+
+**Jasmine** · (expansion script) · `data/events/wreck.asm:262`
+
+> Jasmine: ...The
+> ship. Amphy is
+> waiting. Will you
+> come?
+
+**Jasmine** · (expansion script) · `data/events/wreck.asm:269`
+
+> Jasmine: ...Yes.
+> Of course. I'll...
+> wait. Amphy will
+> wait too.
+
+**Jasmine** · (expansion script) · `data/events/wreck.asm:294`
+
+> Jasmine: ...The
+> doors are dead.
+> Amphy can wake
+> them, from a
+> plate. Amphy
+> doesn't like rust.
+> ...Please don't
+> make her.
+
+**Jasmine** · (expansion script) · `data/events/wreck.asm:305`
+
+> Jasmine: One door.
+> ...Amphy is a
+> little tired. She
+> says it's fine.
+
+**Jasmine** · (expansion script) · `data/events/wreck.asm:312`
+
+> Jasmine: The
+> cabin. ...There's
+> someone in the dry
+> tank. I can hear
+> it.
+
+**Jasmine** · (expansion script) · `data/events/wreck.asm:320`
+
+> Jasmine: ...Thank
+> you. I'll tell the
+> others. In a very
+> small voice. They
+> will have to lean
+> in.
+
+**Jasmine** · (expansion script) · `data/events/wreck.asm:461`
+
+> Jasmine: Amphy was
+> the only voice I
+> trusted, for a
+> long time. Today
+> she spoke for both
+> of us. ...Thank
+> you for being
+> quiet enough to
+> hear her.

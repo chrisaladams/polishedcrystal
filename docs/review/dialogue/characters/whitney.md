@@ -106,7 +106,7 @@
 > But this quiz is
 > so hard!
 
-**Whitney** · FightingDojo · `maps/FightingDojo.asm:472`
+**Whitney** · FightingDojo · `maps/FightingDojo.asm:476`
 
 > Hi, <PLAYER>!
 > Since we're both
@@ -116,7 +116,7 @@
 >
 > Are you ready?
 
-**Whitney** · FightingDojo · `maps/FightingDojo.asm:667`
+**Whitney** · FightingDojo · `maps/FightingDojo.asm:671`
 
 > You really are
 > strong!

@@ -2,7 +2,7 @@
 
 # Character: Petrel
 
-3 text blocks, 67 words, in 1 places. Order: by progression stage, then map.
+6 text blocks, 150 words, in 2 places. Order: by progression stage, then map.
 
 **Petrel** · RadioTower5F · `maps/RadioTower5F.asm:207`
 
@@ -39,3 +39,39 @@
 >
 > But I doubt you'll
 > get that far.
+
+**Petrel** · (expansion script) · `data/events/tower.asm:220`
+
+> Petrel: Oh, thank
+> goodness, the new
+> cleaner! Finally.
+> The mop is there,
+> the bucket is not,
+> and please don't
+> touch the glass.
+> The glass is
+> Archer's.
+
+**Petrel** · (expansion script) · `data/events/tower.asm:232`
+
+> Petrel: ...You're
+> not on the staff
+> list. Hm. Neither
+> is this coat, now
+> that I think of
+> it. I'm Petrel,
+> this week. Archer
+> is at the console.
+> He wants to meet
+> everybody, one at
+> a time. I must
+> change.
+
+**Petrel** · (expansion script) · `data/events/tower.asm:390`
+
+> Petrel: Hm. You
+> fight better than
+> you clean. I'll put
+> that in the
+> report. Under a
+> different name.

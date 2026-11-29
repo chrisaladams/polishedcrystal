@@ -2,7 +2,7 @@
 
 # Strand: Spell of the Unown
 
-53 text blocks.
+56 text blocks.
 
 ## RuinsOfAlphInnerChamber
 
@@ -419,7 +419,7 @@
 > Mysteries of the
 > Ancients…
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:620`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:636`
 
 > I'm Molly. Papa
 > went into the
@@ -443,7 +443,7 @@
 > Will you play
 > with us?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:641`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:657`
 
 > Molly: Oh! It's
 > you! Papa said you
@@ -466,7 +466,81 @@
 > Will you play
 > with us?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:662`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:678`
+
+> Molly: Oh! It's
+> you! You said the
+> Unown were a
+> message. Papa went
+> to read it.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:701`
+
+> Molly: Oh! It's
+> you! You said they
+> point at a place.
+> Papa went to find
+> it.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:724`
+
+> Molly: Oh! It's
+> you! You said they
+> remember. Papa
+> went to ask them.
+>
+> Papa went into the
+> Ruins to find out
+> what they meant…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:746`
 
 > Molly: Last night
 > Papa knocked on my
@@ -478,32 +552,32 @@
 > Want to battle my
 > dream team again?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:673`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:757`
 
 > Come play again!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:677`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:761`
 
 > Molly: Entei!
 > Come play!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:682`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:766`
 
 > Molly: Then don't
 > come into my
 > dream!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:688`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:772`
 
 > Molly: Entei, my
 > Papa, help me!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:693`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:777`
 
 > The Unown's spell
 > is fading…
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:698`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:782`
 
 > Molly: I made a
 > world just for me,
@@ -517,14 +591,14 @@
 > this behind.
 > Take it!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:712`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:796`
 
 > Molly: I'm going
 > to be a #mon
 > trainer one day,
 > just like you!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:719`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:803`
 
 > Molly: Listen! The
 > knocking is real!
@@ -534,7 +608,7 @@
 > the nearer statue
 > on its left!
 
-**Sign / inspected thing** _(sign)_ · `maps/RuinsOfAlphResearchCenter.asm:732`
+**Sign / inspected thing** _(sign)_ · `maps/RuinsOfAlphResearchCenter.asm:816`
 
 > Hale's field notes
 >

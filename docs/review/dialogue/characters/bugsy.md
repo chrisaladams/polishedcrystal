@@ -80,13 +80,13 @@
 > Study your favor-
 > ites thoroughly.
 
-**Bugsy** · FightingDojo · `maps/FightingDojo.asm:466`
+**Bugsy** · FightingDojo · `maps/FightingDojo.asm:470`
 
 > Good to see you
 > again! Behold my
 > bug research!
 
-**Bugsy** · FightingDojo · `maps/FightingDojo.asm:661`
+**Bugsy** · FightingDojo · `maps/FightingDojo.asm:665`
 
 > You must have
 > studied a lot

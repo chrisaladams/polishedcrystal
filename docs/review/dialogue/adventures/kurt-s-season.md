@@ -2,11 +2,29 @@
 
 # Adventure: Kurt's season
 
-9 text blocks, 172 words.
+20 text blocks, 414 words.
+
+## `maps/IlexKilnRing.asm`
+
+**Boulder Rock** · `maps/IlexKilnRing.asm:36`
+
+> A stone black with
+> a century of
+> smoke.
+
+**Mon Icon** · `maps/IlexKilnRing.asm:42`
+
+> A Slugma sleeps in
+> the cold hearth,
+> warm as a loaf.
+>
+> It does not know
+> it is the kiln
+> now.
 
 ## `data/events/kurt.asm`
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:80`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:84`
 
 > Kurt's oven. The
 > flame burns pale
@@ -18,7 +36,7 @@
 > turned shut and
 > stuck.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:91`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:95`
 
 > The flue wheel is
 > stuck shut, and
@@ -29,7 +47,7 @@
 > something. But
 > what?
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:101`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:105`
 
 > The flue wheel is
 > stuck, but a stick
@@ -40,7 +58,7 @@
 >
 > Prop it open?
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:111`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:115`
 
 > The flame turns
 > gold and roars!
@@ -56,12 +74,12 @@
 > It came out of the
 > first batch.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:125`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:129`
 
 > The oven roars,
 > gold and steady.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:130`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:134`
 
 > A charcoal pit.
 > Its door is held
@@ -71,12 +89,12 @@
 > inside is black
 > and fine.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:139`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:143`
 
 > The pit's door,
 > propped open.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:144`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:148`
 
 > A drip falls into
 > the dark water.
@@ -85,7 +103,7 @@
 > back late, after
 > it has stopped.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:152`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:156`
 
 > You think of the
 > burner in the
@@ -99,3 +117,100 @@
 > the same thing.
 > It's a very old
 > lesson.
+
+## `data/events/ring.asm`
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:48`
+
+> The pit smolders
+> now, and its smoke
+> does not rise
+> straight. It leans
+> west, thin and
+> steady, through a
+> gap in the trees,
+> as if it knew a
+> way.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:60`
+
+> The smoke leans
+> west, through the
+> gap in the trees.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:66`
+
+> Trees, close
+> together. Nothing
+> here is asking to
+> be gone through.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:73`
+
+> You push through
+> the gap, the way
+> the smoke went.
+> Beyond it, a
+> clearing, and the
+> smell of very old
+> fires.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:83`
+
+> A ring of old
+> stones, black with
+> a century of
+> smoke. The third
+> one leans toward
+> the middle, worn
+> smooth where
+> something once
+> leaned on it.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:95`
+
+> The third stone
+> leans toward the
+> middle. You know
+> why: a burner
+> leaned on it every
+> dusk, shouting
+> 'Wider!' at a kiln
+> that was not
+> listening.
+
+**Scene / narration** _(scene)_ · `data/events/ring.asm:107`
+
+> The oven roars,
+> gold and steady.
+
+**Kurt** · `data/events/ring.asm:112`
+
+> Kurt: A ring of
+> stones in the
+> forest, west of my
+> pit? ...Every
+> apprentice I ever
+> had said the smoke
+> goes that way. I
+> thought it was the
+> wind. My master
+> used to say the
+> old burners kept
+> their kiln where
+> the smoke could
+> find it. I'll go
+> and look. In my
+> own time. With a
+> thermos.
+
+**Kurt** · `data/events/ring.asm:132`
+
+> Kurt: Still
+> thinking about
+> that ring. A kiln
+> that kept its door
+> open for a hundred
+> years, and no one
+> thanked it. I'll
+> bring it a log.

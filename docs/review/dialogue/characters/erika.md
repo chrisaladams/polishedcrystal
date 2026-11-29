@@ -78,7 +78,7 @@
 > trainers spurs me
 > to do better…
 
-**Erika** · FightingDojo · `maps/FightingDojo.asm:412`
+**Erika** · FightingDojo · `maps/FightingDojo.asm:416`
 
 > Good to see you
 > again!
@@ -92,7 +92,7 @@
 > let's ignore that
 > and battle!
 
-**Erika** · FightingDojo · `maps/FightingDojo.asm:625`
+**Erika** · FightingDojo · `maps/FightingDojo.asm:629`
 
 > You have grown
 > even stronger…

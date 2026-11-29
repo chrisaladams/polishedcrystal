@@ -320,7 +320,7 @@
 
 ## BlackthornGym1F _(landmark BLACKTHORN_CITY)_
 
-**Clair** · `maps/BlackthornGym1F.asm:79`
+**Clair** · `maps/BlackthornGym1F.asm:86`
 
 > I am Clair.
 >
@@ -345,7 +345,7 @@
 > power against any
 > opponent!
 
-**Clair** · `maps/BlackthornGym1F.asm:104`
+**Clair** · `maps/BlackthornGym1F.asm:111`
 
 > I lost?
 >
@@ -353,7 +353,7 @@
 > it. There must be
 > some mistake…
 
-**Clair** · `maps/BlackthornGym1F.asm:112`
+**Clair** · `maps/BlackthornGym1F.asm:119`
 
 > I won't admit
 > this.
@@ -387,14 +387,14 @@
 > worthy of a Gym
 > Badge!
 
-**Clair** · `maps/BlackthornGym1F.asm:146`
+**Clair** · `maps/BlackthornGym1F.asm:153`
 
 > What's the matter?
 >
 > Is it too much to
 > expect of you?
 
-**Clair** · `maps/BlackthornGym1F.asm:153`
+**Clair** · `maps/BlackthornGym1F.asm:160`
 
 > What's the matter?
 >
@@ -425,7 +425,7 @@
 > Give it everything
 > you've got.
 
-**Gym Guy** · `maps/BlackthornGym1F.asm:188`
+**Gym Guy** · `maps/BlackthornGym1F.asm:195`
 
 > Yo! Champ in
 > making!
@@ -450,7 +450,7 @@
 > to be weak against
 > Ice-type moves.
 
-**Gym Guy** · `maps/BlackthornGym1F.asm:213`
+**Gym Guy** · `maps/BlackthornGym1F.asm:220`
 
 > You were great to
 > beat Clair!
@@ -463,7 +463,7 @@
 > to becoming the
 > #mon Champion!
 
-**Dragon Tamer** _(trainer)_ · `maps/BlackthornGym1F.asm:228`
+**Dragon Tamer** _(trainer)_ · `maps/BlackthornGym1F.asm:235`
 
 > Lance told you
 > that he'd like to
@@ -471,7 +471,7 @@
 > see you again?
 > Not a chance!
 
-**Dragon Tamer** _(trainer)_ · `maps/BlackthornGym1F.asm:236`
+**Dragon Tamer** _(trainer)_ · `maps/BlackthornGym1F.asm:243`
 
 > Your first battle
 > against dragons?
@@ -479,12 +479,12 @@
 > I'll show you how
 > tough they are!
 
-**Dragon Tamer** _(trainer)_ · `maps/BlackthornGym1F.asm:244`
+**Dragon Tamer** _(trainer)_ · `maps/BlackthornGym1F.asm:251`
 
 > My dragon #mon
 > lost?
 
-**Ace Trainer M** _(trainer)_ · `maps/BlackthornGym1F.asm:251`
+**Ace Trainer M** _(trainer)_ · `maps/BlackthornGym1F.asm:258`
 
 > I know my short-
 > comings now.
@@ -492,23 +492,23 @@
 > Thanks for showing
 > me!
 
-**Ace Trainer M** _(trainer)_ · `maps/BlackthornGym1F.asm:259`
+**Ace Trainer M** _(trainer)_ · `maps/BlackthornGym1F.asm:266`
 
 > My chance of
 > losing? Not even
 > one percent!
 
-**Ace Trainer M** _(trainer)_ · `maps/BlackthornGym1F.asm:265`
+**Ace Trainer M** _(trainer)_ · `maps/BlackthornGym1F.asm:272`
 
 > That's odd.
 
-**Ace Trainer F** _(trainer)_ · `maps/BlackthornGym1F.asm:271`
+**Ace Trainer F** _(trainer)_ · `maps/BlackthornGym1F.asm:278`
 
 > Dragons are weak
 > against Dragon-
 > type moves.
 
-**Ace Trainer F** _(trainer)_ · `maps/BlackthornGym1F.asm:277`
+**Ace Trainer F** _(trainer)_ · `maps/BlackthornGym1F.asm:284`
 
 > Dragons are sacred
 > #mon.
@@ -522,7 +522,7 @@
 > be able to beat
 > them.
 
-**Ace Trainer F** _(trainer)_ · `maps/BlackthornGym1F.asm:291`
+**Ace Trainer F** _(trainer)_ · `maps/BlackthornGym1F.asm:298`
 
 > Way to go!
 

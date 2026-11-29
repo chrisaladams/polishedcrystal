@@ -4,7 +4,7 @@
 
 7 text blocks, 131 words, in 2 places. Order: by progression stage, then map.
 
-**Blaine** · FightingDojo · `maps/FightingDojo.asm:441`
+**Blaine** · FightingDojo · `maps/FightingDojo.asm:445`
 
 > My Gym is still
 > gone, so let's
@@ -12,7 +12,7 @@
 > hold our rematch
 > right here!
 
-**Blaine** · FightingDojo · `maps/FightingDojo.asm:641`
+**Blaine** · FightingDojo · `maps/FightingDojo.asm:645`
 
 > Waaah! I've burned
 > out again!

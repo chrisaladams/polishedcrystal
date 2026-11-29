@@ -2,7 +2,653 @@
 
 # Adventure: Rocket Research Station
 
-25 text blocks, 304 words.
+92 text blocks, 1617 words.
+
+## `maps/RocketStationTower.asm`
+
+**Sign / inspected thing** _(sign)_ · `maps/RocketStationTower.asm:37`
+
+> A map of the Lake
+> of Rage, with a
+> red dot at its
+> south shore.
+> Under it: a
+> signal, repeating.
+
+## `maps/LakeOfRageOutlet.asm`
+
+**Mon Icon** · `maps/LakeOfRageOutlet.asm:37`
+
+> A Magikarp, bright
+> red, flipping at
+> the surface for no
+> reason at all.
+
+**Mon Icon** · `maps/LakeOfRageOutlet.asm:44`
+
+> A Gyarados lies in
+> the shallows, eyes
+> half shut. It is
+> not angry. It is
+> not anything.
+> It is resting.
+
+## `data/events/tower.asm`
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:208`
+
+> A service ladder
+> bolted to the
+> wall, up to a
+> hatch. The hatch
+> is shut, and the
+> ladder is cold.
+> Nothing up there
+> is yours to decide
+> yet.
+
+**Petrel** · `data/events/tower.asm:220`
+
+> Petrel: Oh, thank
+> goodness, the new
+> cleaner! Finally.
+> The mop is there,
+> the bucket is not,
+> and please don't
+> touch the glass.
+> The glass is
+> Archer's.
+
+**Petrel** · `data/events/tower.asm:232`
+
+> Petrel: ...You're
+> not on the staff
+> list. Hm. Neither
+> is this coat, now
+> that I think of
+> it. I'm Petrel,
+> this week. Archer
+> is at the console.
+> He wants to meet
+> everybody, one at
+> a time. I must
+> change.
+
+**Proton** · `data/events/tower.asm:247`
+
+> Proton: Heh heh
+> heh! You look at
+> those numbers?
+> Number one in
+> evolution, and I
+> did the sums
+> myself. Archer
+> only did the
+> filing. Everyone
+> forgets that.
+
+**Proton** · `data/events/tower.asm:260`
+
+> Proton: You think
+> that signal will
+> stop because you
+> are standing in a
+> room? It has run
+> since before I was
+> promoted! ...I
+> have a meeting. In
+> a different room.
+> Archer, a visitor!
+
+**Ariana** · `data/events/tower.asm:273`
+
+> Ariana: You're
+> early. The
+> schedule had
+> intruders at
+> three-fifteen. It
+> is three-twelve.
+> Mind the carpet,
+> please. It is not
+> insured against
+> sorrow.
+
+**Ariana** · `data/events/tower.asm:286`
+
+> Ariana: Subjects
+> are inventory. You
+> are a disruption
+> to inventory, and
+> I am updating the
+> schedule. The
+> console is behind
+> me, if you insist.
+> Archer will see
+> you now.
+
+**Archer** · `data/events/tower.asm:299`
+
+> Archer: Prof. Elm.
+> A professor with a
+> library card. The
+> records left this
+> building in your
+> bag, and I made no
+> mistake. I only
+> forgot that paper
+> travels.
+
+**Archer** · `data/events/tower.asm:311`
+
+> Archer: The lever
+> is behind me. If
+> you stop the
+> signal you will be
+> the first to.
+> Whoever holds the
+> paper holds the
+> story, and it is
+> not me. Go on. It
+> is evidence now,
+> not mine.
+
+**Archer** · `data/events/tower.asm:325`
+
+> Archer: The
+> terminal is blank.
+> All of it. Every
+> tank, every page,
+> every name.
+> Someone has done
+> me a kindness and
+> ruined me in the
+> same stroke.
+
+**Archer** · `data/events/tower.asm:337`
+
+> Archer: A file
+> with no files. The
+> signal is the last
+> thing here with my
+> name on it. Break
+> it, then, and I
+> have no name at
+> all. Go on. I will
+> not stand in the
+> way of a clean
+> desk.
+
+**Archer** · `data/events/tower.asm:351`
+
+> Archer: Silver.
+> You are early too.
+> And you read the
+> records, I assume,
+> since someone left
+> them on a screen
+> like a letter on a
+> doormat.
+
+**Silver** · `data/events/tower.asm:362`
+
+> Silver: I found
+> them.
+
+**Archer** · `data/events/tower.asm:367`
+
+> Archer: Then you
+> know who signed
+> them. A man in a
+> long coat. He
+> would be proud of
+> you, you know. Of
+> the way you read.
+
+**Silver** · `data/events/tower.asm:377`
+
+> Silver: No.
+
+**Archer** · `data/events/tower.asm:381`
+
+> Archer: ...No. I
+> suppose not. The
+> lever is yours,
+> then. Both of you.
+> I have a desk to
+> tidy.
+
+**Petrel** · `data/events/tower.asm:390`
+
+> Petrel: Hm. You
+> fight better than
+> you clean. I'll put
+> that in the
+> report. Under a
+> different name.
+
+**Proton** · `data/events/tower.asm:399`
+
+> Proton: Number one
+> in evolution,
+> number two in
+> losing to you! I'll
+> be at my meeting!
+
+**Ariana** · `data/events/tower.asm:407`
+
+> Ariana: Noted.
+> Three-seventeen:
+> intruder defeats
+> Ariana. I'll update
+> the schedule.
+
+**Archer** · `data/events/tower.asm:415`
+
+> Archer: I will not
+> stop you. But if
+> you want to know
+> what you are
+> dealing with, we
+> can settle it the
+> old way. A battle?
+
+**Archer** · `data/events/tower.asm:425`
+
+> Archer: ...A clean
+> desk. A clean
+> defeat. He would
+> have called this a
+> mistake.
+
+**Silver** · `data/events/tower.asm:433`
+
+> Silver: Talk to
+> him first.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:438`
+
+> A heavy lever.
+> Archer stands
+> beside it,
+> watching you. You
+> should talk to him
+> first.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:447`
+
+> The lever is down.
+> The signal is off.
+> The tower hums
+> with nothing at
+> all.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:455`
+
+> You take the lever
+> in both hands. It
+> resists, as if it
+> had never been
+> asked.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:463`
+
+> The signal stops.
+> Far below, through
+> the stone, a long
+> low cry crosses
+> the lake. Then the
+> water goes quiet,
+> and stays that
+> way.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:474`
+
+> Lance stands
+> before the tanks
+> and says nothing
+> for a long time.
+
+**Lance** · `data/events/tower.asm:481`
+
+> Lance: The Lake. I
+> remember you.
+
+**Scene / narration** _(scene)_ · `data/events/tower.asm:486`
+
+> Lance opens the
+> last tank gates,
+> one by one. What
+> was in them slides
+> out toward the
+> lake. He says
+> nothing more.
+
+**Lance** · `data/events/tower.asm:496`
+
+> Lance: Already
+> done. Good. Go
+> home.
+
+**Lance** · `data/events/tower.asm:502`
+
+> Lance: Quiet now.
+
+## `data/events/route.asm`
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:102`
+
+> A freight hatch in
+> the cliff, welded
+> shut. Someone has
+> been very
+> thorough.
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:110`
+
+> The hatch is not
+> welded after all.
+> Below it: a long,
+> dark tunnel, and
+> the smell of oil
+> and fish.
+
+**Grunt** · `data/events/route.asm:119`
+
+> Grunt: Hey! You!
+> Nobody comes down
+> the freight line!
+> Not even me,
+> officially!
+
+**Grunt** · `data/events/route.asm:127`
+
+> Grunt: Intruder!
+> Wait, was that the
+> boss's schedule?
+> No. INTRUDER!
+
+**Grunt** · `data/events/route.asm:134`
+
+> Grunt: Halt! The
+> tanks are not a
+> tourist
+> attraction!
+
+**Grunt** · `data/events/route.asm:141`
+
+> Grunt: I was told
+> to watch the lamps
+> and I watched the
+> lamps! You are not
+> a lamp!
+
+**Grunt** · `data/events/route.asm:149`
+
+> Grunt: Grunt down!
+> Tell no one I said
+> that!
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:155`
+
+> A heavy switch
+> panel, with a row
+> of lamp breakers.
+> Switch off the
+> lamps in this
+> stretch?
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:164`
+
+> You leave the
+> lamps alone.
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:169`
+
+> The lamps are out.
+> The tunnel is dark
+> and smells of old
+> oil.
+
+**Scene / narration** _(scene)_ · `data/events/route.asm:176`
+
+> The lamps go out,
+> one after another.
+> In the dark, the
+> guards will see
+> nothing.
+
+**LOGBOOK** · `data/events/route.asm:184`
+
+> LOGBOOK: Freight,
+> Mahogany to the
+> Station. Tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. Every
+> entry is signed
+> with a lamp.
+
+**LOGBOOK** · `data/events/route.asm:196`
+
+> LOGBOOK: Freight,
+> Mahogany to the
+> Station. Tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. A copy of
+> every page has
+> been made. Elm has
+> it. These pages
+> are only the
+> original.
+
+**LOGBOOK** · `data/events/route.asm:211`
+
+> LOGBOOK: Freight,
+> Mahogany to the
+> Station. Tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. One page,
+> the one for the
+> tanks, has been
+> torn out. Nobody
+> tore it. It is
+> just not there.
+
+**LOGBOOK** · `data/events/route.asm:226`
+
+> LOGBOOK: Freight,
+> Mahogany to the
+> Station. Tank
+> water, feed, a
+> crate marked TANKS
+> for a man called
+> Archer. In the
+> margin of the last
+> page, a
+> thumbprint, clean,
+> small and careful.
+
+## `data/events/rescue.asm`
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:190`
+
+> An empty tank, the
+> glass still wet.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:195`
+
+> A tank of green
+> water. A Gyarados,
+> scarred, thrashes
+> against the glass.
+> It is not angry.
+> It is frightened.
+> What do you do?
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:205`
+
+> Your lead partner
+> steps up to the
+> glass and answers
+> the Gyarados, low
+> and slow. The
+> thrashing stops. A
+> great eye turns to
+> you. The tank
+> gates open.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:217`
+
+> You throw the
+> lever. The
+> Gyarados thrashes
+> harder and the
+> glass groans. You
+> close the lever
+> again. Rushing is
+> not an answer.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:228`
+
+> You wait. The
+> Gyarados thrashes
+> harder, and
+> harder. Waiting is
+> not an answer
+> either.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:237`
+
+> A tank of dim
+> water. A
+> half-evolved
+> Gyarados is
+> tangled in a
+> tangle of old
+> cables, turning
+> slowly, tired.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:248`
+
+> Nothing in your
+> party can cut the
+> cables. The valve
+> wheel is still
+> there.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:256`
+
+> A quick slash from
+> your partner, and
+> the cables part.
+> The Gyarados is
+> free, and very
+> glad of it.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:265`
+
+> The valve wheel is
+> stiff and slow.
+> Turn after turn,
+> the water level
+> falls, the cables
+> go slack, and the
+> Gyarados slides
+> loose.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:276`
+
+> A tank with a lone
+> Magikarp, thin and
+> pale. It is too
+> small to swim the
+> drain by itself.
+> Carry it to the
+> grating?
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:286`
+
+> You walk the
+> Magikarp, one
+> careful square at
+> a time, to the
+> grating. It flops
+> once, in thanks,
+> and is gone.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:296`
+
+> The gates open and
+> the tank drains in
+> a rush. The
+> Pokemon slides out
+> through the
+> grating toward the
+> lake, and is gone.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:306`
+
+> The drain grating
+> is wide open now,
+> and the water in
+> it runs bright
+> toward the lake.
+> You follow it.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:315`
+
+> A drain grating,
+> bolted down. Water
+> under it, going
+> nowhere.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:322`
+
+> The tank water
+> runs out here into
+> the lake, and with
+> it, one by one,
+> the ones you set
+> free. Magikarp,
+> bright red, flip
+> at the surface for
+> no reason at all.
+
+**Scene / narration** _(scene)_ · `data/events/rescue.asm:334`
+
+> A Gyarados lies in
+> the shallows, eyes
+> half shut,
+> resting. The lake
+> beyond is clear.
+
+**Fisher** · `data/events/rescue.asm:342`
+
+> Fisher: Magikarp,
+> here! I haven't
+> seen a run in
+> years. Old-timers
+> say the season
+> used to start when
+> the leaves turned.
+> Maybe it starts
+> again. Maybe I can
+> sit here until it
+> does.
+
+**Fisher** · `data/events/rescue.asm:356`
+
+> Fisher: Nothing's
+> biting. The whole
+> lake is on edge,
+> somehow. It's like
+> it's listening for
+> something.
 
 ## `data/events/station.asm`
 

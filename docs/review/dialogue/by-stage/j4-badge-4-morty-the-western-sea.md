@@ -1068,7 +1068,7 @@
 > blocked the
 > waterfall!
 
-**Chuck** · `maps/CianwoodGym.asm:166`
+**Chuck** · `maps/CianwoodGym.asm:173`
 
 > That is Dynamic-
 > Punch.
@@ -1079,30 +1079,30 @@
 > does, it causes
 > confusion!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:179`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:186`
 
 > You seem to have a
 > strong bond with
 > your #mon too!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:187`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:194`
 
 > Fighting #mon
 > are afraid of psy-
 > chics…
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:195`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:202`
 
 > I lost!
 > I'm speechless!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:202`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:209`
 
 > My #mon lost…
 > My… my pride is
 > shattered…
 
-**Chuck** · `maps/CianwoodGym.asm:230`
+**Chuck** · `maps/CianwoodGym.asm:237`
 
 > WARRGH!
 >
@@ -1125,14 +1125,14 @@
 >
 > Watch this!
 
-**Chuck** · `maps/CianwoodGym.asm:253`
+**Chuck** · `maps/CianwoodGym.asm:260`
 
 > Chuck: Urggh!
 > …
 >
 > Oooarrgh!
 
-**Chuck** · `maps/CianwoodGym.asm:260`
+**Chuck** · `maps/CianwoodGym.asm:267`
 
 > There! Scared now,
 > are you?
@@ -1146,7 +1146,7 @@
 > Come on. We shall
 > do battle!
 
-**Chuck** · `maps/CianwoodGym.asm:274`
+**Chuck** · `maps/CianwoodGym.asm:281`
 
 > Wha? Huh?
 > I lost?
@@ -1155,7 +1155,7 @@
 > You're worthy of
 > the Storm Badge!
 
-**Chuck** · `maps/CianwoodGym.asm:283`
+**Chuck** · `maps/CianwoodGym.asm:290`
 
 > The Storm Badge
 > lets your #mon
@@ -1167,7 +1167,7 @@
 > Here, take this
 > too!
 
-**Chuck** · `maps/CianwoodGym.asm:295`
+**Chuck** · `maps/CianwoodGym.asm:302`
 
 > WAHAHAH! I enjoyed
 > battling you!
@@ -1179,7 +1179,7 @@
 > going to train 24
 > hours a day!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:307`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:314`
 
 > My #mon and I
 > are bound togeth-
@@ -1188,36 +1188,36 @@
 > Our bond will
 > never be broken!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:316`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:323`
 
 > This isn't real!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:320`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:327`
 
 > We martial artists
 > fear nothing!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:325`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:332`
 
 > That's shocking!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:329`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:336`
 
 > Words are useless.
 > Let your fists do
 > the talking!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:339`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:346`
 
 > My raging fists
 > will shatter your
 > #mon!
 
-**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:345`
+**Black Belt** _(trainer)_ · `maps/CianwoodGym.asm:352`
 
 > I got shattered!
 
-**Black Belt** · `maps/CianwoodGym.asm:349`
+**Black Belt** · `maps/CianwoodGym.asm:356`
 
 > The Gym guide is
 > too scared of us
@@ -1225,19 +1225,19 @@
 >
 > What a wimp!
 
-**Big Ho Oh** · `maps/CianwoodGym.asm:357`
+**Big Ho Oh** · `maps/CianwoodGym.asm:364`
 
 > He's so into his
 > training that he
 > doesn't notice you.
 
-**Boulder Rock** · `maps/CianwoodGym.asm:363`
+**Boulder Rock** · `maps/CianwoodGym.asm:370`
 
 > The boulder is
 > blocking the
 > waterfall.
 
-**Boulder Rock** · `maps/CianwoodGym.asm:369`
+**Boulder Rock** · `maps/CianwoodGym.asm:376`
 
 > The boulder is
 > too heavy to move.
@@ -2284,14 +2284,14 @@
 
 ## OlivineCity _(landmark OLIVINE_CITY)_
 
-**Schoolboy** · `maps/OlivineCity.asm:143`
+**Schoolboy** · `maps/OlivineCity.asm:146`
 
 > That thing you
 > have--it's a #-
 > gear, right? Wow,
 > that's cool.
 
-**Pokefan M** · `maps/OlivineCity.asm:154`
+**Pokefan M** · `maps/OlivineCity.asm:157`
 
 > Fast Ship S.S.Aqua
 > sails to Kanto on
@@ -2299,7 +2299,7 @@
 > Mondays and Fri-
 > days.
 
-**Rival** · `maps/OlivineCity.asm:199`
+**Rival** · `maps/OlivineCity.asm:202`
 
 > …
 >
@@ -2339,7 +2339,7 @@
 > make you a bit
 > less weak!
 
-**Rival** · `maps/OlivineCity.asm:239`
+**Rival** · `maps/OlivineCity.asm:242`
 
 > …
 >
@@ -2375,7 +2375,7 @@
 > make you a bit
 > less weak!
 
-**Schoolboy** · `maps/OlivineCity.asm:275`
+**Schoolboy** · `maps/OlivineCity.asm:278`
 
 > Wow, you have a
 > #dex!
@@ -2383,7 +2383,7 @@
 > That is just so
 > awesome.
 
-**Sailor** · `maps/OlivineCity.asm:283`
+**Sailor** · `maps/OlivineCity.asm:286`
 
 > Dark roads are
 > dangerous at
@@ -2401,7 +2401,7 @@
 > to guide it, no
 > ship can sail.
 
-**Sailor** · `maps/OlivineCity.asm:301`
+**Sailor** · `maps/OlivineCity.asm:304`
 
 > The sea is sweet!
 >
@@ -2412,7 +2412,7 @@
 > ♪ Yo-ho! Blow the
 > man down!… ♪
 
-**Fisher** · `maps/OlivineCity.asm:312`
+**Fisher** · `maps/OlivineCity.asm:315`
 
 > You remind me of
 > a kid who used to
@@ -2425,7 +2425,7 @@
 > Gym Leader in
 > another region.
 
-**Sailor** · `maps/OlivineCity.asm:325`
+**Sailor** · `maps/OlivineCity.asm:328`
 
 > To see the Light-
 > house illuminate
@@ -2433,7 +2433,7 @@
 > the sea at night--
 > it's beautiful!
 
-**Matron** · `maps/OlivineCity.asm:333`
+**Matron** · `maps/OlivineCity.asm:336`
 
 > Have you been to
 > Olivine Café?
@@ -2441,7 +2441,7 @@
 > The food is
 > delicious.
 
-**Pokefan M** · `maps/OlivineCity.asm:341`
+**Pokefan M** · `maps/OlivineCity.asm:344`
 
 > Most trainers who
 > visit Olivine head
@@ -2452,7 +2452,7 @@
 > Only the best can
 > compete there.
 
-**Sailor** · `maps/OlivineCity.asm:352`
+**Sailor** · `maps/OlivineCity.asm:355`
 
 > ♪ A home like
 > O-li-vine,
@@ -2469,7 +2469,7 @@
 > Shine bright my
 > O-li-vine!… ♪
 
-**Sailor** · `maps/OlivineCity.asm:369`
+**Sailor** · `maps/OlivineCity.asm:372`
 
 > Us sailors love
 > a sing-song.
@@ -2484,7 +2484,7 @@
 > oh fiddle-dee
 > fiddle-dee dee… ♪
 
-**Cute Girl** · `maps/OlivineCity.asm:384`
+**Cute Girl** · `maps/OlivineCity.asm:387`
 
 > The sailors here
 > may seem like a
@@ -2492,7 +2492,7 @@
 > handful, but
 > they're harmless.
 
-**Camper** · `maps/OlivineCity.asm:392`
+**Camper** · `maps/OlivineCity.asm:395`
 
 > Sailors and camp-
 > ers have something
@@ -2505,7 +2505,7 @@
 > are really…
 > different.
 
-**Cute Girl** · `maps/OlivineCity.asm:405`
+**Cute Girl** · `maps/OlivineCity.asm:408`
 
 > Jasmine, our Gym
 > Leader, is a shy
@@ -2513,19 +2513,19 @@
 > girl. She's no
 > pushover, mind!
 
-**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:413`
+**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:416`
 
 > Olivine City
 >
 > The Port Closest
 > to Foreign Lands
 
-**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:420`
+**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:423`
 
 > Olivine Port
 > Fast Ship Pier
 
-**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:425`
+**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:428`
 
 > Olivine City
 > #mon Gym
@@ -2534,18 +2534,18 @@
 > The Steel-Clad
 > Defense Girl
 
-**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:434`
+**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:437`
 
 > Olivine Lighthouse
 > Also known as the
 > Glitter Lighthouse
 
-**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:440`
+**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:443`
 
 > Battle Tower Ahead
 > Opening Now!
 
-**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:445`
+**Sign / inspected thing** _(sign)_ · `maps/OlivineCity.asm:448`
 
 > Olivine Café
 
@@ -2594,13 +2594,13 @@
 
 ## OlivineGym _(landmark OLIVINE_CITY)_
 
-**Jasmine** · `maps/OlivineGym.asm:48`
+**Jasmine** · `maps/OlivineGym.asm:55`
 
 > …You could use
 > that TM to teach
 > Iron Tail.
 
-**Gym Guy** · `maps/OlivineGym.asm:60`
+**Gym Guy** · `maps/OlivineGym.asm:67`
 
 > Jasmine uses the
 > newly discovered
@@ -2609,7 +2609,7 @@
 > I don't know very
 > much about it.
 
-**Lass** _(trainer)_ · `maps/OlivineGym.asm:78`
+**Lass** _(trainer)_ · `maps/OlivineGym.asm:85`
 
 > Giggle… I know
 > how capable you
@@ -2623,7 +2623,7 @@
 >
 > Good luck!
 
-**Lass** _(trainer)_ · `maps/OlivineGym.asm:92`
+**Lass** _(trainer)_ · `maps/OlivineGym.asm:99`
 
 > You are amazing…
 > You should aim
@@ -2634,7 +2634,7 @@
 > Have you been to
 > Mahogany Town?
 
-**Gentleman** _(trainer)_ · `maps/OlivineGym.asm:112`
+**Gentleman** _(trainer)_ · `maps/OlivineGym.asm:119`
 
 > I knew you'd
 > come here.
@@ -2648,7 +2648,7 @@
 >
 > Go for it!
 
-**Gentleman** _(trainer)_ · `maps/OlivineGym.asm:126`
+**Gentleman** _(trainer)_ · `maps/OlivineGym.asm:133`
 
 > Impressive!
 > You should earn
@@ -2656,7 +2656,7 @@
 > more Badges with
 > that much skill.
 
-**Jasmine** · `maps/OlivineGym.asm:150`
+**Jasmine** · `maps/OlivineGym.asm:157`
 
 > …Thank you for
 > your help at the
@@ -2681,7 +2681,7 @@
 >
 > …Um… May I begin?
 
-**Jasmine** · `maps/OlivineGym.asm:175`
+**Jasmine** · `maps/OlivineGym.asm:182`
 
 > …You are a better
 > trainer than me,
@@ -2695,7 +2695,7 @@
 > confer upon you
 > this Badge.
 
-**Jasmine** · `maps/OlivineGym.asm:189`
+**Jasmine** · `maps/OlivineGym.asm:196`
 
 > With that Badge,
 > all #mon up
@@ -2709,13 +2709,13 @@
 > …Um… Please take
 > this too…
 
-**Jasmine** · `maps/OlivineGym.asm:203`
+**Jasmine** · `maps/OlivineGym.asm:210`
 
 > Um… I don't know
 > how to say this,
 > but good luck…
 
-**Gym Guy** · `maps/OlivineGym.asm:209`
+**Gym Guy** · `maps/OlivineGym.asm:216`
 
 > That was awesome.
 >
@@ -2726,7 +2726,7 @@
 > encounter of an
 > unknown kind!
 
-**Gym Guy** · `maps/OlivineGym.asm:220`
+**Gym Guy** · `maps/OlivineGym.asm:227`
 
 > Jasmine, the Gym
 > Leader, is at the

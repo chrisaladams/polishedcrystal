@@ -6,7 +6,7 @@
 
 ## `data/events/elm_research.asm`
 
-**Prof. Elm** · `data/events/elm_research.asm:249`
+**Prof. Elm** · `data/events/elm_research.asm:258`
 
 > Prof. Elm:
 > <PLAYER>! Lyra
@@ -35,7 +35,7 @@
 > Notes. I'll pin
 > mine to the wall!
 
-**Prof. Elm** · `data/events/elm_research.asm:275`
+**Prof. Elm** · `data/events/elm_research.asm:284`
 
 > Prof. Elm: There!
 > Mine are up. Yours
@@ -50,7 +50,7 @@
 > want to wave it
 > around!
 
-**Prof. Elm** · `data/events/elm_research.asm:289`
+**Prof. Elm** · `data/events/elm_research.asm:298`
 
 > Prof. Elm: Hm!
 > Pidgey and Sentret
@@ -63,7 +63,7 @@
 > Isn't that
 > fascinating?
 
-**Prof. Elm** · `data/events/elm_research.asm:301`
+**Prof. Elm** · `data/events/elm_research.asm:310`
 
 > Prof. Elm: All the
 > Hoothoot facing
@@ -75,7 +75,7 @@
 > Keep writing,
 > <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:312`
+**Prof. Elm** · `data/events/elm_research.asm:321`
 
 > Prof. Elm: Birds,
 > owls, and now a
@@ -89,7 +89,7 @@
 > Ask the sages
 > about its bells.
 
-**Prof. Elm** · `data/events/elm_research.asm:325`
+**Prof. Elm** · `data/events/elm_research.asm:334`
 
 > Prof. Elm: The
 > sages of Sprout
@@ -103,7 +103,7 @@
 > it is. Wonderful
 > work!
 
-**Prof. Elm** · `data/events/elm_research.asm:338`
+**Prof. Elm** · `data/events/elm_research.asm:347`
 
 > Prof. Elm:
 > Propping a flue
@@ -117,7 +117,7 @@
 > grumbling about
 > it!
 
-**Prof. Elm** · `data/events/elm_research.asm:351`
+**Prof. Elm** · `data/events/elm_research.asm:360`
 
 > Prof. Elm: A
 > Meowth with a nest
@@ -130,7 +130,7 @@
 > …Don't tell Lyra I
 > said that.
 
-**Prof. Elm** · `data/events/elm_research.asm:363`
+**Prof. Elm** · `data/events/elm_research.asm:372`
 
 > Prof. Elm: Hale
 > wrote that you
@@ -143,7 +143,7 @@
 > That's science for
 > you!
 
-**Prof. Elm** · `data/events/elm_research.asm:375`
+**Prof. Elm** · `data/events/elm_research.asm:384`
 
 > Prof. Elm: You
 > woke something
@@ -157,7 +157,7 @@
 > one piece,
 > <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:388`
+**Prof. Elm** · `data/events/elm_research.asm:397`
 
 > Prof. Elm: You
 > found a sealed
@@ -172,7 +172,7 @@
 > questions can
 > wait.
 
-**Prof. Elm** · `data/events/elm_research.asm:402`
+**Prof. Elm** · `data/events/elm_research.asm:411`
 
 > Prof. Elm: You
 > stood in a sealed
@@ -185,7 +185,7 @@
 > whole time. I
 > always do.
 
-**Prof. Elm** · `data/events/elm_research.asm:414`
+**Prof. Elm** · `data/events/elm_research.asm:423`
 
 > Prof. Elm: A lake
 > in the Dragon's Den
@@ -197,7 +197,7 @@
 > They'd never
 > believe it.
 
-**Prof. Elm** · `data/events/elm_research.asm:425`
+**Prof. Elm** · `data/events/elm_research.asm:434`
 
 > Prof. Elm:
 > Suicune, at dawn,
@@ -209,7 +209,7 @@
 > card. A very large
 > card.
 
-**Prof. Elm** · `data/events/elm_research.asm:436`
+**Prof. Elm** · `data/events/elm_research.asm:445`
 
 > Prof. Elm: The
 > Station records.
@@ -225,7 +225,7 @@
 > bringing them to
 > me.
 
-**Prof. Elm** · `data/events/elm_research.asm:451`
+**Prof. Elm** · `data/events/elm_research.asm:460`
 
 > Prof. Elm: You
 > were at the top of
@@ -238,7 +238,7 @@
 > very, very
 > jealous.
 
-**Prof. Elm** · `data/events/elm_research.asm:463`
+**Prof. Elm** · `data/events/elm_research.asm:472`
 
 > Prof. Elm: Have
 > you met Prof. Hale
@@ -251,7 +251,7 @@
 > a hum at night.
 > Take your journal!
 
-**Prof. Elm** · `data/events/elm_research.asm:475`
+**Prof. Elm** · `data/events/elm_research.asm:484`
 
 > Prof. Elm: The
 > charcoal burners
@@ -266,7 +266,7 @@
 > love to know what
 > you see.
 
-**Prof. Elm** · `data/events/elm_research.asm:489`
+**Prof. Elm** · `data/events/elm_research.asm:498`
 
 > Prof. Elm: I hear
 > Kurt's oven in
@@ -280,7 +280,7 @@
 > Hunches are
 > allowed.
 
-**Prof. Elm** · `data/events/elm_research.asm:502`
+**Prof. Elm** · `data/events/elm_research.asm:511`
 
 > Prof. Elm: A man
 > at Goldenrod
@@ -295,7 +295,7 @@
 > and look,
 > <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:516`
+**Prof. Elm** · `data/events/elm_research.asm:525`
 
 > Prof. Elm: The old
 > Olivine Lighthouse
@@ -310,7 +310,7 @@
 > I'd love to know
 > who answers.
 
-**Prof. Elm** · `data/events/elm_research.asm:530`
+**Prof. Elm** · `data/events/elm_research.asm:539`
 
 > Prof. Elm: You've
 > held the feather
@@ -324,7 +324,7 @@
 > where I'd want to
 > be.
 
-**Prof. Elm** · `data/events/elm_research.asm:543`
+**Prof. Elm** · `data/events/elm_research.asm:552`
 
 > Prof. Elm: My
 > radio hisses

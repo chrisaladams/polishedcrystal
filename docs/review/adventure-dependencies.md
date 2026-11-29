@@ -18,6 +18,32 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Beneath the Whirl Islands | WhirlIslandB2F bg (11, 11) | `WhirlGapFar` | ADVC_SEA ≥ 3; tide: low | after the lookout shadow, low tide at the B2F wall | obscure |
 | Beneath the Whirl Islands | WhirlIslandSealedHall bg (9, 14) | `WhirlHallPoolFar` | flag ADVF_HALL_DISTURBED; flag ADVF_HALL_LEFT; flag ADVF_HALL_LISTENED | in the hall | signposted |
 | Beneath the Whirl Islands | WhirlIslandTideCave bg (6, 2) | `WhirlHallDoorFar` | flag ADVF_HALL_OPENED | in the tide cave | hinted |
+| Beneath the Whirl Islands | WhirlIslandTideRun bg (10, 5) | `TideWheelFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun bg (14, 15) | `TideWheelFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun bg (15, 28) | `TideWheelFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun npc (13, 15) | `TideStudent2Far` | (none) |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun npc (5, 25) | `TideStudent1Far` | (none) |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun npc (9, 28) | `TideChuckFar` | flag ADVF_RUN_DONE; flag ADVF_NOTE_STUDENTS; flag ADVF_HALL_DISTURBED; flag ADVF_HALL_LEFT |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun npc (9, 5) | `TideStudent3Far` | (none) |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun step (10, 11) | `TideLane2SouthFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun step (10, 18) | `TideLane1NorthFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun step (10, 21) | `TideLane1SouthFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun step (10, 8) | `TideLane2NorthFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun step (11, 11) | `TideLane2SouthFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun step (11, 18) | `TideLane1NorthFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun step (11, 21) | `TideLane1SouthFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Beneath the Whirl Islands | WhirlIslandTideRun step (11, 8) | `TideLane2NorthFar` | flag ADVF_RUN_PARTED; flag ADVF_RUN_FLOOD |  |  |
+| Cherrygrove bottles | CherrygroveCity bg (19, 12) | `BottleRockGapFar` | flag ADVF_BOTTLE_LYRA |  |  |
+| Cherrygrove bottles | CherrygroveCity npc (11, 7) | `BottleTwoFar` | (none) |  |  |
+| Cherrygrove bottles | CherrygroveCity npc (12, 5) | `BottleOneFar` | (none) |  |  |
+| Cherrygrove bottles | CherrygroveCity npc (13, 4) | `BottleOneFar` | (none) |  |  |
+| Cherrygrove bottles | CherrygroveCity npc (14, 9) | `BottleThreeFar` | (none) |  |  |
+| Cherrygrove bottles | CherrygroveCity npc (15, 7) | `BottleTwoFar` | (none) |  |  |
+| Cherrygrove bottles | CherrygroveCity npc (16, 11) | `BottleThreeFar` | (none) |  |  |
+| Cherrygrove bottles | CherrygroveCity npc (21, 13) | `BottleLyraGapFar` | (none) |  |  |
+| Cherrygrove bottles | CherrygroveCove npc (7, 10) | `CoveOldBottleFar` | (none) |  |  |
+| Cherrygrove bottles | CherrygroveCove npc (8, 13) | `CoveOldLyraFar` | flag ADVF_BOTTLES_DONE |  |  |
+| Cherrygrove bottles | CherrygroveCove step (7, 13) | `CoveOldSeeFar` | flag ADVF_COVE_OLD_SEEN |  |  |
 | Dragon Legacy | DragonShrine npc (7, 8) | `LegacyEntryFar` | ADVC_LEGACY ≥ 4; ADVC_LEGACY ≥ 1 |  |  |
 | Dragon Legacy | DragonsDenB1F bg (19, 20) | `DragonLakeFar` | flag ADVF_BREATH_DONE; ADVC_ECHO_SCALE ≥ 3; ADVC_FEATHER ≥ 1; ADVC_ECHO_SCALE ≥ 1; ENGINE_RISINGBADGE; Rising Badge | the stone at the lake with the badge | hidden |
 | Dragon Legacy | EldersHall npc (16, 12) | `LegacySilverFar` | flag ADVF_SILVER_LEGACY |  |  |
@@ -56,15 +82,48 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Echoes of the Forest | WellHillPast npc (6, 4) | `EchoWellGate1Far` | (none) |  |  |
 | Echoes of the Forest | WellHillPast npc (6, 7) | `EchoWellGate2Far` | (none) |  |  |
 | Echoes of the Forest | WellHillPast npc (6, 7) | `EchoWellGate2Far` | (none) |  |  |
-| Elm research | ElmsLab npc (5, 2) | `ElmResearchTalk` | flag ADVF_ELM_JOURNAL; flag ADVF_DAWN_SEEN; flag ADVF_NOTE_ODD_BIRDS; flag ADVF_ELM_Q1_TALKED; flag ADVF_NOTE_OLD_TREE; flag ADVF_ELM_Q2_TALKED; flag ADVF_NOTE_SHORE; flag ADVF_ELM_Q3_TALKED; flag ADVF_NOTE_BELLS_RESTORED; flag ADVF_ELM_R_BELLS; flag ADVF_NOTE_KURT_FIXED; flag ADVF_ELM_R_KURT; flag ADVF_NOTE_LOST_SOLVED; flag ADVF_ELM_R_LOST; flag ADVF_NOTE_ALPH_READING; flag ADVF_ELM_R_ALPH; flag ADVF_ELM_R_HALL; flag ADVF_HALL_DISTURBED; flag ADVF_HALL_LEFT; flag ADVF_HALL_LISTENED; flag ADVF_NOTE_BREATH; flag ADVF_ELM_R_BREATH; flag ADVF_NOTE_QUIET_WATER; flag ADVF_ELM_R_QUIET; flag ADVF_RECORDS_GIVEN; flag ADVF_ELM_R_RECORDS; flag ADVF_NOTE_VIGIL; flag ADVF_ELM_R_VIGIL; flag ADVF_ELM_L_ALPH; flag ADVF_HALE_MET; flag ADVF_ELM_L_ECHOES; flag ADVF_ELM_L_KURT; flag ADVF_ELM_L_LOST; flag ADVF_NOTE_LOST_CLUES; flag ADVF_ELM_L_SEA; flag ADVF_NOTE_BEACON; flag ADVF_FEATHER_RAIN; flag ADVF_ELM_L_VIGIL; flag ADVF_ELM_L_STATION; flag ADVF_NOTE_STATION_FOUND; ADVC_ECHOES ≥ 1; ENGINE_HIVEBADGE; ENGINE_PLAINBADGE; ENGINE_FOGBADGE; ENGINE_GLACIERBADGE | Elm asks, by phone and in the lab | signposted |
+| Ecruteak dance theatre | DanceStage npc (10, 8) | `TheatreKuniFar` | (none) |  |  |
+| Ecruteak dance theatre | DanceStage npc (12, 8) | `TheatreMikiFar` | (none) |  |  |
+| Ecruteak dance theatre | DanceStage npc (3, 12) | `TheatreMortyFar` | flag ADVF_THEATRE_DONE |  |  |
+| Ecruteak dance theatre | DanceStage npc (4, 8) | `TheatreNaokoFar` | (none) |  |  |
+| Ecruteak dance theatre | DanceStage npc (6, 8) | `TheatreSayoFar` | (none) |  |  |
+| Ecruteak dance theatre | DanceStage npc (8, 8) | `TheatreZukiFar` | (none) |  |  |
+| Ecruteak dance theatre | DanceTheatre npc (9, 9) | `TheatreMortyInviteFar` | flag ADVF_THEATRE_DONE; flag ADVF_THEATRE_ASKED |  |  |
+| Elm research | ElmsLab npc (5, 2) | `ElmResearchTalk` | flag ADVF_ELM_JOURNAL; flag ADVF_DAWN_SEEN; flag ADVF_NOTE_ODD_BIRDS; flag ADVF_ELM_Q1_TALKED; flag ADVF_NOTE_OLD_TREE; flag ADVF_ELM_Q2_TALKED; flag ADVF_NOTE_SHORE; flag ADVF_ELM_Q3_TALKED; flag ADVF_NOTE_BELLS_RESTORED; flag ADVF_ELM_R_BELLS; flag ADVF_NOTE_KURT_FIXED; flag ADVF_ELM_R_KURT; flag ADVF_NOTE_LOST_SOLVED; flag ADVF_ELM_R_LOST; flag ADVF_NOTE_ALPH_READING; flag ADVF_ELM_R_ALPH; flag ADVF_ELM_R_HALL; flag ADVF_HALL_DISTURBED; flag ADVF_HALL_LEFT; flag ADVF_HALL_LISTENED; flag ADVF_NOTE_BREATH; flag ADVF_ELM_R_BREATH; flag ADVF_NOTE_QUIET_WATER; flag ADVF_ELM_R_QUIET; flag ADVF_RECORDS_GIVEN; flag ADVF_ELM_R_RECORDS; flag ADVF_NOTE_VIGIL; flag ADVF_ELM_R_VIGIL; flag ADVF_AWAKENING; flag ADVF_ELM_L_ALPH; flag ADVF_HALE_MET; flag ADVF_ELM_L_ECHOES; flag ADVF_ELM_L_KURT; flag ADVF_ELM_L_LOST; flag ADVF_NOTE_LOST_CLUES; flag ADVF_ELM_L_SEA; flag ADVF_NOTE_BEACON; flag ADVF_FEATHER_RAIN; flag ADVF_ELM_L_VIGIL; flag ADVF_ELM_L_STATION; flag ADVF_NOTE_STATION_FOUND; ADVC_ECHOES ≥ 1; ENGINE_HIVEBADGE; ENGINE_PLAINBADGE; ENGINE_FOGBADGE; ENGINE_GLACIERBADGE | Elm asks, by phone and in the lab | signposted |
 | Field Notes | ElmsLab bg (4, 1) | `FieldBookFieldNotes` | ADVC_FEATHER ≥ 1 |  |  |
 | Field Notes | ElmsLab bg (5, 1) | `FieldBookFieldNotes` | ADVC_FEATHER ≥ 1 |  |  |
 | Goldenrod lost and found | GoldenrodDeptStore1F bg (0, 2) | `LostStoreFar` | flag ADVF_LOST_STORE | a shelf in the Dept. Store west wall | hidden |
 | Goldenrod lost and found | GoldenrodMagnetTrainStation bg (8, 8) | `LostStationFar` | flag ADVF_LOST_SOLVED; flag ADVF_LOST_PAID; flag ADVF_LOST_STATION; ADVC_GOLDENROD ≥ 3 | a trolley at the station | hidden |
 | Goldenrod lost and found | GoldenrodUnderground bg (10, 8) | `LostUnderFar` | flag ADVF_LOST_UNDER | a heap in the Underground | hidden |
-| Kurt's season | IlexForest bg (8, 30) | `IlexPitFar` | flag ADVF_KURT_PIT | a wall tile in Ilex Forest with no visible object | hidden |
+| Kurt's season | IlexForest bg (3, 30) | `IlexGapFar` | flag ADVF_SMOKE_READ |  |  |
+| Kurt's season | IlexForest bg (8, 30) | `IlexPitFar` | flag ADVF_KURT_PIT; flag ADVF_KURT_FIXED | a wall tile in Ilex Forest with no visible object | hidden |
+| Kurt's season | IlexKilnRing npc (12, 11) | `RingStoneFar` | flag ADVF_RING_SEEN; ADVC_ECHOES ≥ 2 |  |  |
 | Kurt's season | KurtsHouse bg (14, 2) | `KurtOvenFar` | flag ADVF_KURT_FIXED; flag ADVF_KURT_PAID; flag ADVF_KURT_OVEN; flag ADVF_KURT_PIT; ADVC_ECHOES ≥ 2 | a bg event in Kurt's workshop | hinted |
 | Kurt's season | SlowpokeWellB2F step (7, 11) | `WellEchoFar` | flag ADVF_WELL_ECHO | a tile in the Well's lowest chamber: stepping triggers it | hinted |
+| Mt. Mortar training | MountMortarB1F npc (16, 4) | `MortarKiyoAgainFar` | (none) |  |  |
+| Mt. Mortar training | TrainingFalls bg (10, 10) | `MortarStone3Far` | (none) |  |  |
+| Mt. Mortar training | TrainingFalls bg (10, 11) | `MortarStone3Far` | (none) |  |  |
+| Mt. Mortar training | TrainingFalls bg (5, 10) | `MortarSignFar` | (none) |  |  |
+| Mt. Mortar training | TrainingFalls bg (6, 10) | `MortarStone1Far` | (none) |  |  |
+| Mt. Mortar training | TrainingFalls bg (6, 11) | `MortarStone1Far` | (none) |  |  |
+| Mt. Mortar training | TrainingFalls bg (8, 10) | `MortarStone2Far` | (none) |  |  |
+| Mt. Mortar training | TrainingFalls bg (8, 11) | `MortarStone2Far` | (none) |  |  |
+| Mt. Mortar training | TrainingFalls npc (11, 4) | `MortarKiyoMatFar` | flag ADVF_MORTAR_DONE; flag ADVF_MORTAR_SPAR; EVENT_BEAT_KIYO; EVENT_GOT_TYROGUE_FROM_KIYO |  |  |
+| Mt. Mortar training | TrainingFalls npc (13, 6) | `MortarMachopFar` | (none) |  |  |
+| National Park cartographer | NationalPark bg (26, 6) | `ParkPlace3Far` | (none) |  |  |
+| National Park cartographer | NationalPark bg (30, 38) | `ParkPlace2Far` | (none) |  |  |
+| National Park cartographer | NationalPark npc (14, 45) | `ParkPlace1Far` | (none) |  |  |
+| National Park cartographer | NationalPark npc (16, 43) | `ParkCartographerFar` | flag ADVF_PARK_DONE; flag ADVF_NOTE_PARK; flag ADVF_PARK_1; flag ADVF_PARK_2; flag ADVF_PARK_3 |  |  |
+| Olivine harbor wreck | OlivineCity bg (23, 24) | `WreckHatchFar` | flag ADVF_WRECK_ASKED |  |  |
+| Olivine harbor wreck | OlivineCity npc (24, 23) | `WreckCityJasmineFar` | flag ADVF_WRECK_ASKED |  |  |
+| Olivine harbor wreck | OlivineWreck bg (11, 18) | `WreckPlate1Far` | flag ADVF_WRECK_P1 |  |  |
+| Olivine harbor wreck | OlivineWreck bg (17, 10) | `WreckPlate2Far` | flag ADVF_WRECK_P2 |  |  |
+| Olivine harbor wreck | OlivineWreck bg (3, 10) | `WreckRustedPlateFar` | (none) |  |  |
+| Olivine harbor wreck | OlivineWreck bg (4, 3) | `WreckLogFar` | flag ADVF_WRECK_P2 |  |  |
+| Olivine harbor wreck | OlivineWreck npc (10, 22) | `WreckJasmineFar` | flag ADVF_WRECK_DONE; flag ADVF_WRECK_P2; flag ADVF_WRECK_P1 |  |  |
+| Olivine harbor wreck | OlivineWreck npc (14, 3) | `WreckLanturnFar` | (none) |  |  |
+| Olivine harbor wreck | OlivineWreck npc (4, 19) | `WreckStaryuFar` | (none) |  |  |
+| Olivine harbor wreck | OlivineWreck npc (6, 12) | `WreckShellderFar` | (none) |  |  |
 | Presence layer / the Three Beasts | BurnedTower1F bg (4, 0) | `EnteiEndFar` | flag ADVF_ENTEI_END | needs a four-map chain of tracks; the end is a wall tile in the Burned Tower | obscure |
 | Presence layer / the Three Beasts | BurnedTowerB1F bg (8, 2) | `RaikouEndFar` | flag ADVF_RAIKOU_END | needs a four-map chain of tracks in storms; the end is a wall tile | obscure |
 | Presence layer / the Three Beasts | EcruteakCity npc (16, 22) | `PresenceRumorFar` | (none) | a visible NPC in Ecruteak; but the sightings themselves need the right hour/weather on a roam route | hinted |
@@ -86,7 +145,10 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Presence layer / the Three Beasts | SuicuneCove npc (5, 11) | `EusineCoveFar` | flag ADVF_EUSINE_COVE |  |  |
 | Presence layer / the Three Beasts | SuicuneCove npc (7, 9) | `CoveSuicuneFar` | flag ADVF_COVE_DONE |  |  |
 | Presence layer / the Three Beasts | SuicuneCove step (7, 12) | `CoveSeeFar` | flag ADVF_COVE_SEEN |  |  |
+| Rocket Research Station | LakeOfRage bg (16, 30) | `RouteHatchFar` | EVENT_CLEARED_ROCKET_HIDEOUT |  |  |
 | Rocket Research Station | LakeOfRage bg (18, 28) | `StationEntryFar` | flag ADVF_STATION_FOUND; weather: thunderstorm | a rock face on the lake shore; only a storm opens it | obscure |
+| Rocket Research Station | LakeOfRageOutlet npc (5, 11) | `OutletFisherFar` | flag ADVF_SIGNAL_OFF |  |  |
+| Rocket Research Station | LakeOfRageOutlet step (7, 13) | `OutletSeeFar` | flag ADVF_OUTLET_SEEN |  |  |
 | Rocket Research Station | RocketStation1F bg (0, 13) | `StationSwitchCFar` | (none) |  |  |
 | Rocket Research Station | RocketStation1F bg (0, 2) | `StationSwitchAFar` | (none) |  |  |
 | Rocket Research Station | RocketStation1F bg (0, 9) | `StationSwitchBFar` | (none) |  |  |
@@ -94,19 +156,72 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Rocket Research Station | RocketStation1F bg (3, 0) | `StationLogFar` | flag ADVF_STATION_POWER |  |  |
 | Rocket Research Station | RocketStation1F bg (3, 17) | `StationDoorFar` | flag ADVF_STATION_POWER |  |  |
 | Rocket Research Station | RocketStation2F bg (0, 14) | `StationUpFar` | (none) |  |  |
-| Rocket Research Station | RocketStation2F bg (11, 12) | `StationTank3Far` | flag ADVF_TANK_3 |  |  |
+| Rocket Research Station | RocketStation2F bg (11, 12) | `RescueTank3Far` | flag ADVF_TANK_3 |  |  |
 | Rocket Research Station | RocketStation2F bg (14, 12) | `StationArcherFar` | (none) |  |  |
 | Rocket Research Station | RocketStation2F bg (16, 12) | `StationArianaFar` | (none) |  |  |
 | Rocket Research Station | RocketStation2F bg (18, 12) | `StationProtonFar` | (none) |  |  |
 | Rocket Research Station | RocketStation2F bg (20, 12) | `StationPetrelFar` | (none) |  |  |
+| Rocket Research Station | RocketStation2F bg (22, 12) | `RescueGratingFar` | flag ADVF_TANK_1; flag ADVF_TANK_2; flag ADVF_TANK_3 |  |  |
 | Rocket Research Station | RocketStation2F bg (23, 13) | `StationRecordsFar` | flag ADVF_RECORDS_GIVEN; flag ADVF_RECORDS_DELETED; flag ADVF_RECORDS_LEFT |  |  |
-| Rocket Research Station | RocketStation2F bg (5, 12) | `StationTank1Far` | flag ADVF_TANK_1 |  |  |
-| Rocket Research Station | RocketStation2F bg (8, 12) | `StationTank2Far` | flag ADVF_TANK_2 |  |  |
+| Rocket Research Station | RocketStation2F bg (27, 0) | `StationTowerUpFar` | ADVC_STATION ≥ 3 |  |  |
+| Rocket Research Station | RocketStation2F bg (5, 12) | `RescueTank1Far` | flag ADVF_TANK_1 |  |  |
+| Rocket Research Station | RocketStation2F bg (8, 12) | `RescueTank2Far` | flag ADVF_TANK_2 |  |  |
+| Rocket Research Station | RocketStation2F npc (9, 11) | `TowerLanceFar` | flag ADVF_LANCE_STATION; flag ADVF_TANK_1; flag ADVF_TANK_2; flag ADVF_TANK_3 |  |  |
+| Rocket Research Station | RocketStationTower bg (14, 7) | `TowerLeverFar` | flag ADVF_SIGNAL_OFF; flag ADVF_TOWER_ARCHER |  |  |
+| Rocket Research Station | RocketStationTower bg (15, 7) | `TowerLeverFar` | flag ADVF_SIGNAL_OFF; flag ADVF_TOWER_ARCHER |  |  |
+| Rocket Research Station | RocketStationTower npc (12, 9) | `TowerArcherFar` | flag ADVF_RECORDS_GIVEN; flag ADVF_RECORDS_DELETED |  |  |
+| Rocket Research Station | RocketStationTower npc (14, 12) | `TowerArianaFar` | (none) |  |  |
+| Rocket Research Station | RocketStationTower npc (18, 9) | `TowerSilverFar` | (none) |  |  |
+| Rocket Research Station | RocketStationTower npc (22, 14) | `TowerProtonFar` | (none) |  |  |
+| Rocket Research Station | RocketStationTower npc (6, 14) | `TowerPetrelFar` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute bg (0, 24) | `RouteLamp1Far` | flag ADVF_ROUTE_L1 |  |  |
+| Rocket Research Station | SmugglersRoute bg (15, 12) | `RouteLamp2Far` | flag ADVF_ROUTE_L2 |  |  |
+| Rocket Research Station | SmugglersRoute bg (4, 2) | `RouteLogFar` | flag ADVF_RECORDS_GIVEN; flag ADVF_RECORDS_DELETED; flag ADVF_RECORDS_LEFT |  |  |
+| Rocket Research Station | SmugglersRoute npc (13, 16) | `RouteGuard2Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute npc (13, 6) | `RouteGuard4Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute npc (2, 19) | `RouteGuard1Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute npc (2, 9) | `RouteGuard3Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (10, 16) | `RouteGuard2Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (10, 6) | `RouteGuard4Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (11, 16) | `RouteGuard2Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (11, 6) | `RouteGuard4Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (12, 16) | `RouteGuard2Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (12, 6) | `RouteGuard4Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (3, 19) | `RouteGuard1Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (3, 9) | `RouteGuard3Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (4, 19) | `RouteGuard1Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (4, 9) | `RouteGuard3Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (5, 19) | `RouteGuard1Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (5, 9) | `RouteGuard3Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (6, 19) | `RouteGuard1Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (6, 9) | `RouteGuard3Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (7, 19) | `RouteGuard1Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (7, 9) | `RouteGuard3Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (8, 16) | `RouteGuard2Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (8, 6) | `RouteGuard4Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (9, 16) | `RouteGuard2Far` | (none) |  |  |
+| Rocket Research Station | SmugglersRoute step (9, 6) | `RouteGuard4Far` | (none) |  |  |
 | Secrets of Alph | BurnedTowerB1F bg (4, 8) | `GlyphRecordBurnedFar` | flag ADVF_REC_BURNED; flag ADVF_GLYPH_SEEN |  |  |
 | Secrets of Alph | IlexForest bg (11, 24) | `GlyphRecordIlexFar` | flag ADVF_REC_ILEX; flag ADVF_GLYPH_SEEN; time of day: MORN |  |  |
+| Secrets of Alph | RuinsOfAlphAnnex bg (10, 6) | `AnnexTableFar` | flag ADVF_TABLE_SOLVED; EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 |  |  |
+| Secrets of Alph | RuinsOfAlphAnnex bg (11, 6) | `AnnexTableFar` | flag ADVF_TABLE_SOLVED; EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 |  |  |
+| Secrets of Alph | RuinsOfAlphAnnex bg (8, 6) | `AnnexTableFar` | flag ADVF_TABLE_SOLVED; EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 |  |  |
+| Secrets of Alph | RuinsOfAlphAnnex bg (9, 6) | `AnnexTableFar` | flag ADVF_TABLE_SOLVED; EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1 |  |  |
+| Secrets of Alph | RuinsOfAlphAnnex npc (14, 9) | `AnnexMollyFar` | flag ADVF_TABLE_SOLVED |  |  |
+| Secrets of Alph | RuinsOfAlphAnnex npc (4, 9) | `AnnexHaleFar` | flag ADVF_TABLE_SOLVED |  |  |
+| Secrets of Alph | RuinsOfAlphAnnex step (17, 11) | `AnnexStairsFar` | flag ADVF_TABLE_SOLVED |  |  |
+| Secrets of Alph | RuinsOfAlphAnnex step (18, 11) | `AnnexStairsFar` | flag ADVF_TABLE_SOLVED |  |  |
+| Secrets of Alph | RuinsOfAlphArchive bg (16, 16) | `ArchiveHumStoneFar` | flag ADVF_ARCHIVE_HUM |  |  |
+| Secrets of Alph | RuinsOfAlphArchive bg (17, 4) | `ArchivePedestalFar` | flag ADVF_ARCHIVE_LETTER; flag ADVF_ARCHIVE_CARRY |  |  |
+| Secrets of Alph | RuinsOfAlphArchive bg (2, 12) | `ArchiveLetterStandFar` | flag ADVF_ARCHIVE_LETTER; flag ADVF_ARCHIVE_CARRY |  |  |
+| Secrets of Alph | RuinsOfAlphArchive bg (3, 18) | `ArchiveRoadStoneFar` | flag ADVF_ARCHIVE_ROAD |  |  |
+| Secrets of Alph | RuinsOfAlphArchive bg (9, 13) | `ArchiveAnswerFar` | flag ADVF_ARCHIVE_DONE; flag ADVF_ARCHIVE_ROAD; flag ADVF_ARCHIVE_HUM; flag ADVF_ARCHIVE_LETTER |  |  |
+| Secrets of Alph | RuinsOfAlphArchive npc (12, 19) | `ArchiveMollyFar` | flag ADVF_ARCHIVE_DONE |  |  |
+| Secrets of Alph | RuinsOfAlphArchive npc (7, 19) | `ArchiveHaleFar` | flag ADVF_ARCHIVE_DONE |  |  |
+| Secrets of Alph | RuinsOfAlphArchive step (2, 2) | `ArchiveRoadFar` | flag ADVF_ARCHIVE_ROAD |  |  |
 | Secrets of Alph | RuinsOfAlphEntranceChamber bg (3, 0) | `AlphGlyphWallScriptFar` | flag ADVF_HALE_MET; flag ADVF_GLYPH_SEEN | Hale: "if you find scratches in the walls..." | hinted |
 | Secrets of Alph | RuinsOfAlphOutside bg (14, 12) | `AlphHumSpotScriptFar` | flag ADVF_HALE_MET; flag ADVF_HUM_HEARD; time of day: NITE | Hale says the ruins hum at night, stand outside | hinted |
-| Secrets of Alph | RuinsOfAlphResearchCenter npc (3, 3) | `AlphHaleScriptFar` | flag ADVF_HALE_MET; flag ADVF_ALPH_INTERP; flag ADVF_GLYPH_SEEN; flag ADVF_HUM_HEARD; flag ADVF_INTERP_MESSAGE; flag ADVF_INTERP_PLACE; ADVC_ALPH_RECORDS ≥ 3 | Hale stands in the Research Center, visible | signposted |
+| Secrets of Alph | RuinsOfAlphResearchCenter npc (3, 3) | `AlphHaleScriptFar` | flag ADVF_HALE_MET; flag ADVF_ALPH_INTERP; flag ADVF_GLYPH_SEEN; flag ADVF_HUM_HEARD; flag ADVF_ARCHIVE_DONE; flag ADVF_TABLE_SOLVED; flag ADVF_INTERP_MESSAGE; flag ADVF_INTERP_PLACE; ADVC_ALPH_RECORDS ≥ 3 | Hale stands in the Research Center, visible | signposted |
 | Secrets of Alph | SlowpokeWellB2F bg (11, 11) | `GlyphRecordWellFar` | flag ADVF_REC_WELL; flag ADVF_GLYPH_SEEN; flag ADVF_WELL_ECHO |  |  |
 | Secrets of Alph | SproutTower3F bg (4, 0) | `GlyphRecordSproutFar` | flag ADVF_REC_SPROUT; flag ADVF_GLYPH_SEEN; time of day: NITE | scratches that look like letters | hinted |
 | Secrets of Alph | UnionCaveB2F bg (2, 4) | `GlyphRecordUnionFar` | flag ADVF_REC_UNION; flag ADVF_GLYPH_SEEN |  |  |
@@ -120,7 +235,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Sprout Tower bells | SproutTower3F npc (11, 3) | `SproutSageRenScriptFar` | ADVC_SPROUT_BELLS ≥ 3 | sages in the tower | signposted |
 | Tin Tower dawn | TinTowerRoof step (6, 8) | `TinTowerDawnVigilFar` | flag ADVF_VIGIL_DONE; flag ADVF_FEATHER_RAIN; flag ADVF_NOTE_LYRA_SAW; ADVC_FEATHER ≥ 1; ADVC_SPROUT_BELLS ≥ 3; ADVC_ECHO_FIRE ≥ 2; ADVC_ECHOES ≥ 2; ADVC_ALPH_RECORDS ≥ 1; ADVC_BEASTS ≥ 1; ADVC_ELM_RESEARCH ≥ 1; EVENT_FOUGHT_HO_OH; key item RAINBOW_WING; time of day: MORN | feather in the rain, then dawn on the roof: no hint | obscure |
 
-**Ratings across 109 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 76.
+**Ratings across 224 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 191.
 
 ## Dependencies between adventures
 
@@ -128,35 +243,51 @@ An arrow A → B means B's scripts check a flag or counter that A's scripts set.
 
 ```mermaid
 graph LR
-  n0["Beneath the Whirl Islands"] -->|ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_HALL_L| n1["Elm research"]
-  n2["Dragon Legacy"] -->|ADVC_ECHO_SCALE| n3["Echoes of the Forest"]
-  n2["Dragon Legacy"] -->|ADVF_NOTE_BREATH| n1["Elm research"]
-  n3["Echoes of the Forest"] -->|ADVC_ECHO_SCALE| n2["Dragon Legacy"]
-  n3["Echoes of the Forest"] -->|ADVC_ECHOES| n1["Elm research"]
-  n3["Echoes of the Forest"] -->|ADVC_ECHOES| n4["Kurt's season"]
-  n3["Echoes of the Forest"] -->|ADVC_ECHO_FIRE| n5["Presence layer / the Three Beasts"]
-  n3["Echoes of the Forest"] -->|ADVC_ECHOES, ADVC_ECHO_FIRE| n6["Tin Tower dawn"]
-  n1["Elm research"] -->|ADVC_ELM_RESEARCH| n6["Tin Tower dawn"]
-  n7["Goldenrod lost and found"] -->|ADVF_NOTE_LOST_CLUES, ADVF_NOTE_LOST_SOLVED| n1["Elm research"]
-  n4["Kurt's season"] -->|ADVF_WELL_ECHO| n3["Echoes of the Forest"]
-  n4["Kurt's season"] -->|ADVF_NOTE_KURT_FIXED| n1["Elm research"]
-  n4["Kurt's season"] -->|ADVF_WELL_ECHO| n8["Secrets of Alph"]
-  n5["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n3["Echoes of the Forest"]
-  n5["Presence layer / the Three Beasts"] -->|ADVF_NOTE_QUIET_WATER| n1["Elm research"]
-  n5["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n6["Tin Tower dawn"]
-  n9["Rocket Research Station"] -->|ADVF_NOTE_STATION_FOUND, ADVF_RECORDS_GIVEN| n1["Elm research"]
-  n8["Secrets of Alph"] -->|ADVF_HALE_MET, ADVF_NOTE_ALPH_READING| n1["Elm research"]
-  n10["Sprout Tower bells"] -->|ADVF_NOTE_BELLS_RESTORED| n1["Elm research"]
-  n10["Sprout Tower bells"] -->|ADVC_SPROUT_BELLS| n6["Tin Tower dawn"]
-  n6["Tin Tower dawn"] -->|ADVF_NOTE_VIGIL| n1["Elm research"]
+  n0["Beneath the Whirl Islands"] -->|ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_RUN_DO| n1["Ecruteak dance theatre"]
+  n0["Beneath the Whirl Islands"] -->|ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_HALL_L| n2["Elm research"]
+  n0["Beneath the Whirl Islands"] -->|ADVF_BEACON_LIT| n3["Olivine harbor wreck"]
+  n0["Beneath the Whirl Islands"] -->|ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_RUN_DO| n4["Tin Tower dawn"]
+  n5["Cherrygrove bottles"] -->|ADVF_BOTTLES_DONE| n4["Tin Tower dawn"]
+  n6["Dragon Legacy"] -->|ADVC_ECHO_SCALE| n7["Echoes of the Forest"]
+  n6["Dragon Legacy"] -->|ADVF_NOTE_BREATH| n2["Elm research"]
+  n6["Dragon Legacy"] -->|ADVF_CLAIR_STAYED, ADVF_LEGACY_DONE| n4["Tin Tower dawn"]
+  n7["Echoes of the Forest"] -->|ADVC_ECHO_SCALE| n6["Dragon Legacy"]
+  n7["Echoes of the Forest"] -->|ADVF_ECHO2_SHAPES| n1["Ecruteak dance theatre"]
+  n7["Echoes of the Forest"] -->|ADVC_ECHOES| n2["Elm research"]
+  n7["Echoes of the Forest"] -->|ADVC_ECHOES| n8["Kurt's season"]
+  n7["Echoes of the Forest"] -->|ADVC_ECHO_FIRE| n9["Presence layer / the Three Beasts"]
+  n7["Echoes of the Forest"] -->|ADVC_ECHOES, ADVC_ECHO_FIRE| n4["Tin Tower dawn"]
+  n2["Elm research"] -->|ADVC_ELM_RESEARCH| n4["Tin Tower dawn"]
+  n10["Goldenrod lost and found"] -->|ADVF_NOTE_LOST_CLUES, ADVF_NOTE_LOST_SOLVED| n2["Elm research"]
+  n8["Kurt's season"] -->|ADVF_WELL_ECHO| n7["Echoes of the Forest"]
+  n8["Kurt's season"] -->|ADVF_NOTE_KURT_FIXED| n2["Elm research"]
+  n8["Kurt's season"] -->|ADVF_WELL_ECHO| n11["Secrets of Alph"]
+  n12["Mt. Mortar training"] -->|ADVF_MORTAR_DONE| n4["Tin Tower dawn"]
+  n3["Olivine harbor wreck"] -->|ADVF_WRECK_DONE| n4["Tin Tower dawn"]
+  n9["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n7["Echoes of the Forest"]
+  n9["Presence layer / the Three Beasts"] -->|ADVF_COVE_DONE, ADVF_EMBER_DONE, ADVF_STORM_DONE| n1["Ecruteak dance theatre"]
+  n9["Presence layer / the Three Beasts"] -->|ADVF_NOTE_QUIET_WATER| n2["Elm research"]
+  n9["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n4["Tin Tower dawn"]
+  n13["Rocket Research Station"] -->|ADVF_NOTE_STATION_FOUND, ADVF_RECORDS_GIVEN| n2["Elm research"]
+  n11["Secrets of Alph"] -->|ADVF_HALE_MET, ADVF_NOTE_ALPH_READING| n2["Elm research"]
+  n14["Sprout Tower bells"] -->|ADVF_NOTE_BELLS_RESTORED| n2["Elm research"]
+  n14["Sprout Tower bells"] -->|ADVC_SPROUT_BELLS| n4["Tin Tower dawn"]
+  n4["Tin Tower dawn"] -->|ADVF_VIGIL_DONE| n1["Ecruteak dance theatre"]
+  n4["Tin Tower dawn"] -->|ADVF_NOTE_VIGIL| n2["Elm research"]
 ```
 
 | From | To | Through |
 |---|---|---|
+| Beneath the Whirl Islands | Ecruteak dance theatre | ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_RUN_DONE |
 | Beneath the Whirl Islands | Elm research | ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_HALL_LISTENED, ADVF_NOTE_BEACON |
+| Beneath the Whirl Islands | Olivine harbor wreck | ADVF_BEACON_LIT |
+| Beneath the Whirl Islands | Tin Tower dawn | ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_RUN_DONE |
+| Cherrygrove bottles | Tin Tower dawn | ADVF_BOTTLES_DONE |
 | Dragon Legacy | Echoes of the Forest | ADVC_ECHO_SCALE |
 | Dragon Legacy | Elm research | ADVF_NOTE_BREATH |
+| Dragon Legacy | Tin Tower dawn | ADVF_CLAIR_STAYED, ADVF_LEGACY_DONE |
 | Echoes of the Forest | Dragon Legacy | ADVC_ECHO_SCALE |
+| Echoes of the Forest | Ecruteak dance theatre | ADVF_ECHO2_SHAPES |
 | Echoes of the Forest | Elm research | ADVC_ECHOES |
 | Echoes of the Forest | Kurt's season | ADVC_ECHOES |
 | Echoes of the Forest | Presence layer / the Three Beasts | ADVC_ECHO_FIRE |
@@ -166,13 +297,17 @@ graph LR
 | Kurt's season | Echoes of the Forest | ADVF_WELL_ECHO |
 | Kurt's season | Elm research | ADVF_NOTE_KURT_FIXED |
 | Kurt's season | Secrets of Alph | ADVF_WELL_ECHO |
+| Mt. Mortar training | Tin Tower dawn | ADVF_MORTAR_DONE |
+| Olivine harbor wreck | Tin Tower dawn | ADVF_WRECK_DONE |
 | Presence layer / the Three Beasts | Echoes of the Forest | ADVC_BEASTS |
+| Presence layer / the Three Beasts | Ecruteak dance theatre | ADVF_COVE_DONE, ADVF_EMBER_DONE, ADVF_STORM_DONE |
 | Presence layer / the Three Beasts | Elm research | ADVF_NOTE_QUIET_WATER |
 | Presence layer / the Three Beasts | Tin Tower dawn | ADVC_BEASTS |
 | Rocket Research Station | Elm research | ADVF_NOTE_STATION_FOUND, ADVF_RECORDS_GIVEN |
 | Secrets of Alph | Elm research | ADVF_HALE_MET, ADVF_NOTE_ALPH_READING |
 | Sprout Tower bells | Elm research | ADVF_NOTE_BELLS_RESTORED |
 | Sprout Tower bells | Tin Tower dawn | ADVC_SPROUT_BELLS |
+| Tin Tower dawn | Ecruteak dance theatre | ADVF_VIGIL_DONE |
 | Tin Tower dawn | Elm research | ADVF_NOTE_VIGIL |
 
 Adventures whose scripts check the Rainbow Feather (`ADVC_FEATHER`): Dragon Legacy, Echoes of the Forest, Field Notes, Sprout Tower bells, Tin Tower dawn.
@@ -187,10 +322,10 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVC_ALPH` | alph.asm, alph_records.asm | - | NOTHING READS IT |
 | `ADVC_BEASTS` | presence.asm | echoes.asm, vigil.asm | read by other content |
 | `ADVC_DAWN` | vigil.asm | - | NOTHING READS IT |
-| `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm, echoes_ilex.asm | echoes.asm, elm_research.asm, kurt.asm, vigil.asm | read by other content |
-| `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm, echoes_fire.asm | echoes.asm, presence.asm, vigil.asm | read by other content |
-| `ADVC_ECHO_SCALE` | echoes_scale.asm, rite.asm | DragonsDenB1F.asm, echoes_scale.asm, legacy.asm, rite.asm | read by other content |
-| `ADVC_ECHO_WELL` | SlowpokeWellPast.asm, echoes.asm, echoes_well.asm | echoes.asm | once-only guard (read only where set) |
+| `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm, echoes_ilex.asm | echoes.asm, elm_research.asm, kurt.asm, recognition.asm, ring.asm, vigil.asm | read by other content |
+| `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm, echoes_fire.asm | echoes.asm, presence.asm, recognition.asm, vigil.asm | read by other content |
+| `ADVC_ECHO_SCALE` | echoes_scale.asm, rite.asm | DragonsDenB1F.asm, echoes_scale.asm, legacy.asm, recognition.asm, rite.asm | read by other content |
+| `ADVC_ECHO_WELL` | SlowpokeWellPast.asm, echoes.asm, echoes_well.asm | echoes.asm, recognition.asm | read by other content |
 | `ADVC_ELM_RESEARCH` | Route30.asm, Route31.asm, elm_research.asm | elm_research.asm, vigil.asm | read by other content |
 | `ADVC_FEATHER` | Route29.asm | Route29.asm, Route30.asm, Route31.asm, echoes.asm, field_notes.asm, rite.asm, sprout_bells.asm, vigil.asm | read by other content |
 | `ADVC_GOLDENROD` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
@@ -198,16 +333,29 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVC_LEGACY` | legacy.asm | legacy.asm | once-only guard (read only where set) |
 | `ADVC_QUIET` | quiet_water.asm | - | NOTHING READS IT |
 | `ADVC_RITE` | rite.asm | - | NOTHING READS IT |
-| `ADVC_SEA` | sea.asm, whirl.asm | whirl.asm | once-only guard (read only where set) |
+| `ADVC_SEA` | sea.asm, tide_run.asm, whirl.asm | whirl.asm | once-only guard (read only where set) |
 | `ADVC_SPROUT_BELLS` | sprout_bells.asm | sprout_bells.asm, vigil.asm | read by other content |
-| `ADVC_STATION` | station.asm | - | NOTHING READS IT |
+| `ADVC_STATION` | station.asm, tower.asm | tower.asm | once-only guard (read only where set) |
 | `ADVF_ALPH_INTERP` | alph_records.asm | alph.asm | read by other content |
+| `ADVF_ARCHIVE_CARRY` | archive.asm | archive.asm | once-only guard (read only where set) |
+| `ADVF_ARCHIVE_DONE` | archive.asm | alph.asm, archive.asm | read by other content |
+| `ADVF_ARCHIVE_HUM` | archive.asm | archive.asm | once-only guard (read only where set) |
+| `ADVF_ARCHIVE_LETTER` | archive.asm | archive.asm | once-only guard (read only where set) |
+| `ADVF_ARCHIVE_ROAD` | archive.asm | archive.asm | once-only guard (read only where set) |
+| `ADVF_AWAKENING` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_BEACON_ANSWER` | sea.asm | sea.asm | once-only guard (read only where set) |
-| `ADVF_BEACON_LIT` | sea.asm | sea.asm | once-only guard (read only where set) |
+| `ADVF_BEACON_LIT` | sea.asm | sea.asm, wreck.asm | read by other content |
+| `ADVF_BOTTLES_DONE` | bottles.asm | awakening.asm, bottles.asm | read by other content |
+| `ADVF_BOTTLE_1` | bottles.asm | bottles.asm | once-only guard (read only where set) |
+| `ADVF_BOTTLE_2` | bottles.asm | bottles.asm | once-only guard (read only where set) |
+| `ADVF_BOTTLE_3` | bottles.asm | bottles.asm | once-only guard (read only where set) |
+| `ADVF_BOTTLE_LYRA` | bottles.asm | bottles.asm | once-only guard (read only where set) |
 | `ADVF_BREATH_DONE` | rite.asm | DragonShrine.asm, rite.asm | read by other content |
-| `ADVF_CLAIR_STAYED` | legacy.asm | legacy.asm | once-only guard (read only where set) |
+| `ADVF_CELEBI_OAK` | OaksLab.asm | - | NOTHING READS IT |
+| `ADVF_CLAIR_STAYED` | legacy.asm | awakening.asm, legacy.asm, recognition.asm | read by other content |
 | `ADVF_CLAIR_WENT` | legacy.asm | - | NOTHING READS IT |
-| `ADVF_COVE_DONE` | suicune_cove.asm | EusinesHouse.asm, suicune_cove.asm | read by other content |
+| `ADVF_COVE_DONE` | suicune_cove.asm | EusinesHouse.asm, suicune_cove.asm, theatre.asm | read by other content |
+| `ADVF_COVE_OLD_SEEN` | bottles.asm | bottles.asm | once-only guard (read only where set) |
 | `ADVF_COVE_SEEN` | suicune_cove.asm | suicune_cove.asm | once-only guard (read only where set) |
 | `ADVF_DAWN_SEEN` | Route29.asm | Route29.asm, elm_research.asm | read by other content |
 | `ADVF_ECHO1_ASH` | IlexForestPast.asm | IlexForestPast.asm | once-only guard (read only where set) |
@@ -224,7 +372,7 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_ECHO2_ENTERED` | echoes.asm | - | NOTHING READS IT |
 | `ADVF_ECHO2_PRESENT` | echoes.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVF_ECHO2_SAGE` | BurnedTowerPast.asm | BurnedTowerPast.asm, FireTowerPast.asm, echoes_fire.asm | read by other content |
-| `ADVF_ECHO2_SHAPES` | echoes_fire.asm | - | NOTHING READS IT |
+| `ADVF_ECHO2_SHAPES` | echoes_fire.asm | theatre.asm | read by other content |
 | `ADVF_ECHO2_TRAINER` | BurnedTowerPast.asm | BurnedTowerPast.asm, FireTowerPast.asm, echoes_fire.asm | read by other content |
 | `ADVF_ECHO3_CHILD` | SlowpokeWellPast.asm, echoes_well.asm | SlowpokeWellPast.asm | once-only guard (read only where set) |
 | `ADVF_ECHO3_DIGGER` | SlowpokeWellPast.asm, echoes_well.asm | SlowpokeWellPast.asm | once-only guard (read only where set) |
@@ -257,7 +405,7 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_ELM_R_QUIET` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_R_RECORDS` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_R_VIGIL` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
-| `ADVF_EMBER_DONE` | ember_hollow.asm | EmberHollow.asm, ember_hollow.asm | read by other content |
+| `ADVF_EMBER_DONE` | ember_hollow.asm | EmberHollow.asm, ember_hollow.asm, theatre.asm | read by other content |
 | `ADVF_EMBER_SEEN` | ember_hollow.asm | ember_hollow.asm | once-only guard (read only where set) |
 | `ADVF_EMBER_SPARK` | ember_hollow.asm | ember_hollow.asm | once-only guard (read only where set) |
 | `ADVF_ENTEI_END` | beast_ends.asm | beast_ends.asm | once-only guard (read only where set) |
@@ -271,19 +419,20 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_FEATHER_LIGHT` | field_notes.asm | - | NOTHING READS IT |
 | `ADVF_GLYPH_SEEN` | alph.asm | alph.asm, alph_records.asm | read by other content |
 | `ADVF_HALE_MET` | alph.asm | RuinsOfAlphResearchCenter.asm, alph.asm, elm_research.asm | read by other content |
-| `ADVF_HALL_DISTURBED` | whirl.asm | elm_research.asm, sea.asm, whirl.asm | read by other content |
-| `ADVF_HALL_LEFT` | whirl.asm | elm_research.asm, sea.asm, whirl.asm | read by other content |
+| `ADVF_HALL_DISTURBED` | whirl.asm | awakening.asm, elm_research.asm, recognition.asm, sea.asm, theatre.asm, tide_run.asm, whirl.asm | read by other content |
+| `ADVF_HALL_LEFT` | whirl.asm | awakening.asm, elm_research.asm, recognition.asm, sea.asm, theatre.asm, tide_run.asm, whirl.asm | read by other content |
 | `ADVF_HALL_LISTENED` | whirl.asm | elm_research.asm, sea.asm, whirl.asm | read by other content |
 | `ADVF_HALL_OPENED` | whirl.asm | whirl.asm | once-only guard (read only where set) |
 | `ADVF_HUM_HEARD` | alph.asm | alph.asm | once-only guard (read only where set) |
-| `ADVF_INTERP_MEMORY` | alph_records.asm | - | NOTHING READS IT |
-| `ADVF_INTERP_MESSAGE` | alph_records.asm | alph.asm | read by other content |
-| `ADVF_INTERP_PLACE` | alph_records.asm | alph.asm | read by other content |
+| `ADVF_INTERP_MEMORY` | alph_records.asm | RuinsOfAlphResearchCenter.asm | read by other content |
+| `ADVF_INTERP_MESSAGE` | alph_records.asm | RuinsOfAlphResearchCenter.asm, alph.asm, archive.asm | read by other content |
+| `ADVF_INTERP_PLACE` | alph_records.asm | RuinsOfAlphResearchCenter.asm, alph.asm, archive.asm | read by other content |
 | `ADVF_KURT_FIXED` | kurt.asm | kurt.asm | once-only guard (read only where set) |
 | `ADVF_KURT_OVEN` | kurt.asm | kurt.asm | once-only guard (read only where set) |
 | `ADVF_KURT_PAID` | kurt.asm | kurt.asm | once-only guard (read only where set) |
 | `ADVF_KURT_PIT` | kurt.asm | kurt.asm | once-only guard (read only where set) |
-| `ADVF_LEGACY_DONE` | legacy.asm | EldersHall.asm, legacy.asm | read by other content |
+| `ADVF_LANCE_STATION` | tower.asm | tower.asm | once-only guard (read only where set) |
+| `ADVF_LEGACY_DONE` | legacy.asm | BlackthornGym1F.asm, EldersHall.asm, awakening.asm, legacy.asm | read by other content |
 | `ADVF_LEGACY_DUEL` | legacy.asm | legacy.asm | once-only guard (read only where set) |
 | `ADVF_LEGACY_PUZZLE` | legacy.asm | EldersHall.asm, legacy.asm | read by other content |
 | `ADVF_LEGACY_S1` | legacy.asm | legacy.asm | once-only guard (read only where set) |
@@ -295,31 +444,72 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_LOST_STATION` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
 | `ADVF_LOST_STORE` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
 | `ADVF_LOST_UNDER` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
+| `ADVF_MORTAR_ASKED` | mortar.asm | mortar.asm | once-only guard (read only where set) |
+| `ADVF_MORTAR_DONE` | mortar.asm | FightingDojo.asm, awakening.asm, mortar.asm | read by other content |
+| `ADVF_MORTAR_SPAR` | mortar.asm | mortar.asm | once-only guard (read only where set) |
+| `ADVF_OUTLET_SEEN` | rescue.asm | rescue.asm | once-only guard (read only where set) |
+| `ADVF_PARK_DONE` | park.asm | park.asm | once-only guard (read only where set) |
 | `ADVF_QUIET_DONE` | quiet_water.asm | quiet_water.asm | once-only guard (read only where set) |
 | `ADVF_RAIKOU_END` | beast_ends.asm | beast_ends.asm | once-only guard (read only where set) |
-| `ADVF_RECORDS_DELETED` | station.asm | station.asm | once-only guard (read only where set) |
-| `ADVF_RECORDS_GIVEN` | station.asm | elm_research.asm, station.asm | read by other content |
-| `ADVF_RECORDS_LEFT` | station.asm | station.asm | once-only guard (read only where set) |
+| `ADVF_RECOG_CHUCK` | CianwoodGym.asm | CianwoodGym.asm | once-only guard (read only where set) |
+| `ADVF_RECOG_CLAIR` | BlackthornGym1F.asm | BlackthornGym1F.asm | once-only guard (read only where set) |
+| `ADVF_RECOG_JASMINE` | OlivineGym.asm | OlivineGym.asm | once-only guard (read only where set) |
+| `ADVF_RECOG_MORTY` | EcruteakGym.asm | EcruteakGym.asm | once-only guard (read only where set) |
+| `ADVF_RECORDS_DELETED` | station.asm | route.asm, station.asm, tower.asm | read by other content |
+| `ADVF_RECORDS_GIVEN` | station.asm | elm_research.asm, route.asm, station.asm, tower.asm | read by other content |
+| `ADVF_RECORDS_LEFT` | station.asm | route.asm, station.asm, tower.asm | read by other content |
+| `ADVF_RING_KURT` | ring.asm | ring.asm | once-only guard (read only where set) |
+| `ADVF_RING_SEEN` | ring.asm | ring.asm | once-only guard (read only where set) |
+| `ADVF_ROUTE_L1` | route.asm | route.asm | once-only guard (read only where set) |
+| `ADVF_ROUTE_L2` | route.asm | route.asm | once-only guard (read only where set) |
+| `ADVF_RUN_DONE` | tide_run.asm | CianwoodGym.asm, awakening.asm, theatre.asm, tide_run.asm | read by other content |
+| `ADVF_RUN_FLOOD` | tide_run.asm | tide_run.asm | once-only guard (read only where set) |
+| `ADVF_RUN_INIT` | tide_run.asm | tide_run.asm | once-only guard (read only where set) |
+| `ADVF_RUN_PARTED` | tide_run.asm | tide_run.asm | once-only guard (read only where set) |
+| `ADVF_RUN_S1` | tide_run.asm | tide_run.asm | once-only guard (read only where set) |
+| `ADVF_RUN_S2` | tide_run.asm | tide_run.asm | once-only guard (read only where set) |
+| `ADVF_RUN_S3` | tide_run.asm | tide_run.asm | once-only guard (read only where set) |
 | `ADVF_SAW_ENTEI` | presence.asm | - | NOTHING READS IT |
 | `ADVF_SAW_RAIKOU` | presence.asm | - | NOTHING READS IT |
 | `ADVF_SAW_SUICUNE` | presence.asm | - | NOTHING READS IT |
 | `ADVF_SEA_SHADOW` | sea.asm | sea.asm | once-only guard (read only where set) |
+| `ADVF_SIGNAL_OFF` | tower.asm | LakeOfRage.asm, rescue.asm, tower.asm | read by other content |
 | `ADVF_SILVER_LEGACY` | legacy.asm | legacy.asm | once-only guard (read only where set) |
+| `ADVF_SILVER_STATION` | tower.asm | - | NOTHING READS IT |
+| `ADVF_SMOKE_READ` | ring.asm | ring.asm | once-only guard (read only where set) |
 | `ADVF_STATION_FOUND` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_STATION_POWER` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_STORM_1` | storm_hollow.asm | StormHollow.asm | read by other content |
-| `ADVF_STORM_DONE` | storm_hollow.asm | storm_hollow.asm | once-only guard (read only where set) |
+| `ADVF_STORM_DONE` | storm_hollow.asm | storm_hollow.asm, theatre.asm | read by other content |
 | `ADVF_STORM_SEEN` | storm_hollow.asm | storm_hollow.asm | once-only guard (read only where set) |
-| `ADVF_TANK_1` | station.asm | station.asm | once-only guard (read only where set) |
-| `ADVF_TANK_2` | station.asm | station.asm | once-only guard (read only where set) |
-| `ADVF_TANK_3` | station.asm | station.asm | once-only guard (read only where set) |
+| `ADVF_TABLE_SOLVED` | archive.asm | alph.asm, archive.asm | read by other content |
+| `ADVF_TANK_1` | rescue.asm, station.asm, tower.asm | rescue.asm, station.asm, tower.asm | once-only guard (read only where set) |
+| `ADVF_TANK_2` | rescue.asm, station.asm, tower.asm | rescue.asm, station.asm, tower.asm | once-only guard (read only where set) |
+| `ADVF_TANK_3` | rescue.asm, station.asm, tower.asm | rescue.asm, station.asm, tower.asm | once-only guard (read only where set) |
+| `ADVF_THEATRE_ASKED` | theatre.asm | theatre.asm | once-only guard (read only where set) |
+| `ADVF_THEATRE_DONE` | theatre.asm | EcruteakGym.asm, theatre.asm | read by other content |
+| `ADVF_THEATRE_T_BEASTS` | theatre.asm | theatre.asm | once-only guard (read only where set) |
+| `ADVF_THEATRE_T_FIRE` | theatre.asm | theatre.asm | once-only guard (read only where set) |
+| `ADVF_THEATRE_T_HOOH` | theatre.asm | theatre.asm | once-only guard (read only where set) |
+| `ADVF_THEATRE_T_LUGIA` | theatre.asm | theatre.asm | once-only guard (read only where set) |
 | `ADVF_TIDE_NOTED` | sea.asm | sea.asm | once-only guard (read only where set) |
+| `ADVF_TOWER_ARCHER` | tower.asm | tower.asm | once-only guard (read only where set) |
+| `ADVF_TOWER_ARIANA` | tower.asm | tower.asm | once-only guard (read only where set) |
+| `ADVF_TOWER_PETREL` | tower.asm | tower.asm | once-only guard (read only where set) |
+| `ADVF_TOWER_PROTON` | tower.asm | tower.asm | once-only guard (read only where set) |
 | `ADVF_TRACKS_ENTEI` | presence.asm | - | NOTHING READS IT |
 | `ADVF_TRACKS_RAIKOU` | presence.asm | - | NOTHING READS IT |
 | `ADVF_TRACKS_SUICUNE` | presence.asm | - | NOTHING READS IT |
-| `ADVF_VIGIL_DONE` | vigil.asm | vigil.asm | once-only guard (read only where set) |
+| `ADVF_VIGIL_DONE` | vigil.asm | theatre.asm, vigil.asm | read by other content |
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
+| `ADVF_WRECK_ASKED` | wreck.asm | wreck.asm | once-only guard (read only where set) |
+| `ADVF_WRECK_DONE` | wreck.asm | OlivineGym.asm, awakening.asm, wreck.asm | read by other content |
+| `ADVF_WRECK_P1` | wreck.asm | wreck.asm | once-only guard (read only where set) |
+| `ADVF_WRECK_P2` | wreck.asm | wreck.asm | once-only guard (read only where set) |
+| `ADVF_WRECK_S1` | wreck.asm | wreck.asm | once-only guard (read only where set) |
+| `ADVF_WRECK_S2` | wreck.asm | wreck.asm | once-only guard (read only where set) |
+| `ADVF_WRECK_S3` | wreck.asm | wreck.asm | once-only guard (read only where set) |
 
-**22 of 136 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_CLAIR_WENT`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO2_SHAPES`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_LEGACY_S3`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**21 of 191 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVF_CELEBI_OAK`, `ADVF_CLAIR_WENT`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_LEGACY_S3`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_SILVER_STATION`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 

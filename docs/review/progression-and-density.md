@@ -6,29 +6,29 @@ Evidence: **STATIC** (counts from the Field Book goal table, the maps and the ad
 
 | Stage | Maps | Field Book goals | Trainer fights | Scene triggers (text presses) | Awakening adventures that start here (built) | Awakening unbuilt |
 |---|---:|---:|---:|---:|---:|---:|
-| J0 Start to Violet (0 badges) | 35 | 8 | 17 | 24 (72) | 2 | 0 |
-| J1 Badge 1 (Falkner): Alph to Azalea | 42 | 7 | 51 | 11 (101) | 4 | 0 |
-| J2 Badge 2 (Bugsy): Goldenrod | 54 | 10 | 86 | 12 (81) | 1 | 0 |
-| J3 Badge 3 (Whitney): Ecruteak | 37 | 5 | 22 | 9 (29) | 2 | 0 |
-| J4 Badge 4 (Morty): the western sea | 64 | 9 | 71 | 81 (100) | 1 | 1 |
-| J5 Badges 5-6: Mahogany and the Lake | 29 | 4 | 46 | 50 (32) | 2 | 1 |
-| J6 Badges 7-8: Blackthorn and the road to the League | 17 | 4 | 23 | 2 (29) | 1 | 3 |
+| J0 Start to Violet (0 badges) | 36 | 8 | 17 | 24 (72) | 3 | 0 |
+| J1 Badge 1 (Falkner): Alph to Azalea | 45 | 7 | 51 | 11 (101) | 5 | 0 |
+| J2 Badge 2 (Bugsy): Goldenrod | 54 | 10 | 86 | 12 (81) | 2 | 0 |
+| J3 Badge 3 (Whitney): Ecruteak | 38 | 5 | 22 | 9 (29) | 3 | 0 |
+| J4 Badge 4 (Morty): the western sea | 66 | 9 | 71 | 81 (100) | 3 | 0 |
+| J5 Badges 5-6: Mahogany and the Lake | 33 | 4 | 46 | 50 (32) | 5 | 0 |
+| J6 Badges 7-8: Blackthorn and the road to the League | 17 | 4 | 23 | 2 (29) | 3 | 0 |
 | K Kanto (after the Johto League) | 282 | 28 | 299 | 84 (239) | 0 | 0 |
 | S Mt. Silver, Red | 6 | 1 | 0 | 0 (0) | 0 | 0 |
 | O Orange Islands | 45 | 10 | 36 | 2 (4) | 0 | 0 |
 | X Other and special | 18 | 0 | 30 | 6 (4) | 0 | 0 |
-| (multi: spread across stages) | | | | | | 2 | 2 |
+| (multi: spread across stages) | | | | | | 4 | 2 |
 
 ## Chart: Field Book goals per stage (one # per goal) against Awakening adventures that start there (one * per adventure, built)
 
 ```
-J0 Start to Violet (0 badges)                              ########                       **
-J1 Badge 1 (Falkner): Alph to Azalea                       #######                        ****
-J2 Badge 2 (Bugsy): Goldenrod                              ##########                     *
-J3 Badge 3 (Whitney): Ecruteak                             #####                          **
-J4 Badge 4 (Morty): the western sea                        #########                      *
-J5 Badges 5-6: Mahogany and the Lake                       ####                           **
-J6 Badges 7-8: Blackthorn and the road to the League       ####                           *
+J0 Start to Violet (0 badges)                              ########                       ***
+J1 Badge 1 (Falkner): Alph to Azalea                       #######                        *****
+J2 Badge 2 (Bugsy): Goldenrod                              ##########                     **
+J3 Badge 3 (Whitney): Ecruteak                             #####                          ***
+J4 Badge 4 (Morty): the western sea                        #########                      ***
+J5 Badges 5-6: Mahogany and the Lake                       ####                           *****
+J6 Badges 7-8: Blackthorn and the road to the League       ####                           ***
 K Kanto (after the Johto League)                           ############################   
 S Mt. Silver, Red                                          #                              
 O Orange Islands                                           ##########                     

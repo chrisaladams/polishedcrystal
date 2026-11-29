@@ -2,74 +2,11 @@
 
 # Link Edition 2.0 additions
 
-271 text blocks, 3287 words.
+250 text blocks, 3018 words.
 
 ## BeautifulBeach
 
-**Rudy** · `maps/BeautifulBeach.asm:276`
-
-> I'm Rudy of the
-> Orange Crew.
->
-> I teach dancing
-> here by the docks.
->
-> Three solo rounds.
-> Grass, Fire, Water
-> Each at level 50.
->
-> Pick one of the
-> right type each
-> round.
->
-> Win all three.
->
-> Shall we dance?
-
-**Rudy** · `maps/BeautifulBeach.asm:291`
-
-> Round one. Pick a
-> Grass #mon.
-
-**Rudy** · `maps/BeautifulBeach.asm:295`
-
-> Round two. Pick a
-> Fire-type #mon.
-
-**Rudy** · `maps/BeautifulBeach.asm:299`
-
-> Final. Pick a
-> Water #mon.
-
-**Rudy** · `maps/BeautifulBeach.asm:303`
-
-> Pick a #mon of
-> the round's type.
->
-> Eggs sit this out.
-
-**Rudy** · `maps/BeautifulBeach.asm:308`
-
-> What graceful
-> footwork!
-
-**Rudy** · `maps/BeautifulBeach.asm:312`
-
-> I take this round!
-
-**Rudy** · `maps/BeautifulBeach.asm:315`
-
-> Take a breather.
->
-> We'll start from
-> round one anytime.
-
-**Rudy** · `maps/BeautifulBeach.asm:320`
-
-> Three clean rounds
-> You kept the beat!
-
-**Rudy** · `maps/BeautifulBeach.asm:325`
+**Rudy** · `maps/BeautifulBeach.asm:344`
 
 > <PLAYER> received
 > the Spike Shell
@@ -317,7 +254,7 @@
 
 ## CherrygroveCity
 
-**Gramps** · `maps/CherrygroveCity.asm:354`
+**Gramps** · `maps/CherrygroveCity.asm:364`
 
 > #gear becomes
 > more useful as you
@@ -336,7 +273,7 @@
 
 ## DanceTheatre
 
-**Granny** · `maps/DanceTheatre.asm:394`
+**Granny** · `maps/DanceTheatre.asm:395`
 
 > Welcome to the
 > Kimono Cup!
@@ -346,7 +283,7 @@
 > <value>
 > .
 
-**Granny** · `maps/DanceTheatre.asm:404`
+**Granny** · `maps/DanceTheatre.asm:405`
 
 > You've won with
 > @
@@ -361,13 +298,13 @@
 > <value>
 >  day(s) away.
 
-**Granny** · `maps/DanceTheatre.asm:419`
+**Granny** · `maps/DanceTheatre.asm:420`
 
 > You've won with
 > every type. A true
 > Kimono master!
 
-**Granny** · `maps/DanceTheatre.asm:425`
+**Granny** · `maps/DanceTheatre.asm:426`
 
 > Enter three
 > #mon of that
@@ -379,17 +316,17 @@
 > No penalty if you
 > lose. Enter?
 
-**Granny** · `maps/DanceTheatre.asm:437`
+**Granny** · `maps/DanceTheatre.asm:438`
 
 > The stage is
 > always open!
 
-**Granny** · `maps/DanceTheatre.asm:442`
+**Granny** · `maps/DanceTheatre.asm:443`
 
 > Choose three
 > #mon to enter.
 
-**Granny** · `maps/DanceTheatre.asm:447`
+**Granny** · `maps/DanceTheatre.asm:448`
 
 > Sorry, today all
 > three must be
@@ -397,39 +334,39 @@
 > <value>
 > -type.
 
-**Granny** · `maps/DanceTheatre.asm:455`
+**Granny** · `maps/DanceTheatre.asm:456`
 
 > Sorry, that team
 > can't enter.
 
-**Granny** · `maps/DanceTheatre.asm:460`
+**Granny** · `maps/DanceTheatre.asm:461`
 
 > Round one: Sayo!
 
-**Granny** · `maps/DanceTheatre.asm:464`
+**Granny** · `maps/DanceTheatre.asm:465`
 
 > Round two: Zuki!
 
-**Granny** · `maps/DanceTheatre.asm:468`
+**Granny** · `maps/DanceTheatre.asm:469`
 
 > The final round:
 > Miki!
 
-**Granny** · `maps/DanceTheatre.asm:473`
+**Granny** · `maps/DanceTheatre.asm:474`
 
 > A graceful win!
 
-**Granny** · `maps/DanceTheatre.asm:477`
+**Granny** · `maps/DanceTheatre.asm:478`
 
 > The dance is
 > over…
 
-**Granny** · `maps/DanceTheatre.asm:482`
+**Granny** · `maps/DanceTheatre.asm:483`
 
 > <PLAYER> won the
 > Kimono Cup!
 
-**Granny** · `maps/DanceTheatre.asm:487`
+**Granny** · `maps/DanceTheatre.asm:488`
 
 > Oh, you've no room
 > for your prize.
@@ -437,7 +374,7 @@
 > I'll hold it here
 > until you return.
 
-**Granny** · `maps/DanceTheatre.asm:495`
+**Granny** · `maps/DanceTheatre.asm:496`
 
 > You've won with
 > @
@@ -447,7 +384,7 @@
 > Come back for
 > another type!
 
-**Granny** · `maps/DanceTheatre.asm:505`
+**Granny** · `maps/DanceTheatre.asm:506`
 
 > You've won with
 > all 18 types!
@@ -456,12 +393,12 @@
 > will remember
 > your dance!
 
-**Granny** · `maps/DanceTheatre.asm:514`
+**Granny** · `maps/DanceTheatre.asm:515`
 
 > Come back for
 > another type!
 
-**Granny** · `maps/DanceTheatre.asm:519`
+**Granny** · `maps/DanceTheatre.asm:520`
 
 > That's the end of
 > the dance for now.
@@ -577,7 +514,7 @@
 
 ## IlexForest
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:519`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:520`
 
 > Tracks run up to
 > the shrine, then
@@ -589,7 +526,7 @@
 >
 > Call back?
 
-**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1070`
+**Sign / inspected thing** _(sign)_ · `maps/IlexForest.asm:1071`
 
 > Fresh scratches:
 > The same footsteps
@@ -599,7 +536,7 @@
 > today, meet me at
 > the shrine. -Lyra
 
-**Iron Mask** · `maps/IlexForest.asm:1317`
+**Iron Mask** · `maps/IlexForest.asm:1318`
 
 > In Celebi's eyes
 > you see a cave.
@@ -616,7 +553,7 @@
 > changes to a diary
 > marked Cinnabar.
 
-**Iron Mask** · `maps/IlexForest.asm:1331`
+**Iron Mask** · `maps/IlexForest.asm:1332`
 
 > Heh heh heh…
 >
@@ -639,17 +576,17 @@
 > every fight I ever
 > lost. Start here.
 
-**Iron Mask** · `maps/IlexForest.asm:1353`
+**Iron Mask** · `maps/IlexForest.asm:1354`
 
 > No! My Dark Ball
 > Celebi…!
 
-**Iron Mask** · `maps/IlexForest.asm:1358`
+**Iron Mask** · `maps/IlexForest.asm:1359`
 
 > The ball cracked?
 > No. Stay with me!
 
-**Iron Mask** · `maps/IlexForest.asm:1363`
+**Iron Mask** · `maps/IlexForest.asm:1364`
 
 > One by one, the
 > #mon step back
@@ -659,7 +596,7 @@
 > This time its song
 > doesn't repeat.
 
-**Iron Mask** · `maps/IlexForest.asm:1372`
+**Iron Mask** · `maps/IlexForest.asm:1373`
 
 > The forest feels
 > peaceful again.
@@ -667,20 +604,20 @@
 > The Marauder
 > dropped something!
 
-**Mon Icon** · `maps/IlexForest.asm:1400`
+**Mon Icon** · `maps/IlexForest.asm:1401`
 
 > Its eyes glint
 > like the black
 > ball. It attacks!
 
-**Mon Icon** · `maps/IlexForest.asm:1406`
+**Mon Icon** · `maps/IlexForest.asm:1407`
 
 > The glint fades
 > from its eyes. It
 > flees into the
 > trees.
 
-**Iron Mask** · `maps/IlexForest.asm:1475`
+**Iron Mask** · `maps/IlexForest.asm:1480`
 
 > Celebi drifts out
 > of the shrine.
@@ -689,13 +626,13 @@
 > The Dark Ball hurt
 > it.
 
-**Iron Mask** · `maps/IlexForest.asm:1484`
+**Iron Mask** · `maps/IlexForest.asm:1489`
 
 > The shrine's water
 > shines. Celebi's
 > glow comes back!
 
-**Iron Mask** · `maps/IlexForest.asm:1490`
+**Iron Mask** · `maps/IlexForest.asm:1495`
 
 > You can hear me
 > now? I'm Sammy!
@@ -723,7 +660,7 @@
 > Thank you. I'll
 > never forget you!
 
-**Iron Mask** · `maps/IlexForest.asm:1518`
+**Iron Mask** · `maps/IlexForest.asm:1536`
 
 > Sammy and Celebi
 > vanish into the
@@ -930,7 +867,7 @@
 
 ## NationalPark
 
-**Picnicker** · `maps/NationalPark.asm:567`
+**Picnicker** · `maps/NationalPark.asm:572`
 
 > I'm Casey, the
 > biggest fan of
@@ -938,17 +875,17 @@
 >
 > Let's play ball!
 
-**Picnicker** · `maps/NationalPark.asm:574`
+**Picnicker** · `maps/NationalPark.asm:579`
 
 > A rain delay?
 > Aww…
 
-**Picnicker** · `maps/NationalPark.asm:579`
+**Picnicker** · `maps/NationalPark.asm:584`
 
 > Strike three…
 > I'm out!
 
-**Picnicker** · `maps/NationalPark.asm:584`
+**Picnicker** · `maps/NationalPark.asm:589`
 
 > Win or lose, I'll
 > always root for
@@ -956,7 +893,7 @@
 
 ## OaksLab
 
-**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:533`
+**Sign / inspected thing** _(sign)_ · `maps/OaksLab.asm:539`
 
 > A pencil sketch of
 > the Pallet final.
@@ -968,7 +905,7 @@
 >
 > Signed: Tracey.
 
-**Artist** · `maps/OaksLab.asm:641`
+**Artist** · `maps/OaksLab.asm:647`
 
 > I'm Tracey, a
 > #mon Watcher.
@@ -979,7 +916,7 @@
 > Can I watch your
 > #mon battle?
 
-**Artist** · `maps/OaksLab.asm:650`
+**Artist** · `maps/OaksLab.asm:656`
 
 > Take a look at the
 > book on the table.
@@ -987,13 +924,13 @@
 > Oak writes beside
 > my sketches.
 
-**Artist** · `maps/OaksLab.asm:657`
+**Artist** · `maps/OaksLab.asm:663`
 
 > What a battle!
 > I have to draw
 > this!
 
-**Artist** · `maps/OaksLab.asm:663`
+**Artist** · `maps/OaksLab.asm:669`
 
 > Your #mon are
 > so lively!
@@ -1001,7 +938,7 @@
 > They're going in
 > my sketchbook.
 
-**Oak** · `maps/OaksLab.asm:674`
+**Oak** · `maps/OaksLab.asm:680`
 
 > Oak: <PLAYER>,
 > you look like
@@ -1013,7 +950,7 @@
 > Celebi, in Ilex
 > Forest?
 
-**Oak** · `maps/OaksLab.asm:686`
+**Oak** · `maps/OaksLab.asm:692`
 
 > Ha! So it was you!
 >
@@ -1032,7 +969,7 @@
 > life! Here, with
 > my thanks!
 
-**Oak** · `maps/OaksLab.asm:705`
+**Oak** · `maps/OaksLab.asm:724`
 
 > That day is why I
 > became a #mon
@@ -1505,36 +1442,7 @@
 > Rocky Peak Path
 > To the north
 
-**Danny** · `maps/RockyBeach.asm:265`
-
-> You made it all
-> the way up!
->
-> Now let's see how
-> you handle a team.
-
-**Danny** · `maps/RockyBeach.asm:272`
-
-> I'm Danny. See the
-> ridge up north?
->
-> Follow the path up
-> to the cave.
->
-> Let the ice carry
-> you. Use the rocks
-> to stop and turn.
->
-> Find the dry shelf
-> at the top, then
-> come back to me.
-
-**Danny** · `maps/RockyBeach.asm:285`
-
-> You're tougher
-> than the rocks!
-
-**Danny** · `maps/RockyBeach.asm:290`
+**Danny** · `maps/RockyBeach.asm:300`
 
 > <PLAYER> received
 > the Sea Ruby
@@ -1702,7 +1610,7 @@
 
 ## RuinsOfAlphResearchCenter
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:620`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:636`
 
 > I'm Molly. Papa
 > went into the
@@ -1726,7 +1634,7 @@
 > Will you play
 > with us?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:662`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:746`
 
 > Molly: Last night
 > Papa knocked on my
@@ -1738,32 +1646,32 @@
 > Want to battle my
 > dream team again?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:673`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:757`
 
 > Come play again!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:677`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:761`
 
 > Molly: Entei!
 > Come play!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:682`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:766`
 
 > Molly: Then don't
 > come into my
 > dream!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:688`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:772`
 
 > Molly: Entei, my
 > Papa, help me!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:693`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:777`
 
 > The Unown's spell
 > is fading…
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:698`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:782`
 
 > Molly: I made a
 > world just for me,
@@ -1777,14 +1685,14 @@
 > this behind.
 > Take it!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:712`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:796`
 
 > Molly: I'm going
 > to be a #mon
 > trainer one day,
 > just like you!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:719`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:803`
 
 > Molly: Listen! The
 > knocking is real!
@@ -1794,7 +1702,7 @@
 > the nearer statue
 > on its left!
 
-**Sign / inspected thing** _(sign)_ · `maps/RuinsOfAlphResearchCenter.asm:732`
+**Sign / inspected thing** _(sign)_ · `maps/RuinsOfAlphResearchCenter.asm:816`
 
 > Hale's field notes
 >
@@ -2157,47 +2065,7 @@
 
 ## ValenciaHouse
 
-**Luana** · `maps/ValenciaHouse.asm:95`
-
-> I'm Luana of the
-> Orange Crew.
->
-> My son learned to
-> battle with just
-> two partners.
->
-> Let's each pick
-> two for singles,
-> at Lv.50. Ready?
-
-**Luana** · `maps/ValenciaHouse.asm:106`
-
-> Pick your lead,
-> then one partner.
-
-**Luana** · `maps/ValenciaHouse.asm:111`
-
-> Please pick two
-> different #mon.
->
-> Eggs sit this out.
-
-**Luana** · `maps/ValenciaHouse.asm:117`
-
-> You and your
-> #mon move as
-> one!
-
-**Luana** · `maps/ValenciaHouse.asm:123`
-
-> My pair held on!
-
-**Luana** · `maps/ValenciaHouse.asm:127`
-
-> Come back anytime.
-> Try a new pair!
-
-**Luana** · `maps/ValenciaHouse.asm:132`
+**Luana** · `maps/ValenciaHouse.asm:148`
 
 > <PLAYER> received
 > the Jade Star
@@ -2205,53 +2073,20 @@
 
 ## WarmBeach
 
-**Cissy** · `maps/WarmBeach.asm:259`
-
-> Smooth sailing!
->
-> You read the sea.
-> Now read my team!
-
-**Cissy** · `maps/WarmBeach.asm:265`
-
-> I'm Cissy. I teach
-> the island's kids
-> to read the waves.
->
-> Surf at the west
-> end of this beach.
-> Start in the deep
-> corner.
->
-> Go south of the
-> first buoy line,
-> then north of the
-> second.
->
-> Stay in the water.
-> Finish at the east
-> end. I'll wait on
-> shore.
-
-**Cissy** · `maps/WarmBeach.asm:283`
-
-> You rode those
-> waves perfectly!
-
-**Cissy** · `maps/WarmBeach.asm:288`
+**Cissy** · `maps/WarmBeach.asm:300`
 
 > <PLAYER> received
 > the Coral-Eye
 > Badge!
 
-**Cissy** · `maps/WarmBeach.asm:320`
+**Cissy** · `maps/WarmBeach.asm:332`
 
 > Course clear!
 >
 > Return to Cissy on
 > the beach.
 
-**Cissy** · `maps/WarmBeach.asm:338`
+**Cissy** · `maps/WarmBeach.asm:350`
 
 > Back on shore!
 >
