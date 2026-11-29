@@ -11,7 +11,7 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | J0 Start to Violet (0 badges) | 35 | 430 | 6306 | 1322 | 43 min | 17 | 113 | 18 | 24 | 162 | 0 (0) |
 | J1 Badge 1 (Falkner): Alph to Azalea | 40 | 409 | 5881 | 1221 | 40 min | 51 | 106 | 66 | 11 | 227 | 13 (251) |
 | J2 Badge 2 (Bugsy): Goldenrod | 54 | 876 | 10909 | 2235 | 73 min | 86 | 217 | 47 | 12 | 81 | 0 (0) |
-| J3 Badge 3 (Whitney): Ecruteak | 35 | 311 | 4682 | 969 | 31 min | 22 | 108 | 23 | 9 | 77 | 7 (120) |
+| J3 Badge 3 (Whitney): Ecruteak | 36 | 311 | 4682 | 969 | 31 min | 22 | 113 | 23 | 9 | 77 | 7 (120) |
 | J4 Badge 4 (Morty): the western sea | 64 | 649 | 8431 | 1749 | 57 min | 71 | 171 | 70 | 81 | 74 | 0 (0) |
 | J5 Badges 5-6: Mahogany and the Lake | 28 | 319 | 4311 | 878 | 29 min | 46 | 60 | 60 | 50 | 132 | 0 (0) |
 | J6 Badges 7-8: Blackthorn and the road to the League | 15 | 198 | 2548 | 536 | 17 min | 23 | 40 | 19 | 2 | 26 | 0 (0) |
@@ -19,14 +19,14 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | S Mt. Silver, Red | 6 | 18 | 232 | 52 | 2 min | 0 | 13 | 13 | 0 | 0 | 0 (0) |
 | O Orange Islands | 45 | 299 | 3663 | 794 | 25 min | 36 | 81 | 26 | 2 | 101 | 0 (0) |
 | X Other and special | 18 | 204 | 2293 | 479 | 15 min | 30 | 29 | 0 | 6 | 32 | 0 (0) |
-| **Total (maps)** | 622 | 6303 | 81532 | 17156 | 551 min | 681 | 1587 | 572 | 281 | 1343 | 20 (371) |
-| Expansion scripts (no map) | | 295 | 5553 | 1495 | 40 min | | | | | | |
+| **Total (maps)** | 623 | 6303 | 81532 | 17156 | 551 min | 681 | 1592 | 572 | 281 | 1343 | 20 (371) |
+| Expansion scripts (no map) | | 306 | 5819 | 1568 | 42 min | | | | | | |
 
 ## By region
 
 | Region | Maps | Base-game text blocks | Words | Trainer fights | Scene triggers |
 |---|---:|---:|---:|---:|---:|
-| johto | 295 | 3414 | 45593 | 346 | 195 |
+| johto | 296 | 3414 | 45593 | 346 | 195 |
 | kanto | 282 | 2590 | 32276 | 299 | 84 |
 | orange-islands | 45 | 299 | 3663 | 36 | 2 |
 
@@ -37,18 +37,18 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | npc | 3343 | 52831 | 15.8 | 3.3 |
 | trainer | 2022 | 18622 | 9.2 | 1.9 |
 | sign | 752 | 8335 | 11.1 | 2.7 |
-| scene | 412 | 5700 | 13.8 | 3.2 |
+| scene | 421 | 5906 | 14.0 | 3.2 |
 | phone | 768 | 12303 | 16.0 | 3.7 |
-| note | 89 | 1968 | 22.1 | 6.3 |
+| note | 91 | 2028 | 22.3 | 6.3 |
 
 ## The expansion against the base game
 
 | | Blocks | Words | Words per block | Presses per block |
 |---|---:|---:|---:|---:|
 | Base game (maps) | 6303 | 81532 | 12.9 | 2.7 |
-| Expansion, all | 315 | 5924 | 18.8 | 5.0 |
-| Expansion without Field Notes | 226 | 3956 | 17.5 | 4.5 |
-| Expansion Field Notes only | 89 | 1968 | 22.1 | 6.3 |
+| Expansion, all | 326 | 6190 | 19.0 | 5.1 |
+| Expansion without Field Notes | 235 | 4162 | 17.7 | 4.6 |
+| Expansion Field Notes only | 91 | 2028 | 22.3 | 6.3 |
 
 ## The 25 most text-heavy maps (base game)
 

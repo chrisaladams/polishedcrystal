@@ -2,7 +2,7 @@
 
 # Adventure: Presence layer / the Three Beasts
 
-39 text blocks, 654 words.
+48 text blocks, 860 words.
 
 ## `data/events/presence.asm`
 
@@ -216,13 +216,13 @@
 
 ## `data/events/beast_ends.asm`
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:57`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:67`
 
 > Old ash, grey and
 > cold. A mark in it
 > might be a paw.
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:63`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:73`
 
 > The ash is warm,
 > and the steps
@@ -230,7 +230,7 @@
 >
 > Go down?
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:70`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:80`
 
 > The warm ash
 > shivers. Then it
@@ -243,19 +243,23 @@
 > and Entei's tracks
 > go that way.
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:82`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:92`
 
 > The wall's stone
 > is black and
 > smooth in places.
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:88`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:98`
 
-> Glass in the
-> stone, shaped like
-> a map.
+> The glass in the
+> stone is cracked
+> open, and wind and
+> rain blow through
+> the gap.
+>
+> Climb through?
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:94`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:107`
 
 > Glass lines in the
 > stone run like a
@@ -263,9 +267,13 @@
 > you followed,
 > meeting here.
 >
-> Raikou's ledger
-> ends where it
-> began.
+> The stone gives a
+> thunderclap and
+> splits. Wind and
+> rain pour through
+> the crack, and the
+> map points through
+> it.
 
 ## `data/events/ember_hollow.asm`
 
@@ -372,3 +380,95 @@
 > fogs the cold air.
 > It doesn't mind if
 > you stay.
+
+## `data/events/storm_hollow.asm`
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:125`
+
+> Wind, rain and
+> thunder! A bare
+> hill lies in the
+> middle of a storm,
+> and the lightning
+> keeps coming.
+>
+> Somewhere out
+> there, something
+> fast is running.
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:137`
+
+> The storm rolls on
+> over the hill.
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:142`
+
+> CRACK! A bolt hits
+> the hill to the
+> west and the grass
+> catches fire.
+> Something is
+> showing you the
+> way!
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:152`
+
+> CRACK! Another
+> bolt, far to the
+> east, and another
+> flame on the hill.
+> It wants you to
+> keep coming!
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:161`
+
+> CRACK! This one
+> hits a long way to
+> the west, up the
+> slope. The air
+> smells like a hot
+> coin, and your
+> hair is standing
+> on end.
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:172`
+
+> CRACK! The last
+> bolt hits to the
+> east, near the
+> top, and the
+> thunder shakes
+> your teeth.
+> Something is
+> waiting there.
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:183`
+
+> A burning scar in
+> the grass. The
+> lightning has more
+> to say.
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:190`
+
+> The fire has
+> burned down to
+> glowing glass. It's
+> still warm.
+
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:197`
+
+> A yellow streak
+> crosses the hill,
+> thunder rolling in
+> its wake. For a
+> breath, Raikou
+> looks right at
+> you.
+>
+> Then it is gone,
+> and the clouds are
+> going with it. The
+> rain stops. The
+> grass steams in
+> the quiet.

@@ -39,6 +39,16 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Presence layer / the Three Beasts | EmberHollow npc (8, 6) | `EmberEnteiFar` | (none) |  |  |
 | Presence layer / the Three Beasts | EmberHollow step (6, 4) | `EmberSeeFar` | flag ADVF_EMBER_SEEN |  |  |
 | Presence layer / the Three Beasts | LakeOfRage bg (24, 26) | `QuietWaterFar` | flag ADVF_QUIET_DONE; flag ADVF_EUSINE_PAGE; ENGINE_PLAYER_CAUGHT_SUICUNE; time of day: MORN | needs Eusine's page (after a Suicune sighting) and dawn at a wall tile on the lake | obscure |
+| Presence layer / the Three Beasts | StormHollow bg (11, 3) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow bg (12, 8) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow bg (4, 10) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow bg (5, 4) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow npc (11, 3) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow npc (12, 8) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow npc (4, 10) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow npc (5, 4) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow step (11, 4) | `StormPad4Far` | flag ADVF_STORM_4; flag ADVF_STORM_DONE |  |  |
+| Presence layer / the Three Beasts | StormHollow step (7, 12) | `StormSeeFar` | flag ADVF_STORM_SEEN |  |  |
 | Rocket Research Station | LakeOfRage bg (18, 28) | `StationEntryFar` | flag ADVF_STATION_FOUND; weather: thunderstorm | a rock face on the lake shore; only a storm opens it | obscure |
 | Rocket Research Station | RocketStation1F bg (0, 13) | `StationSwitchCFar` | (none) |  |  |
 | Rocket Research Station | RocketStation1F bg (0, 2) | `StationSwitchAFar` | (none) |  |  |
@@ -73,7 +83,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Sprout Tower bells | SproutTower3F npc (11, 3) | `SproutSageRenScriptFar` | ADVC_SPROUT_BELLS ≥ 3 | sages in the tower | signposted |
 | Tin Tower dawn | TinTowerRoof step (6, 8) | `TinTowerDawnVigilFar` | flag ADVF_VIGIL_DONE; flag ADVF_FEATHER_RAIN; flag ADVF_NOTE_LYRA_SAW; ADVC_FEATHER ≥ 1; ADVC_SPROUT_BELLS ≥ 3; ADVC_ECHO_FIRE ≥ 2; ADVC_ECHOES ≥ 2; ADVC_ALPH_RECORDS ≥ 1; ADVC_BEASTS ≥ 1; ADVC_ELM_RESEARCH ≥ 1; EVENT_FOUGHT_HO_OH; key item RAINBOW_WING; time of day: MORN | feather in the rain, then dawn on the roof: no hint | obscure |
 
-**Ratings across 62 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 29.
+**Ratings across 72 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 39.
 
 ## Dependencies between adventures
 
@@ -228,6 +238,9 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_SEA_SHADOW` | sea.asm | sea.asm | once-only guard (read only where set) |
 | `ADVF_STATION_FOUND` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_STATION_POWER` | station.asm | station.asm | once-only guard (read only where set) |
+| `ADVF_STORM_1` | storm_hollow.asm | StormHollow.asm | read by other content |
+| `ADVF_STORM_DONE` | storm_hollow.asm | storm_hollow.asm | once-only guard (read only where set) |
+| `ADVF_STORM_SEEN` | storm_hollow.asm | storm_hollow.asm | once-only guard (read only where set) |
 | `ADVF_TANK_1` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_TANK_2` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_TANK_3` | station.asm | station.asm | once-only guard (read only where set) |
@@ -239,5 +252,5 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
 
-**17 of 109 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**17 of 112 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 

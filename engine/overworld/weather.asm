@@ -1419,6 +1419,13 @@ ShamoutiStoryStorm:
 	ret
 .no_scene_weather
 	ld a, [wMapGroup]
+	cp GROUP_STORM_HOLLOW
+	jr nz, .not_hollow
+	ld a, [wMapNumber]
+	cp MAP_STORM_HOLLOW
+	jr nz, .ordinary
+	farjp StormHollowStorm ; (Raikou's Storm Hollow: stormy until Raikou has been found)
+.not_hollow
 	cp GROUP_SHAMOUTI_COAST
 	jr z, .coast
 	cp GROUP_SHAMOUTI_SHRINE_RUINS

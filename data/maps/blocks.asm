@@ -1866,6 +1866,10 @@ SECTION "EmberHollow_BlockData", ROMX
 EmberHollow_BlockData:
 	INCBIN "maps/EmberHollow.ablk.lzp"
 
+SECTION "StormHollow_BlockData", ROMX
+StormHollow_BlockData:
+	INCBIN "maps/StormHollow.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

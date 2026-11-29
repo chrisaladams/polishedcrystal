@@ -14,25 +14,25 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | base | staged: camera, picture, silhouette or title | 23 | 86 | 16.4 |
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
-| expansion | colour, flash and sound over a static screen | 30 | 60 | 11.3 |
-| expansion | staged: camera, picture, silhouette or title | 7 | 169 | 15.1 |
-| expansion | staging by text and walking only | 1 | 0 | 0.0 |
+| expansion | colour, flash and sound over a static screen | 31 | 65 | 12.3 |
+| expansion | staged: camera, picture, silhouette or title | 8 | 176 | 14.6 |
+| expansion | staging by text and walking only | 2 | 0 | 0.0 |
 
 ## Techniques used (scenes using each)
 
 | Technique | Base game | Expansion |
 |---|---:|---:|
-| Pokemon picture | 9 | 5 |
+| Pokemon picture | 9 | 6 |
 | camera | 5 | 2 |
-| character movement | 60 | 0 |
-| colour | 18 | 37 |
+| character movement | 60 | 1 |
+| colour | 18 | 39 |
 | emote/particles | 56 | 13 |
-| flash | 10 | 17 |
-| shake | 29 | 10 |
+| flash | 10 | 19 |
+| shake | 29 | 13 |
 | silhouette | 7 | 0 |
 | staging | 7 | 0 |
 | title card | 9 | 0 |
-| weather | 3 | 0 |
+| weather | 3 | 1 |
 
 ## The expansion's scenes
 
@@ -41,7 +41,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `alph.asm` | `AlphGlyphWallScriptFar` | colour, emote/particles, flash, shake | 40 | 13 | colour, flash and sound over a static screen |
 | `alph.asm` | `AlphHumSpotScriptFar` | colour, emote/particles | 36 | 14 | colour, flash and sound over a static screen |
 | `beast_ends.asm` | `EnteiEndFar` | colour, shake | 84 | 12 | colour, flash and sound over a static screen |
-| `beast_ends.asm` | `RaikouEndFar` | colour, flash | 103 | 10 | colour, flash and sound over a static screen |
+| `beast_ends.asm` | `RaikouEndFar` | colour, flash, shake | 123 | 17 | colour, flash and sound over a static screen |
 | `echoes.asm` | `EchoesShrineCheck` | colour, emote/particles | 16 | 6 | colour, flash and sound over a static screen |
 | `echoes.asm` | `FirePastEntryFar` | colour, emote/particles | 16 | 12 | colour, flash and sound over a static screen |
 | `echoes.asm` | `WellPastEntryFar` | colour, emote/particles | 16 | 13 | colour, flash and sound over a static screen |
@@ -64,6 +64,8 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `station.asm` | `StationEntryFar` | colour, flash, shake | 71 | 8 | colour, flash and sound over a static screen |
 | `station.asm` | `StationSwitchCommon` | colour, flash | 62 | 9 | colour, flash and sound over a static screen |
 | `station.asm` | `StationTankOpened` | colour | 44 | 5 | colour, flash and sound over a static screen |
+| `storm_hollow.asm` | `StormPad4Far` | Pokemon picture, character movement, colour, flash, shake, weather | 219 | 11 | staged: camera, picture, silhouette or title |
+| `storm_hollow.asm` | `StormSeeFar` | colour, flash, shake | 200 | 33 | colour, flash and sound over a static screen |
 | `vigil.asm` | `TinTowerDawnVigilFar` | camera, colour, flash, shake | 409 | 24 | staged: camera, picture, silhouette or title |
 | `whirl.asm` | `WhirlGapFar` | colour, flash, shake | 38 | 8 | colour, flash and sound over a static screen |
 | `whirl.asm` | `WhirlHallDoorFar` | colour, flash, shake | 82 | 3 | colour, flash and sound over a static screen |
@@ -76,6 +78,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `IlexForestPast.asm` | `IlexPastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `SlowpokeWellPast.asm` | `WellPastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `SlowpokeWellPast.asm` | `WellPastShaftScript` | colour | 61 | 9 | colour, flash and sound over a static screen |
+| `StormHollow.asm` | `StormHollowObjects` |  | 0 | 0 | staging by text and walking only |
 
 ## The base game's scenes (the 60 with the most effects)
 
@@ -142,5 +145,5 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | CeruleanCape | `CeruleanCapeDateInterruptedTrigger3` | character movement, emote/particles | 306 | 13 | staged: characters move |  |
 | TinTower1F | `TinTower1FNPCsCallback` |  | 0 | 1 | staging by text and walking only |  |
 
-Total: 137 scripted scenes found (99 base game, 38 expansion).
+Total: 140 scripted scenes found (99 base game, 41 expansion).
 

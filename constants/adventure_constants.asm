@@ -183,6 +183,13 @@ DEF ADVF_EMBER_H2         EQU 106
 DEF ADVF_EMBER_H3         EQU 107
 DEF ADVF_EMBER_DONE       EQU 108 ; Entei has come to the fire
 DEF ADVF_EMBER_SEEN       EQU 109 ; the hollow has been seen from the steps
+; Raikou's Storm Hollow (data/events/storm_hollow.asm)
+DEF ADVF_STORM_1          EQU 110 ; the four bolts that have struck (contiguous)
+DEF ADVF_STORM_2          EQU 111
+DEF ADVF_STORM_3          EQU 112
+DEF ADVF_STORM_4          EQU 113
+DEF ADVF_STORM_DONE       EQU 114 ; Raikou has crossed the hill and the storm has been found
+DEF ADVF_STORM_SEEN       EQU 115 ; the hollow has been seen from the way in
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -250,6 +257,8 @@ DEF ADVF_EMBER_SEEN       EQU 109 ; the hollow has been seen from the steps
 	const ADVF_NOTE_STATION_RECORDS ; what became of the records
 	const ADVF_NOTE_EMBER_HOLLOW    ; the cave under the Burned Tower
 	const ADVF_NOTE_EMBER_ENTEI     ; the hearths lit and Entei at the fire
+	const ADVF_NOTE_STORM_HOLLOW    ; the stormy hill under the Burned Tower
+	const ADVF_NOTE_STORM_RAIKOU    ; following the lightning, and Raikou
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

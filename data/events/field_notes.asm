@@ -59,6 +59,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_RAIKOU_END, FieldNoteRaikouEnd, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EMBER_HOLLOW, FieldNoteEmberHollow, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EMBER_ENTEI, FieldNoteEmberEntei, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_STORM_HOLLOW, FieldNoteStormHollow, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_STORM_RAIKOU, FieldNoteStormRaikou, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EUSINE_PAGE, FieldNoteEusinePage, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_QUIET_WATER, FieldNoteQuietWater, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EUSINE_MORNING, FieldNoteEusineMorning, ADVALBUM_BEASTS
@@ -941,6 +943,31 @@ FieldNoteEmberEntei:
 	cont "been waiting for"
 	cont "someone to bring"
 	cont "the warmth back."
+	done
+
+FieldNoteStormHollow:
+	text "Under the Burned"
+	line "Tower."
+	para "The glass map in"
+	line "the stone cracked"
+	cont "open. Below it is"
+	cont "a windy hill in"
+	cont "the middle of a"
+	cont "thunderstorm. Don't"
+	cont "ask me how."
+	done
+
+FieldNoteStormRaikou:
+	text "The Storm Hollow."
+	para "Every bolt struck"
+	line "where I had to go"
+	cont "next, so I just"
+	cont "followed the"
+	cont "lightning. At the"
+	cont "top Raikou ran"
+	cont "right past me, and"
+	cont "the storm went"
+	cont "with it."
 	done
 
 FieldNoteStationFound:

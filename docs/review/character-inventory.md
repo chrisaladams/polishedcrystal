@@ -15,8 +15,8 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Oak | 25 | 566 | 2 | johto, kanto | J0 | K  | 0 | 0 | 57 |
 | Kurt | 20 | 392 | 4 | johto | J1 | J1 | 0 | 0 | 81 |
 | Buena | 20 | 314 | 1 | johto | J2 | J2 | 0 | 26 | 54 |
-| Jasmine | 17 | 250 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
 | Eusine | 16 | 477 | 5 | johto, kanto | J3 | K  | 0 | 0 | 75 |
+| Jasmine | 16 | 247 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
 | Molly | 16 | 298 | 2 | johto | J1 | J1 | 5 | 0 | 47 |
 | Sabrina | 16 | 233 | 3 | johto, kanto | J3 | K  | 0 | 0 | 53 |
 | Falkner | 15 | 303 | 3 | johto, kanto | J0 | K  | 0 | 0 | 52 |
@@ -80,7 +80,7 @@ A row is a stage; the number is how many text blocks the character speaks there.
 | Misty |  |  |  |  |  |  |  | 8 |  |  |  |
 | Morty |  |  |  | 6 |  |  |  | 2 |  |  |  |
 | Clair |  |  |  |  |  |  | 12 | 2 |  |  |  |
-| Jasmine |  |  |  |  | 15 |  |  | 2 |  |  |  |
+| Jasmine |  |  |  |  | 14 |  |  | 2 |  |  |  |
 | Falkner | 6 |  |  |  |  |  | 7 | 2 |  |  |  |
 | Bugsy |  | 5 |  |  |  |  |  | 2 |  |  |  |
 | Whitney |  |  | 9 |  |  |  |  | 2 |  |  |  |
@@ -136,7 +136,7 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Fisher | 109 | 1220 | 11.2 |
 | Pokefan F | 107 | 1355 | 12.7 |
 | Fat Guy | 104 | 1431 | 13.8 |
-| Gramps | 104 | 1858 | 17.9 |
+| Gramps | 103 | 1848 | 17.9 |
 | Gentleman | 101 | 1394 | 13.8 |
 | Swimmer Guy | 100 | 927 | 9.3 |
 | Cute Girl | 97 | 1473 | 15.2 |
@@ -150,13 +150,13 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Black Belt | 74 | 992 | 13.4 |
 | Picnicker | 73 | 699 | 9.6 |
 | Camper | 70 | 763 | 10.9 |
-| Granny | 69 | 867 | 12.6 |
+| Granny | 70 | 877 | 12.5 |
 | Psychic | 66 | 653 | 9.9 |
 | Youngster | 66 | 722 | 10.9 |
 | Cool Dude | 66 | 856 | 13.0 |
+| Mon Icon | 58 | 426 | 7.3 |
 | Clerk | 58 | 442 | 7.6 |
 | Beauty | 57 | 624 | 10.9 |
-| Mon Icon | 56 | 421 | 7.5 |
 | Gym Guy | 53 | 1128 | 21.3 |
 | Twin | 52 | 403 | 7.8 |
 | Receptionist | 52 | 689 | 13.2 |

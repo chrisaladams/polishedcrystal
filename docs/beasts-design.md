@@ -1,6 +1,6 @@
 # The Three Beasts: destinations, adventures and presence (decisions D5, D8, D4, D12, D13)
 
-Status: **design and feasibility investigation. Built so far, first pass: the picture reveal (batch 4) and Entei's Ember Hollow (batch 6, `docs/ember-screens/`).** Raikou's Storm Hollow, Suicune's clear water and cove, and the shared route effects are not built. Written for the R3 build. Evidence kinds: STATIC (read from the source), JUDGEMENT (the designer's reasoning). Nothing has been tried on hardware or by a player.
+Status: **design and feasibility investigation. Built so far, first pass: the picture reveal (batch 4) and Entei's Ember Hollow (batch 6, `docs/ember-screens/`).** Raikou's Storm Hollow is built as a first pass (batch 7, `docs/storm-screens/`; the design changed from a timing puzzle to *following the lightning*, a no-fail observation task, to avoid timer engine code in ROM0). Suicune's clear water and cove and the shared route effects are not built. Written for the R3 build. Evidence kinds: STATIC (read from the source), JUDGEMENT (the designer's reasoning). Nothing has been tried on hardware or by a player.
 
 ## 1. What the owner decided
 

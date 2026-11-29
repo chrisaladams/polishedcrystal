@@ -33,9 +33,10 @@ EnteiEndFar:
 	end
 
 RaikouEndFar:
-; the stone of the Burned Tower's lower hall (a read at (8, 2), from (8, 3))
+; the stone of the Burned Tower's lower hall (a read at (8, 2), from (8, 3)): when the storm line is complete it cracks open onto
+; the Storm Hollow (data/events/storm_hollow.asm), Raikou's own place
 	advflagcheck ADVF_RAIKOU_END
-	iftrue_jumptext RaikouEndSeenText
+	iftruefwd .Again
 	advatleast ADVC_LEDGER_RAIKOU, BEAST_CHAIN_LENGTH
 	iffalse_jumptext GlassPlainText
 	scene_begin
@@ -45,12 +46,21 @@ RaikouEndFar:
 	scene_flash 2
 	pause 12
 	scene_flash 2
-	cry RAIKOU
 	scene_pulse TINT_PURPLE
+	earthquake 20
 	scene_end
 	showtext RaikouEndText
 	advflagset ADVF_RAIKOU_END
 	advflagset ADVF_NOTE_RAIKOU_END
+	sjumpfwd .Go
+.Again:
+	opentext
+	writetext RaikouEndSeenText
+	yesorno
+	iffalse_endtext
+	closetext
+.Go:
+	warp STORM_HOLLOW, 7, 13
 	end
 
 AshPlainText:
@@ -85,9 +95,12 @@ GlassPlainText:
 	done
 
 RaikouEndSeenText:
-	text "Glass in the"
-	line "stone, shaped like"
-	cont "a map."
+	text "The glass in the"
+	line "stone is cracked"
+	cont "open, and wind and"
+	cont "rain blow through"
+	cont "the gap."
+	para "Climb through?"
 	done
 
 RaikouEndText:
@@ -96,8 +109,11 @@ RaikouEndText:
 	cont "map: every strike"
 	cont "you followed,"
 	cont "meeting here."
-
-	para "Raikou's ledger"
-	line "ends where it"
-	cont "began."
+	para "The stone gives a"
+	line "thunderclap and"
+	cont "splits. Wind and"
+	cont "rain pour through"
+	cont "the crack, and the"
+	cont "map points through"
+	cont "it."
 	done

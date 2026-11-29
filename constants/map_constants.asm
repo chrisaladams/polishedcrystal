@@ -639,6 +639,7 @@ ENDM
 	map_const ROCKET_STATION_1F,                          15,  9 ; 24
 	map_const ROCKET_STATION_2F,                          15,  9 ; 25
 	map_const EMBER_HOLLOW,                                8,  8 ; 26
+	map_const STORM_HOLLOW,                                8,  8 ; 27
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1
