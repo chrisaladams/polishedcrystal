@@ -296,6 +296,11 @@ DEF ADVF_RECOG_MORTY      EQU 204
 DEF ADVF_RECOG_CLAIR      EQU 205
 ; Celebi's through-line (R4-4): Prof. Oak has said he knows the player followed it into the past
 DEF ADVF_CELEBI_OAK       EQU 206
+; The endgame's closure (R4-6; data/events/letters.asm): Mom has handed over each letter (once each)
+DEF ADVF_LETTER_EUSINE    EQU 207
+DEF ADVF_LETTER_CLAIR     EQU 208
+DEF ADVF_LETTER_LANCE     EQU 209
+DEF ADVF_LETTER_SILVER    EQU 210
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125

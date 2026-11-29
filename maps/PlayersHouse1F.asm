@@ -149,6 +149,10 @@ MomScript:
 	checkscene
 	iffalsefwd .MomEvent
 	opentext
+	checkevent EVENT_GOT_MYSTICTICKET_FROM_RED
+	iffalsefwd .NoLetters
+	farscall MomLettersFar ; (R4-6: the letters Mom has kept for a player who has been to Mt. Silver)
+.NoLetters:
 	checkevent EVENT_FIRST_TIME_BANKING_WITH_MOM
 	iftrue_jumpopenedtext MomDoItText
 	checkevent EVENT_TALKED_TO_MOM_AFTER_MYSTERY_EGG_QUEST

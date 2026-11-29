@@ -33,4 +33,4 @@ Each batch: a short design note in this file's register, the change, a test that
 | C8 Rudy's rules text | R4-3 | **resolved** (batch 31) |
 | C5 Celebi and the movie campaigns | R4-4 | **done** (Sammy and Oak, batch 32; the Cinnabar event deliberately unchanged); Celebi's beats inside the Echoes are R5 staging |
 | D17 distribution and pacing | R4-5 | **analysis done** (batch 33, `pacing-analysis.md`): no gate moves recommended now; candidates recorded |
-| The endgame's closure and the character endings | R4-6 | planned |
+| The endgame's closure and the character endings | R4-6 | **first pass** (batch 34: Mom's letters from Eusine, Clair, Lance and Silver after Red); in-world farewells remain |
