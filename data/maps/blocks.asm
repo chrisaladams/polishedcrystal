@@ -1914,6 +1914,10 @@ SECTION "DanceStage_BlockData", ROMX
 DanceStage_BlockData:
 	INCBIN "maps/DanceStage.ablk.lzp"
 
+SECTION "CherrygroveCove_BlockData", ROMX
+CherrygroveCove_BlockData:
+	INCBIN "maps/CherrygroveCove.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

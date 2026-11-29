@@ -247,6 +247,13 @@ DEF ADVF_THEATRE_T_FIRE   EQU 164 ; figures already shown in a performance (so a
 DEF ADVF_THEATRE_T_BEASTS EQU 165
 DEF ADVF_THEATRE_T_HOOH   EQU 166
 DEF ADVF_THEATRE_T_LUGIA  EQU 167
+; Cherrygrove's messages in bottles (maps/CherrygroveCity.asm, maps/CherrygroveCove.asm, data/events/bottles.asm)
+DEF ADVF_BOTTLE_1         EQU 168 ; the three bottles read (contiguous)
+DEF ADVF_BOTTLE_2         EQU 169
+DEF ADVF_BOTTLE_3         EQU 170
+DEF ADVF_BOTTLE_LYRA      EQU 171 ; Lyra has read them with the player and run to the rock
+DEF ADVF_COVE_OLD_SEEN    EQU 172 ; the old harbor's last dusk has been seen at the hidden cove
+DEF ADVF_BOTTLES_DONE     EQU 173 ; the player has sent a bottle of their own
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -344,6 +351,8 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_LUGIA_PASSES    ; Lugia rises beneath the boat
 	const ADVF_NOTE_THEATRE         ; the rehearsal at the dance theatre
 	const ADVF_NOTE_THEATRE_SHOW    ; the dance remembers what I have seen
+	const ADVF_NOTE_BOTTLES         ; the bottles on Cherrygrove's shore
+	const ADVF_NOTE_BOTTLES_COVE    ; the hidden cove and its last dusk
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -378,6 +387,7 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const ADVALBUM_DRAGON
 	const ADVALBUM_STATION
 	const ADVALBUM_THEATRE
+	const ADVALBUM_BOTTLES
 DEF NUM_ADVALBUM_PAGES EQU const_value
 
 ; reward points: places where an adventure ends and a reward could be attached (data/events/rewards.asm). Every point is a no-op until the
@@ -399,4 +409,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_SIGNAL           ; the Station's signal shut down
 	const REWARD_WHIRL_LUGIA      ; Lugia rises beneath the player (a sighting: not a capture)
 	const REWARD_THEATRE          ; the first performance at the dance theatre
+	const REWARD_BOTTLES          ; a bottle sent from the hidden cove
 DEF NUM_REWARD_POINTS EQU const_value

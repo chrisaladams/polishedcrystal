@@ -6,6 +6,7 @@ CherrygroveCity_MapScriptHeader:
 
 	def_callbacks
 	callback MAPCALLBACK_NEWMAP, CherrygroveCityFlyPoint
+	callback MAPCALLBACK_OBJECTS, CherrygroveCityBottlesObjects
 
 	def_warp_events
 	warp_event 23,  3, CHERRYGROVE_MART, 2
@@ -24,6 +25,7 @@ CherrygroveCity_MapScriptHeader:
 	bg_event 23,  9, BGEVENT_JUMPTEXT, GuideGentsHouseSignText
 	bg_event 13,  5, BGEVENT_JUMPTEXT, CherrygroveCityAdvancedTipsSignText
 	bg_event 35,  2, BGEVENT_ITEM + NUGGET, EVENT_CHERRYGROVE_CITY_HIDDEN_NUGGET
+	bg_event 19, 12, BGEVENT_READ, CherrygroveCityRockGapScript
 
 	def_object_events
 	object_event 32,  6, SPRITE_GRAMPS, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygroveCityGuideGent, EVENT_GUIDE_GENT_IN_HIS_HOUSE
@@ -32,6 +34,14 @@ CherrygroveCity_MapScriptHeader:
 	object_event 23,  7, SPRITE_YOUNGSTER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, CherrygroveYoungsterScript, -1
 	object_event  7, 12, SPRITE_FISHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, MysticWaterGuy, -1
 	pokemon_event 26, 13, PIDGEY, SPRITEMOVEDATA_POKEMON, -1, PAL_MON_BROWN, CherrygrovePidgeyText, -1
+	; messages in bottles (data/events/bottles.asm): objects 7-9 lie on the beach at low tide, 10-12 at high tide; 13 is Lyra
+	object_event 13,  4, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygroveBottle1Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event 15,  7, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygroveBottle2Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
+	object_event 14,  9, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygroveBottle3Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_3
+	object_event 12,  5, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygroveBottle1Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
+	object_event 11,  7, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygroveBottle2Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
+	object_event 16, 11, SPRITE_BALL_CUT_TREE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, CherrygroveBottle3Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_6
+	object_event 21, 13, SPRITE_LYRA, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, CherrygroveLyraGapScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_7
 
 	object_const_def
 	const CHERRYGROVECITY_GRAMPS
@@ -473,3 +483,21 @@ CherrygroveCityAdvancedTipsSignText:
 	line "every purchase of"
 	cont "ten # Balls!"
 	done
+
+CherrygroveBottle1Script:
+	farsjump BottleOneFar
+
+CherrygroveBottle2Script:
+	farsjump BottleTwoFar
+
+CherrygroveBottle3Script:
+	farsjump BottleThreeFar
+
+CherrygroveLyraGapScript:
+	farsjump BottleLyraGapFar
+
+CherrygroveCityRockGapScript:
+	farsjump BottleRockGapFar
+
+CherrygroveCityBottlesObjects:
+	farsjump BottlesObjectsFar

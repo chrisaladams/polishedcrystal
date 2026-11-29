@@ -1020,6 +1020,7 @@ INCLUDE "maps/RuinsOfAlphArchive.asm"
 INCLUDE "maps/RocketStationTower.asm"
 INCLUDE "maps/WhirlIslandTideRun.asm"
 INCLUDE "maps/DanceStage.asm"
+INCLUDE "maps/CherrygroveCove.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

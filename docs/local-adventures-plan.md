@@ -5,7 +5,7 @@ Status: the owner approved all eleven on 2026-11-29 (see `creative-decisions-2.1
 | # | Adventure | Decision | State | Where it lives |
 |---|---|---|---|---|
 | 1 | Ecruteak dance theatre | **Build:** formation puzzle then a cinematic performance; distinct Kimono Girls; Morty; an entertaining rehearsal; later performances reflect the Fire Night, the beasts, Ho-Oh and Lugia; rewards revisiting without heavy dialogue | **first pass, tested** (batch 21: `theatre-screens/`) | batch 21 |
-| 2 | Cherrygrove messages in bottles | **Build:** coastal exploration, hidden cove; brief messages; interactive discovery; history told by environment and cinematic; Lyra; no excessive tide-waiting | planned | batch 22 |
+| 2 | Cherrygrove messages in bottles | **Build:** coastal exploration, hidden cove; brief messages; interactive discovery; history told by environment and cinematic; Lyra; no excessive tide-waiting | **first pass, tested** (batch 22: `bottles-screens/`) | batch 22 |
 | 3 | National Park cartographer | **Build:** lighthearted map correction; humor, exploration, Pokémon, everyday life; short; mechanically distinct | planned | batch 23 |
 | 4 | Olivine harbor wreck | **Build, independent of the Whirl Islands:** Jasmine and Amphy; flooded chambers, stranded Pokémon, rescues, environmental puzzles; distinct from the Tide Run; no frustrating time limits | planned | batch 24 |
 | 10 | Mt. Mortar (redesigned) | **Build if it fits:** martial-arts and training adventure: waterfalls, the Karate King, Fighting-type content, physical challenges, rock puzzles, traversal, a trainer battle; the existing Tyrogue continuity | design first | batch 25 (design: `mortar-design.md`) |

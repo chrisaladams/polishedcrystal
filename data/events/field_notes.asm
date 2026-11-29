@@ -96,6 +96,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_SIGNAL, FieldNoteSignal, ADVALBUM_STATION
 	field_note ADVF_NOTE_THEATRE, FieldNoteTheatre, ADVALBUM_THEATRE
 	field_note ADVF_NOTE_THEATRE_SHOW, FieldNoteTheatreShow, ADVALBUM_THEATRE
+	field_note ADVF_NOTE_BOTTLES, FieldNoteBottles, ADVALBUM_BOTTLES
+	field_note ADVF_NOTE_BOTTLES_COVE, FieldNoteBottlesCove, ADVALBUM_BOTTLES
 	dw -1
 
 FieldNoteFirstLight:
@@ -823,6 +825,30 @@ FieldNoteTheatreShow:
 	cont "grown."
 	done
 
+FieldNoteBottles:
+	text "Bottles on"
+	line "Cherrygrove's"
+	cont "shore: SENT AT"
+	cont "DUSK. COME HOME."
+	cont "WAIT UNDER THE"
+	cont "ROCK THAT LOOKS"
+	cont "ASLEEP. Lyra says"
+	cont "it is a treasure"
+	cont "map or a sad poem."
+	cont "Both."
+	done
+
+FieldNoteBottlesCove:
+	text "Behind the sleepy"
+	line "rock there was a"
+	cont "cove, and at dusk"
+	cont "the old harbor"
+	cont "sent its bottles"
+	cont "out one more time."
+	cont "I wrote four words"
+	cont "and sent one back."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1322,6 +1348,7 @@ AdvAlbumPages:
 	adv_album_page ADVF_NOTE_LEGACY_DONE, AlbumHeaderDragonOpen, AlbumHeaderDragonDone
 	adv_album_page ADVF_NOTE_SIGNAL, AlbumHeaderStationOpen, AlbumHeaderStationDone
 	adv_album_page ADVF_NOTE_THEATRE_SHOW, AlbumHeaderTheatreOpen, AlbumHeaderTheatreDone
+	adv_album_page ADVF_NOTE_BOTTLES_COVE, AlbumHeaderBottlesOpen, AlbumHeaderBottlesDone
 
 AlbumHeaderFeather:
 	text "The Rainbow"
@@ -1532,5 +1559,27 @@ AlbumHeaderTheatreDone:
 	cont "perform it"
 	cont "whenever someone"
 	cont "watches."
+	done
+
+AlbumHeaderBottlesOpen:
+	text "Messages in"
+	line "Bottles"
+	para "Bottles keep"
+	line "washing up on"
+	cont "Cherrygrove's"
+	cont "shore, each with a"
+	cont "line of old"
+	cont "handwriting. Lyra"
+	cont "has opinions."
+	done
+
+AlbumHeaderBottlesDone:
+	text "Messages in"
+	line "Bottles"
+	para "The bottles led to"
+	line "a hidden cove and"
+	cont "a harbor's last"
+	cont "dusk. I sent one"
+	cont "back."
 	done
 
