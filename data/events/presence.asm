@@ -7,9 +7,12 @@ RaikouSightingScript:
 	scene_tint TINT_DARK
 	pause 15
 	scene_flash 2
+	pokepic RAIKOU
 	cry RAIKOU
-	scene_pulse TINT_PURPLE
 	earthquake 20
+	scene_pulse TINT_PURPLE
+	waitsfx
+	closepokepic
 	scene_flash 1
 	scene_end
 	showtext RaikouSightingText
@@ -25,9 +28,12 @@ EnteiSightingScript:
 	musicfadeout MUSIC_NONE, 8
 	scene_tint TINT_RED
 	pause 20
+	pokepic ENTEI
 	cry ENTEI
 	earthquake 30
 	scene_pulse TINT_GOLD
+	waitsfx
+	closepokepic
 	scene_end
 	showtext EnteiSightingText
 	advflagset ADVF_SAW_ENTEI
@@ -43,8 +49,11 @@ SuicuneSightingScript:
 	scene_tint TINT_BLUE
 	pause 20
 	showemote EMOTE_SPARKLE_GREEN, PLAYER, 15
+	pokepic SUICUNE
 	cry SUICUNE
 	scene_pulse TINT_WHITE
+	waitsfx
+	closepokepic
 	scene_end
 	showtext SuicuneSightingText
 	advflagset ADVF_SAW_SUICUNE

@@ -70,7 +70,11 @@ QuietWaterFar:
 	pause 30
 	showemote EMOTE_SPARKLE_GREEN, PLAYER, 20
 	scene_pulse TINT_WHITE
+	pokepic SUICUNE
 	cry SUICUNE
+	waitsfx
+	pause 30
+	closepokepic
 	scene_pulse TINT_BLUE
 	scene_end
 	showtext QuietWaterClearText

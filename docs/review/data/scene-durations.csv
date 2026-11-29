@@ -1,7 +1,7 @@
 scene,adventure,frames,seconds,max_sprites,max_per_line,frames_missed_pct,finished,note
-Raikou sighting,Presence layer,500,8.3,36,7,1.6,True,starts by itself when the conditions hold
-Entei sighting,Presence layer,500,8.3,16,4,1.2,True,starts by itself when the conditions hold
-Suicune sighting,Presence layer,410,6.8,20,4,0.7,True,starts by itself when the conditions hold
+Raikou sighting,Presence layer,518,8.6,36,7,2.0,True,starts by itself when the conditions hold
+Entei sighting,Presence layer,500,8.3,16,4,1.0,True,starts by itself when the conditions hold
+Suicune sighting,Presence layer,410,6.8,20,4,0.8,True,starts by itself when the conditions hold
 Echoes 1: offer to arrival in the past,Echoes of the Forest,574,9.6,16,4,0.4,True,A presses accept the offer
 Goldenrod: the Meowth is found,Goldenrod lost and found,984,16.4,20,4,0.5,True,
 Kurt's oven is lit,Kurt's season,1144,19.1,12,4,0.5,True,A presses accept the offer
@@ -9,4 +9,4 @@ Tin Tower dawn: nothing found,Tin Tower dawn,1150,19.2,16,6,1.0,True,
 Tin Tower dawn: everything found,Tin Tower dawn,1978,33.0,16,6,1.5,True,
 Whirl Islands sealed hall: disturb,Beneath the Whirl Islands,1318,22.0,12,4,0.3,True,
 Rocket Station: power restored (3 switches),Rocket Research Station,1498,25.0,4,2,0.4,True,includes the three switch interactions
-Suicune: the Quiet Water (10 s wait included),Presence layer,1564,26.1,20,4,0.6,True,ten seconds of required stillness
+Suicune: the Quiet Water (10 s wait included),Presence layer,1636,27.3,20,4,0.6,True,ten seconds of required stillness
