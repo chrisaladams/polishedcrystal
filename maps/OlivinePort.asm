@@ -27,12 +27,21 @@ OlivinePort_MapScriptHeader:
 	object_event 11,  7, SPRITE_ACE_TRAINER_F, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, OlivinePortCooltrainerFScript, EVENT_OLIVINE_PORT_SPRITES_AFTER_HALL_OF_FAME
 	object_event 16, 13, SPRITE_FLOATING_BALL, SPRITEMOVEDATA_POKEMON, 0, 0, -1, PAL_NPC_ENV_GREEN, OBJECTTYPE_ITEMBALL, PLAYEREVENT_KEYITEMBALL, GO_GOGGLES, EVENT_OLIVINE_PORT_GO_GOGGLES
 	object_event 13,  7, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_BLUE, OBJECTTYPE_SCRIPT, 0, WhirlCupOfficialScript, EVENT_POST_RED_PERSON_HIDDEN
+	object_event  9,  7, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_RED, OBJECTTYPE_SCRIPT, 0, OlivinePortClairScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 
 	object_const_def
 	const OLIVINEPORT_SAILOR1
 	const OLIVINEPORT_SAILOR3
 
 OlivinePortWhirlCupCallback:
+; R4-6: Clair, who went on travelling, is here once her letter has said where to find her (hidden otherwise)
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
+	advflagcheck ADVF_CLAIR_WENT
+	iffalsefwd .NoClair
+	advflagcheck ADVF_LETTER_CLAIR
+	iffalsefwd .NoClair
+	clearevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
+.NoClair:
 ; Link Edition: the Whirl Cup is held after Red
 	setevent EVENT_POST_RED_PERSON_HIDDEN
 	checkevent EVENT_GOT_MYSTICTICKET_FROM_RED
@@ -537,4 +546,39 @@ WhirlCupOfficialScript:
 
 	para "Your #mon are"
 	line "healed. Try again!"
+	done
+
+OlivinePortClairScript:
+	faceplayer
+	opentext
+	advflagcheck ADVF_CLAIR_ROAD
+	iftrue_jumpopenedtext OlivinePortClairAgainText
+	advflagset ADVF_CLAIR_ROAD
+	jumpopenedtext OlivinePortClairText
+
+OlivinePortClairText:
+	text "Clair: ...You"
+	line "found me. Good. I"
+	cont "wasn't sure the"
+	cont "letter would reach"
+	cont "you."
+	para "The ferry's cheap"
+	line "and nobody here"
+	cont "asks if I'm a Gym"
+	cont "Leader. It's"
+	cont "wonderful."
+	para "About that"
+	line "rematch: Saffron's"
+	cont "Dojo keeps my name"
+	cont "on its board. Go"
+	cont "and lose to it."
+	cont "Politely."
+	done
+
+OlivinePortClairAgainText:
+	text "Clair: The Dojo in"
+	line "Saffron. My name's"
+	cont "on the board."
+	para "Lose to it"
+	line "politely."
 	done

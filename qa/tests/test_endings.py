@@ -59,3 +59,19 @@ def endings_branches_in_the_source(ctx):
         ctx.expect(n in plateau, 'Silver at the Plateau: %r missing' % n)
     for n in ('ADVF_ALPH_INTERP', 'ADVF_HALE_MET', '.HaleKnowsReadingText:', '.HaleKnowsMet:'):
         ctx.expect(n in chamber, 'Hale\'s rescue: %r missing' % n)
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.recognition',), backends=('pyboy',), provenance=PROVENANCE, timeout=2400)
+def endings_clair_on_the_road(ctx):
+    """R4-6: Clair, who went on travelling, is at Olivine Port once her letter has been read (never before, never if she stayed); she sends the player to the
+    Saffron Dojo, where her rematch really is (STATIC)."""
+    for flags, here in ((['ADVF_CLAIR_WENT'], False), (['ADVF_CLAIR_STAYED', 'ADVF_LETTER_CLAIR'], False), (['ADVF_CLAIR_WENT', 'ADVF_LETTER_CLAIR'], True)):
+        g = new_game(ctx)
+        raise_counter(g, 0, 1)
+        for n in flags:
+            setflag(g, C[n])
+        enter(g, 'OLIVINE_PORT')
+        talk_to(g, 'OLIVINE_PORT', 'SPRITE_CLAIR')
+        ctx.expect(clean(g) and flag(g, C['ADVF_CLAIR_ROAD']) == here, 'Clair at the Port with %s: expected %s, flag %s' % (flags, here, flag(g, C['ADVF_CLAIR_ROAD'])))
+    dojo = open('maps/FightingDojo.asm', encoding='utf-8').read()
+    ctx.expect('rematch 2, CLAIR, 2' in dojo, "Clair's Dojo rematch is gone: the line at the Port would send the player nowhere")

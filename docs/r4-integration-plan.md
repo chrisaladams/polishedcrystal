@@ -33,7 +33,7 @@ Each batch: a short design note in this file's register, the change, a test that
 | C8 Rudy's rules text | R4-3 | **resolved** (batch 31) |
 | C5 Celebi and the movie campaigns | R4-4 | **done** (Sammy and Oak, batch 32; the Cinnabar event deliberately unchanged); Celebi's beats inside the Echoes are R5 staging |
 | D17 distribution and pacing | R4-5 | **analysis done** (batch 33, `pacing-analysis.md`): no gate moves recommended now; candidates recorded |
-| The endgame's closure and the character endings | R4-6 | **first pass** (batch 34: Mom's letters from Eusine, Clair, Lance and Silver after Red); in-world farewells remain |
+| The endgame's closure and the character endings | R4-6 | **first pass** (batch 34: Mom's letters; batch 36: Clair at Olivine Port; Lance, Silver and Eusine in the places the player already meets them) |
 
 ## Status after batches 29 to 34
 
@@ -42,3 +42,5 @@ R4-1 (conclusion), R4-2 (recognition, first pass), R4-3 (the Crew's voices), R4-
 **Elm's phone and journal reactions (judgement, batch 34 follow-up):** Elm reacts to the older discoveries (bells, Kurt, lost and found, Alph, Quiet Water, records, vigil, hall, breath). For the eleven adventures built since, **no per-adventure reaction was added**: the vigil's three chords and Elm's presentation of the Album (R4-1) are where he sees the whole of what the player did, and eleven more one-off lines would add exposition for its own sake (D1). If natural playtesting shows that Elm feels absent between the vigil and the end, reactions for the larger ones (the Tide Run, the Archive, the tower) are the first to add.
 
 **Update (batch 35):** Lance's, Silver's, Lyra's, Hale's, Eusine's and the Well's recognition are done (first pass). **The only R4 item left is the character endings as places** (R4-6's in-world farewells).
+
+**Update (batch 36): R4 is complete as a first pass.** Every item in the register is done, resolved or deliberately not done (Elm's per-adventure reactions; the Cinnabar Celebi event; gate moves). Open for later: staged introductions and the Echoes' Celebi beats (R5), balance and rewards (R5b), and anything natural playtesting finds.

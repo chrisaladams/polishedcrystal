@@ -306,6 +306,7 @@ DEF ADVF_RECOG_SILVER     EQU 211
 DEF ADVF_RECOG_LANCE      EQU 212
 DEF ADVF_RECOG_HALE       EQU 213
 DEF ADVF_RECOG_EUSINE     EQU 214
+DEF ADVF_CLAIR_ROAD       EQU 215 ; Clair, on the road, has been found at Olivine Port (the letter said where)
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
