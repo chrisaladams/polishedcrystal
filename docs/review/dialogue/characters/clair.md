@@ -2,7 +2,7 @@
 
 # Character: Clair
 
-14 text blocks, 276 words, in 4 places. Order: by progression stage, then map.
+26 text blocks, 482 words, in 5 places. Order: by progression stage, then map.
 
 **Clair** · BlackthornGym1F · `maps/BlackthornGym1F.asm:79`
 
@@ -119,7 +119,7 @@
 > lack and this
 > child has.
 
-**Clair** · DragonShrine · `maps/DragonShrine.asm:534`
+**Clair** · DragonShrine · `maps/DragonShrine.asm:542`
 
 > So how did it go?
 >
@@ -132,11 +132,11 @@
 >
 > …What? You passed?
 
-**Clair** · DragonShrine · `maps/DragonShrine.asm:547`
+**Clair** · DragonShrine · `maps/DragonShrine.asm:555`
 
 > That can't be!
 
-**Clair** · DragonShrine · `maps/DragonShrine.asm:551`
+**Clair** · DragonShrine · `maps/DragonShrine.asm:559`
 
 > You're lying!
 >
@@ -177,3 +177,120 @@
 >
 > Now give it
 > your all!
+
+**Clair** · (expansion script) · `data/events/legacy.asm:402`
+
+> Clair: …Don't look
+> at me like that.
+> I'm not nervous. I'm
+> concentrating.
+>
+> Go and talk to the
+> Elder. Please.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:411`
+
+> Clair: The Elders
+> want to know if a
+> Master is made of
+> rites or of
+> battles. So.
+>
+> One duel. Honest.
+> No holding back,
+> or I'll know.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:426`
+
+> Clair: …Tch. All
+> right. You beat
+> me, fairly.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:432`
+
+> Clair: Not yet.
+> Come at me again
+> when you're ready.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:438`
+
+> Clair: Whenever
+> you're ready. I'm
+> not going
+> anywhere.
+> Apparently that's
+> the point.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:447`
+
+> Clair: A badge is
+> a badge. A seat is
+> for someone who
+> isn't afraid of
+> being wrong.
+>
+> I'm afraid of being
+> wrong. I've been
+> afraid for years.
+> Everyone thinks I
+> was born sure.
+>
+> What would you do?
+> Don't say “whatever
+> you like.” Pick.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:463`
+
+> Clair: Stay. …Yes.
+> Someone has to
+> argue with the
+> Elders.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:470`
+
+> Clair: Go. …I'll
+> come back.
+> Probably. With
+> stories.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:477`
+
+> Clair: You don't
+> know. That's
+> honest. …The first
+> scale. Someone
+> helped her, didn't
+> they? Whoever she
+> was.
+>
+> I'll stay. I'll let
+> someone help me,
+> too.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:490`
+
+> Clair: You don't
+> know. That's
+> honest. Fine. Then
+> I decide.
+>
+> I'm going. The Den
+> isn't going
+> anywhere, and
+> neither am I, not
+> really.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:502`
+
+> Clair: The Elders
+> are insufferable.
+> I love it. Don't
+> tell them.
+
+**Clair** · (expansion script) · `data/events/legacy.asm:509`
+
+> Clair: Blackthorn
+> will wait. I'll be
+> back for the
+> festival.
+> Probably.

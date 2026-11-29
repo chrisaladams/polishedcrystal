@@ -2,7 +2,7 @@
 
 # Character: Lance
 
-35 text blocks, 880 words, in 7 places. Order: by progression stage, then map.
+40 text blocks, 950 words, in 8 places. Order: by progression stage, then map.
 
 **Lance** · LakeOfRage · `maps/LakeOfRage.asm:146`
 
@@ -528,3 +528,44 @@
 > Mary: Oh, wait!
 > We haven't done
 > the interview!
+
+**Lance** · (expansion script) · `data/events/legacy.asm:367`
+
+> Lance: …I'm late.
+> Good. I wanted to
+> see this part.
+
+**Lance** · (expansion script) · `data/events/legacy.asm:373`
+
+> Lance: Don't mind
+> me. I came to
+> watch her.
+
+**Lance** · (expansion script) · `data/events/legacy.asm:379`
+
+> Lance: She stays.
+> Good. The clan
+> needs someone who
+> argues with the
+> Elders.
+>
+> You were at the
+> Lake of Rage. The
+> red Gyarados. I
+> remember.
+
+**Lance** · (expansion script) · `data/events/legacy.asm:391`
+
+> Lance: She goes.
+> She'll be back.
+> They always come
+> back. I did.
+>
+> You were at the
+> Lake of Rage. The
+> red Gyarados. I
+> remember.
+
+**Lance** · (expansion script) · `data/events/legacy.asm:422`
+
+> Lance: Begin.

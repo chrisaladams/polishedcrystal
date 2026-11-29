@@ -67,6 +67,7 @@ DEF ADVC_TRAIL_ENTEI   EQU 13 ; Entei's trail: how many different maps its track
 DEF ADVC_STATION       EQU 14 ; The Rocket Research Station: 1 found (behind the Lake of Rage, in a storm), 2 power restored, 3 the records decided
 DEF ADVC_QUIET         EQU 11 ; The Quiet Water (Suicune): 1 the water has cleared for the player
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
+DEF ADVC_LEGACY        EQU 19 ; The Dragon Legacy, the Elders' Hall: 1 entered, 2 the torches answered, 3 the duel fought, 4 the festival (done)
 DEF ADVC_ECHO_SCALE    EQU 15 ; Echoes of the Forest 4, The First Scale: 1 slipped to the Dragon Clan's first rite, 2 helped the young master answer the water, 3 saw the present's answer
 
 ; flags 0 to 255: story discoveries
@@ -205,6 +206,17 @@ DEF ADVF_ECHO1_CLOTH      EQU 123 ; the player is carrying cloth for the bell
 ; Eusine's morning at Suicune's cove (data/events/eusine_cove.asm)
 DEF ADVF_EUSINE_ASKED     EQU 130 ; Eusine has heard about the cove and will wait there at dawn
 DEF ADVF_EUSINE_COVE      EQU 131 ; Eusine has seen Suicune at the cove
+; The Dragon Legacy, the Elders' Hall (maps/EldersHall.asm, data/events/legacy.asm)
+DEF ADVF_LEGACY_TALKED    EQU 132 ; the Elder has asked the rite of the player
+DEF ADVF_LEGACY_S1        EQU 133 ; the torches answered so far, in the rite's order (contiguous; cleared by a wrong torch)
+DEF ADVF_LEGACY_S2        EQU 134
+DEF ADVF_LEGACY_S3        EQU 135
+DEF ADVF_LEGACY_PUZZLE    EQU 136 ; the three torches are lit
+DEF ADVF_LEGACY_DUEL      EQU 137 ; the duel with Clair has been fought (won)
+DEF ADVF_CLAIR_STAYED     EQU 138 ; Clair took the Elders' seat
+DEF ADVF_CLAIR_WENT       EQU 139 ; Clair went on travelling
+DEF ADVF_LEGACY_DONE      EQU 140 ; the festival has happened
+DEF ADVF_SILVER_LEGACY    EQU 141 ; Silver has been spoken to at the festival
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -291,6 +303,8 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_ECHO3_DIG       ; the stones, the water and the Slowpoke
 	const ADVF_NOTE_ECHO2_RESCUE    ; the rescue on the fire night
 	const ADVF_NOTE_EUSINE_COVE     ; Eusine's morning at the cove
+	const ADVF_NOTE_LEGACY_HALL     ; the Elders' Hall and the rite of the torches
+	const ADVF_NOTE_LEGACY_DONE     ; the duel, Clair's choice and the festival
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -340,4 +354,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_ECHO4_SCALE      ; the first scale
 	const REWARD_VIGIL            ; the Tin Tower dawn
 	const REWARD_EUSINE_COVE      ; Eusine's morning at the cove
+	const REWARD_LEGACY_DONE      ; the Dragon Legacy's festival
 DEF NUM_REWARD_POINTS EQU const_value

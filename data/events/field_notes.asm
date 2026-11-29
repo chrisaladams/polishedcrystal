@@ -81,6 +81,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_HALL_LEFT, FieldNoteHallLeft, ADVALBUM_SEA
 	field_note ADVF_NOTE_HALL_LISTENED, FieldNoteHallListened, ADVALBUM_SEA
 	field_note ADVF_NOTE_BREATH, FieldNoteBreath, ADVALBUM_DRAGON
+	field_note ADVF_NOTE_LEGACY_HALL, FieldNoteLegacyHall, ADVALBUM_DRAGON
+	field_note ADVF_NOTE_LEGACY_DONE, FieldNoteLegacyDone, ADVALBUM_DRAGON
 	field_note ADVF_NOTE_STATION_FOUND, FieldNoteStationFound, ADVALBUM_STATION
 	field_note ADVF_NOTE_STATION_TANKS, FieldNoteStationTanks, ADVALBUM_STATION
 	field_note ADVF_NOTE_STATION_EXECS, FieldNoteStationExecs, ADVALBUM_STATION
@@ -1099,6 +1101,36 @@ FieldNoteEusineCove:
 	cont "page is blank."
 	done
 
+FieldNoteLegacyHall:
+	text "The Elders' Hall."
+	para "The Elders asked"
+	line "me to be Clair's"
+	cont "second, and to"
+	cont "show them the rite"
+	cont "of the torches. I"
+	cont "had to copy the"
+	cont "order the flames"
+	cont "came in. It was 2,"
+	cont "1, 3. I think. I'm"
+	cont "writing it down"
+	cont "just in case."
+	done
+
+FieldNoteLegacyDone:
+	text "The Dragon Legacy."
+	para "I dueled Clair in"
+	line "front of the"
+	cont "Elders, and she"
+	cont "asked me what she"
+	cont "should do. Then"
+	cont "there was a"
+	cont "festival, Lance"
+	cont "showed up late (on"
+	cont "purpose), and"
+	cont "Silver pretended"
+	cont "he wasn't there."
+	done
+
 FieldNoteStationFound:
 	text "Behind the Lake of"
 	line "Rage."
@@ -1166,7 +1198,7 @@ AdvAlbumPages:
 	adv_album_page -1, AlbumHeaderBeasts, AlbumHeaderBeasts
 	adv_album_page -1, AlbumHeaderVigil, AlbumHeaderVigil
 	adv_album_page -1, AlbumHeaderSea, AlbumHeaderSea
-	adv_album_page ADVF_NOTE_BREATH, AlbumHeaderDragonOpen, AlbumHeaderDragonDone
+	adv_album_page ADVF_NOTE_LEGACY_DONE, AlbumHeaderDragonOpen, AlbumHeaderDragonDone
 	adv_album_page ADVF_NOTE_STATION_RECORDS, AlbumHeaderStationOpen, AlbumHeaderStationDone
 
 AlbumHeaderFeather:
@@ -1299,17 +1331,24 @@ AlbumHeaderSea:
 
 AlbumHeaderDragonOpen:
 	text "The Rite of Scales"
-	para "The Dragon's Den"
-	line "lake answers"
-	cont "patience, not"
-	cont "power."
+	para "The lake answered"
+	line "patience, not"
+	cont "power. The Elders"
+	cont "in the shrine say"
+	cont "there is more to"
+	cont "the rite, for"
+	cont "those who listen."
 	done
 
 AlbumHeaderDragonDone:
-	text "The Rite of Scales"
-	para "The lake answered."
-	line "Listening beat"
-	cont "force."
+	text "The Dragon Legacy"
+	para "The rite is"
+	line "complete: a"
+	cont "festival, a new"
+	cont "stone in the clan's"
+	cont "wall, and Clair"
+	cont "knows what she is"
+	cont "doing."
 	done
 
 AlbumHeaderStationOpen:

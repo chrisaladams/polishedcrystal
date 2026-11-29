@@ -16,13 +16,13 @@ Definitions: *words per block*; *sentence length* in words; *fragments* = share 
 | Base phone calls | 764 | 15.9 | 5.3 | 49 | 6.7 | 4.5 | 2.1 | 7.9 | 6.2 | 6.5 | 12.7 | 0 |
 | Movie strands, Link Edition 2.0 text only | 132 | 15.1 | 6.0 | 34 | 3.8 | 1.0 | 0.8 | 4.9 | 2.9 | 2.5 | 23.6 | 14 |
 | Base scene text (narration, no speaker) | 239 | 13.3 | 5.9 | 36 | 4.9 | 2.1 | 2.3 | 4.4 | 6.9 | 3.8 | 12.3 | 0 |
-| Expansion: spoken (a character speaks) | 94 | 24.4 | 5.3 | 49 | 3.1 | 2.3 | 0.5 | 5.3 | 2.9 | 0.0 | 32.8 | 88 |
-| Expansion: narration (scenes, signs, no speaker) | 224 | 16.0 | 7.4 | 26 | 0.9 | 0.7 | 0.2 | 0.3 | 2.2 | 0.6 | 57.3 | 0 |
-| Expansion: Field Notes | 99 | 23.3 | 7.2 | 34 | 1.3 | 0.1 | 0.0 | 2.0 | 0.1 | 0.4 | 36.3 | 0 |
-| Expansion: all | 417 | 19.6 | 6.6 | 36 | 1.6 | 1.0 | 0.2 | 2.2 | 1.8 | 0.4 | 44.5 | 20 |
+| Expansion: spoken (a character speaks) | 122 | 22.5 | 5.1 | 51 | 2.5 | 2.3 | 0.7 | 5.5 | 2.9 | 0.7 | 30.2 | 91 |
+| Expansion: narration (scenes, signs, no speaker) | 231 | 16.2 | 7.5 | 26 | 0.9 | 0.7 | 0.2 | 0.3 | 2.1 | 0.5 | 56.0 | 0 |
+| Expansion: Field Notes | 101 | 23.9 | 7.3 | 34 | 1.2 | 0.1 | 0.0 | 2.2 | 0.1 | 0.4 | 35.2 | 0 |
+| Expansion: all | 454 | 19.6 | 6.5 | 37 | 1.5 | 1.0 | 0.3 | 2.4 | 1.8 | 0.6 | 42.4 | 24 |
 | **Layer: Polished Crystal base (all kinds)** | 6777 | 13.2 | 6.2 | 37 | 5.4 | 2.4 | 2.3 | 6.2 | 4.8 | 3.7 | 10.5 | 9 |
 | **Layer: Link Edition 2.0 additions (movies, cups, Orange League, Field Book...)** | 271 | 12.1 | 5.8 | 35 | 4.8 | 1.2 | 0.7 | 3.6 | 4.4 | 1.8 | 19.9 | 14 |
-| **Layer: Awakening of Johto v2** | 440 | 19.5 | 6.6 | 36 | 1.7 | 1.0 | 0.3 | 2.2 | 1.9 | 0.3 | 43.8 | 20 |
+| **Layer: Awakening of Johto v2** | 477 | 19.5 | 6.5 | 37 | 1.5 | 1.1 | 0.3 | 2.4 | 1.9 | 0.5 | 41.8 | 25 |
 
 ## Words the expansion uses far more than the base game
 
@@ -30,46 +30,46 @@ Rate per 1,000 words in the expansion against the base game, for words used at l
 
 | Word | Uses in expansion | /1k expansion | /1k base game | Ratio |
 |---|---:|---:|---:|---:|
-| water | 70 | 8.6 | 0.85 | 10× |
-| light | 39 | 4.8 | 0.21 | 23× |
-| prof | 39 | 4.8 | 1.16 | 4× |
-| still | 38 | 4.6 | 0.91 | 5× |
-| stone | 36 | 4.4 | 0.21 | 21× |
-| three | 32 | 3.9 | 0.79 | 5× |
-| elm | 31 | 3.8 | 0.66 | 6× |
-| fire | 30 | 3.7 | 0.38 | 10× |
-| something | 30 | 3.7 | 0.78 | 5× |
-| bell | 26 | 3.2 | 0.30 | 11× |
-| long | 26 | 3.2 | 0.69 | 5× |
-| says | 25 | 3.1 | 0.14 | 21× |
-| hale | 25 | 3.1 | 0.00 | ∞ |
-| night | 24 | 2.9 | 0.31 | 9× |
-| warm | 24 | 2.9 | 0.10 | 28× |
-| wall | 23 | 2.8 | 0.13 | 22× |
-| small | 20 | 2.4 | 0.12 | 21× |
-| far | 20 | 2.4 | 0.50 | 5× |
-| feather | 20 | 2.4 | 0.03 | 94× |
-| gone | 20 | 2.4 | 0.27 | 9× |
-| after | 20 | 2.4 | 0.61 | 4× |
-| open | 18 | 2.2 | 0.32 | 7× |
-| old | 18 | 2.2 | 0.36 | 6× |
-| suicune | 18 | 2.2 | 0.32 | 7× |
-| kiln | 17 | 2.1 | 0.01 | 161× |
-| cold | 17 | 2.1 | 0.08 | 27× |
-| under | 17 | 2.1 | 0.18 | 11× |
-| line | 16 | 2.0 | 0.06 | 30× |
-| dark | 16 | 2.0 | 0.22 | 9× |
-| cloth | 15 | 1.8 | 0.00 | ∞ |
-| comes | 15 | 1.8 | 0.23 | 8× |
-| rain | 15 | 1.8 | 0.05 | 35× |
-| letters | 15 | 1.8 | 0.03 | 71× |
-| dawn | 15 | 1.8 | 0.00 | ∞ |
-| quiet | 15 | 1.8 | 0.14 | 13× |
-| door | 14 | 1.7 | 0.13 | 13× |
-| clear | 14 | 1.7 | 0.09 | 19× |
-| left | 14 | 1.7 | 0.40 | 4× |
-| answers | 14 | 1.7 | 0.00 | ∞ |
-| bells | 14 | 1.7 | 0.01 | 132× |
+| water | 72 | 8.1 | 0.85 | 9× |
+| light | 40 | 4.5 | 0.21 | 22× |
+| stone | 38 | 4.3 | 0.21 | 21× |
+| still | 38 | 4.3 | 0.91 | 5× |
+| three | 33 | 3.7 | 0.79 | 5× |
+| elm | 31 | 3.5 | 0.66 | 5× |
+| fire | 30 | 3.4 | 0.38 | 9× |
+| something | 30 | 3.4 | 0.78 | 4× |
+| bell | 27 | 3.0 | 0.30 | 10× |
+| long | 27 | 3.0 | 0.69 | 4× |
+| wall | 27 | 3.0 | 0.13 | 23× |
+| says | 25 | 2.8 | 0.14 | 20× |
+| hale | 25 | 2.8 | 0.00 | ∞ |
+| warm | 25 | 2.8 | 0.10 | 27× |
+| night | 24 | 2.7 | 0.31 | 9× |
+| small | 20 | 2.2 | 0.12 | 19× |
+| far | 20 | 2.2 | 0.50 | 4× |
+| feather | 20 | 2.2 | 0.03 | 87× |
+| gone | 20 | 2.2 | 0.27 | 8× |
+| old | 19 | 2.1 | 0.36 | 6× |
+| cold | 18 | 2.0 | 0.08 | 26× |
+| open | 18 | 2.0 | 0.32 | 6× |
+| hall | 18 | 2.0 | 0.06 | 31× |
+| suicune | 18 | 2.0 | 0.32 | 6× |
+| lake | 18 | 2.0 | 0.35 | 6× |
+| clair | 18 | 2.0 | 0.25 | 8× |
+| kiln | 17 | 1.9 | 0.01 | 148× |
+| elder | 17 | 1.9 | 0.05 | 37× |
+| under | 17 | 1.9 | 0.18 | 11× |
+| door | 16 | 1.8 | 0.13 | 14× |
+| line | 16 | 1.8 | 0.06 | 28× |
+| dark | 16 | 1.8 | 0.22 | 8× |
+| answers | 16 | 1.8 | 0.00 | ∞ |
+| letters | 16 | 1.8 | 0.03 | 70× |
+| cloth | 15 | 1.7 | 0.00 | ∞ |
+| comes | 15 | 1.7 | 0.23 | 7× |
+| rain | 15 | 1.7 | 0.05 | 33× |
+| dawn | 15 | 1.7 | 0.00 | ∞ |
+| quiet | 15 | 1.7 | 0.14 | 12× |
+| clear | 14 | 1.6 | 0.09 | 17× |
 
 ## Phrases repeated inside the expansion
 
@@ -77,13 +77,13 @@ Four-word phrases that occur at least 3 times in the expansion's text (templates
 
 | Phrase | Expansion | Base game |
 |---|---:|---:|
+| the lake of rage | 7 | 2 |
 | clear to the bottom | 6 | 0 |
 | it says we are | 6 | 0 |
 | hale will want to | 6 | 0 |
 | will want to see | 6 | 0 |
 | want to see this | 6 | 0 |
 | the top of the | 5 | 0 |
-| the lake of rage | 5 | 2 |
 | the feather in your | 5 | 0 |
 | feather in your pocket | 5 | 0 |
 | open with a stick | 4 | 0 |
@@ -135,7 +135,6 @@ Four-word phrases that occur at least 3 times in the expansion's text (templates
 | a sound like a | 3 | 0 |
 | water rises and falls | 3 | 0 |
 | rises and falls slow | 3 | 0 |
-| a very long time | 3 | 0 |
 
 Top four-word phrases in the base game, for scale (it also repeats itself):
 
@@ -162,23 +161,25 @@ Cosine similarity of the content-word bags (stop words removed) between speakers
 |---|---:|---:|---|---:|
 | Prof. Elm | 23 | 672 | Prof. Hale | 0.44 |
 | Prof. Hale | 11 | 367 | Prof. Elm | 0.44 |
-| Eusine | 5 | 144 | Prof. Elm | 0.21 |
+| Elder | 13 | 275 | Rin | 0.25 |
+| Clair | 12 | 206 | Eusine | 0.22 |
+| Eusine | 5 | 144 | Clair | 0.22 |
 | Sage | 7 | 143 | Black Belt | 0.09 |
-| Keeper | 5 | 128 | Elder | 0.31 |
-| Elder | 4 | 117 | Keeper | 0.31 |
-| Rin | 5 | 98 | Elder | 0.20 |
+| Keeper | 5 | 128 | Black Belt | 0.23 |
+| Rin | 5 | 98 | Elder | 0.25 |
 | Molly | 5 | 96 | Prof. Hale | 0.24 |
 | Kid | 4 | 91 | Black Belt | 0.17 |
 | Celebi | 7 | 89 | Kid | 0.06 |
-| Lass | 2 | 50 | Elder | 0.16 |
+| Lance | 5 | 70 | Clair | 0.14 |
+| Lass | 2 | 50 | Black Belt | 0.11 |
 | Digger | 2 | 49 | Rin | 0.12 |
-| Burner | 2 | 42 | Eusine | 0.16 |
+| Burner | 2 | 42 | Clair | 0.19 |
 | Black Belt | 2 | 41 | Keeper | 0.23 |
 
-Mean pairwise similarity: expansion speakers **0.078** (14 speakers); base-game reference (random class pairs, 5 blocks each) **0.094**. 
+Mean pairwise similarity: expansion speakers **0.080** (16 speakers); base-game reference (random class pairs, 5 blocks each) **0.097**. 
 Samples are small and the expansion's speakers share a vocabulary of place and subject (the same forest, bells, tower); a high value means the speakers could be swapped, but also that they talk about the same things.
 
 ## Narration against speech in the expansion
 
-Blocks (not counting Field Notes) with no character speaking: **224 of 318 (70%)**, 3583 of 5871 words. In the base game, scene/narration and signs are 20% of non-trainer blocks. Narration that *describes what the screen is already showing* (tints, quakes, a figure rising) is the kind a cinematic should replace with its picture; the review lists examples in `master-creative-review.md` Part 5.
+Blocks (not counting Field Notes) with no character speaking: **231 of 353 (65%)**, 3735 of 6483 words. In the base game, scene/narration and signs are 20% of non-trainer blocks. Narration that *describes what the screen is already showing* (tints, quakes, a figure rising) is the kind a cinematic should replace with its picture; the review lists examples in `master-creative-review.md` Part 5.
 

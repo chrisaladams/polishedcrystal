@@ -20,7 +20,7 @@ DragonShrine_MapScriptHeader:
 	object_event  5, 12, SPRITE_CLAIR, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, ObjectEvent, EVENT_DRAGON_SHRINE_CLAIR
 	object_event  3,  2, SPRITE_KIMONO_GIRL, SPRITEMOVEDATA_SPINRANDOM_FAST, 0, 0, -1, PAL_NPC_PINK, OBJECTTYPE_SCRIPT, 0, KimonoGirlMinaScript, -1
 	object_event  2,  8, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, DragonShrineElder2Text, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
-	object_event  7,  8, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_COMMAND, jumptextfaceplayer, DragonShrineElder3Text, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event  7,  8, SPRITE_ELDER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, DragonShrineElder3Script, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 
 	object_const_def
 	const DRAGONSHRINE_ELDER1
@@ -517,6 +517,14 @@ DragonShrineElder2Text:
 	para "In fact, not since"
 	line "Master Lance."
 	done
+
+DragonShrineElder3Script:
+; the Dragon Legacy (data/events/legacy.asm): once the Trial of Breath is passed and the Rising Badge held, this elder opens the Elders' Hall
+	advflagcheck ADVF_BREATH_DONE
+	iffalse_jumptextfaceplayer DragonShrineElder3Text
+	checkflag ENGINE_RISINGBADGE
+	iffalse_jumptextfaceplayer DragonShrineElder3Text
+	farsjump LegacyEntryFar
 
 DragonShrineElder3Text:
 	text "You know young"

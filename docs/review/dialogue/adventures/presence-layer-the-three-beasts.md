@@ -419,7 +419,7 @@
 
 ## `data/events/storm_hollow.asm`
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:126`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:124`
 
 > Wind, rain and
 > thunder! A bare
@@ -432,12 +432,12 @@
 > there, something
 > fast is running.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:138`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:136`
 
 > The storm rolls on
 > over the hill.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:143`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:141`
 
 > CRACK! A bolt hits
 > the hill to the
@@ -447,7 +447,7 @@
 > showing you the
 > way!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:153`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:151`
 
 > CRACK! Another
 > bolt, far to the
@@ -456,7 +456,7 @@
 > It wants you to
 > keep coming!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:162`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:160`
 
 > CRACK! This one
 > hits a long way to
@@ -467,7 +467,7 @@
 > hair is standing
 > on end.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:173`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:171`
 
 > CRACK! The last
 > bolt hits to the
@@ -478,21 +478,21 @@
 > Something is
 > waiting there.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:184`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:182`
 
 > A burning scar in
 > the grass. The
 > lightning has more
 > to say.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:191`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:189`
 
 > The fire has
 > burned down to
 > glowing glass. It's
 > still warm.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:198`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:196`
 
 > A yellow streak
 > crosses the hill,

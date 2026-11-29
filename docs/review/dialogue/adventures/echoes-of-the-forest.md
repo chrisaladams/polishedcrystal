@@ -894,14 +894,14 @@
 
 ## `data/events/echoes_fire.asm`
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:146`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:145`
 
 > The hall is a
 > little emptier,
 > and a little
 > hotter.
 
-**Boy** · `data/events/echoes_fire.asm:153`
+**Boy** · `data/events/echoes_fire.asm:152`
 
 > Boy: The stairs! I
 > can see them, but
@@ -912,7 +912,7 @@
 > with me. I know
 > the way.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:163`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:162`
 
 > The boy bolts for
 > the stairs, and
@@ -923,7 +923,7 @@
 > Boy: Thank you!
 > I'll tell everyone!
 
-**Sage** · `data/events/echoes_fire.asm:173`
+**Sage** · `data/events/echoes_fire.asm:172`
 
 > Sage: I won't leave
 > the bells! I rang
@@ -937,7 +937,7 @@
 > burn. I can't. Lead
 > the way.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:186`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:185`
 
 > The sage hurries
 > for the stairs,
@@ -950,7 +950,7 @@
 > Sage: May the rain
 > come soon.
 
-**Trainer** · `data/events/echoes_fire.asm:198`
+**Trainer** · `data/events/echoes_fire.asm:197`
 
 > Trainer: My
 > Pokémon are still
@@ -962,7 +962,7 @@
 > Good! Then I can
 > stop shouting.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:209`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:208`
 
 > The trainer
 > sprints for the
@@ -976,7 +976,7 @@
 > coming! Don't you
 > dare go back in!
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:222`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:221`
 
 > CRACK! A beam
 > gives way and a
@@ -985,7 +985,7 @@
 > hall is smaller
 > than it was.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:231`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:230`
 
 > The rain comes,
 > hissing on the

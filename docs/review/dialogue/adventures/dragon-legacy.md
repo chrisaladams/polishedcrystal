@@ -2,7 +2,23 @@
 
 # Adventure: Dragon Legacy
 
-5 text blocks, 78 words.
+40 text blocks, 690 words.
+
+## `maps/EldersHall.asm`
+
+**Elder** · `maps/EldersHall.asm:72`
+
+> Elder: Is a clan
+> a family, or only
+> a very long list?
+
+**Elder** · `maps/EldersHall.asm:78`
+
+> Elder: Lance's
+> grandfather sat
+> just there. He
+> argued with us
+> too.
 
 ## `data/events/rite.asm`
 
@@ -47,3 +63,322 @@
 > Breath is done. It
 > was never about
 > force.
+
+## `data/events/legacy.asm`
+
+**Elder** · `data/events/legacy.asm:264`
+
+> Elder: Is a door a
+> door if no one
+> opens it? The
+> Elders will
+> receive you in the
+> Hall. Clair is
+> waiting.
+>
+> Follow me?
+
+**Elder** · `data/events/legacy.asm:275`
+
+> Elder: The Hall
+> remembers you. So
+> do we.
+
+**Elder** · `data/events/legacy.asm:281`
+
+> Elder: A stranger
+> at the clan's hall.
+> Is a stranger ever
+> only a stranger?
+>
+> Clair has come for
+> the Masters' seat.
+> She has the badge.
+> But is a badge a
+> seat?
+>
+> So we ask the old
+> rite. The torches
+> answer when they
+> are called in the
+> order the first
+> Master called
+> them. Watch, then
+> answer in kind.
+
+**Elder** · `data/events/legacy.asm:301`
+
+> Elder: Did you see
+> it? Then go to the
+> flames.
+
+**Elder** · `data/events/legacy.asm:307`
+
+> Elder: Shall I
+> show the rite
+> again?
+
+**Elder** · `data/events/legacy.asm:313`
+
+> Elder: The torches
+> have answered.
+> Clair waits at the
+> water. A duel is
+> the second half of
+> the rite.
+
+**Elder** · `data/events/legacy.asm:322`
+
+> Elder: A festival
+> is a rite too. Is
+> it not?
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:328`
+
+> A cold torch. The
+> Elder hasn't asked
+> the rite of you
+> yet.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:335`
+
+> The flame answers,
+> warm and gold.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:340`
+
+> The flames gutter,
+> all three at once.
+> Whatever the order
+> was, that wasn't
+> it.
+>
+> Ask the Elder to
+> show the rite
+> again.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:351`
+
+> The torch burns
+> steady.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:356`
+
+> The third flame
+> answers, and light
+> runs from torch to
+> torch, across the
+> lake and up the
+> wall of scales.
+> The whole hall
+> turns gold.
+
+**Lance** · `data/events/legacy.asm:367`
+
+> Lance: …I'm late.
+> Good. I wanted to
+> see this part.
+
+**Lance** · `data/events/legacy.asm:373`
+
+> Lance: Don't mind
+> me. I came to
+> watch her.
+
+**Lance** · `data/events/legacy.asm:379`
+
+> Lance: She stays.
+> Good. The clan
+> needs someone who
+> argues with the
+> Elders.
+>
+> You were at the
+> Lake of Rage. The
+> red Gyarados. I
+> remember.
+
+**Lance** · `data/events/legacy.asm:391`
+
+> Lance: She goes.
+> She'll be back.
+> They always come
+> back. I did.
+>
+> You were at the
+> Lake of Rage. The
+> red Gyarados. I
+> remember.
+
+**Clair** · `data/events/legacy.asm:402`
+
+> Clair: …Don't look
+> at me like that.
+> I'm not nervous. I'm
+> concentrating.
+>
+> Go and talk to the
+> Elder. Please.
+
+**Clair** · `data/events/legacy.asm:411`
+
+> Clair: The Elders
+> want to know if a
+> Master is made of
+> rites or of
+> battles. So.
+>
+> One duel. Honest.
+> No holding back,
+> or I'll know.
+
+**Lance** · `data/events/legacy.asm:422`
+
+> Lance: Begin.
+
+**Clair** · `data/events/legacy.asm:426`
+
+> Clair: …Tch. All
+> right. You beat
+> me, fairly.
+
+**Clair** · `data/events/legacy.asm:432`
+
+> Clair: Not yet.
+> Come at me again
+> when you're ready.
+
+**Clair** · `data/events/legacy.asm:438`
+
+> Clair: Whenever
+> you're ready. I'm
+> not going
+> anywhere.
+> Apparently that's
+> the point.
+
+**Clair** · `data/events/legacy.asm:447`
+
+> Clair: A badge is
+> a badge. A seat is
+> for someone who
+> isn't afraid of
+> being wrong.
+>
+> I'm afraid of being
+> wrong. I've been
+> afraid for years.
+> Everyone thinks I
+> was born sure.
+>
+> What would you do?
+> Don't say “whatever
+> you like.” Pick.
+
+**Clair** · `data/events/legacy.asm:463`
+
+> Clair: Stay. …Yes.
+> Someone has to
+> argue with the
+> Elders.
+
+**Clair** · `data/events/legacy.asm:470`
+
+> Clair: Go. …I'll
+> come back.
+> Probably. With
+> stories.
+
+**Clair** · `data/events/legacy.asm:477`
+
+> Clair: You don't
+> know. That's
+> honest. …The first
+> scale. Someone
+> helped her, didn't
+> they? Whoever she
+> was.
+>
+> I'll stay. I'll let
+> someone help me,
+> too.
+
+**Clair** · `data/events/legacy.asm:490`
+
+> Clair: You don't
+> know. That's
+> honest. Fine. Then
+> I decide.
+>
+> I'm going. The Den
+> isn't going
+> anywhere, and
+> neither am I, not
+> really.
+
+**Clair** · `data/events/legacy.asm:502`
+
+> Clair: The Elders
+> are insufferable.
+> I love it. Don't
+> tell them.
+
+**Clair** · `data/events/legacy.asm:509`
+
+> Clair: Blackthorn
+> will wait. I'll be
+> back for the
+> festival.
+> Probably.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:517`
+
+> The Elders strike
+> a bell, and the
+> whole hall
+> answers: torches,
+> lake and wall.
+> Dratini rise out
+> of the water, one
+> after another, as
+> if the lake were
+> counting.
+>
+> The clan cheers.
+> Clair doesn't. She's
+> busy not crying.
+> Lance claps once,
+> very slowly.
+>
+> A new stone is set
+> into the wall of
+> scales. It has her
+> name on it, and
+> below, in smaller
+> letters, a second
+> name: yours.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:542`
+
+> Somebody at the
+> edge of the crowd
+> is pretending very
+> hard not to be
+> there.
+
+**Silver** · `data/events/legacy.asm:550`
+
+> Silver: …Don't. I
+> was passing.
+>
+> Tch. Don't look at
+> me like that.
+
+**Silver** · `data/events/legacy.asm:557`
+
+> Silver: …That
+> duel. Your Pokémon
+> listen to you.
+>
+> Don't get used to
+> hearing that.

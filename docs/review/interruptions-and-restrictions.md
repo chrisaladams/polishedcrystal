@@ -16,7 +16,7 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | J3 Badge 3 (Whitney): Ecruteak | 18 | 1 | 2 | 2 | 4 | 52 |
 | J4 Badge 4 (Morty): the western sea | 84 | 5 | 30 | 2 | 6 | 89 |
 | J5 Badges 5-6: Mahogany and the Lake | 52 | 3 | 8 | 0 | 1 | 110 |
-| J6 Badges 7-8: Blackthorn and the road to the League | 2 | 2 | 1 | 0 | 0 | 17 |
+| J6 Badges 7-8: Blackthorn and the road to the League | 4 | 2 | 1 | 0 | 2 | 19 |
 | K Kanto (after the Johto League) | 84 | 16 | 13 | 4 | 1 | 124 |
 | O Orange Islands | 9 | 0 | 0 | 0 | 1 | 3 |
 | X Other and special | 6 | 0 | 1 | 0 | 0 | 12 |
@@ -169,6 +169,7 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | OlivineGym | J4 | MINERALBADGE | 1 |
 | CianwoodGym | J4 | STORMBADGE | 1 |
 | MahoganyGym | J5 | GLACIERBADGE | 1 |
+| DragonShrine | J6 | RISINGBADGE | 1 |
 | BlackthornGym1F | J6 | RISINGBADGE | 2 |
 | BlackthornDragonSpeechHouse | J6 | RISINGBADGE | 1 |
 | SeafoamGym | K  | VOLCANOBADGE | 1 |

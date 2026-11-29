@@ -2,7 +2,7 @@
 
 # Awakening of Johto v2 (all new text)
 
-436 text blocks, 8490 words.
+473 text blocks, 9209 words.
 
 ## (expansion script)
 
@@ -561,14 +561,14 @@
 > The burn bends
 > toward it.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:146`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:145`
 
 > The hall is a
 > little emptier,
 > and a little
 > hotter.
 
-**Boy** · `data/events/echoes_fire.asm:153`
+**Boy** · `data/events/echoes_fire.asm:152`
 
 > Boy: The stairs! I
 > can see them, but
@@ -579,7 +579,7 @@
 > with me. I know
 > the way.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:163`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:162`
 
 > The boy bolts for
 > the stairs, and
@@ -590,7 +590,7 @@
 > Boy: Thank you!
 > I'll tell everyone!
 
-**Sage** · `data/events/echoes_fire.asm:173`
+**Sage** · `data/events/echoes_fire.asm:172`
 
 > Sage: I won't leave
 > the bells! I rang
@@ -604,7 +604,7 @@
 > burn. I can't. Lead
 > the way.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:186`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:185`
 
 > The sage hurries
 > for the stairs,
@@ -617,7 +617,7 @@
 > Sage: May the rain
 > come soon.
 
-**Trainer** · `data/events/echoes_fire.asm:198`
+**Trainer** · `data/events/echoes_fire.asm:197`
 
 > Trainer: My
 > Pokémon are still
@@ -629,7 +629,7 @@
 > Good! Then I can
 > stop shouting.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:209`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:208`
 
 > The trainer
 > sprints for the
@@ -643,7 +643,7 @@
 > coming! Don't you
 > dare go back in!
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:222`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:221`
 
 > CRACK! A beam
 > gives way and a
@@ -652,7 +652,7 @@
 > hall is smaller
 > than it was.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:231`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:230`
 
 > The rain comes,
 > hissing on the
@@ -1718,7 +1718,7 @@
 > crying. It's
 > pollen.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:91`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:93`
 
 > First light, Route
 > 29.
@@ -1729,7 +1729,7 @@
 > far too big for
 > any bird.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:101`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:103`
 
 > A feather fell
 > where the shadow
@@ -1741,7 +1741,7 @@
 > Definitely keeping
 > it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:112`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:114`
 
 > Lyra saw it too!
 >
@@ -1752,7 +1752,7 @@
 > the rainbow.
 > Typical.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:122`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:124`
 
 > Prof. Elm wants a
 > journal.
@@ -1765,7 +1765,7 @@
 > facts!” He said it
 > twice.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:134`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:136`
 
 > Held up to the
 > sky, the feather's
@@ -1777,7 +1777,7 @@
 > light. Pretty,
 > though!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:145`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:147`
 
 > Routes 29 and 30.
 >
@@ -1789,7 +1789,7 @@
 > they're waiting for
 > something.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:156`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:158`
 
 > Route 30, at
 > night.
@@ -1800,7 +1800,7 @@
 > that way all
 > night.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:166`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:168`
 
 > Route 31, the
 > pond, at night.
@@ -1811,7 +1811,7 @@
 > toward Violet
 > City.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:176`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:178`
 
 > Sprout Tower.
 >
@@ -1823,7 +1823,7 @@
 > feels strange
 > without them.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:187`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:189`
 
 > Sprout Tower.
 >
@@ -1837,7 +1837,7 @@
 > walks. Top floor
 > first!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:200`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:202`
 
 > Sprout Tower.
 >
@@ -1847,7 +1847,7 @@
 > hummed along. Even
 > the sages grinned.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:209`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:211`
 
 > Sprout Tower, in
 > the morning light.
@@ -1859,7 +1859,7 @@
 > It wasn't there
 > before!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:220`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:222`
 
 > Nothing in my
 > notes yet.
@@ -1867,7 +1867,7 @@
 > Elm says it's
 > the small things.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:334`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:336`
 
 > The light hasn't
 > changed since you
@@ -1875,14 +1875,14 @@
 > colors are the
 > same.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:342`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:344`
 
 > Indoors, the
 > feather only holds
 > the dull glow of
 > the room.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:349`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:351`
 
 > In the morning
 > light the colors
@@ -1890,7 +1890,7 @@
 > violet, like a
 > slow breath.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:357`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:359`
 
 > In the open day
 > the feather is
@@ -1898,14 +1898,14 @@
 > edge keeps a pale
 > blue.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:365`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:367`
 
 > At night it gives
 > back a little
 > light of its own,
 > steady and cool.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:372`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:374`
 
 > In the rain the
 > colors scatter
@@ -1913,14 +1913,14 @@
 > then pull back
 > together.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:380`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:382`
 
 > In the storm the
 > feather hums.
 > Every color
 > flickers at once.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:387`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:389`
 
 > Ruins of Alph.
 > Prof. Hale studies
@@ -1936,7 +1936,7 @@
 > into a wall, not
 > carved?
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:402`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:404`
 
 > The ruins hum.
 >
@@ -1948,7 +1948,7 @@
 > Creepy, but kind
 > of nice.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:413`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:415`
 
 > The entrance
 > chamber wall.
@@ -1962,7 +1962,7 @@
 > look straight at
 > them.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:426`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:428`
 
 > Ilex Forest, long
 > ago. Three people,
@@ -1977,7 +1977,7 @@
 > burner says it
 > never rang at all.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:440`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:442`
 
 > Ilex Forest, long
 > ago.
@@ -1995,7 +1995,7 @@
 > but nobody was
 > lying either.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:456`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:458`
 
 > Ilex Forest, now.
 >
@@ -2007,7 +2007,7 @@
 > cloth. I know why
 > now.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:467`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:469`
 
 > Azalea, Kurt's
 > workshop.
@@ -2018,7 +2018,7 @@
 > The flue wheel is
 > turned shut.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:477`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:479`
 
 > Ilex Forest, the
 > charcoal pit.
@@ -2032,7 +2032,7 @@
 > A good fire needs
 > air!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:489`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:491`
 
 > Azalea, Kurt's
 > oven.
@@ -2048,7 +2048,7 @@
 > looked
 > embarrassed.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:504`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:506`
 
 > Slowpoke Well, the
 > lowest water.
@@ -2062,7 +2062,7 @@
 > Just stone and
 > water. Probably.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:517`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:519`
 
 > Raikou, in the
 > storm!
@@ -2075,7 +2075,7 @@
 > gone before the
 > thunder came.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:529`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:531`
 
 > Entei, at night!
 >
@@ -2086,7 +2086,7 @@
 > When it left, the
 > grass stayed warm.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:539`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:541`
 
 > Suicune, at dawn!
 >
@@ -2097,7 +2097,7 @@
 > blue crossed it
 > without a ripple.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:549`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:551`
 
 > The Well, long
 > ago. Three people,
@@ -2114,7 +2114,7 @@
 > came for the water
 > left at the lip.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:565`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:567`
 
 > The Well, long
 > ago.
@@ -2129,7 +2129,7 @@
 > water was still
 > there.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:579`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:581`
 
 > The Well, now.
 >
@@ -2142,7 +2142,7 @@
 > diggers' signal.
 > Neat!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:591`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:593`
 
 > The fire night.
 > The sage's story.
@@ -2153,7 +2153,7 @@
 > down from the
 > roof.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:601`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:603`
 
 > The fire night.
 > The boy's story.
@@ -2163,7 +2163,7 @@
 > tipped over. The
 > fire started low.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:610`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:612`
 
 > The fire night.
 > The trainer's
@@ -2175,7 +2175,7 @@
 > ashes and into the
 > storm.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:621`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:623`
 
 > The Burned Tower,
 > now.
@@ -2188,7 +2188,7 @@
 > both marks. I
 > wonder who's right.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:633`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:635`
 
 > Another scratched
 > record! Sprout
@@ -2200,7 +2200,7 @@
 > Hale will want to
 > see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:644`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:646`
 
 > Another scratched
 > record! The Burned
@@ -2212,7 +2212,7 @@
 > burned.” Hale will
 > want to see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:655`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:657`
 
 > Another scratched
 > record! Slowpoke
@@ -2226,7 +2226,7 @@
 > Hale will want to
 > see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:668`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:670`
 
 > Another scratched
 > record! Union
@@ -2238,7 +2238,7 @@
 > meet.” Hale will
 > want to see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:679`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:681`
 
 > Another scratched
 > record! Ilex
@@ -2251,7 +2251,7 @@
 > will want to see
 > this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:691`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:693`
 
 > Hale and I laid
 > the records side
@@ -2265,7 +2265,7 @@
 > most, and I told
 > him.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:704`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:706`
 
 > The Tin Tower, at
 > dawn.
@@ -2280,7 +2280,7 @@
 > say a word. It
 > didn't have to.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:718`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:720`
 
 > Goldenrod, lost
 > and found.
@@ -2292,7 +2292,7 @@
 > bitten off.
 > Neatly.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:729`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:731`
 
 > Goldenrod, case
 > closed!
@@ -2306,7 +2306,7 @@
 > behind. Honest
 > thief.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:742`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:744`
 
 > Cianwood lookout.
 > The tides.
@@ -2317,7 +2317,7 @@
 > day. The sea
 > routes follow it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:752`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:754`
 
 > Olivine
 > Lighthouse.
@@ -2331,7 +2331,7 @@
 >
 > Sky, sea, lamp.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:764`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:766`
 
 > Olivine
 > Lighthouse, at
@@ -2344,7 +2344,7 @@
 > out there is
 > signaling back!
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:776`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:778`
 
 > Cianwood lookout,
 > at night.
@@ -2355,7 +2355,7 @@
 > moving with the
 > tide.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:786`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:788`
 
 > Another scratched
 > record! The Whirl
@@ -2370,7 +2370,7 @@
 > Hale will want to
 > see this.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:800`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:802`
 
 > The sealed hall.
 >
@@ -2382,7 +2382,7 @@
 > now. I hope that
 > was okay.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:811`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:813`
 
 > The sealed hall.
 >
@@ -2392,7 +2392,7 @@
 > down there is
 > still sleeping.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:820`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:822`
 
 > The sealed hall.
 >
@@ -2402,7 +2402,7 @@
 > far below, in step
 > with the tide.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:829`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:831`
 
 > Dragon's Den, the
 > lake. The Trial of
@@ -2415,7 +2415,7 @@
 > about listening,
 > not about force.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:841`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:843`
 
 > A page from
 > Eusine's notebook,
@@ -2432,7 +2432,7 @@
 > Pack more
 > sandwiches.”
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:856`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:858`
 
 > A lake at dawn.
 >
@@ -2446,7 +2446,7 @@
 > sandwich theory
 > holds up.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:869`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:871`
 
 > Suicune!
 >
@@ -2456,7 +2456,7 @@
 > probably also say
 > “I told you so.”
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:878`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:880`
 
 > Raikou's tracks.
 >
@@ -2468,7 +2468,7 @@
 > hair is standing
 > up.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:889`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:891`
 
 > Entei's tracks.
 >
@@ -2479,7 +2479,7 @@
 > warm long after it
 > passed.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:899`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:901`
 
 > Suicune's tracks.
 >
@@ -2488,7 +2488,7 @@
 > don't dry, even on
 > dry ground.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:907`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:909`
 
 > Entei's place.
 >
@@ -2502,7 +2502,7 @@
 > It runs back to
 > where it was made.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:919`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:921`
 
 > Raikou's ledger.
 >
@@ -2514,7 +2514,7 @@
 > lower hall, fused
 > into glass.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:930`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:932`
 
 > Under the Burned
 > Tower.
@@ -2527,7 +2527,7 @@
 > and three cold
 > stone hearths.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:942`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:944`
 
 > The Ember Hollow.
 >
@@ -2543,7 +2543,7 @@
 > someone to bring
 > the warmth back.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:957`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:959`
 
 > Under the Burned
 > Tower.
@@ -2556,7 +2556,7 @@
 > thunderstorm. Don't
 > ask me how.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:969`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:971`
 
 > The Storm Hollow.
 >
@@ -2570,7 +2570,7 @@
 > the storm went
 > with it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:982`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:984`
 
 > Behind the Lake of
 > Rage.
@@ -2585,7 +2585,7 @@
 > standing in the
 > middle of it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:996`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:998`
 
 > The cove.
 >
@@ -2598,7 +2598,7 @@
 > a footnote: bring
 > a drink.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1008`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1010`
 
 > The Dragon's Den,
 > long ago.
@@ -2615,7 +2615,7 @@
 > answered, a
 > Dratini rose.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1024`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1026`
 
 > The Dragon's Den,
 > now.
@@ -2630,7 +2630,7 @@
 > I never looked. I
 > know whose it is.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1038`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1040`
 
 > Ilex, long ago.
 >
@@ -2647,7 +2647,7 @@
 > Farfetch'd wanted a
 > cut.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1054`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1056`
 
 > The Well, long
 > ago.
@@ -2664,7 +2664,7 @@
 > ages more to look
 > pleased.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1070`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1072`
 
 > The Fire Night.
 >
@@ -2682,7 +2682,7 @@
 > think I know who
 > they became.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1087`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1089`
 
 > Eusine's morning.
 >
@@ -2699,7 +2699,39 @@
 > notebook. The last
 > page is blank.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1103`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1105`
+
+> The Elders' Hall.
+>
+> The Elders asked
+> me to be Clair's
+> second, and to
+> show them the rite
+> of the torches. I
+> had to copy the
+> order the flames
+> came in. It was 2,
+> 1, 3. I think. I'm
+> writing it down
+> just in case.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1120`
+
+> The Dragon Legacy.
+>
+> I dueled Clair in
+> front of the
+> Elders, and she
+> asked me what she
+> should do. Then
+> there was a
+> festival, Lance
+> showed up late (on
+> purpose), and
+> Silver pretended
+> he wasn't there.
+
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1135`
 
 > Behind the Lake of
 > Rage.
@@ -2713,7 +2745,7 @@
 > experiments were
 > run here.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1116`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1148`
 
 > The Station's tanks
 > held #mon made
@@ -2725,7 +2757,7 @@
 > disturbance in
 > Johto is nature's.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1127`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1159`
 
 > The executives, by
 > what they left
@@ -2739,7 +2771,7 @@
 > costumes. So many
 > costumes.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1140`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1172`
 
 > The Station's
 > records.
@@ -2751,7 +2783,7 @@
 > I did with them is
 > on me.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1173`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1205`
 
 > The Rainbow
 > Feather
@@ -2764,7 +2796,7 @@
 > phones when he has
 > a question.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1185`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1217`
 
 > Sprout Tower's
 > Bells
@@ -2775,7 +2807,7 @@
 > know why. Mornings
 > seem to matter.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1195`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1227`
 
 > Sprout Tower's
 > Bells
@@ -2787,7 +2819,7 @@
 > sounds like
 > itself.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1206`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1238`
 
 > The Ruins of Alph
 >
@@ -2800,7 +2832,7 @@
 > old places may
 > have some.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1218`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1250`
 
 > The Ruins of Alph
 >
@@ -2812,7 +2844,7 @@
 > Hale couldn't be
 > happier about it.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1229`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1261`
 
 > Echoes
 >
@@ -2822,7 +2854,7 @@
 > help you listen,
 > at the right hour.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1238`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1270`
 
 > Kurt's Oven
 >
@@ -2831,7 +2863,7 @@
 > pit in Ilex Forest
 > might explain why.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1246`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1278`
 
 > Kurt's Oven
 >
@@ -2840,7 +2872,7 @@
 > acts like he knew
 > all along.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1254`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1286`
 
 > Lost and Found
 >
@@ -2851,7 +2883,7 @@
 > out of it. Time to
 > play detective.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1264`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1296`
 
 > Lost and Found
 >
@@ -2860,7 +2892,7 @@
 > Meowth, and a very
 > good nest-builder.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1272`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1304`
 
 > The Three Beasts
 >
@@ -2872,7 +2904,7 @@
 > ground shows where
 > they have been.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1283`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1315`
 
 > The Dawn Vigil
 >
@@ -2881,7 +2913,7 @@
 > the Tin Tower, at
 > first light.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1291`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1323`
 
 > Whirl Islands
 >
@@ -2892,24 +2924,31 @@
 > tide and the
 > lighthouse.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1301`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1333`
 
 > The Rite of Scales
 >
-> The Dragon's Den
-> lake answers
+> The lake answered
 > patience, not
-> power.
+> power. The Elders
+> in the shrine say
+> there is more to
+> the rite, for
+> those who listen.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1309`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1344`
 
-> The Rite of Scales
+> The Dragon Legacy
 >
-> The lake answered.
-> Listening beat
-> force.
+> The rite is
+> complete: a
+> festival, a new
+> stone in the clan's
+> wall, and Clair
+> knows what she is
+> doing.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1316`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1355`
 
 > Rocket Station
 >
@@ -2919,7 +2958,7 @@
 > There is more in
 > here to find.
 
-**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1325`
+**Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:1364`
 
 > Rocket Station
 >
@@ -3021,6 +3060,323 @@
 > the same thing.
 > It's a very old
 > lesson.
+
+**Elder** · `data/events/legacy.asm:264`
+
+> Elder: Is a door a
+> door if no one
+> opens it? The
+> Elders will
+> receive you in the
+> Hall. Clair is
+> waiting.
+>
+> Follow me?
+
+**Elder** · `data/events/legacy.asm:275`
+
+> Elder: The Hall
+> remembers you. So
+> do we.
+
+**Elder** · `data/events/legacy.asm:281`
+
+> Elder: A stranger
+> at the clan's hall.
+> Is a stranger ever
+> only a stranger?
+>
+> Clair has come for
+> the Masters' seat.
+> She has the badge.
+> But is a badge a
+> seat?
+>
+> So we ask the old
+> rite. The torches
+> answer when they
+> are called in the
+> order the first
+> Master called
+> them. Watch, then
+> answer in kind.
+
+**Elder** · `data/events/legacy.asm:301`
+
+> Elder: Did you see
+> it? Then go to the
+> flames.
+
+**Elder** · `data/events/legacy.asm:307`
+
+> Elder: Shall I
+> show the rite
+> again?
+
+**Elder** · `data/events/legacy.asm:313`
+
+> Elder: The torches
+> have answered.
+> Clair waits at the
+> water. A duel is
+> the second half of
+> the rite.
+
+**Elder** · `data/events/legacy.asm:322`
+
+> Elder: A festival
+> is a rite too. Is
+> it not?
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:328`
+
+> A cold torch. The
+> Elder hasn't asked
+> the rite of you
+> yet.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:335`
+
+> The flame answers,
+> warm and gold.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:340`
+
+> The flames gutter,
+> all three at once.
+> Whatever the order
+> was, that wasn't
+> it.
+>
+> Ask the Elder to
+> show the rite
+> again.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:351`
+
+> The torch burns
+> steady.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:356`
+
+> The third flame
+> answers, and light
+> runs from torch to
+> torch, across the
+> lake and up the
+> wall of scales.
+> The whole hall
+> turns gold.
+
+**Lance** · `data/events/legacy.asm:367`
+
+> Lance: …I'm late.
+> Good. I wanted to
+> see this part.
+
+**Lance** · `data/events/legacy.asm:373`
+
+> Lance: Don't mind
+> me. I came to
+> watch her.
+
+**Lance** · `data/events/legacy.asm:379`
+
+> Lance: She stays.
+> Good. The clan
+> needs someone who
+> argues with the
+> Elders.
+>
+> You were at the
+> Lake of Rage. The
+> red Gyarados. I
+> remember.
+
+**Lance** · `data/events/legacy.asm:391`
+
+> Lance: She goes.
+> She'll be back.
+> They always come
+> back. I did.
+>
+> You were at the
+> Lake of Rage. The
+> red Gyarados. I
+> remember.
+
+**Clair** · `data/events/legacy.asm:402`
+
+> Clair: …Don't look
+> at me like that.
+> I'm not nervous. I'm
+> concentrating.
+>
+> Go and talk to the
+> Elder. Please.
+
+**Clair** · `data/events/legacy.asm:411`
+
+> Clair: The Elders
+> want to know if a
+> Master is made of
+> rites or of
+> battles. So.
+>
+> One duel. Honest.
+> No holding back,
+> or I'll know.
+
+**Lance** · `data/events/legacy.asm:422`
+
+> Lance: Begin.
+
+**Clair** · `data/events/legacy.asm:426`
+
+> Clair: …Tch. All
+> right. You beat
+> me, fairly.
+
+**Clair** · `data/events/legacy.asm:432`
+
+> Clair: Not yet.
+> Come at me again
+> when you're ready.
+
+**Clair** · `data/events/legacy.asm:438`
+
+> Clair: Whenever
+> you're ready. I'm
+> not going
+> anywhere.
+> Apparently that's
+> the point.
+
+**Clair** · `data/events/legacy.asm:447`
+
+> Clair: A badge is
+> a badge. A seat is
+> for someone who
+> isn't afraid of
+> being wrong.
+>
+> I'm afraid of being
+> wrong. I've been
+> afraid for years.
+> Everyone thinks I
+> was born sure.
+>
+> What would you do?
+> Don't say “whatever
+> you like.” Pick.
+
+**Clair** · `data/events/legacy.asm:463`
+
+> Clair: Stay. …Yes.
+> Someone has to
+> argue with the
+> Elders.
+
+**Clair** · `data/events/legacy.asm:470`
+
+> Clair: Go. …I'll
+> come back.
+> Probably. With
+> stories.
+
+**Clair** · `data/events/legacy.asm:477`
+
+> Clair: You don't
+> know. That's
+> honest. …The first
+> scale. Someone
+> helped her, didn't
+> they? Whoever she
+> was.
+>
+> I'll stay. I'll let
+> someone help me,
+> too.
+
+**Clair** · `data/events/legacy.asm:490`
+
+> Clair: You don't
+> know. That's
+> honest. Fine. Then
+> I decide.
+>
+> I'm going. The Den
+> isn't going
+> anywhere, and
+> neither am I, not
+> really.
+
+**Clair** · `data/events/legacy.asm:502`
+
+> Clair: The Elders
+> are insufferable.
+> I love it. Don't
+> tell them.
+
+**Clair** · `data/events/legacy.asm:509`
+
+> Clair: Blackthorn
+> will wait. I'll be
+> back for the
+> festival.
+> Probably.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:517`
+
+> The Elders strike
+> a bell, and the
+> whole hall
+> answers: torches,
+> lake and wall.
+> Dratini rise out
+> of the water, one
+> after another, as
+> if the lake were
+> counting.
+>
+> The clan cheers.
+> Clair doesn't. She's
+> busy not crying.
+> Lance claps once,
+> very slowly.
+>
+> A new stone is set
+> into the wall of
+> scales. It has her
+> name on it, and
+> below, in smaller
+> letters, a second
+> name: yours.
+
+**Scene / narration** _(scene)_ · `data/events/legacy.asm:542`
+
+> Somebody at the
+> edge of the crowd
+> is pretending very
+> hard not to be
+> there.
+
+**Silver** · `data/events/legacy.asm:550`
+
+> Silver: …Don't. I
+> was passing.
+>
+> Tch. Don't look at
+> me like that.
+
+**Silver** · `data/events/legacy.asm:557`
+
+> Silver: …That
+> duel. Your Pokémon
+> listen to you.
+>
+> Don't get used to
+> hearing that.
 
 **Scene / narration** _(scene)_ · `data/events/lost_found.asm:72`
 
@@ -3815,7 +4171,7 @@
 > The records wait,
 > untouched.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:126`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:124`
 
 > Wind, rain and
 > thunder! A bare
@@ -3828,12 +4184,12 @@
 > there, something
 > fast is running.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:138`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:136`
 
 > The storm rolls on
 > over the hill.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:143`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:141`
 
 > CRACK! A bolt hits
 > the hill to the
@@ -3843,7 +4199,7 @@
 > showing you the
 > way!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:153`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:151`
 
 > CRACK! Another
 > bolt, far to the
@@ -3852,7 +4208,7 @@
 > It wants you to
 > keep coming!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:162`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:160`
 
 > CRACK! This one
 > hits a long way to
@@ -3863,7 +4219,7 @@
 > hair is standing
 > on end.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:173`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:171`
 
 > CRACK! The last
 > bolt hits to the
@@ -3874,21 +4230,21 @@
 > Something is
 > waiting there.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:184`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:182`
 
 > A burning scar in
 > the grass. The
 > lightning has more
 > to say.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:191`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:189`
 
 > The fire has
 > burned down to
 > glowing glass. It's
 > still warm.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:198`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:196`
 
 > A yellow streak
 > crosses the hill,
@@ -4190,6 +4546,22 @@
 > in the torchlight.
 >
 > Go home?
+
+## EldersHall
+
+**Elder** · `maps/EldersHall.asm:72`
+
+> Elder: Is a clan
+> a family, or only
+> a very long list?
+
+**Elder** · `maps/EldersHall.asm:78`
+
+> Elder: Lance's
+> grandfather sat
+> just there. He
+> argued with us
+> too.
 
 ## ElmsLab
 

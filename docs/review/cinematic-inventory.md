@@ -14,24 +14,24 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | base | staged: camera, picture, silhouette or title | 23 | 86 | 16.4 |
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
-| expansion | colour, flash and sound over a static screen | 38 | 59 | 11.9 |
-| expansion | staged: camera, picture, silhouette or title | 12 | 176 | 20.6 |
-| expansion | staged: characters move | 1 | 144 | 19.0 |
+| expansion | colour, flash and sound over a static screen | 41 | 61 | 11.2 |
+| expansion | staged: camera, picture, silhouette or title | 13 | 155 | 25.2 |
+| expansion | staged: characters move | 2 | 70 | 14.0 |
 | expansion | staging by text and walking only | 3 | 0 | 0.0 |
 
 ## Techniques used (scenes using each)
 
 | Technique | Base game | Expansion |
 |---|---:|---:|
-| Pokemon picture | 9 | 9 |
+| Pokemon picture | 9 | 10 |
 | camera | 5 | 2 |
-| character movement | 60 | 3 |
-| colour | 18 | 51 |
+| character movement | 60 | 0 |
+| colour | 18 | 56 |
 | emote/particles | 56 | 21 |
-| flash | 10 | 23 |
+| flash | 10 | 25 |
 | shake | 29 | 14 |
 | silhouette | 7 | 1 |
-| staging | 7 | 2 |
+| staging | 7 | 3 |
 | title card | 9 | 0 |
 | weather | 3 | 1 |
 
@@ -46,11 +46,11 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `echoes.asm` | `EchoesShrineCheck` | colour, emote/particles | 16 | 6 | colour, flash and sound over a static screen |
 | `echoes.asm` | `FirePastEntryFar` | colour, emote/particles | 16 | 12 | colour, flash and sound over a static screen |
 | `echoes.asm` | `WellPastEntryFar` | colour, emote/particles | 16 | 13 | colour, flash and sound over a static screen |
-| `echoes_fire.asm` | `FireRescueCheckAllOut` | character movement, colour, emote/particles, flash, silhouette, staging | 302 | 14 | staged: camera, picture, silhouette or title |
+| `echoes_fire.asm` | `FireRescueCheckAllOut` | colour, emote/particles, flash, silhouette, staging | 110 | 14 | staged: camera, picture, silhouette or title |
 | `echoes_ilex.asm` | `EchoIlexBellFar` | colour | 64 | 21 | colour, flash and sound over a static screen |
 | `echoes_ilex.asm` | `EchoIlexKilnFar` | colour, flash | 62 | 15 | colour, flash and sound over a static screen |
 | `echoes_scale.asm` | `EchoScaleRinFar` | Pokemon picture, colour, emote/particles, flash | 148 | 40 | staged: camera, picture, silhouette or title |
-| `echoes_well.asm` | `EchoWellPushed` | character movement, colour, flash, shake, staging | 144 | 19 | staged: characters move |
+| `echoes_well.asm` | `EchoWellPushed` | colour, flash, shake, staging | 80 | 19 | staged: characters move |
 | `echoes_well.asm` | `EchoWellShaftFar` | colour | 61 | 14 | colour, flash and sound over a static screen |
 | `ember_hollow.asm` | `EmberCheckAllLit` | Pokemon picture, colour, flash | 112 | 16 | staged: camera, picture, silhouette or title |
 | `ember_hollow.asm` | `EmberSourceFar` | colour, flash | 67 | 23 | colour, flash and sound over a static screen |
@@ -58,6 +58,11 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `field_notes.asm` | `FieldBookFeather` | colour, flash | 188 | 25 | colour, flash and sound over a static screen |
 | `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 35 | colour, flash and sound over a static screen |
 | `kurt.asm` | `WellEchoFar` | colour | 64 | 3 | colour, flash and sound over a static screen |
+| `legacy.asm` | `LegacyClairFar` | Pokemon picture, colour, flash | 156 | 81 | staged: camera, picture, silhouette or title |
+| `legacy.asm` | `LegacyDemoRite` | colour | 183 | 0 | colour, flash and sound over a static screen |
+| `legacy.asm` | `LegacyTorchRight` | colour | 36 | 1 | colour, flash and sound over a static screen |
+| `legacy.asm` | `LegacyTorchSolved` | colour, flash, staging | 60 | 9 | staged: characters move |
+| `legacy.asm` | `LegacyTorchWrong` | colour | 23 | 6 | colour, flash and sound over a static screen |
 | `lost_found.asm` | `LostFind` | colour, emote/particles | 36 | 9 | colour, flash and sound over a static screen |
 | `presence.asm` | `EnteiSightingScript` | Pokemon picture, colour, shake | 94 | 11 | staged: camera, picture, silhouette or title |
 | `presence.asm` | `RaikouSightingScript` | Pokemon picture, colour, flash, shake | 103 | 11 | staged: camera, picture, silhouette or title |
@@ -72,7 +77,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `station.asm` | `StationEntryFar` | colour, flash, shake | 71 | 8 | colour, flash and sound over a static screen |
 | `station.asm` | `StationSwitchCommon` | colour, flash | 62 | 9 | colour, flash and sound over a static screen |
 | `station.asm` | `StationTankOpened` | colour | 44 | 5 | colour, flash and sound over a static screen |
-| `storm_hollow.asm` | `StormPad4Far` | Pokemon picture, character movement, colour, flash, shake, weather | 219 | 11 | staged: camera, picture, silhouette or title |
+| `storm_hollow.asm` | `StormPad4Far` | Pokemon picture, colour, flash, shake, weather | 155 | 11 | staged: camera, picture, silhouette or title |
 | `storm_hollow.asm` | `StormSeeFar` | colour, flash, shake | 200 | 33 | colour, flash and sound over a static screen |
 | `suicune_cove.asm` | `CoveSuicuneFar` | Pokemon picture, colour, emote/particles | 130 | 31 | staged: camera, picture, silhouette or title |
 | `vigil.asm` | `TinTowerDawnVigilFar` | camera, colour, flash, shake | 409 | 24 | staged: camera, picture, silhouette or title |
@@ -159,5 +164,5 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | CeruleanCape | `CeruleanCapeDateInterruptedTrigger3` | character movement, emote/particles | 306 | 13 | staged: characters move |  |
 | TinTower1F | `TinTower1FNPCsCallback` |  | 0 | 1 | staging by text and walking only |  |
 
-Total: 153 scripted scenes found (99 base game, 54 expansion).
+Total: 158 scripted scenes found (99 base game, 59 expansion).
 

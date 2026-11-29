@@ -18,7 +18,12 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Beneath the Whirl Islands | WhirlIslandB2F bg (11, 11) | `WhirlGapFar` | ADVC_SEA ≥ 3; tide: low | after the lookout shadow, low tide at the B2F wall | obscure |
 | Beneath the Whirl Islands | WhirlIslandSealedHall bg (9, 14) | `WhirlHallPoolFar` | flag ADVF_HALL_DISTURBED; flag ADVF_HALL_LEFT; flag ADVF_HALL_LISTENED | in the hall | signposted |
 | Beneath the Whirl Islands | WhirlIslandTideCave bg (6, 2) | `WhirlHallDoorFar` | flag ADVF_HALL_OPENED | in the tide cave | hinted |
+| Dragon Legacy | DragonShrine npc (7, 8) | `LegacyEntryFar` | ADVC_LEGACY ≥ 4; ADVC_LEGACY ≥ 1 |  |  |
 | Dragon Legacy | DragonsDenB1F bg (19, 20) | `DragonLakeFar` | flag ADVF_BREATH_DONE; ADVC_ECHO_SCALE ≥ 3; ADVC_FEATHER ≥ 1; ADVC_ECHO_SCALE ≥ 1; ENGINE_RISINGBADGE; Rising Badge | the stone at the lake with the badge | hidden |
+| Dragon Legacy | EldersHall npc (16, 12) | `LegacySilverFar` | flag ADVF_SILVER_LEGACY |  |  |
+| Dragon Legacy | EldersHall npc (3, 12) | `LegacyClairFar` | flag ADVF_LEGACY_DONE; flag ADVF_LEGACY_PUZZLE; flag ADVF_LEGACY_DUEL; flag ADVF_CLAIR_STAYED; ADVC_ECHO_SCALE ≥ 2 |  |  |
+| Dragon Legacy | EldersHall npc (7, 17) | `LegacyLanceFar` | flag ADVF_LEGACY_DONE; flag ADVF_CLAIR_STAYED |  |  |
+| Dragon Legacy | EldersHall npc (8, 3) | `LegacyElderFar` | flag ADVF_LEGACY_DONE; flag ADVF_LEGACY_PUZZLE; flag ADVF_LEGACY_TALKED; flag ADVF_LEGACY_S1; flag ADVF_LEGACY_S2 |  |  |
 | Echoes of the Forest | BurnedTowerB1F bg (12, 14) | `FirePastEntryFar` | flag ADVF_ECHO2_PRESENT; ADVC_ECHO_FIRE ≥ 2; ADVC_FEATHER ≥ 1; ADVC_BEASTS ≥ 1; EVENT_RELEASED_THE_BEASTS; time of day: NITE | needs a beast sighting, the feather and night at a basement wall | obscure |
 | Echoes of the Forest | DragonsDenB1F bg (18, 24) | `EchoScalePresentFar` | ADVC_ECHO_SCALE ≥ 3 |  |  |
 | Echoes of the Forest | DragonsDenPast npc (10, 11) | `EchoScaleDratiniFar` | (none) |  |  |
@@ -115,7 +120,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Sprout Tower bells | SproutTower3F npc (11, 3) | `SproutSageRenScriptFar` | ADVC_SPROUT_BELLS ≥ 3 | sages in the tower | signposted |
 | Tin Tower dawn | TinTowerRoof step (6, 8) | `TinTowerDawnVigilFar` | flag ADVF_VIGIL_DONE; flag ADVF_FEATHER_RAIN; flag ADVF_NOTE_LYRA_SAW; ADVC_FEATHER ≥ 1; ADVC_SPROUT_BELLS ≥ 3; ADVC_ECHO_FIRE ≥ 2; ADVC_ECHOES ≥ 2; ADVC_ALPH_RECORDS ≥ 1; ADVC_BEASTS ≥ 1; ADVC_ELM_RESEARCH ≥ 1; EVENT_FOUGHT_HO_OH; key item RAINBOW_WING; time of day: MORN | feather in the rain, then dawn on the roof: no hint | obscure |
 
-**Ratings across 104 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 71.
+**Ratings across 109 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 76.
 
 ## Dependencies between adventures
 
@@ -184,12 +189,13 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVC_DAWN` | vigil.asm | - | NOTHING READS IT |
 | `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm, echoes_ilex.asm | echoes.asm, elm_research.asm, kurt.asm, vigil.asm | read by other content |
 | `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm, echoes_fire.asm | echoes.asm, presence.asm, vigil.asm | read by other content |
-| `ADVC_ECHO_SCALE` | echoes_scale.asm, rite.asm | DragonsDenB1F.asm, echoes_scale.asm, rite.asm | read by other content |
+| `ADVC_ECHO_SCALE` | echoes_scale.asm, rite.asm | DragonsDenB1F.asm, echoes_scale.asm, legacy.asm, rite.asm | read by other content |
 | `ADVC_ECHO_WELL` | SlowpokeWellPast.asm, echoes.asm, echoes_well.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVC_ELM_RESEARCH` | Route30.asm, Route31.asm, elm_research.asm | elm_research.asm, vigil.asm | read by other content |
 | `ADVC_FEATHER` | Route29.asm | Route29.asm, Route30.asm, Route31.asm, echoes.asm, field_notes.asm, rite.asm, sprout_bells.asm, vigil.asm | read by other content |
 | `ADVC_GOLDENROD` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
 | `ADVC_KURT` | kurt.asm | - | NOTHING READS IT |
+| `ADVC_LEGACY` | legacy.asm | legacy.asm | once-only guard (read only where set) |
 | `ADVC_QUIET` | quiet_water.asm | - | NOTHING READS IT |
 | `ADVC_RITE` | rite.asm | - | NOTHING READS IT |
 | `ADVC_SEA` | sea.asm, whirl.asm | whirl.asm | once-only guard (read only where set) |
@@ -198,7 +204,9 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_ALPH_INTERP` | alph_records.asm | alph.asm | read by other content |
 | `ADVF_BEACON_ANSWER` | sea.asm | sea.asm | once-only guard (read only where set) |
 | `ADVF_BEACON_LIT` | sea.asm | sea.asm | once-only guard (read only where set) |
-| `ADVF_BREATH_DONE` | rite.asm | rite.asm | once-only guard (read only where set) |
+| `ADVF_BREATH_DONE` | rite.asm | DragonShrine.asm, rite.asm | read by other content |
+| `ADVF_CLAIR_STAYED` | legacy.asm | legacy.asm | once-only guard (read only where set) |
+| `ADVF_CLAIR_WENT` | legacy.asm | - | NOTHING READS IT |
 | `ADVF_COVE_DONE` | suicune_cove.asm | EusinesHouse.asm, suicune_cove.asm | read by other content |
 | `ADVF_COVE_SEEN` | suicune_cove.asm | suicune_cove.asm | once-only guard (read only where set) |
 | `ADVF_DAWN_SEEN` | Route29.asm | Route29.asm, elm_research.asm | read by other content |
@@ -275,6 +283,13 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_KURT_OVEN` | kurt.asm | kurt.asm | once-only guard (read only where set) |
 | `ADVF_KURT_PAID` | kurt.asm | kurt.asm | once-only guard (read only where set) |
 | `ADVF_KURT_PIT` | kurt.asm | kurt.asm | once-only guard (read only where set) |
+| `ADVF_LEGACY_DONE` | legacy.asm | EldersHall.asm, legacy.asm | read by other content |
+| `ADVF_LEGACY_DUEL` | legacy.asm | legacy.asm | once-only guard (read only where set) |
+| `ADVF_LEGACY_PUZZLE` | legacy.asm | EldersHall.asm, legacy.asm | read by other content |
+| `ADVF_LEGACY_S1` | legacy.asm | legacy.asm | once-only guard (read only where set) |
+| `ADVF_LEGACY_S2` | legacy.asm | legacy.asm | once-only guard (read only where set) |
+| `ADVF_LEGACY_S3` | legacy.asm | - | NOTHING READS IT |
+| `ADVF_LEGACY_TALKED` | legacy.asm | legacy.asm | once-only guard (read only where set) |
 | `ADVF_LOST_PAID` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
 | `ADVF_LOST_SOLVED` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
 | `ADVF_LOST_STATION` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
@@ -289,6 +304,7 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_SAW_RAIKOU` | presence.asm | - | NOTHING READS IT |
 | `ADVF_SAW_SUICUNE` | presence.asm | - | NOTHING READS IT |
 | `ADVF_SEA_SHADOW` | sea.asm | sea.asm | once-only guard (read only where set) |
+| `ADVF_SILVER_LEGACY` | legacy.asm | legacy.asm | once-only guard (read only where set) |
 | `ADVF_STATION_FOUND` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_STATION_POWER` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_STORM_1` | storm_hollow.asm | StormHollow.asm | read by other content |
@@ -305,5 +321,5 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
 
-**20 of 125 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO2_SHAPES`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**22 of 136 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_CLAIR_WENT`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO2_SHAPES`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_LEGACY_S3`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 

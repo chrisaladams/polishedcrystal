@@ -13,7 +13,7 @@ Organized four ways: by **region and progression stage** (`by-stage/`), by **sto
 - [J3 Badge 3 (Whitney): Ecruteak](by-stage/j3-badge-3-whitney-ecruteak.md): 320 blocks, 4820 words
 - [J4 Badge 4 (Morty): the western sea](by-stage/j4-badge-4-morty-the-western-sea.md): 649 blocks, 8431 words
 - [J5 Badges 5-6: Mahogany and the Lake](by-stage/j5-badges-5-6-mahogany-and-the-lake.md): 319 blocks, 4311 words
-- [J6 Badges 7-8: Blackthorn and the road to the League](by-stage/j6-badges-7-8-blackthorn-and-the-road-to-the-league.md): 199 blocks, 2559 words
+- [J6 Badges 7-8: Blackthorn and the road to the League](by-stage/j6-badges-7-8-blackthorn-and-the-road-to-the-league.md): 201 blocks, 2582 words
 - [K Kanto (after the Johto League)](by-stage/k-kanto-after-the-johto-league.md): 2590 blocks, 32276 words
 - [S Mt. Silver, Red](by-stage/s-mt-silver-red.md): 18 blocks, 232 words
 - [O Orange Islands](by-stage/o-orange-islands.md): 299 blocks, 3663 words
@@ -35,10 +35,10 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 ## The Awakening of Johto v2, by adventure
 
 - [Beneath the Whirl Islands](adventures/beneath-the-whirl-islands.md): 30 blocks, 334 words
-- [Dragon Legacy](adventures/dragon-legacy.md): 5 blocks, 78 words
+- [Dragon Legacy](adventures/dragon-legacy.md): 40 blocks, 690 words
 - [Echoes of the Forest](adventures/echoes-of-the-forest.md): 99 blocks, 1861 words
 - [Elm research](adventures/elm-research.md): 23 blocks, 672 words
-- [Field Notes](adventures/field-notes.md): 99 blocks, 2322 words
+- [Field Notes](adventures/field-notes.md): 101 blocks, 2429 words
 - [Goldenrod lost and found](adventures/goldenrod-lost-and-found.md): 9 blocks, 161 words
 - [Kurt's season](adventures/kurt-s-season.md): 9 blocks, 172 words
 - [Presence layer / the Three Beasts](adventures/presence-layer-the-three-beasts.md): 64 blocks, 1227 words
@@ -52,7 +52,7 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 Origin is found by comparing each text block with the repository at its first commit (Polished Crystal upstream, `2085c5f`) and at the last commit before the Awakening of Johto began (`ffb01cb`): *base* = already there at the start; *link* = added by the Link Edition 2.0 work (movie campaigns, Orange League presentation, cups, Field Book, cameos...); *awakening* = added since. A block edited slightly counts as new.
 
 - [Link Edition 2.0 additions](by-origin/link.md): 271 blocks, 3287 words
-- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 436 blocks, 8490 words
+- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 473 blocks, 9209 words
 
 - [Phone calls](phone.md): 768 blocks
 
@@ -62,18 +62,18 @@ Origin is found by comparing each text block with the repository at its first co
 - [Elm](characters/elm.md): 80 blocks
 - [Rival](characters/rival.md): 47 blocks
 - [Buena](characters/buena.md): 46 blocks
-- [Lance](characters/lance.md): 35 blocks
+- [Lance](characters/lance.md): 40 blocks
 - [Mom](characters/mom.md): 28 blocks
+- [Clair](characters/clair.md): 26 blocks
 - [Oak](characters/oak.md): 25 blocks
 - [Bill](characters/bill.md): 23 blocks
 - [Eusine](characters/eusine.md): 21 blocks
 - [Kurt](characters/kurt.md): 20 blocks
-- [Jasmine](characters/jasmine.md): 16 blocks
+- [Jasmine](characters/jasmine.md): 17 blocks
 - [Sabrina](characters/sabrina.md): 16 blocks
 - [Molly](characters/molly.md): 16 blocks
 - [Red](characters/red.md): 15 blocks
 - [Falkner](characters/falkner.md): 15 blocks
-- [Clair](characters/clair.md): 14 blocks
 - [Giovanni](characters/giovanni.md): 13 blocks
 - [Copycat](characters/copycat.md): 12 blocks
 - [Whitney](characters/whitney.md): 11 blocks
@@ -99,6 +99,7 @@ Origin is found by comparing each text block with the repository at its first co
 - [Bruno](characters/bruno.md): 5 blocks
 - [Karen](characters/karen.md): 5 blocks
 - [Mary](characters/mary.md): 4 blocks
+- [Silver](characters/silver.md): 4 blocks
 - [Danny](characters/danny.md): 4 blocks
 - [Petrel](characters/petrel.md): 3 blocks
 - [Leaf](characters/leaf.md): 3 blocks

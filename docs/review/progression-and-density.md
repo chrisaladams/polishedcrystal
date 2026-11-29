@@ -12,7 +12,7 @@ Evidence: **STATIC** (counts from the Field Book goal table, the maps and the ad
 | J3 Badge 3 (Whitney): Ecruteak | 37 | 5 | 22 | 9 (29) | 2 | 0 |
 | J4 Badge 4 (Morty): the western sea | 64 | 9 | 71 | 81 (100) | 1 | 1 |
 | J5 Badges 5-6: Mahogany and the Lake | 29 | 4 | 46 | 50 (32) | 2 | 1 |
-| J6 Badges 7-8: Blackthorn and the road to the League | 16 | 4 | 23 | 2 (29) | 1 | 3 |
+| J6 Badges 7-8: Blackthorn and the road to the League | 17 | 4 | 23 | 2 (29) | 1 | 3 |
 | K Kanto (after the Johto League) | 282 | 28 | 299 | 84 (239) | 0 | 0 |
 | S Mt. Silver, Red | 6 | 1 | 0 | 0 (0) | 0 | 0 |
 | O Orange Islands | 45 | 10 | 36 | 2 (4) | 0 | 0 |

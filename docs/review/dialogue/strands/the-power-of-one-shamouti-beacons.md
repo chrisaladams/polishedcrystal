@@ -1245,7 +1245,7 @@
 > a steady beam over
 > the water.
 
-**Gramps** · `maps/ShamoutiShrineRuins.asm:375`
+**Lawrence** · `maps/ShamoutiShrineRuins.asm:375`
 
 > Three shapes wheel
 > through the storm,
@@ -1255,7 +1255,7 @@
 > The sea itself
 > seems to answer.
 
-**Gramps** · `maps/ShamoutiShrineRuins.asm:384`
+**Lawrence** · `maps/ShamoutiShrineRuins.asm:384`
 
 > Lugia! The guard-
 > ian of the sea
@@ -1265,7 +1265,7 @@
 > The three calm as
 > it sings.
 
-**Gramps** · `maps/ShamoutiShrineRuins.asm:393`
+**Lawrence** · `maps/ShamoutiShrineRuins.asm:393`
 
 > Melody's song
 > carries out where
@@ -1274,7 +1274,7 @@
 > Something huge
 > passes underneath.
 
-**Gramps** · `maps/ShamoutiShrineRuins.asm:400`
+**Lawrence** · `maps/ShamoutiShrineRuins.asm:400`
 
 > The waves settle.
 >

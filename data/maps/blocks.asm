@@ -1890,6 +1890,10 @@ SECTION "FireTowerPast_BlockData", ROMX
 FireTowerPast_BlockData:
 	INCBIN "maps/FireTowerPast.ablk.lzp"
 
+SECTION "EldersHall_BlockData", ROMX
+EldersHall_BlockData:
+	INCBIN "maps/EldersHall.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

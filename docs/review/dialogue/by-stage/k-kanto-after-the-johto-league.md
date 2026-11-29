@@ -1572,7 +1572,7 @@
 
 ## CeladonHomeDecorStore4F _(landmark CELADON_CITY)_
 
-**Big Snorlax** · `maps/CeladonHomeDecorStore4F.asm:33`
+**Big Lapras** · `maps/CeladonHomeDecorStore4F.asm:33`
 
 > Clerk: You can't
 > afford it!
@@ -2931,7 +2931,7 @@
 
 > I choked!
 
-**Spark** · `maps/RocketHideoutB4F.asm:576`
+**Blanche** · `maps/RocketHideoutB4F.asm:576`
 
 > Candela: You're
 > stronger than I
@@ -3362,7 +3362,7 @@
 > Take this as a
 > memento!
 
-**Schoolboy** · `maps/CeladonUniversityCafeteria.asm:147`
+**Ace Trainer M** · `maps/CeladonUniversityCafeteria.asm:147`
 
 > You can't carry it.
 

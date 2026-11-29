@@ -2,7 +2,7 @@
 
 # J6 Badges 7-8: Blackthorn and the road to the League
 
-199 text blocks, 2559 words.
+201 text blocks, 2582 words.
 
 ## BlackthornCity _(landmark BLACKTHORN_CITY)_
 
@@ -1003,7 +1003,7 @@
 > In fact, not since
 > Master Lance.
 
-**Elder** · `maps/DragonShrine.asm:522`
+**Elder** · `maps/DragonShrine.asm:530`
 
 > You know young
 > Master Lance?
@@ -1015,7 +1015,7 @@
 > It's in their
 > blood.
 
-**Clair** · `maps/DragonShrine.asm:534`
+**Clair** · `maps/DragonShrine.asm:542`
 
 > So how did it go?
 >
@@ -1028,29 +1028,29 @@
 >
 > …What? You passed?
 
-**Clair** · `maps/DragonShrine.asm:547`
+**Clair** · `maps/DragonShrine.asm:555`
 
 > That can't be!
 
-**Clair** · `maps/DragonShrine.asm:551`
+**Clair** · `maps/DragonShrine.asm:559`
 
 > You're lying!
 >
 > Even I haven't
 > been approved!
 
-**Scene / narration** _(scene)_ · `maps/DragonShrine.asm:558`
+**Scene / narration** _(scene)_ · `maps/DragonShrine.asm:566`
 
 > I-I understand…
 
-**Scene / narration** _(scene)_ · `maps/DragonShrine.asm:562`
+**Scene / narration** _(scene)_ · `maps/DragonShrine.asm:570`
 
 > Here, this is the
 > Rising Badge…
 >
 > Hurry up! Take it!
 
-**Scene / narration** _(scene)_ · `maps/DragonShrine.asm:569`
+**Scene / narration** _(scene)_ · `maps/DragonShrine.asm:577`
 
 > The Rising Badge
 > will enable your
@@ -1068,11 +1068,11 @@
 > command without
 > question.
 
-**Scene / narration** _(scene)_ · `maps/DragonShrine.asm:587`
+**Scene / narration** _(scene)_ · `maps/DragonShrine.asm:595`
 
 > ………………………………
 
-**Kimono Girl** · `maps/DragonShrine.asm:622`
+**Kimono Girl** · `maps/DragonShrine.asm:630`
 
 > Coming here from
 > Ecruteak City
@@ -1084,13 +1084,13 @@
 > ideal place for me
 > to train.
 
-**Kimono Girl** · `maps/DragonShrine.asm:634`
+**Kimono Girl** · `maps/DragonShrine.asm:642`
 
 > …That is, once you
 > have freed up some
 > space in your Bag.
 
-**Kimono Girl** · `maps/DragonShrine.asm:640`
+**Kimono Girl** · `maps/DragonShrine.asm:648`
 
 > I am a Kimono
 > Girl.
@@ -1102,7 +1102,7 @@
 > Let me know if
 > you do.
 
-**Kimono Girl** · `maps/DragonShrine.asm:652`
+**Kimono Girl** · `maps/DragonShrine.asm:660`
 
 > She who knows the
 > most speaks the
@@ -1112,12 +1112,12 @@
 > llenge you and
 > your #mon!
 
-**Kimono Girl** · `maps/DragonShrine.asm:662`
+**Kimono Girl** · `maps/DragonShrine.asm:670`
 
 > Oh, you are
 > wonderful…
 
-**Kimono Girl** · `maps/DragonShrine.asm:667`
+**Kimono Girl** · `maps/DragonShrine.asm:675`
 
 > You are quite the
 > Trainer.
@@ -1343,6 +1343,22 @@
 > in the torchlight.
 >
 > Go home?
+
+## EldersHall _(landmark DRAGONS_DEN)_
+
+**Elder** · `maps/EldersHall.asm:72`
+
+> Elder: Is a clan
+> a family, or only
+> a very long list?
+
+**Elder** · `maps/EldersHall.asm:78`
+
+> Elder: Lance's
+> grandfather sat
+> just there. He
+> argued with us
+> too.
 
 ## Route45 _(landmark ROUTE_45)_
 

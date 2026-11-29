@@ -14,19 +14,19 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | J3 Badge 3 (Whitney): Ecruteak | 37 | 311 | 4682 | 969 | 31 min | 22 | 126 | 23 | 9 | 81 | 9 (138) |
 | J4 Badge 4 (Morty): the western sea | 64 | 649 | 8431 | 1749 | 57 min | 71 | 171 | 70 | 81 | 74 | 0 (0) |
 | J5 Badges 5-6: Mahogany and the Lake | 29 | 319 | 4311 | 878 | 29 min | 46 | 62 | 60 | 50 | 132 | 0 (0) |
-| J6 Badges 7-8: Blackthorn and the road to the League | 16 | 198 | 2548 | 536 | 17 min | 23 | 48 | 19 | 2 | 30 | 1 (11) |
+| J6 Badges 7-8: Blackthorn and the road to the League | 17 | 198 | 2548 | 536 | 17 min | 23 | 59 | 19 | 2 | 30 | 3 (34) |
 | K Kanto (after the Johto League) | 282 | 2590 | 32276 | 6921 | 219 min | 299 | 649 | 230 | 84 | 431 | 0 (0) |
 | S Mt. Silver, Red | 6 | 18 | 232 | 52 | 2 min | 0 | 13 | 13 | 0 | 0 | 0 (0) |
 | O Orange Islands | 45 | 299 | 3663 | 794 | 25 min | 36 | 81 | 26 | 2 | 101 | 0 (0) |
 | X Other and special | 18 | 204 | 2293 | 479 | 15 min | 30 | 29 | 0 | 6 | 32 | 0 (0) |
-| **Total (maps)** | 628 | 6303 | 81532 | 17156 | 551 min | 681 | 1635 | 572 | 281 | 1359 | 25 (422) |
-| Expansion scripts (no map) | | 392 | 7771 | 2094 | 56 min | | | | | | |
+| **Total (maps)** | 629 | 6303 | 81532 | 17156 | 551 min | 681 | 1646 | 572 | 281 | 1359 | 27 (445) |
+| Expansion scripts (no map) | | 427 | 8467 | 2278 | 61 min | | | | | | |
 
 ## By region
 
 | Region | Maps | Base-game text blocks | Words | Trainer fights | Scene triggers |
 |---|---:|---:|---:|---:|---:|
-| johto | 301 | 3414 | 45593 | 346 | 195 |
+| johto | 302 | 3414 | 45593 | 346 | 195 |
 | kanto | 282 | 2590 | 32276 | 299 | 84 |
 | orange-islands | 45 | 299 | 3663 | 36 | 2 |
 
@@ -34,21 +34,21 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 
 | Kind | Blocks | Words | Average words per block | Average button presses |
 |---|---:|---:|---:|---:|
-| npc | 3376 | 53589 | 15.9 | 3.3 |
+| npc | 3404 | 54049 | 15.9 | 3.3 |
 | trainer | 2022 | 18622 | 9.2 | 1.9 |
 | sign | 752 | 8335 | 11.1 | 2.7 |
-| scene | 471 | 6857 | 14.6 | 3.4 |
+| scene | 478 | 7009 | 14.7 | 3.5 |
 | phone | 768 | 12303 | 16.0 | 3.7 |
-| note | 99 | 2322 | 23.5 | 6.7 |
+| note | 101 | 2429 | 24.0 | 6.8 |
 
 ## The expansion against the base game
 
 | | Blocks | Words | Words per block | Presses per block |
 |---|---:|---:|---:|---:|
 | Base game (maps) | 6303 | 81532 | 12.9 | 2.7 |
-| Expansion, all | 417 | 8193 | 19.6 | 5.3 |
-| Expansion without Field Notes | 318 | 5871 | 18.5 | 4.8 |
-| Expansion Field Notes only | 99 | 2322 | 23.5 | 6.7 |
+| Expansion, all | 454 | 8912 | 19.6 | 5.3 |
+| Expansion without Field Notes | 353 | 6483 | 18.4 | 4.8 |
+| Expansion Field Notes only | 101 | 2429 | 24.0 | 6.8 |
 
 ## The 25 most text-heavy maps (base game)
 
