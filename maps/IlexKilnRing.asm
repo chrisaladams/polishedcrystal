@@ -43,5 +43,6 @@ IlexKilnRingSlugmaText:
 	line "the cold hearth,"
 	cont "warm as a loaf."
 	para "It does not know"
-	line "it is the kiln now."
+	line "it is the kiln"
+	cont "now."
 	done

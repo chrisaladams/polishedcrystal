@@ -77,12 +77,23 @@ def slice16_tanks_executives_and_records(ctx):
             F.teleport(g, *map_ids('ROCKET_STATION_2F'), x, 13, settle=100)
             g.tick(60)
             set_facing(g, 'up')
+            if not hasattr(g, '_tank_menu'):
+                g._tank_menu = {'m': False}
+                g.hook('VerticalMenu', lambda *a: g._tank_menu.__setitem__('m', True))
+            g._tank_menu['m'] = False
             g.press('a', 4, 30)
-            g.tick(60)
-            g.press('a', 4, 20)             # the text, then "Yes"
-            g.tick(40)
-            g.press('a', 4, 20)
-            mash(g, 600, until=lambda g, i=i: flag(g, TANKS[i]) and g.rd('wScriptRunning') == 0, button='a')
+            for k in range(400):            # (batch 27: each tank is a rescue of its own) press through the text to its menu
+                g.tick(6)
+                if g._tank_menu['m']:
+                    g._tank_menu['m'] = False
+                    g.tick(20)
+                    if i == 1:              # tank 2: no Cut in this party, so the valve wheel (the second choice)
+                        g.press('down', 4, 10)
+                    g.press('a', 4, 30)     # tank 1: soothe it; tank 3: yes, carry it
+                    break
+                if g.rd('wScriptRunning') and k % 3 == 0:
+                    g.press('a', 3, 3)
+            mash(g, 900, until=lambda g, i=i: flag(g, TANKS[i]) and g.rd('wScriptRunning') == 0, button='a')
         ctx.expect(flag(g, TANKS[i]), 'tank %d was not opened' % (i + 1))
     ctx.expect(flag(g, 256 + 59), 'opening a tank did not write the tanks note')
     for i, x in enumerate((14, 16, 18, 20)):
