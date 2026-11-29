@@ -2,7 +2,7 @@
 
 # J3 Badge 3 (Whitney): Ecruteak
 
-318 text blocks, 4802 words.
+320 text blocks, 4820 words.
 
 ## BellchimeTrail _(landmark BELLCHIME_TRAIL)_
 
@@ -451,6 +451,21 @@
 > It seems ready to
 > take you home.
 > Go back?
+
+## FireTowerPast _(landmark BURNED_TOWER)_
+
+**Campfire** · `maps/FireTowerPast.asm:85`
+
+> Fire. Far too hot
+> to go near.
+
+**Celebi** · `maps/FireTowerPast.asm:90`
+
+> Celebi chirps, a
+> small green sound
+> in the smoke.
+>
+> Go home?
 
 ## DanceTheatre _(landmark ECRUTEAK_CITY)_
 

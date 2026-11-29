@@ -1,6 +1,6 @@
 # The four Celebi history episodes (decision D7, continuity C5)
 
-Status: **design. Episodes 4 (batch 9), 1 (batch 10) and 3 (batch 11, `docs/echo3-screens/`) are built as first passes; episode 2, the Fire Night, is still the first-pass three-viewpoint version and is redesigned next.** The three first-pass episodes that exist (`docs/slice2.md`, `slice5.md`, `slice6.md`) are the baseline this redesigns, and Episode 4 does not exist yet. Written for R3 (with R5's presentation work). Evidence kinds: STATIC (source), JUDGEMENT (the designer's reasoning); nothing has been played by a person.
+Status: **design. All four episodes are built as redesigned first passes: 4 (batch 9, `docs/echo4-screens/`), 1 (batch 10, `docs/echo1-screens/`), 3 (batch 11, `docs/echo3-screens/`) and 2 (batch 12, `docs/echo2-screens/`).** The three first-pass episodes that exist (`docs/slice2.md`, `slice5.md`, `slice6.md`) are the baseline this redesigns, and Episode 4 does not exist yet. Written for R3 (with R5's presentation work). Evidence kinds: STATIC (source), JUDGEMENT (the designer's reasoning); nothing has been played by a person.
 
 ## 1. What the owner decided
 

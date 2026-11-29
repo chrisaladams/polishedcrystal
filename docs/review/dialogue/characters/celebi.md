@@ -2,7 +2,7 @@
 
 # Character: Celebi
 
-9 text blocks, 94 words, in 8 places. Order: by progression stage, then map.
+10 text blocks, 105 words, in 9 places. Order: by progression stage, then map.
 
 **Celebi** · AzaleaTown · `maps/AzaleaTown.asm:210`
 
@@ -58,6 +58,14 @@
 > It seems ready to
 > take you home.
 > Go back?
+
+**Celebi** · FireTowerPast · `maps/FireTowerPast.asm:90`
+
+> Celebi chirps, a
+> small green sound
+> in the smoke.
+>
+> Go home?
 
 **Celebi** · DragonsDenPast · `maps/DragonsDenPast.asm:69`
 

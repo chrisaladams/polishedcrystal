@@ -2,7 +2,7 @@
 
 # Strand: Celebi: Voice of the Forest
 
-140 text blocks.
+142 text blocks.
 
 ## IlexForest
 
@@ -1558,5 +1558,20 @@
 > A small green
 > shape watches you,
 > ready to go.
+>
+> Go home?
+
+## FireTowerPast
+
+**Campfire** · `maps/FireTowerPast.asm:85`
+
+> Fire. Far too hot
+> to go near.
+
+**Celebi** · `maps/FireTowerPast.asm:90`
+
+> Celebi chirps, a
+> small green sound
+> in the smoke.
 >
 > Go home?

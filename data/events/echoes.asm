@@ -32,6 +32,7 @@ SlipMaps:
 	map_id DRAGONS_DEN_PAST
 	map_id ILEX_CLEARING_PAST
 	map_id WELL_HILL_PAST
+	map_id FIRE_TOWER_PAST
 	db -1
 
 EchoesShrineCheck:
@@ -238,7 +239,7 @@ FirePastEntryFar:
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
 	scene_end
-	warp BURNED_TOWER_PAST, 9, 14
+	warp FIRE_TOWER_PAST, 8, 12
 	end
 .Declined:
 	closetext

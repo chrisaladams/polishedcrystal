@@ -2,7 +2,7 @@
 
 # Adventure: Echoes of the Forest
 
-88 text blocks, 1607 words.
+99 text blocks, 1861 words.
 
 ## `maps/IlexForestPast.asm`
 
@@ -238,9 +238,24 @@
 >
 > Go home?
 
+## `maps/FireTowerPast.asm`
+
+**Campfire** · `maps/FireTowerPast.asm:85`
+
+> Fire. Far too hot
+> to go near.
+
+**Celebi** · `maps/FireTowerPast.asm:90`
+
+> Celebi chirps, a
+> small green sound
+> in the smoke.
+>
+> Go home?
+
 ## `data/events/echoes.asm`
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:86`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:87`
 
 > The moss on the
 > shrine glows dimly
@@ -252,12 +267,12 @@
 > listening. Hold
 > still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:98`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:99`
 
 > Moss on a bark-
 > worn trunk.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:103`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:104`
 
 > A bronze bell is
 > hung low on the
@@ -271,25 +286,25 @@
 > no one has untied
 > it.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:117`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:118`
 
 > The bell, silent
 > in its old cloth.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:122`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:123`
 
 > The air here won't
 > hold a memory.
 > You can't save now.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:172`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:173`
 
 > Black water. A
 > drip falls, and
 > the dark answers
 > late.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:179`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:180`
 
 > The water holds
 > the echo, and the
@@ -300,25 +315,25 @@
 > listening. Hold
 > still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:190`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:191`
 
 > The stone lip of
 > the water is worn
 > smooth, as if by
 > many hands.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:197`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:198`
 
 > The worn stone
 > lip, smooth as a
 > bowl.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:250`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:251`
 
 > Scorched stone,
 > cold and black.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:255`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:256`
 
 > The scorched wall
 > is warm, and the
@@ -329,7 +344,7 @@
 > remembers a fire.
 > Hold still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:266`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:267`
 
 > A scorched beam in
 > the wall. The burn
@@ -337,7 +352,7 @@
 > then bends toward
 > the beam.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:274`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:275`
 
 > The scorched beam.
 > The burn bends
@@ -876,3 +891,118 @@
 
 > The shaft answers,
 > late and bright.
+
+## `data/events/echoes_fire.asm`
+
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:145`
+
+> The hall is a
+> little emptier,
+> and a little
+> hotter.
+
+**Boy** · `data/events/echoes_fire.asm:152`
+
+> Boy: The stairs! I
+> can see them, but
+> the fire's between
+> us! Please!
+>
+> Stay low and stay
+> with me. I know
+> the way.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:162`
+
+> The boy bolts for
+> the stairs, and
+> you hear his feet
+> hammering all the
+> way down.
+>
+> Boy: Thank you!
+> I'll tell everyone!
+
+**Sage** · `data/events/echoes_fire.asm:172`
+
+> Sage: I won't leave
+> the bells! I rang
+> for the town when
+> I saw the first
+> flame, and I'll
+> ring again!
+>
+> …No. You're right.
+> The bells can
+> burn. I can't. Lead
+> the way.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:185`
+
+> The sage hurries
+> for the stairs,
+> her sleeves
+> smoking, one hand
+> on her beads. She
+> doesn't look back.
+> She's crying.
+>
+> Sage: May the rain
+> come soon.
+
+**Trainer** · `data/events/echoes_fire.asm:197`
+
+> Trainer: My
+> Pokémon are still
+> in the lower hall!
+> I can't find them!
+> Please, help me!
+>
+> …They're out? Good.
+> Good! Then I can
+> stop shouting.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:208`
+
+> The trainer
+> sprints for the
+> stairs with his
+> hat in his hand,
+> calling a name
+> down the
+> stairwell.
+>
+> Trainer: I'm
+> coming! Don't you
+> dare go back in!
+
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:221`
+
+> CRACK! A beam
+> gives way and a
+> wall of flame
+> jumps closer. The
+> hall is smaller
+> than it was.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:230`
+
+> The rain comes,
+> hissing on the
+> embers, and the
+> fire sinks to ash
+> all at once.
+>
+> Out of the ash
+> three shapes rise.
+> They are small,
+> then very much
+> bigger. They shake
+> out their wet
+> coats and run into
+> the storm, and are
+> gone.
+>
+> You're sure you've
+> seen them
+> somewhere before.

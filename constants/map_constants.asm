@@ -644,6 +644,7 @@ ENDM
 	map_const DRAGONS_DEN_PAST,                           10, 10 ; 29
 	map_const ILEX_CLEARING_PAST,                         10, 10 ; 30
 	map_const WELL_HILL_PAST,                              8, 10 ; 31
+	map_const FIRE_TOWER_PAST,                             8,  8 ; 32
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

@@ -29,9 +29,9 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Mom | 10 | 171 | 1 | johto | J0 | J0 | 0 | 18 | 38 |
 | Rudy | 10 | 95 | 1 | orange-islands | O  | O  | 0 | 0 | 37 |
 | Bill | 10 | 230 | 2 | johto, kanto | J3 | K  | 0 | 13 | 43 |
+| Celebi | 10 | 105 | 9 | johto, kanto | J1 | K  | 7 | 0 | 15 |
 | Daisy | 10 | 154 | 2 | johto, kanto | J2 | K  | 0 | 0 | 31 |
 | Chuck | 9 | 146 | 2 | johto, kanto | J4 | K  | 0 | 0 | 36 |
-| Celebi | 9 | 94 | 8 | johto, kanto | J1 | K  | 6 | 0 | 15 |
 | Morty | 8 | 231 | 3 | johto, kanto | J3 | K  | 0 | 0 | 83 |
 | Misty | 8 | 189 | 3 | kanto | K  | K  | 0 | 0 | 66 |
 | Drake | 8 | 77 | 1 | orange-islands | O  | O  | 0 | 0 | 18 |
@@ -136,9 +136,9 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Fisher | 109 | 1220 | 11.2 |
 | Pokefan F | 107 | 1355 | 12.7 |
 | Fat Guy | 104 | 1431 | 13.8 |
+| Gramps | 103 | 1848 | 17.9 |
 | Gentleman | 101 | 1394 | 13.8 |
 | Swimmer Guy | 100 | 927 | 9.3 |
-| Gramps | 99 | 1787 | 18.1 |
 | Cute Girl | 97 | 1473 | 15.2 |
 | Rocket | 92 | 1056 | 11.5 |
 | Swimmer Girl | 91 | 809 | 8.9 |
@@ -172,7 +172,7 @@ A strand is a set of maps (patterns in `model.py`). Blocks and words are the str
 
 | Strand | Maps | Blocks | Words | Characters (most lines) |
 |---|---:|---:|---:|---|
-| Celebi: Voice of the Forest | 10 | 140 | 2543 | Oak (23), Lyra (10), Red (10), Celebi (6) |
+| Celebi: Voice of the Forest | 11 | 142 | 2561 | Oak (23), Lyra (10), Red (10), Celebi (7) |
 | Cups and tournaments | 9 | 131 | 1630 |  |
 | Mewtwo Strikes Back | 9 | 56 | 721 | Giovanni (5), Mewtwo (1), Celebi (1) |
 | Mt. Silver / Red | 6 | 18 | 232 | Red (2) |

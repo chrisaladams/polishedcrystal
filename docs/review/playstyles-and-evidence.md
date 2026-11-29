@@ -28,9 +28,9 @@ MODEL. Which adventures a player of each style *meets*, by the entry rating of e
 
 | Playstyle | Adventures met | Text blocks | Words | Button presses | Reading time (model) |
 |---|---:|---:|---:|---:|---:|
-| Casual: follows the Field Book, talks to who is in the way | 3 of 12 | 153 | 3675 | 1029 | 27 min |
-| Explorer: also follows hints and tries visible things | 9 of 12 | 271 | 5587 | 1526 | 41 min |
-| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 394 | 7605 | 2040 | 55 min |
+| Casual: follows the Field Book, talks to who is in the way | 3 of 12 | 154 | 3725 | 1042 | 27 min |
+| Explorer: also follows hints and tries visible things | 9 of 12 | 272 | 5637 | 1539 | 41 min |
+| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 406 | 7909 | 2118 | 57 min |
 
 By adventure:
 
@@ -38,9 +38,9 @@ By adventure:
 |---|---|---:|---:|---:|---:|
 | Beneath the Whirl Islands | hinted | 30 | 334 | 80 | 2.3 min |
 | Dragon Legacy | hidden | 5 | 78 | 18 | 0.5 min |
-| Echoes of the Forest | obscure | 88 | 1607 | 411 | 11.5 min |
+| Echoes of the Forest | obscure | 99 | 1861 | 476 | 13.3 min |
 | Elm research | signposted | 23 | 672 | 190 | 4.9 min |
-| Field Notes | signposted | 97 | 2230 | 636 | 16.4 min |
+| Field Notes | signposted | 98 | 2280 | 649 | 16.8 min |
 | Goldenrod lost and found | hidden | 9 | 161 | 44 | 1.2 min |
 | Kurt's season | hinted | 8 | 144 | 34 | 1.0 min |
 | Presence layer / the Three Beasts | hinted | 55 | 1013 | 273 | 7.3 min |
@@ -57,4 +57,4 @@ Whether a player reads an ordinary NPC is their choice, so the base game gets a 
 |---|---:|---:|---:|
 | Lower: scripted scene triggers only | 3220 | 691 | 22 min |
 | Upper: every base-game text block | 81532 | 17156 | 551 min |
-| The expansion, all of it | 7605 | 2040 | 55 min |
+| The expansion, all of it | 7909 | 2118 | 57 min |

@@ -208,6 +208,9 @@ DEF ADVF_ECHO3_G2         EQU 125
 DEF ADVF_ECHO3_G3         EQU 126
 DEF ADVF_ECHO3_G4         EQU 127
 DEF ADVF_ECHO3_WATER      EQU 128 ; the water runs in the trench
+; Echoes 2 redesigned: the Fire Night as a rescue (maps/FireTowerPast.asm, data/events/echoes_fire.asm): the three people reuse
+; ADVF_ECHO2_SAGE / BOY / TRAINER as 'got out'; these count how far the fire has spread
+DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -283,6 +286,7 @@ DEF ADVF_ECHO3_WATER      EQU 128 ; the water runs in the trench
 	const ADVF_NOTE_ECHO4_NOW       ; the scale-shaped stone in the Den shrine
 	const ADVF_NOTE_ECHO1_WORK      ; a day in the charcoal burners' camp
 	const ADVF_NOTE_ECHO3_DIG       ; the stones, the water and the Slowpoke
+	const ADVF_NOTE_ECHO2_RESCUE    ; the rescue on the fire night
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

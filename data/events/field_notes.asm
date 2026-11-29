@@ -42,6 +42,7 @@ FieldNotesTable:
 	field_note ADVF_NOTE_ECHO3_PEOPLE, FieldNoteEcho3People, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO3_SHAFT, FieldNoteEcho3Shaft, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO3_NOW, FieldNoteEcho3Now, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO2_RESCUE, FieldNoteEcho2Rescue, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO2_SAGE, FieldNoteEcho2Sage, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO2_BOY, FieldNoteEcho2Boy, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO2_TRAINER, FieldNoteEcho2Trainer, ADVALBUM_ECHOES
@@ -1062,6 +1063,23 @@ FieldNoteEcho3Dig:
 	cont "to notice, and"
 	cont "ages more to look"
 	cont "pleased."
+	done
+
+FieldNoteEcho2Rescue:
+	text "The Fire Night."
+	para "The Bell Tower was"
+	line "burning, and I got"
+	cont "a boy, a sage and"
+	cont "a trainer down the"
+	cont "stairs before the"
+	cont "fire reached them."
+	cont "When the rain"
+	cont "came, three shapes"
+	cont "rose out of the"
+	cont "ashes and ran off"
+	cont "into the storm. I"
+	cont "think I know who"
+	cont "they became."
 	done
 
 FieldNoteStationFound:

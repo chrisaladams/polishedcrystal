@@ -24,6 +24,9 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Echoes of the Forest | DragonsDenPast npc (10, 11) | `EchoScaleDratiniFar` | (none) |  |  |
 | Echoes of the Forest | DragonsDenPast npc (6, 14) | `EchoScaleElderFar` | flag ADVF_ECHO4_DONE |  |  |
 | Echoes of the Forest | DragonsDenPast npc (9, 10) | `EchoScaleRinFar` | flag ADVF_ECHO4_DONE; flag ADVF_ECHO4_ELDER |  |  |
+| Echoes of the Forest | FireTowerPast npc (12, 12) | `FireRescueSageFar` | (none) |  |  |
+| Echoes of the Forest | FireTowerPast npc (4, 12) | `FireRescueBoyFar` | (none) |  |  |
+| Echoes of the Forest | FireTowerPast npc (8, 9) | `FireRescueTrainerFar` | (none) |  |  |
 | Echoes of the Forest | IlexClearingPast bg (10, 3) | `EchoIlexBellFar` | flag ADVF_ECHO1_BELL; flag ADVF_ECHO1_CLOTH |  |  |
 | Echoes of the Forest | IlexClearingPast bg (4, 12) | `EchoIlexClothFar` | flag ADVF_ECHO1_BELL; flag ADVF_ECHO1_KILN; flag ADVF_ECHO1_CLOTH |  |  |
 | Echoes of the Forest | IlexClearingPast npc (12, 13) | `EchoIlexKeeperFar` | flag ADVF_ECHO1_BELL; flag ADVF_ECHO1_KEEPER |  |  |
@@ -110,7 +113,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Sprout Tower bells | SproutTower3F npc (11, 3) | `SproutSageRenScriptFar` | ADVC_SPROUT_BELLS ≥ 3 | sages in the tower | signposted |
 | Tin Tower dawn | TinTowerRoof step (6, 8) | `TinTowerDawnVigilFar` | flag ADVF_VIGIL_DONE; flag ADVF_FEATHER_RAIN; flag ADVF_NOTE_LYRA_SAW; ADVC_FEATHER ≥ 1; ADVC_SPROUT_BELLS ≥ 3; ADVC_ECHO_FIRE ≥ 2; ADVC_ECHOES ≥ 2; ADVC_ALPH_RECORDS ≥ 1; ADVC_BEASTS ≥ 1; ADVC_ELM_RESEARCH ≥ 1; EVENT_FOUGHT_HO_OH; key item RAINBOW_WING; time of day: MORN | feather in the rain, then dawn on the roof: no hint | obscure |
 
-**Ratings across 99 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 66.
+**Ratings across 102 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 69.
 
 ## Dependencies between adventures
 
@@ -174,7 +177,7 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVC_BEASTS` | presence.asm | echoes.asm, vigil.asm | read by other content |
 | `ADVC_DAWN` | vigil.asm | - | NOTHING READS IT |
 | `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm, echoes_ilex.asm | echoes.asm, elm_research.asm, vigil.asm | read by other content |
-| `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm | echoes.asm, vigil.asm | read by other content |
+| `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm, echoes_fire.asm | echoes.asm, vigil.asm | read by other content |
 | `ADVC_ECHO_SCALE` | echoes_scale.asm, rite.asm | DragonsDenB1F.asm, echoes_scale.asm, rite.asm | read by other content |
 | `ADVC_ECHO_WELL` | SlowpokeWellPast.asm, echoes.asm, echoes_well.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVC_ELM_RESEARCH` | Route30.asm, Route31.asm, elm_research.asm | elm_research.asm, vigil.asm | read by other content |
@@ -203,11 +206,12 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_ECHO1_KILN` | IlexForestPast.asm, echoes_ilex.asm | IlexForestPast.asm, echoes_ilex.asm | once-only guard (read only where set) |
 | `ADVF_ECHO1_PRESENT` | echoes.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVF_ECHO1_WOOD` | echoes_ilex.asm | echoes_ilex.asm | once-only guard (read only where set) |
-| `ADVF_ECHO2_BOY` | BurnedTowerPast.asm | BurnedTowerPast.asm | once-only guard (read only where set) |
+| `ADVF_ECHO2_BOY` | BurnedTowerPast.asm | BurnedTowerPast.asm, FireTowerPast.asm, echoes_fire.asm | read by other content |
 | `ADVF_ECHO2_ENTERED` | echoes.asm | - | NOTHING READS IT |
 | `ADVF_ECHO2_PRESENT` | echoes.asm | echoes.asm | once-only guard (read only where set) |
-| `ADVF_ECHO2_SAGE` | BurnedTowerPast.asm | BurnedTowerPast.asm | once-only guard (read only where set) |
-| `ADVF_ECHO2_TRAINER` | BurnedTowerPast.asm | BurnedTowerPast.asm | once-only guard (read only where set) |
+| `ADVF_ECHO2_SAGE` | BurnedTowerPast.asm | BurnedTowerPast.asm, FireTowerPast.asm, echoes_fire.asm | read by other content |
+| `ADVF_ECHO2_SHAPES` | echoes_fire.asm | - | NOTHING READS IT |
+| `ADVF_ECHO2_TRAINER` | BurnedTowerPast.asm | BurnedTowerPast.asm, FireTowerPast.asm, echoes_fire.asm | read by other content |
 | `ADVF_ECHO3_CHILD` | SlowpokeWellPast.asm, echoes_well.asm | SlowpokeWellPast.asm | once-only guard (read only where set) |
 | `ADVF_ECHO3_DIGGER` | SlowpokeWellPast.asm, echoes_well.asm | SlowpokeWellPast.asm | once-only guard (read only where set) |
 | `ADVF_ECHO3_ENTERED` | echoes.asm | - | NOTHING READS IT |
@@ -293,5 +297,5 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
 
-**19 of 122 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**20 of 123 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO2_SHAPES`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 
