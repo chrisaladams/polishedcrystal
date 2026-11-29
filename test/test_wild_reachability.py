@@ -392,6 +392,60 @@ class SpawnPathTests(unittest.TestCase):
             self.assertTrue(h.reg.F & 0x10)
         self.assertEqual(h.call('CountWildMons'), 6)
 
+    def test_local_habitat_census_separates_water_land_and_other_maps(self):
+        h, k = self.h, self.K
+        group, number = k['GROUP_ROUTE_29'], k['MAP_ROUTE_29']
+        self.write('wMapGroup', group)
+        self.write('wMapNumber', number)
+        self.write('wXCoord', 20)
+        self.write('wYCoord', 20)
+        self.wild('GEODUDE', k['WILD_PASSIVE'], (24, 24))
+        bank, base = h.symbols['wWildDormant']
+        for i, (x, origin) in enumerate(((18, number), (32, number), (18, number + 1))):
+            row = (k['GEODUDE'], 1, 0, 5, 0, k['HABITAT_WATER'], 0, 0, x, 24, x, 24, group, origin)
+            for j, value in enumerate(row):
+                h.mem[bank, base + i * k['DORMANT_WILD_LENGTH'] + j] = value
+        h.call('CountLocalWildMons')
+        self.assertEqual((self.read('wWildLandResidents'), self.read('wWildWaterResidents')), (1, 1))
+
+    def test_neutral_palette_sharing_requires_exact_loaded_key(self):
+        h = self.h
+        self.write('wUsedObjectPals', 1 << 2)
+        self.write('wLoadedObjPalType', 1 << 2)
+        self.write('wLoadedObjPal2', 0x34)
+        h.mem[h.addr('wLoadedObjPalGlows') + 2] = 0
+        h.mem[h.addr('wLoadedObjPalPrevGlows') + 2] = 0
+        h.call('HasUsedNeutralObjPalette', a=0x34)
+        self.assertTrue(h.reg.F & 0x10)
+        h.call('HasUsedNeutralObjPalette', a=0x43)
+        self.assertFalse(h.reg.F & 0x10)
+        h.mem[h.addr('wLoadedObjPalPrevGlows') + 2] = 1
+        h.call('HasUsedNeutralObjPalette', a=0x34)
+        self.assertFalse(h.reg.F & 0x10)
+        self.write('wUsedObjectPals', 1 << 6)
+        self.write('wLoadedObjPalType', 1 << 6)
+        self.write('wLoadedObjPal6', 0x34)
+        h.mem[h.addr('wLoadedObjPalGlows') + 6] = 0
+        h.mem[h.addr('wLoadedObjPalPrevGlows') + 6] = 0
+        h.call('HasUsedNeutralObjPalette', a=0x34)
+        self.assertFalse(h.reg.F & 0x10)
+
+    def test_vertical_wild_movement_reserves_rows_for_other_actors(self):
+        h, k = self.h, self.K
+        for slot, pos in enumerate(((30, 24), (26, 25), (34, 26))):
+            self.wild('GEODUDE', k['WILD_PASSIVE'], pos, slot=slot)
+            self.write(f'wObject{slot + 1}Sprite', k['SPRITE_WILD_MON'])
+        moving = h.addr('wObject1Struct')
+        h.reg.B, h.reg.C = moving >> 8, moving & 255
+        h.reg.D, h.reg.E = 30, 25
+        h.call('CheckWildMonMotionRow')
+        self.assertTrue(h.reg.F & 0x10)
+        self.write('wObject3Sprite', 0)
+        h.reg.B, h.reg.C = moving >> 8, moving & 255
+        h.reg.D, h.reg.E = 30, 25
+        h.call('CheckWildMonMotionRow')
+        self.assertFalse(h.reg.F & 0x10)
+
     def test_sweet_honey_lure_lasts_twelve_steps_and_uses_player_tile(self):
         k = self.K
         self.player()

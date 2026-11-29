@@ -402,11 +402,19 @@ CheckWildMonCoordRoom:
 	ret
 
 GetDormantWildSlot:
-	push bc
-	ld hl, wWildDormant
-	ld bc, DORMANT_WILD_LENGTH
-	rst AddNTimes
-	pop bc
+	; a * 14 = a * 16 - a * 2. All sixteen offsets fit in one byte.
+	assert NUM_DORMANT_WILD_MONS == 16 && DORMANT_WILD_LENGTH == 14
+	add a
+	ld l, a
+	add a
+	add a
+	add a
+	sub l
+	add LOW(wWildDormant)
+	ld l, a
+	adc HIGH(wWildDormant)
+	sub l
+	ld h, a
 	ret
 
 ReserveDormantWildSlot:
@@ -480,6 +488,120 @@ DormantWildMonPosition:
 	xor a
 	ret
 
+CountLocalWildMons:
+; Separate shore water and land targets. Count prepared records in the
+; approach band too, so a blocked activation cannot cause a spawn backlog.
+	ld a, [wMapGroup]
+	ld b, a
+	ld a, [wMapNumber]
+	ld c, a
+	ld a, [wXCoord]
+	sub WILD_ACTIVATION_MARGIN
+	ld d, a
+	ld a, [wYCoord]
+	sub WILD_ACTIVATION_MARGIN
+	ld e, a
+	ld a, BANK(wWildMons)
+	call .Census
+	ld a, d
+	ld [wWildLandResidents], a
+	ld a, e
+	ld [wWildWaterResidents], a
+	ret
+
+.Census:
+	call StackCallInWRAMBankA
+	ld hl, wWildCensusX
+	ld a, d
+	ld [hli], a
+	ld a, e
+	ld [hli], a
+	ld a, b
+	ld [hli], a
+	ld [hl], c
+
+	lb de, 0, 0
+	ld hl, wWildMons
+	ld c, NUM_WILD_MONS
+.active
+	ld a, [hl]
+	and a
+	call nz, .CountHabitat
+	ld a, WILDMON_LENGTH
+	call .Advance
+	dec c
+	jr nz, .active
+
+	ld hl, wWildDormant
+	ld c, NUM_DORMANT_WILD_MONS
+.dormant
+	ld a, [hl]
+	and a
+	jr z, .next
+	push hl
+	push bc
+	ld bc, DORMANT_WILD_X
+	add hl, bc
+	ld a, [wWildCensusX]
+	ld b, a
+	ld a, [hli]
+	sub b
+	cp WILD_VISIBLE_COLUMNS + 2 * WILD_ACTIVATION_MARGIN
+	jr nc, .not_local
+	ld a, [wWildCensusY]
+	ld b, a
+	ld a, [hli]
+	sub b
+	cp WILD_VISIBLE_ROWS + 2 * WILD_ACTIVATION_MARGIN
+	jr nc, .not_local
+	inc hl
+	inc hl
+	ld a, [wWildCensusGroup]
+	cp [hl]
+	jr nz, .not_local
+	inc hl
+	ld a, [wWildCensusMap]
+	cp [hl]
+	jr z, .local
+.not_local
+	pop bc
+	pop hl
+	jr .next
+.local
+	pop bc
+	pop hl
+	call .CountHabitat
+.next
+	ld a, DORMANT_WILD_LENGTH
+	call .Advance
+	dec c
+	jr nz, .dormant
+	ret
+
+.CountHabitat:
+	push hl
+	push bc
+	ld bc, WILDMON_HABITAT
+	add hl, bc
+	ld a, [hl]
+	pop bc
+	pop hl
+	cp HABITAT_WATER
+	jr z, .water
+	inc d
+	ret
+.water
+	inc e
+	ret
+
+.Advance:
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ret
+
 CheckDormantWildMonRoom:
 ; The spacing check includes dormant residents of this map.
 	ld c, 0
@@ -519,6 +641,7 @@ CheckDormantWildMonRoom:
 RememberNewWildMon:
 ; Record the spawn before allocating graphics. Failed activation can be
 ; retried on a later step when the resident is outside the viewport again.
+	push de
 	call ReserveDormantWildSlot
 	push hl
 	ld a, [wMapGroup]
@@ -532,6 +655,29 @@ RememberNewWildMon:
 	ld e, l
 	ld hl, wWildWorkingMon
 	call CopyWildMonIdentity
+	pop de
+	; Give placement and graphics separate steps unless a move in the
+	; current direction could bring this particular sprite into the view.
+	ld a, [wPlayerDirection]
+	cp OW_UP
+	jr z, .up
+	cp OW_LEFT
+	jr z, .left
+	cp OW_RIGHT
+	jr z, .right
+	dec e ; move the reference point north one relative tile
+	jr .imminent
+.up
+	inc e
+	jr .imminent
+.left
+	inc d
+	jr .imminent
+.right
+	dec d
+.imminent
+	call WildMonTileMayBeVisible
+	ret nc
 	jmp TryActivateDormantWildMon
 .Place:
 	call StackCallInWRAMBankA
@@ -556,7 +702,7 @@ TryActivateDormantWildMon:
 ; At most one activation per completed step, and only in the approach band
 ; outside the complete sprite footprint. No activation on camera-only turns.
 	call FindFreeWildSlot
-	jr c, .no_room
+	jr c, .slots_full
 	ld [wWildMonSpawnSlot], a
 	ld c, 0
 .loop
@@ -569,7 +715,7 @@ TryActivateDormantWildMon:
 	call WildMonInTileBand
 	jr nc, .next
 	call WildMonTileMayBeVisible
-	jr c, .next
+	jr c, .record_in_view
 	call CheckWildMonCoordRoom
 	jr c, .next
 	push de
@@ -586,6 +732,8 @@ TryActivateDormantWildMon:
 	pop bc
 	jr c, .advance
 	jr .found
+.record_in_view
+	jr .next
 .next
 	pop bc
 .advance
@@ -593,6 +741,12 @@ TryActivateDormantWildMon:
 	ld a, c
 	cp NUM_DORMANT_WILD_MONS
 	jr c, .loop
+.no_local_resident
+	and a
+	ret
+.slots_full
+	and a
+	ret
 .no_room
 	and a
 	ret
@@ -601,6 +755,13 @@ TryActivateDormantWildMon:
 	push bc
 	push de
 	call CanActivateWildMon
+	pop de
+	pop bc
+	jr c, .restore_actor
+	jr nz, .no_room ; busy object budget, regardless of palette
+	push bc
+	push de
+	call CanShareDormantWildPalette
 	pop de
 	pop bc
 	jr nc, .no_room
@@ -704,6 +865,40 @@ ValidateDormantWildRoamer:
 	scf
 	ret
 
+CanShareDormantWildPalette:
+; Only neutral, ordinary habitat tiles can use this fast path. Forms and
+; shininess must resolve to the exact palette already owned by a live actor.
+	push bc
+	call GetCoordTileCollision
+	pop bc
+	cp COLL_FLOOR
+	jr z, .neutral
+	cp COLL_TALL_GRASS
+	jr z, .neutral
+	cp COLL_LONG_GRASS
+	jr z, .neutral
+	cp COLL_WATER
+	jr z, .neutral
+	and a
+	ret
+.neutral
+	ld a, c
+	call GetDormantWildSlot
+	ld de, wWildWorkingMon
+	call CopyWildMonIdentity
+	ld hl, wWildWorkingMon
+	ld a, [hli]
+	ld [wCurIcon], a
+	ld a, [hli]
+	ld [wCurIconForm], a
+	ld a, [hl]
+	ld [wCurIconShiny], a
+	farcall GetOverworldMonIconPalette
+	farcall HasUsedNeutralObjPalette
+	ret nc
+.palette_shared
+	ret
+
 CanActivateWildMon:
 ; Reserve room for NPCs, follower, weather and their palettes. A fully
 ; occupied row is checked separately against the proposed position.
@@ -729,6 +924,9 @@ CanActivateWildMon:
 .done
 	ld a, c
 	cp e
+	ret c
+.palette_rejected
+	xor a ; distinguish palette denial from the busy object limit
 	ret
 .no
 	and a

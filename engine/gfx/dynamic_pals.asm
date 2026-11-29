@@ -295,6 +295,59 @@ ScanObjectStructPals:
 	ld h, a
 	ret
 
+HasUsedNeutralObjPalette::
+; a = raw icon palette pair. Carry only for an in-use, non-weather slot
+; with the exact ID, palette type and neutral current/previous glow.
+	ld d, a
+	swap a
+	and $f
+	ld e, a
+	ld a, d
+	and $f
+	cp e
+	ld e, 1
+	jr nz, .type_ready
+	dec e
+	ld d, a
+.type_ready
+	ld a, [wUsedObjectPals]
+	res PAL_OW_WEATHER, a ; preserve weather capacity even just before a swap
+	ld b, a
+	ld a, [wLoadedObjPalType]
+	ld c, a
+	ld hl, wLoadedObjPal0
+.loop
+	srl b
+	jr nc, .next
+	ld a, [hl]
+	cp d
+	jr nz, .next
+	ld a, c
+	and 1
+	cp e
+	jr nz, .next
+	push hl
+	push bc
+	ld bc, wLoadedObjPalGlows - wLoadedObjPal0
+	add hl, bc
+	ld a, [hl]
+	ld bc, wLoadedObjPalPrevGlows - wLoadedObjPalGlows
+	add hl, bc
+	or [hl]
+	pop bc
+	pop hl
+	jr z, .shared
+.next
+	srl c
+	inc hl
+	ld a, b
+	and a
+	jr nz, .loop
+	ret
+.shared
+	scf
+	ret
+
 MarkUsedPal:
 	push de
 	push bc

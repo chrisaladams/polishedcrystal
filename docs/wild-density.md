@@ -92,7 +92,7 @@ ROM0 146 bytes free (unchanged); WRAM0 3 bytes free (was 9); the new code is in 
 
 ## 9. Suites
 
-**Not yet recorded.** The regression suite on this build shows failures in `test_boundaries.map_edges` (the player walks off the edge of some cave maps); the R4 checkpoint passed them, so the rework is the suspect and is being investigated. Until that is resolved and the full regression and general suites pass, this rework is **not finished**.
+This section originally tracked a four-slot build with a cave-boundary regression. The follow-up checkpoints and their test results are recorded below.
 
 ## 10. Seamless presence follow-up
 
@@ -136,3 +136,85 @@ Nine maps were sampled at morning, day and night. Map entry and time were inject
 A controlled emulator test allocated all six graphical slots. Completed out-and-back walks in Ilex Forest, Union Cave, Lake of Rage and Routes 26 and 30 reactivated original residents at their cached tiles. The National Park retrace retained a resident in the cache through the end of the walk. National Park had the largest walking-lag increase in this sample, from 6.9% to 10.7%. A separate frame-by-frame check sampled 6,464 overworld frames in National Park and on Routes 29 and 30, with a maximum of 32 sprites and 10 on a scanline. Original hardware testing is still outstanding.
 
 The final build passed 121 PyBoy regression checks, 117 PyBoy general checks and 17 direct ROM checks. The standalone behavior smoke test reported zero problems. The general suite skipped its Gearboy cross-check. SameBoy was unavailable in this environment.
+
+## 11. Population utilization and frame pacing
+
+The refinement keeps six graphical slots, 16 dormant records and the existing save format. The compatible PyBoy runs compare `4131b759` (four slots), `f11a977` (initial six slots), and the refined build.
+
+### Admission and workload
+
+- Placement now visits up to 14 distinct off-screen tiles from a randomized start. The perimeter is sampled without weighting the direction the player faces. The three-tile resident separation, valid collision, active scene buffers and door checks still apply. Graphics wait for a later step unless continuing in the present direction would reveal the new resident on the next step.
+- Land uses the existing flood-fill population allowance. A shore with sufficient sampled water and a water encounter table has a separate allowance of two nearby aquatic residents. The census counts live actors and nearby prepared records so a blocked activation cannot build up a backlog. Surfing uses the reachable water allowance. Grass, clearings, shorelines and cave rock continue to affect land placement through the habitat preferences. Land species share one allowance across those terrains. Regional encounter tables, slot probabilities, encounter-rate multipliers, forms and time-of-day inputs are unchanged.
+- The reach query caches its collision-to-reach translation for the current terrain mode. Every real path query still rebuilds the local flood from current map blocks and object positions. Shore surveys are advisory for two tiles of travel, and aquatic placement from shore avoids a land flood. The dormant scan uses direct record offsets. Placement, graphical activation and a special resident's attempt share the completed-step workload.
+- The palette check can admit a dormant resident that reuses an already-in-use palette. It checks the exact palette key, type and neutral glow state, excludes the weather slot, and leaves form and shininess in the original palette lookup.
+- Activation and vertical movement both consider destination and in-flight tile rows. At most two wild actors reserve overlapping rows in that forecast, leaving six scanline entries for other actors and effects. VBlank can now copy the overworld sprite table only after object composition, weather and the existing scanline limiter finish. Previously, VBlank could take the table partway through that work. That race was reproduced in National Park with 12 candidate sprites on a scanline in the table copied to emulated hardware OAM.
+- The live and dormant allocations remain unchanged. The added working state uses 11 bytes of banked WRAM, six in bank 1 and five in bank 2. The linker reports four free bytes in fixed WRAM, four in bank 1 and 1,324 in bank 2. The build keeps 13 object structs and a 4 MiB ROM image.
+
+### Reproduce the profiles
+
+Use the ROM with matching symbols. The sampler injects position, time and bike/surf state. Movement, turns, retraces, menus and the Route 29 connection use actual input. `--encounters` runs the battle entry routine before restoring the fixture to continue the sample. The report separates contact dispatches from battle starts and uses completed tile steps as the encounter denominator. Trainers, warps and blocked routes can shorten samples. The same scenarios are used on each ROM, and encounter or collision differences can make the resulting paths differ.
+
+```sh
+python3 utils/wild/measure.py polishedcrystal-3.2.3.gbc /tmp/wild-7.json 95 \
+  ROUTE_29 ROUTE_32 ROUTE_40 ILEX_FOREST UNION_CAVE_1F LAKE_OF_RAGE NATIONAL_PARK \
+  --seed 7 --frame-oam --encounters --connection
+python3 utils/wild/measure.py polishedcrystal-3.2.3.gbc /tmp/wild-surf.json 75 \
+  LAKE_OF_RAGE ROUTE_40 ROUTE_41 --seed 7 --mode surf --frame-oam
+```
+
+Use seed 29 for the second walk and `--mode run` or `--mode bike` for the faster modes. The JSON includes candidate rejection labels, active-slot histograms, local habitat populations, total dormant-cache occupancy across maps, frame gaps, setup time, palette use, exact reactivation matches, and separate frame samples for shadow and DMA OAM. The DMA scanline count includes objects hidden horizontally because line selection uses their Y coordinate. An older ROM reports only the gates exposed by its symbols. Graphics timings and spawn-attempt timings can overlap. Map setup uses elapsed emulator frames as well as VBlank deltas because setup can run with the LCD disabled.
+
+### Regression checkpoints
+
+The R4 checkpoint's 125 regression runs comprised 117 PyBoy runs and eight SameBoy model runs. The eight were two Violet Outskirts warp configurations, three Lake of Rage configurations and three Rising Star HUD configurations. `f11a977` added three wild-density tests and one seamless presence test. Its reported 121 was the PyBoy subset, and its default regression plan contained 129 runs. No R4 tests were removed, replaced or consolidated. The refinement adds three direct ROM tests for the habitat census, exact palette reuse and vertical scanline reservations.
+
+### Two-seed walking results
+
+Seeds 7 and 29 each requested 95 moving samples per time of day on seven maps. The walking lag figures below divide missed frames by measured frames. Population means are weighted by moving samples. The measured spawn maximum differs from the earlier nine-map comparison because this run used different maps, seeds and battle handling.
+
+| Measure | Four slots | Initial six slots | Refined six slots |
+|---|---:|---:|---:|
+| Moving samples | 3,982 | 3,824 | 3,890 |
+| Mean visible / peak visible | 0.99 / 4 | 1.18 / 5 | 1.14 / 4 |
+| Mean active / peak active | 1.27 / 4 | 2.02 / 5 | 2.06 / 6 |
+| Samples with at least four active | 4.5% | 10.5% | 10.7% |
+| Mean dormant / peak dormant on the current map | — | 1.38 / 15 | 1.22 / 8 |
+| Empty-screen frequency | 44.0% | 35.0% | 35.1% |
+| Visible creations / ordinary removals | 135 / 0 | 0 / 0 | 0 / 0 |
+| Off-screen graphical activations | — | 236 | 251 |
+| Exact archive restores | — | 112 / 112 | 137 / 137 |
+| Missed walking frames | 5.18% | 6.23% | 4.95% |
+| Longest consecutive miss | 10 | 10 | 6 |
+| Average / maximum spawn cost in VBlanks | 0.34 / 7 | 0.47 / 8 | 0.24 / 4 |
+| Average / maximum graphics cost in VBlanks | — | 0.74 / 2 | 0.63 / 2 |
+| Average / maximum covered map setup in emulator frames | 28.05 / 35 | 29.48 / 35 | 29.19 / 34 |
+| Peak DMA OAM visible entries / on a scanline | 38 / 12 | 38 / 12 | 34 / 10 |
+| Frames with over 10 in DMA OAM | 3 / 91,681 | 3 / 88,281 | 0 / 90,242 |
+
+Route 32 averaged 0.16 visible aquatic residents across seeds, up from 0.06. Lake of Rage rose from 0.07 to 0.21 while Route 40 fell from 0.36 to 0.17 on foot. Union Cave averaged 1.98 visible, up from 1.42. National Park held at 2.01 vs. 2.02 visible, with walking lag falling from about 13.2% to 8.6%. Ilex Forest averaged 0.95 vs. 1.04 visible. The average across maps did not increase in this sample. Six slots were occupied on five walking samples, so the comparison gives little reason to expand the slot count.
+
+Four further walking seeds (3, 11, 19 and 43, with up to 110 samples per time of day) confirmed the trade-off. Across 8,827 initial and 8,985 refined moving samples, mean visible density was 1.17 in both builds, visible aquatic density rose from 0.13 to 0.18, empty screens fell from 33.2% to 32.0%, and missed frames fell from 6.38% to 5.37%. All six slots were occupied on 22 initial samples and 14 refined samples. Route 29 and Route 32 were quieter overall, while Union Cave increased from 1.30 to 1.98 visible. The additional refined runs had zero visible lifecycle events and 314 exact reactivations in 314 attempts.
+
+The initial six-slot profiles hit 435 shared crowding checks, the busy-object gate 213 times and the palette gate 186 times. The refined walk considered 3,692 candidate positions. Unreachable terrain blocked 791, wrong terrain blocked 771, preferred-habitat checks blocked 481, and active/dormant spacing blocked 80 and 11 respectively. There were 79 habitat-cap denials and 1,243 cooldown skips. The row check blocked 225 admissions and motion prediction deferred 173 vertical moves. The palette reserve was reached 44 times and 19 of those calls found an exact reusable palette. Busy-object admission was denied 123 times, and 288 dormant-record visits deferred a resident already inside the viewport. There were four activation visits with all six slots full and no observed live object allocator failures. These are gate counts. A record or the same position may be tried on successive steps. Flood calls fell from 339 to 294. The refined calls averaged 1.42 elapsed emulator frames and never crossed more than two VBlanks. The old ROM exposed no exit symbol for measuring an individual flood.
+
+The two Route 29 crossings into Cherrygrove each retained all three outgoing graphical residents through the boundary, with zero visible creations or removals. The 42 walking menu checks preserved the resident identities and generated no lifecycle events. `--encounters` observed 217 battle starts in 4,674 completed steps, compared with 186 in 4,532 on the initial six-slot build. In Union Cave, the refined build started 79 battles across both seeds, up from 38. Each refined seed encountered five distinct resident keys, with one resident triggering as many as 22 starts as the fixture rewound. These values measure real battle entry under the test route. Continuous play that finishes or flees battles needs a separate measurement before interpreting the rate as encounter balance.
+
+| Refined movement mode | Moving samples | Mean visible / peak visible | Peak active | Exact archive restores | Frames over 10 in DMA OAM |
+|---|---:|---:|---:|---:|---:|
+| Running | 1,220 | 1.75 / 4 | 6 | 66 / 66 | 0 / 19,762 |
+| Cycling | 1,113 | 1.81 / 4 | 5 | 113 / 113 | 0 / 17,175 |
+| Surfing | 1,237 | 1.60 / 5 | 6 | 193 / 193 | 0 / 58,821 |
+
+The faster modes also used seeds 7 and 29 at morning, day and night. All had zero visible creations, activations and ordinary removals. National Park cycling still missed 34.5–38.8% of measured frames. The same seed-29 case missed 38.9% on the initial six-slot build.
+
+The remaining opportunities are to evaluate prioritizing already established off-screen residents by time to reach the camera, check which nearby water can be reached by Surf, and profile National Park's fast-movement work by subsystem. The candidate counts favor improving terrain selection and failed-work scheduling before revisiting resident spacing or adding graphical slots.
+
+### Validation and limits
+
+The final PyBoy runs passed 121 regression and 117 general checks, with one Gearboy cross-check skipped. All 20 direct ROM tests and `make test` passed. Two full wild-behavior sweeps found zero problems across 517 and 513 Pokémon with different save fixtures. They also exercise the save, Repel, Sweet Honey, roaming, shiny palette and Bug-Catching Contest paths. The full follower sprite and palette check passed for 394 Pokémon and forms.
+
+The ordinary map reachability audit passed. Its exhaustive wild-spawn extension flagged 14 covered-entry positions on the refinement and seven on `f11a977` with the same save. The 14 positions all had the open-water collision. The audit checks reachability from map entrances, while shoreline placement checks nearby water and its encounter table. The refined build produced more audit flags, including in Olivine and Vermilion ports. Whether these water positions have a legal Surf approach during normal play remains open. Resolve that before raising shoreline population further.
+
+The save-based postgame suite passed 24 of 27 checks with a six-member party. One of the three failed checks was the link-rules script, which passed when rerun with a Pokécenter save that had obtained a starter. The other two were the exhaustive wild-spawn audit and the Championship prize-persistence script. The prize script reported the same five failures on the initial and refined six-slot ROMs with the same fixture. The random-team script also reported Mr. Mime and Mr. Rime as a duplicate on both ROMs because it compares the first underscore-separated part of their names. The three water-zone discrepancies in the PyBoy fallback for the SameBoy encounter-table sweep reproduced exactly on the earlier ROM. Isolated 150-draw runs in Scary Cave 1F, Scary Cave Shipwreck and Slowpoke Well B1F returned the expected water species on both ROMs.
+
+SameBoy and Gearboy were unavailable. The cable test needs the Cython serial extension, which could not be installed in this environment. The frame counts and resource use are emulator evidence. An original Game Boy Color and physical link cable still need verification.

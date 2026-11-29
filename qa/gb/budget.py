@@ -2,20 +2,26 @@
 Read from the shadow OAM the game is about to copy, so it counts what a frame will really try to draw."""
 
 
-def oam_budget(g):
-    """(visible sprites, the most on one scanline) from wShadowOAM."""
-    base = g.sym['wShadowOAM'][1]
-    tall = 16 if g.mem[0xff40] & 4 else 8        # LCDC bit 2: 8x16 sprites
+def oam_budget(g, *, hardware=False):
+    """(visible sprites, most on a scanline) for shadow or DMA-copied OAM."""
+    base = 0xfe00 if hardware else g.sym['wShadowOAM'][1]
+    tall = 16 if g.mem[0xff40] & 4 else 8
+    top = 16 - tall if hardware else 0
     lines = {}
     count = 0
     for i in range(40):
         y, x = g.read(base + 4 * i), g.read(base + 4 * i + 1)
-        if 0 < y < 160 and 0 < x < 168:
+        if not top < y < 160:
+            continue
+        visible_x = 0 < x < 168
+        if visible_x:
             count += 1
+        # The PPU selects objects by Y even when their entire width is hidden.
+        if visible_x or hardware:
             for line in range(y - 16, y - 16 + tall):
                 if 0 <= line < 144:
                     lines[line] = lines.get(line, 0) + 1
-    return count, (max(lines.values()) if lines else 0)
+    return count, max(lines.values(), default=0)
 
 
 class BudgetWatch:
@@ -35,6 +41,7 @@ class LagMeter:
     def __init__(self, g):
         self.g, self.frames, self.lag = g, 0, 0
         self.prev = g.rd('hVBlankCounter')
+        self.gaps = []
         g.hook('DelayFrame', self._on_call)
 
     def _on_call(self, _):
@@ -44,6 +51,7 @@ class LagMeter:
         if delta:
             self.frames += delta
             self.lag += delta - 1
+            self.gaps.append(delta - 1)
 
     @property
     def percent(self):

@@ -47,17 +47,20 @@ def identity(g, slot):
     return tuple(g.rd('wWildMons', slot * WILDMON_LENGTH + i) for i in range(WILDMON_LENGTH - 1))
 
 
-def dormant_mons(g):
+def dormant_records(g):
     if 'wWildDormant' not in g.sym:
         return []
-    key = (g.rd('wMapGroup'), g.rd('wMapNumber'))
     size = g.sym['wWildDormantEnd'][1] - g.sym['wWildDormant'][1]
-    out = []
-    for i in range(0, size, DORMANT_LENGTH):
-        row = tuple(g.rd('wWildDormant', i + j) for j in range(DORMANT_LENGTH))
-        if row[0] and row[12:] == key:
-            out.append((row[:7], row[8] - 4, row[9] - 4, row[10] - 4, row[11] - 4))
-    return out
+    return [tuple(g.rd('wWildDormant', i + j) for j in range(DORMANT_LENGTH))
+            for i in range(0, size, DORMANT_LENGTH) if g.rd('wWildDormant', i)]
+
+
+def dormant_mons(g, records=None):
+    key = (g.rd('wMapGroup'), g.rd('wMapNumber'))
+    if records is None:
+        records = dormant_records(g)
+    return [(row[:7], row[8] - 4, row[9] - 4, row[10] - 4, row[11] - 4)
+            for row in records if row[12:] == key]
 
 
 def active_residents(g):
@@ -174,7 +177,7 @@ class PresenceProbe:
             return
         g = self.g
         if g.rd('wWildMonSpawnMode') & 2:
-            self.counts['prefill_spawn_events'] += 1
+            self.counts['prefill_spawn_events' if self.covered_entry else 'connection_prefill_events'] += 1
         else:
             self.counts['exploration_spawn_events'] += 1
             if tile_intersects(g, g.reg.D - 4, g.reg.E - 4):
@@ -260,7 +263,7 @@ class PresenceProbe:
     def summary(self):
         keys = ('visible_spawn_events', 'visible_despawn_events', 'visible_activation_events',
                 'offscreen_activation_events', 'exploration_spawn_events', 'exploration_despawn_events',
-                'archived_residents_reactivated', 'archived_residents_restored_exactly')
+                'archived_residents_reactivated', 'archived_residents_restored_exactly', 'connection_prefill_events')
         out = {k: self.counts[k] for k in keys}
         out['frame_costs_vblanks'] = {
             k: {'calls': len(v), 'mean': round(sum(v) / len(v), 2), 'max': max(v)}
@@ -279,7 +282,7 @@ def map_census(g):
     return dict(c)
 
 
-def reachable(g, start):
+def reachable(g, start, passable=collision.walkable):
     """Tiles the player can walk to from start (the map's collision, not its objects)."""
     seen = {start}
     q = deque([start])
@@ -287,7 +290,7 @@ def reachable(g, start):
         x, y = q.popleft()
         for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             n = (x + dx, y + dy)
-            if n not in seen and collision.walkable(g, *n):
+            if n not in seen and passable(g, *n):
                 seen.add(n)
                 q.append(n)
     return seen
@@ -316,11 +319,16 @@ def path(g, a, b, allowed):
 
 class Sampler:
     """Walks the player around a map and samples the population once a step."""
-    def __init__(self, g, seed=1):
+    def __init__(self, g, seed=1, *, mode='walk', allow_encounters=False):
         self.g = g
+        self.mode = mode
+        self.allow_encounters = allow_encounters
         self.rng = random.Random(seed)
         self.samples = []          # per step: dict
         self.bumps = 0
+        self.encounters = 0
+        self.travel = Counter()
+        self.longest_miss = 0
         self.interruptions = 0
         self.lag = None            # a LagMeter, if the lag during the steps is wanted
         self.step_frames = self.step_lag = 0
@@ -333,7 +341,8 @@ class Sampler:
     def _zero_bump(self, g):
         if g.rd('wWildMonBumped'):
             self.bumps += 1
-            g.wr('wWildMonBumped', 0)
+            if not self.allow_encounters:
+                g.wr('wWildMonBumped', 0)
 
     def sample(self):
         g = self.g
@@ -343,10 +352,30 @@ class Sampler:
         vis = [m for m, obj in zip(ms, objects) if object_intersects(g, obj)]
         sprites, line = oam_budget(g)
         near = min([abs(m[1] - px) + abs(m[2] - py) for m in ms] or [99])
+        records = dormant_records(g)
+        dormant = dormant_mons(g, records)
         self.samples.append({'active': len(ms), 'visible': len(vis), 'sprites': sprites, 'line': line, 'near': near,
-                             'dormant': len(dormant_mons(g)),
+                             'dormant': len(dormant), 'dormant_cached': len(records),
+                             'active_tiles': Counter(m[4] for m in ms),
+                             'dormant_tiles': Counter(tile_class(collision.tile_collision(g, row[1], row[2]))
+                                                      for row in dormant),
+                             'palettes': g.rd('wUsedObjectPals').bit_count(),
                              'tiles': Counter(m[4] for m in vis), 'species': Counter(m[0] for m in vis),
                              'habitats': Counter(m[3] for m in vis)})
+
+    def passable(self, g, x, y):
+        if self.mode == 'surf':
+            return collision.tile_collision(g, x, y) == 0x29
+        return collision.walkable(g, x, y)
+
+    def hold(self, direction, frames):
+        if self.mode == 'run':
+            self.g.pb.button_press('b')
+        try:
+            self.g.hold(direction, frames)
+        finally:
+            if self.mode == 'run':
+                self.g.pb.button_release('b')
 
     def walk(self, steps):
         """Random legs between reachable tiles near the player, sampling after every step."""
@@ -355,7 +384,7 @@ class Sampler:
         key = (g.rd('wMapGroup'), g.rd('wMapNumber'))
         while done < steps and attempts < steps * 6:
             here = (g.rd('wXCoord'), g.rd('wYCoord'))
-            tiles = reachable(g, here)
+            tiles = reachable(g, here, self.passable)
             near = [t for t in tiles if 3 <= abs(t[0] - here[0]) + abs(t[1] - here[1]) <= 12]
             if not near:
                 break
@@ -367,17 +396,33 @@ class Sampler:
                 if b is None:
                     break
                 f0, l0 = (self.lag.frames, self.lag.lag) if self.lag else (0, 0)
+                gap_start = len(self.lag.gaps) if self.lag else 0
                 if self.presence:
                     self.presence.enabled = True
                 n0, w0 = len(active_slots(g)), (g.rd('wWildSpawnWait') if 'wWildSpawnWait' in g.sym else 0)
                 attempts += 1
-                g.hold(b, STEP_FRAMES)
+                self.hold(b, 10 if self.mode in ('run', 'bike') else STEP_FRAMES)
                 g.tick(self.rng.randrange(0, 4))
                 if self.presence:
                     self.presence.enabled = False
                 if self.presence:
                     self.presence.baseline_cleanup = False
                 if (g.rd('wMapGroup'), g.rd('wMapNumber')) != key or g.rd('wBattleMode') or g.rd('wScriptRunning'):
+                    if self.allow_encounters and g.rd('wScriptRunning') and not g.rd('wBattleMode'):
+                        # Contact first dispatches a script. Include the real
+                        # transition in profiling before resetting the route.
+                        if self.presence:
+                            self.presence.enabled = True
+                        try:
+                            for _ in range(96):
+                                if g.rd('wBattleMode') or not g.rd('wScriptRunning'):
+                                    break
+                                g.tick(1)
+                        finally:
+                            if self.presence:
+                                self.presence.enabled = False
+                    if g.rd('wBattleMode') == 1:
+                        self.encounters += 1
                     self.last_interrupt = (g.rd("wMapGroup"), g.rd("wMapNumber"), g.rd("wBattleMode"), g.rd("wScriptRunning"), key)
                     self.interruptions += 1
                     if self.interruptions > 40 or self.restart is None:
@@ -388,6 +433,7 @@ class Sampler:
                     g.tick(30)
                     break
                 if self.lag:
+                    self.longest_miss = max(self.longest_miss, max(self.lag.gaps[gap_start:], default=0))
                     self.step_frames += self.lag.frames - f0
                     self.step_lag += self.lag.lag - l0
                     if self.profile:
@@ -401,6 +447,7 @@ class Sampler:
                         v[2] += self.lag.lag - l0
                 if (g.rd('wXCoord'), g.rd('wYCoord')) == before:
                     break
+                self.travel[g.rd('wPlayerState')] += 1
                 self.sample()
                 done += 1
                 if done >= steps:
@@ -411,7 +458,7 @@ class Sampler:
         """Walk one suitable leg out and back, and compare the original residents."""
         g = self.g
         original = active_residents(g)
-        tiles = reachable(g, origin)
+        tiles = reachable(g, origin, self.passable)
         if not original:
             return {'completed': False, 'reason': 'no active residents at the start'}
         goals = sorted((t for t in tiles if 7 <= abs(t[0] - origin[0]) + abs(t[1] - origin[1]) <= 12),
@@ -467,12 +514,30 @@ class Sampler:
         for x in s:
             tiles.update(x['tiles'])
         total = sum(tiles.values()) or 1
+        population = {}
+        for name, field in (('visible', 'tiles'), ('active', 'active_tiles'), ('dormant', 'dormant_tiles')):
+            counts = Counter()
+            for sample in s:
+                counts.update(sample[field])
+            population[name] = {habitat: round(value / n, 3) for habitat, value in counts.items()}
         return {'samples': n,
                 'visible_mean': round(sum(x['visible'] for x in s) / n, 2),
                 'visible_max': max(x['visible'] for x in s),
                 'active_mean': round(sum(x['active'] for x in s) / n, 2),
                 'active_max': max(x['active'] for x in s),
                 'dormant_mean': round(sum(x['dormant'] for x in s) / n, 2),
+                'dormant_max': max(x['dormant'] for x in s),
+                'dormant_cache_mean': round(sum(x['dormant_cached'] for x in s) / n, 2),
+                'dormant_cache_max': max(x['dormant_cached'] for x in s),
+                'mean_population_by_tile': population,
+                'palette_peak': max(x['palettes'] for x in s),
+                'active_histogram': Counter(x['active'] for x in s),
+                'movement_states': dict(self.travel),
+                'wild_battles_started': self.encounters,
+                'wild_battles_per_100_samples': round(100 * self.encounters / n, 2),
+                'missed_frames': self.step_lag,
+                'frames_measured': self.step_frames,
+                'consecutive_missed_frames_max': self.longest_miss,
                 'sprites_max': max(x['sprites'] for x in s),
                 'line_max': max(x['line'] for x in s),
                 'over10_lines': sum(1 for x in s if x['line'] > 10),

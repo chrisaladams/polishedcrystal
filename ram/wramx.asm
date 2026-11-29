@@ -1687,15 +1687,23 @@ wWildMonReach:: ds WILD_REACH_WIDTH * WILD_REACH_HEIGHT
 wWildMonReachQueue:: ds WILD_REACH_WIDTH * WILD_REACH_HEIGHT
 wWildMonReachWrite:: db
 wWildReachHalf:: db ; 2 in a block's bottom half
+wWildReachTableKind:: db ; cached collision classification, 1 + land/water kind
 
 
-SECTION "Wild Honey", WRAMX, BANK[1]
+SECTION "Wild Overworld State", WRAMX, BANK[1]
 
 ; Sweet Honey’s remaining player steps and where it was used.
 
 wWildHoneySteps:: db
 wWildHoneyX:: db
 wWildHoneyY:: db
+; Advisory shore survey. Placement still checks current collision and objects.
+wWildShoreX:: db
+wWildShoreY:: db
+wWildShoreTarget:: db
+wWildShoreValid:: db
+wWildLandResidents:: db
+wWildWaterResidents:: db
 
 
 SECTION "Wild Residents", WRAMX
@@ -1708,6 +1716,11 @@ wWildActiveOrigins:: ds NUM_WILD_MONS * 4
 wWildDormant:: ds NUM_DORMANT_WILD_MONS * DORMANT_WILD_LENGTH
 wWildDormantEnd::
 wWildDormantCursor:: db
+; Coordinates for the current-map census in this bank.
+wWildCensusX:: db
+wWildCensusY:: db
+wWildCensusGroup:: db
+wWildCensusMap:: db
 
 SECTION "Cup Party Backup", WRAMX
 

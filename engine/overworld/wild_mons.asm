@@ -15,7 +15,12 @@ DEF EDGE_UP    EQU 1 << EDGE_UP_F
 DEF EDGE_DOWN  EQU 1 << EDGE_DOWN_F
 
 DEF WILD_MON_SPOT_TRIES    EQU 20 ; places tried for each one
-DEF WILD_MON_EDGE_TRIES    EQU 10 ; directional preference on the first tries
+DEF WILD_EDGE_TRIES        EQU 14
+DEF WILD_EDGE_STRICT_TRIES EQU 10
+DEF WILD_EDGE_STRIDE       EQU 13
+; Two overlapping wild bodies reserve the other six scanline entries for
+; the player, follower, approaching NPCs and field effects.
+DEF WILD_ROW_RESIDENT_LIMIT EQU 2
 DEF WILD_MON_FLEE_DISTANCE EQU 4 ; how close you get before one runs (Repel)
 
 DEF WILD_MON_USUAL_MAX    EQU 3 ; more than this only while the screen isn't busy
@@ -50,7 +55,11 @@ SpawnWildMons::
 	jr z, .next
 	ld a, [wWildMonCap]
 	cp d
+	jr nz, .try_target
+	ld a, [wWildShoreTarget]
+	and a
 	jr z, .done
+.try_target
 	ld a, d
 	cp WILD_MON_PREFILL
 	jr nc, .done
@@ -69,6 +78,8 @@ SpawnWildMons::
 	; new map fill in gradually as the player explores it.
 	xor a
 	ld [wWildMonCap], a
+	ld [wWildShoreValid], a
+	ld [wWildShoreTarget], a
 	ld [wWildReachFresh], a
 	ld [wWildMonBumped], a
 	ld [wWildHoneySteps], a
@@ -182,6 +193,8 @@ ClearWildMons:
 	ld [wWildMonBumped], a
 	ld [wWildMonForcedShiny], a
 	ld [wWildMonCap], a ; (worked out at the first spawn)
+	ld [wWildShoreValid], a
+	ld [wWildShoreTarget], a
 	ld [wWildReachFresh], a
 	ld [wWildSpawnWait], a
 	ld [wWildHoneySteps], a
@@ -287,6 +300,7 @@ TrySpawnWildMon:
 	ld a, [wWildSpawnWait]
 	and a
 	jr z, .attempt
+.cooldown
 	dec a
 	ld [wWildSpawnWait], a
 	ret
@@ -314,26 +328,40 @@ TrySpawnWildMon:
 .Try:
 	call FindFreeWildSlot
 	jr nc, .got_slot
-.no_room
+.slot_rejected
 	ld a, [wWildMonSpawnMode]
 	and a
 	ret nz
+	call .IfFull
+	ret c ; a special resident was prepared
+	ld a, [wWildSpawnWait]
+	and a
+	ret nz ; a special's placement already used this step's budget
+	jr .choose
+
+.IfFull:
 	farcall TryRoamerSpawn
 	jr z, .special
 	call TrySightingWhenFull
-	ret nz
+	jr nz, .not_placed
 .special
 	call IsSameRoamerOut
-	ret z
+	jr z, .not_placed
 	ld a, HABITAT_FLOOR
 	ld [wWildMonSpawnHabitat], a
 	xor a ; WILDCLASS_LAND
 	ld [wWildSpawnClass], a
+	ld [wWildSpawnKind], a
 	ld a, WILD_WAIT_NO_PLACE
 	ld [wWildSpawnWait], a
 	call FindWildMonSpot
 	ret nc
-	jmp .place
+	call .place
+	scf
+	ret
+.not_placed
+	and a
+	ret
 
 .got_slot
 	ld [wWildMonSpawnSlot], a
@@ -347,49 +375,76 @@ TrySpawnWildMon:
 	ld a, [wWildMonSpawnMode]
 	and SPAWN_NO_CHANCE
 	call ChooseWildMon
-	ret nz
+	jp nz, .roll_rejected
 	ld a, [wTempWildMonSpecies]
 	and a
-	ret z
-	call ApplyTodaysSighting
-
-	; at most one of each roaming legendary
-	call IsSameRoamerOut
-	ret z
-
-	; where it lives, and a free spot for it there
-	call GetWildMonClass
+	jr z, .roll_rejected
 	ld a, [wWildSpawnKind]
 	and a
-	ld a, HABITAT_WATER
-	jr nz, .got_habitat ; (the water in sight, from the shore)
+	jr nz, .check_roamer
 	call GetPlayerStandingTile
-	dec a ; cp WATER_TILE
+	and a
+	call z, ApplyTodaysSighting
+.check_roamer
+	call IsSameRoamerOut
+	ret z
+	call GetWildMonClass
+	ld a, [wWildShoreTarget]
+	and a
+	call z, CountLocalWildMons ; shore selection already counted both habitats
+
+	ld a, [wWildSpawnKind]
+	and a
+	jr nz, .shore_water
+	call GetPlayerStandingTile
+	cp WATER_TILE
 	ld a, HABITAT_WATER
-	jr z, .got_habitat
-	ld a, HABITAT_FLOOR ; (grass, or open ground, outdoors as in caves)
-.got_habitat
+	jr z, .reached_habitat
+	ld a, HABITAT_FLOOR
+.reached_habitat
 	ld [wWildMonSpawnHabitat], a
-	; what the room here supports (the reach is worked out once, for the spot too,
-	; and kept for the next try on arrival)
 	ld a, [wWildReachFresh]
 	and a
 	call z, ComputeWildMonReach
 	ld a, TRUE
 	ld [wWildReachFresh], a
+	call UpdateWildMonCap
+	ld b, a
+	ld a, [wWildMonSpawnHabitat]
+	cp HABITAT_WATER
+	ld a, [wWildLandResidents]
+	jr nz, .check_target
+	ld a, [wWildWaterResidents]
+	jr .check_target
+
+.shore_water
+	; Shore water has its own budget. Land reach is irrelevant to these tiles.
+	ld a, HABITAT_WATER
+	ld [wWildMonSpawnHabitat], a
+	ld a, [wWildShoreTarget]
+	ld b, a
+	ld a, [wWildWaterResidents]
+.check_target
+	cp b
+	jr nc, .cap_rejected
 	ld a, WILD_WAIT_AFTER_REACH
 	ld [wWildSpawnWait], a
-	call UpdateWildMonCap
-	call CountWildMons
-	ld b, a
-	ld a, [wWildMonCap]
-	cp b
-	jp z, .no_room
-	jp c, .no_room
 	call FindWildMonSpot
 	jr c, .place
+.search_rejected
 	ld a, WILD_WAIT_NO_PLACE
 	ld [wWildSpawnWait], a
+	ret
+.cap_rejected
+	ld a, [wWildMonSpawnMode]
+	and a
+	ret nz
+	ld a, WILD_WAIT_AFTER_REACH
+	ld [wWildSpawnWait], a
+	call FindFreeWildSlot
+	ret c ; specials already had their full-screen chance
+	jp .IfFull
+.roll_rejected
 	ret
 
 .place
@@ -506,18 +561,37 @@ RollWildMonShininess:
 
 FindWildMonSpot:
 ; Return carry and a free spot (x, y) in de for a new wild Pokemon near you.
+	ld a, [wWildSpawnKind]
+	and a
+	jr nz, .has_reach
 	ld a, [wWildReachFresh]
 	and a
 	call z, ComputeWildMonReach
-	ld b, WILD_MON_SPOT_TRIES
+.has_reach
+	ld a, [wWildMonSpawnMode]
+	and SPAWN_ANYWHERE
+	jr z, .edge
+	lb bc, WILD_MON_SPOT_TRIES, 0
+	jr .loop
+.edge
+	ld a, WILD_EDGE_COUNT
+	call RandomRange
+	ld c, a
+	ld b, WILD_EDGE_TRIES
 .loop
 	push bc
 	ld a, [wWildMonSpawnMode]
 	and SPAWN_ANYWHERE
 	jr nz, .anywhere
+	ld a, b
+	cp WILD_EDGE_TRIES - WILD_EDGE_STRICT_TRIES + 1
+	call .SetStrict
 	call .EdgeSpot
 	jr .got_spot
 .anywhere
+	ld a, b
+	cp WILD_MON_SPOT_TRIES - WILD_STRICT_TRIES + 1
+	call .SetStrict
 	call .NearbySpot
 	jr c, .got_spot
 	ld a, b
@@ -529,20 +603,26 @@ FindWildMonSpot:
 .prefill_relaxed
 	and a
 .got_spot
-	push af
-	; the first tries hold out for the kind's own place (WILD_STRICT_TRIES)
-	ld a, b
-	cp WILD_MON_SPOT_TRIES - WILD_STRICT_TRIES + 1
-	sbc a ; $ff for the last few tries
-	inc a ; 1: strict, 0: not
-	ld [wWildSpawnStrict], a
-	pop af
+.candidate
 	call nc, CheckWildMonSpot
 	pop bc
 	jr nc, .found
+	ld a, c
+	add WILD_EDGE_STRIDE
+	cp WILD_EDGE_COUNT
+	jr c, .next_offset
+	sub WILD_EDGE_COUNT
+.next_offset
+	ld c, a
 	dec b
 	jr nz, .loop
 	and a
+	ret
+
+.SetStrict:
+	sbc a
+	inc a
+	ld [wWildSpawnStrict], a
 	ret
 
 .found
@@ -590,49 +670,19 @@ FindWildMonSpot:
 	jr .Offset
 
 .EdgeSpot:
-; Just past an edge of the screen: half the time the one the player faces, so
-; it comes into view as they walk.
-	call .RandomOffsets
-	ld a, b
-	cp WILD_MON_SPOT_TRIES - WILD_MON_EDGE_TRIES + 1
-	jr c, .any_edge
-	call Random
-	cp 50 percent
-	jr nc, .any_edge
-	ld a, [wPlayerDirection]
-	rrca
-	rrca
-	jr .got_edge
-.any_edge
-	call Random
-.got_edge
-	and 3
-	assert DOWN == 0 && UP == 1 && LEFT == 2 && RIGHT == 3
-	jr z, .bottom
-	dec a
-	jr z, .top
-	dec a
-	jr z, .left
-	ld d, 6
-	bit 0, b
-	jr z, .Offset
-	inc d
-	jr .Offset
-.left
-	ld d, -5
-	bit 0, b
-	jr z, .Offset
-	dec d
-	jr .Offset
-.top
-	ld e, -5
-	bit 0, b
-	jr z, .Offset
-	dec e
-	jr .Offset
-
-.bottom
-	ld e, 6
+; Random start, then visit distinct perimeter tiles without weighting the
+; edge the player faces. Every offset fits the existing reach window.
+	ld a, c
+	add a
+	ld hl, WildMonEdgeOffsets
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld a, [hli]
+	ld d, a
+	ld e, [hl]
 .Offset:
 	ld a, [wPlayerMapX]
 	add d
@@ -655,28 +705,43 @@ FindWildMonSpot:
 	ld e, a
 	ret
 
+WildMonEdgeOffsets:
+DEF wild_y = -6
+rept 13
+DEF wild_x = -6
+rept 14
+if wild_x < -4 || wild_x > 5 || wild_y < -4 || wild_y > 5
+	db wild_x, wild_y
+endc
+REDEF wild_x = wild_x + 1
+endr
+PURGE wild_x
+REDEF wild_y = wild_y + 1
+endr
+PURGE wild_y
+DEF WILD_EDGE_COUNT EQU (@ - WildMonEdgeOffsets) / 2
+	assert WILD_EDGE_COUNT == 82 ; coprime with WILD_EDGE_STRIDE
+
 CheckWildMonSpot:
 ; Carry if a new wild Pokemon can't be put at (d, e). The cheap questions
 ; first: most of the places tried are walls or out of reach.
 	call IsOutsideMap
-	ret c
+	jr c, .bounds_rejected
 	ld a, [wWildMonSpawnMode]
 	and SPAWN_ANYWHERE
 	call z, WildMonTileMayBeVisible
-	ret c
+	jr c, .screen_rejected
 	; somewhere you can get to (not, say, the rock outside a cave's walls),
 	; unless it's water you only see from the shore
 	ld a, [wWildMonSpawnHabitat]
 	cp HABITAT_WATER
 	jr nz, .check_reach
-	ld a, [wWildReachKind]
-	assert LAND_TILE == 0
+	ld a, [wWildSpawnKind]
 	and a
-	jr z, .no_reach_needed
+	jr nz, .no_reach_needed
 .check_reach
 	call IsWildMonSpotReached
-	ccf
-	ret c
+	jr nc, .path_rejected
 .no_reach_needed
 	push de
 	call GetCoordTileCollision
@@ -685,7 +750,7 @@ CheckWildMonSpot:
 	call IsWildMonTile
 	ld c, a ; (the tile's collision)
 	pop de
-	jp nz, CheckWildMonObjects.no
+	jr nz, .terrain_rejected
 	; (a land Pokemon's first tries hold out for grass: no need to look further
 	; at plain ground then)
 	ld a, [wWildSpawnStrict]
@@ -699,7 +764,7 @@ CheckWildMonSpot:
 	cp COLL_LONG_GRASS
 	jr z, .not_strict
 	cp COLL_TALL_GRASS
-	jp nz, CheckWildMonObjects.no
+	jr nz, .preference_rejected
 .not_strict
 	; plain ground needs room around it: not a path squeezed between trees
 	ld a, c
@@ -708,19 +773,41 @@ CheckWildMonSpot:
 	call CountOpenNeighbors
 	ld a, b
 	cp WILD_OPEN_NEIGHBORS
-	jp c, CheckWildMonObjects.no
+	jr c, .space_rejected
 .room_around
 	call CheckWildMonObjects
-	ret c
+	jr c, .object_rejected
 	call CheckWildMonRoom
 	ret c
 	call CheckWildMonDoors
-	ret c
+	jr c, .door_rejected
 	call CheckWildMonCoordRoom
-	ret c
+	jr c, .scene_rejected
 	call CheckWildMonClassSpot
-	ret c
+	jr c, .preference_rejected
 	jmp CheckDormantWildMonRoom
+
+.bounds_rejected
+	ret
+.screen_rejected
+	ret
+.path_rejected
+	scf
+	ret
+.terrain_rejected
+	scf
+	ret
+.preference_rejected
+	scf
+	ret
+.space_rejected
+	ret
+.object_rejected
+	ret
+.door_rejected
+	ret
+.scene_rejected
+	ret
 
 CheckWildMonObjects:
 	; nobody there, or coming there
@@ -808,7 +895,7 @@ CheckWildMonRoom:
 ; Keeps de.
 	; the row: objects on screen within a tile above or below
 	ld hl, wObjectStructs
-	ld b, 0
+	lb bc, 0, 0 ; nearby actors and nearby wild actors
 .row_loop
 	ld a, [hl] ; OBJECT_SPRITE
 	and a
@@ -826,14 +913,30 @@ CheckWildMonRoom:
 	sub e
 	call .Abs
 	cp 2
+	jr c, .near_row
+	ld a, OBJECT_LAST_MAP_Y
+	call .Field
+	sub e
+	call .Abs
+	cp 2
 	jr nc, .row_next
+.near_row
 	inc b
+	ld a, OBJECT_MAP_OBJECT_INDEX
+	call .Field
+	sub FIRST_WILD_OBJECT
+	cp NUM_WILD_MONS
+	jr nc, .row_next
+	inc c
+	ld a, c
+	cp WILD_ROW_RESIDENT_LIMIT
+	jr nc, .row_rejected
 .row_next
 	call .NextStruct
 	jr nz, .row_loop
 	ld a, b
 	cp WILD_ROW_LIMIT
-	jr nc, .crowded
+	jr nc, .row_rejected
 	; beside anyone (all objects, seen or not)
 	ld hl, wObjectStructs
 .beside_loop
@@ -851,7 +954,7 @@ CheckWildMonRoom:
 	sub e
 	call .Abs
 	cp 2
-	jr c, .crowded
+	jr c, .neighbor_rejected
 .beside_next
 	call .NextStruct
 	jr nz, .beside_loop
@@ -875,7 +978,7 @@ CheckWildMonRoom:
 	sub d
 	call .Abs
 	cp WILD_APART
-	jr c, .crowded_pop
+	jr c, .spacing_rejected
 .wild_next
 	pop hl
 	ld a, l
@@ -889,9 +992,14 @@ CheckWildMonRoom:
 	and a
 	ret
 
-.crowded_pop
+.spacing_rejected
 	pop hl
-.crowded
+	scf
+	ret
+.row_rejected
+	scf
+	ret
+.neighbor_rejected
 	scf
 	ret
 
@@ -964,27 +1072,69 @@ CountOpenNeighbors:
 	ret
 
 DecideWildMonKind:
-; wWildSpawnKind: 0, or WILD_KIND_WATER: with you ashore, the next one lives in
-; the water in sight (a third of them, if this map has water Pokemon and enough
-; water is near you); the tile you stand on decides otherwise (water if you're
-; surfing).
+; Shore surveys are advisory for up to two tiles of travel. The selected
+; encounter still uses the unmodified rate and species table for its habitat.
 	xor a
 	ld [wWildSpawnKind], a
 	call GetPlayerStandingTile
 	and a
-	ret nz
-	ld a, 3
-	call RandomRange
+	jr z, .land
+	; A previous shore survey is still reusable after returning to land, but
+	; this step needs a fresh resident count for the surfing budget.
+	jmp CountLocalWildMons
+.land
+	call SurveyWildShore
 	and a
-	ret nz
-	farcall MapHasWildWater
+	ret z
+	call CountLocalWildMons
+	ld a, [wWildShoreTarget]
+	ld b, a
+	ld a, [wWildWaterResidents]
+	cp b
 	ret nc
+	call Random
+	cp 50 percent
+	ret nc
+	ld a, WILD_KIND_WATER
+	ld [wWildSpawnKind], a
+	ret
+
+SurveyWildShore:
+	ld a, [wWildShoreValid]
+	and a
+	jr z, .survey
+	ld a, [wWildShoreX]
+	ld hl, wPlayerMapX
+	sub [hl]
+	add 2
+	cp 5
+	jr nc, .survey
+	ld a, [wWildShoreY]
+	ld hl, wPlayerMapY
+	sub [hl]
+	add 2
+	cp 5
+	jr nc, .survey
+	ld a, [wWildShoreTarget]
+	ret
+.survey
+	ld a, [wPlayerMapX]
+	ld [wWildShoreX], a
+	ld a, [wPlayerMapY]
+	ld [wWildShoreY], a
+	ld a, TRUE
+	ld [wWildShoreValid], a
+	farcall MapHasWildWater
+	ld a, 0
+	jr nc, .save
 	call CountWaterInWindow
 	ld a, b
 	cp WILD_WATER_MIN
-	ret c
-	ld a, WILD_KIND_WATER
-	ld [wWildSpawnKind], a
+	ld a, 0
+	jr c, .save
+	ld a, 2
+.save
+	ld [wWildShoreTarget], a
 	ret
 
 CountWaterInWindow:
@@ -1317,24 +1467,14 @@ ComputeWildMonReach:
 	call StackCallInWRAMBankA
 
 .Function:
-	ld hl, CollisionPermissionTable
-	ld de, wWildReachPermissions
-	ld bc, 256
-	ld a, BANK(CollisionPermissionTable)
-	call FarCopyBytes
-	ld a, WALL_TILE
-	ld [wWildReachPermissions + COLL_ICE], a
-	ld [wWildReachPermissions + COLL_WHIRLPOOL], a
-	ld hl, wWildReachPermissions + HI_NYBBLE_CURRENT
-	ld b, $10 ; waterfalls and currents
-	call .Walls
-	ld hl, wWildReachPermissions + COLL_HOLE
-	ld b, COLL_RIGHT_WALL - COLL_HOLE ; holes, warps, counters, ledges…
-	call .Walls
-	ld hl, wWildReachPermissions + COLL_LEFT_WALL_GLOW + 1
-	ld b, LOW($100 - (COLL_LEFT_WALL_GLOW + 1))
-	call .Walls
-	; (walls along one side stay walkable: EdgeWallSides blocks that side)
+	ld a, [wWildReachKind]
+	inc a
+	ld hl, wWildReachTableKind
+	cp [hl]
+	jr z, .permissions_ready
+	ld [hl], a
+	call .ClassifyCollision
+.permissions_ready
 
 	; each tile: whether you could walk on it, and the walls along its sides
 	ld hl, wWildMonReach
@@ -1418,29 +1558,6 @@ ComputeWildMonReach:
 	ld h, HIGH(wWildReachPermissions)
 	assert LOW(wWildReachPermissions) == 0
 	ld a, [hl]
-	and $f ; as GetTilePermission
-	ld h, a
-	ld a, [wWildReachKind]
-	cp h
-	ld h, 0
-	jr nz, .got_kind
-	ld h, 1 << WILD_REACH_WALKABLE_F
-.got_kind
-	ld a, l
-	sub COLL_RIGHT_WALL
-	cp EdgeWallSides.End - EdgeWallSides
-	jr nc, .no_walls
-	push de
-	ld e, a
-	ld d, 0
-	ld a, h
-	ld hl, EdgeWallSides
-	add hl, de
-	or [hl]
-	ld h, a
-	pop de
-.no_walls
-	ld a, h
 	pop hl
 	ld [hli], a
 	jr .next_col
@@ -1588,7 +1705,7 @@ ComputeWildMonReach:
 .walk
 	ld a, [wWildMonReachWrite]
 	cp e
-	ret z ; nowhere left to look
+	jp z, .finished ; nowhere left to look
 	ld a, [de]
 	inc e
 	ld b, a ; its place
@@ -1641,6 +1758,57 @@ ComputeWildMonReach:
 	ld a, e
 	ld [wWildMonReachWrite], a
 	pop de
+	ret
+
+.finished
+	ret
+
+.ClassifyCollision:
+	ld hl, CollisionPermissionTable
+	ld de, wWildReachPermissions
+	ld bc, 256
+	ld a, BANK(CollisionPermissionTable)
+	call FarCopyBytes
+	ld a, WALL_TILE
+	ld [wWildReachPermissions + COLL_ICE], a
+	ld [wWildReachPermissions + COLL_WHIRLPOOL], a
+	ld hl, wWildReachPermissions + HI_NYBBLE_CURRENT
+	ld b, $10 ; waterfalls and currents
+	call .Walls
+	ld hl, wWildReachPermissions + COLL_HOLE
+	ld b, COLL_RIGHT_WALL - COLL_HOLE ; holes, warps, counters, ledges…
+	call .Walls
+	ld hl, wWildReachPermissions + COLL_LEFT_WALL_GLOW + 1
+	ld b, LOW($100 - (COLL_LEFT_WALL_GLOW + 1))
+	call .Walls
+	; (walls along one side stay walkable: EdgeWallSides blocks that side)
+
+	ld a, [wWildReachKind]
+	ld c, a
+	ld hl, wWildReachPermissions
+	ld b, 0
+.classify
+	ld a, [hl]
+	and $f
+	cp c
+	ld a, 0
+	jr nz, .store_class
+	ld a, 1 << WILD_REACH_WALKABLE_F
+.store_class
+	ld [hli], a
+	dec b
+	jr nz, .classify
+
+	ld hl, wWildReachPermissions + COLL_RIGHT_WALL
+	ld de, EdgeWallSides
+	ld b, EdgeWallSides.End - EdgeWallSides
+.edges
+	ld a, [de]
+	or [hl]
+	ld [hli], a
+	inc de
+	dec b
+	jr nz, .edges
 	ret
 
 .Walls:
@@ -1998,6 +2166,8 @@ CheckWildMonStepTile::
 	ret c
 	call CheckWildMonCoordRoom
 	ret c
+	call CheckWildMonMotionRow
+	ret c
 	; A lunge at the player never occupies their tile, even if the follower
 	; is sharing it after a transition or turn.
 	ld hl, OBJECT_RANGE
@@ -2059,6 +2229,81 @@ CheckWildMonStepTile::
 
 .different
 	and a
+	ret
+
+CheckWildMonMotionRow:
+; Step initiation already exposes the destination in OBJECT_MAP_Y. Protect
+; both the destination and the in-flight rows of nearby actors. Horizontal
+; movement keeps the same conservative row reservation.
+	ld hl, OBJECT_LAST_MAP_Y
+	add hl, bc
+	ld a, [hl]
+	cp e
+	jr nz, .vertical
+	and a
+	ret
+.vertical
+	push bc
+	push de
+	ld hl, OBJECT_MAP_OBJECT_INDEX
+	add hl, bc
+	ld d, [hl]
+	ld hl, wObjectStructs
+	lb bc, 0, 0 ; nearby wild actors and all nearby actors
+.loop
+	ld a, [hl]
+	and a
+	jr z, .next
+	ld a, OBJECT_MAP_OBJECT_INDEX
+	call CheckWildMonRoom.Field
+	cp d
+	jr z, .next
+	ld a, OBJECT_FLAGS1
+	call CheckWildMonRoom.Field
+	bit INVISIBLE_F, a
+	jr nz, .next
+	ld a, OBJECT_FLAGS2
+	call CheckWildMonRoom.Field
+	bit OFF_SCREEN_F, a
+	jr nz, .next
+	ld a, OBJECT_MAP_Y
+	call CheckWildMonRoom.Field
+	sub e
+	call WildMonAbs
+	cp 2
+	jr c, .near
+	ld a, OBJECT_LAST_MAP_Y
+	call CheckWildMonRoom.Field
+	sub e
+	call WildMonAbs
+	cp 2
+	jr nc, .next
+.near
+	ld a, OBJECT_MAP_OBJECT_INDEX
+	call CheckWildMonRoom.Field
+	sub FIRST_WILD_OBJECT
+	cp NUM_WILD_MONS
+	jr nc, .count_actor
+	inc b
+	ld a, b
+	cp WILD_ROW_RESIDENT_LIMIT
+	jr nc, .blocked
+.count_actor
+	inc c
+	ld a, c
+	cp WILD_ROW_LIMIT
+	jr nc, .blocked
+.next
+	call CheckWildMonRoom.NextStruct
+	jr nz, .loop
+	pop de
+	pop bc
+	and a
+	ret
+.blocked
+	pop de
+	pop bc
+	scf
 	ret
 
 WildMonEncounter::
@@ -2373,7 +2618,10 @@ ApplyTodaysSighting:
 
 TrySightingWhenFull:
 ; Every slot is out: return z with today's rare Pokemon chosen if it comes now
-; (when a random encounter would have, a quarter of the time).
+; (when a land encounter would have, a quarter of the time).
+	call GetPlayerStandingTile
+	and a
+	jr nz, .no
 	call IsOnSightingMap
 	ret nz
 	ld a, [hl]

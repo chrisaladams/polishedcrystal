@@ -97,9 +97,18 @@ HandleMap:
 
 	call HandleMapObjects
 	call NextOverworldFrame
+	; Publish object and weather sprites together, after the existing
+	; scanline limiter. VBlank must keep the last complete OAM if this
+	; composition crosses a frame boundary.
+	ldh a, [hOAMUpdate]
+	push af
+	ld a, 1
+	ldh [hOAMUpdate], a
 	call HandleMapBackground
 	call CheckPlayerState
 	farcall DoOverworldWeather
+	pop af
+	ldh [hOAMUpdate], a
 	xor a
 	ret
 
