@@ -1,8 +1,10 @@
 """Olivine's harbor wreck (decision D28; docs/local-adventures-plan.md): once the beacon is lit Jasmine waits at a hatch; in the wreck a plate powers each
 door (Amphy's spark), the rusted plate does nothing, and three stranded Pokemon are freed; the third brings Jasmine to the cabin; nothing needs waiting for.
 Played by input; the map, position, surfing state and earlier flags are placed directly (INJECTED)."""
+from pathlib import Path
+
 from qa.framework import qa_test
-from qa.gb import fixtures as F
+from qa.gb import fixtures as F, saves
 from qa.gb.consts import C, map_ids
 from qa.gb.sweep import set_facing
 from qa.tests.test_slice0 import flag, setflag, raise_counter, new_game, mash, objects_of, map_block
@@ -90,3 +92,49 @@ def wreck_plates_doors_and_the_stranded(ctx):
     # the cabin: the Lanturn brings Jasmine and Amphy
     act(g, (13, 3), 'right', until=lambda g: flag(g, C['ADVF_WRECK_DONE']), frames=5000)
     ctx.expect(flag(g, C['ADVF_WRECK_S3']) and flag(g, C['ADVF_WRECK_DONE']) and flag(g, C['ADVF_NOTE_WRECK_DONE']) and clean(g), 'the third rescue should end the adventure cleanly')
+    ctx.expect(flag(g, C['ADVF_WRECK_EGG_CLAIMED']), 'the completed rescue should offer the Egg immediately')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.wreck',), backends=('pyboy',),
+         provenance=PROVENANCE + '; existing completion, party size, save, and hatch prep injected',
+         timeout=1800)
+def wreck_chinchou_egg_remains_claimable(ctx):
+    """An earlier rescue completion permits the Egg after refusal, full party and Continue."""
+    g = new_game(ctx)
+    paid = C['ADVF_WRECK_EGG_CLAIMED']
+    for name in ('ADVF_WRECK_ASKED', 'ADVF_WRECK_P1', 'ADVF_WRECK_P2',
+                 'ADVF_WRECK_S1', 'ADVF_WRECK_S2', 'ADVF_WRECK_S3', 'ADVF_WRECK_DONE'):
+        setflag(g, C[name])
+    cabin = ((8, 5), 'up')
+    act(g, *cabin, frames=1000, yes=False)
+    ctx.expect(not flag(g, paid) and g.rd('wPartyCount') == 1, 'declining consumed the Egg')
+
+    for species in ('SENTRET', 'PIDGEY', 'HOOTHOOT', 'CATERPIE', 'WEEDLE'):
+        F.give_mon(g, C[species], 5)
+    act(g, *cabin, frames=1800)
+    ctx.expect(clean(g) and not flag(g, paid) and g.rd('wPartyCount') == 6,
+               'a full party consumed the Egg')
+    where = F.where(g)
+    path = Path(ctx.out) / 'wreck-egg-pending.sav'
+    path.write_bytes(saves.save_game(g))
+    g = ctx.game(sav=str(path))
+    saves.boot_continue(g, where)
+    g.wr('wPartyCount', 5)
+    act(g, *cabin, frames=2000, until=lambda g: flag(g, paid))
+    ctx.expect(flag(g, paid) and g.rd('wPartyCount') == 6 and g.rd('wPartyMon6Species') == C['CHINCHOU'],
+               'the Egg was not awarded on retry')
+    egg_mask = 1 << C['MON_IS_EGG_F']
+    ctx.expect(g.rd('wPartyMon6Form') & egg_mask, 'Jasmine must give an Egg')
+    moves = [g.rd('wPartyMon6Moves', i) for i in range(4)]
+    ctx.expect(C['AGILITY'] in moves, 'the Egg should already know Agility')
+    if C['AGILITY'] in moves:
+        ctx.expect(g.rd('wPartyMon6PP', moves.index(C['AGILITY'])) == 30, 'Agility PP is incorrect')
+
+    g.wr('wPartyMon6Happiness', 0)
+    g.call('OverworldHatchEgg', max_frames=2400, mash='b')
+    ctx.expect(not g.rd('wPartyMon6Form') & egg_mask and g.rd('wPartyMon6Species') == C['CHINCHOU'],
+               'the Egg did not hatch through the normal engine')
+    ctx.expect([g.rd('wPartyMon6Moves', i) for i in range(4)] == moves, 'hatching lost the inherited move')
+    g.wr('wPartyCount', 5)
+    act(g, *cabin, frames=1000)
+    ctx.expect(g.rd('wPartyCount') == 5 and flag(g, paid), 'Jasmine gave the Egg twice')

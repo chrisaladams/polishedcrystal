@@ -29,7 +29,7 @@ accessors. `engine/menus/save.asm` holds the integration.
 | counters 62, 63 | reserved for the tests (`ADVC_MIGRATION_TEST`, `ADVC_TEST`) |
 | flags 0 to 255 | Johto story discoveries |
 | flags 256 to 511 | Field Notes and Research Wall entries |
-| flags 512 to 767 | local adventures, hidden places, recurring events |
+| flags 512 to 767 | legendary acquisition evidence (two bytes from bit 512 and migration bit 528), local adventures, hidden places, recurring events |
 | flags 768 to 1,021 | living world and 2.1 systems |
 | flags 1,022, 1,023 | reserved for the tests |
 
@@ -58,7 +58,7 @@ The adventure record joins the same commit. **Each copy's checksum now covers it
   padding of an old save (zeros, `$ff`, leftover data, even something that looks like a record) are ignored: the old-format check passes first.
 - A copy whose record is damaged, truncated, or from a different save fails the check (neither sum matches). The loader falls to the other
   copy. If both fail, Continue reports the save as corrupted, as it does for any corrupted game data.
-- `SaveAfterLinkTrade` (party-only saves) recomputes the checksum with the existing record, so it stays consistent without rewriting the record.
+- `SaveAfterLinkTrade` commits the traded party and the legendary acquisition bytes in each copy before updating that copy's checksum. Other fields in the adventure record retain their previous saved values.
 - A game saved with this record and loaded by an older ROM would fail the old checksum: older ROMs are not supported (there is no downgrade).
 
 ### Load

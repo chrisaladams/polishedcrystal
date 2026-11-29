@@ -108,8 +108,40 @@ def bottles_the_cove_and_the_last_bottle(ctx):
     g.tick(60)
     ctx.expect(flag(g, C['ADVF_COVE_OLD_SEEN']) and flag(g, C['ADVF_NOTE_BOTTLES_COVE']) and clean(g), 'the last dusk should play and end cleanly')
     ctx.expect(len(visible(g, 'SPRITE_BALL_CUT_TREE')) == 1, 'the clean bottle should wait at the water')
-    act(g, COVE, (7, 11), 'up', until=lambda g: flag(g, C['ADVF_BOTTLES_DONE']))
+    F.teleport(g, *map_ids(COVE), 7, 11, settle=60)
+    set_facing(g, 'up')
+    g.press('a', 4, 30)
+    mash(g, 3000, until=lambda g: g.rd('wPartyCount') == 2)
+    mash(g, 1500, until=clean, button='b')
     ctx.expect(flag(g, C['ADVF_BOTTLES_DONE']) and clean(g), 'sending the bottle should end the adventure cleanly')
+    ctx.expect(flag(g, C['ADVF_COVE_HORSEA_CLAIMED']) and g.rd('wPartyMon2Species') == C['HORSEA'],
+               'sending the bottle should reveal Horsea')
     F.teleport(g, *map_ids('NEW_BARK_TOWN'), 6, 8, settle=60)
     F.teleport(g, *map_ids(CITY), 14, 7, settle=150)
     ctx.expect(len(visible(g, 'SPRITE_BALL_CUT_TREE')) == 0, 'no bottle should return to the shore once the adventure is done')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.bottles',), backends=('pyboy',),
+         provenance=PROVENANCE + '; prior completion and party capacity injected', timeout=1800)
+def bottles_horsea_retry_and_moves(ctx):
+    g = new_game(ctx)
+    for name in ('ADVF_BOTTLE_LYRA', 'ADVF_COVE_OLD_SEEN', 'ADVF_BOTTLES_DONE'):
+        setflag(g, C[name])
+    collected = C['ADVF_COVE_HORSEA_CLAIMED']
+    for species in ('SENTRET', 'PIDGEY', 'HOOTHOOT', 'CATERPIE', 'WEEDLE'):
+        F.give_mon(g, C[species], 5)
+    act(g, COVE, (8, 14), 'up', frames=1800)
+    ctx.expect(not flag(g, collected) and g.rd('wPartyCount') == 6, 'a full party consumed the Horsea claim')
+    g.wr('wPartyCount', 5)
+    F.teleport(g, *map_ids(COVE), 8, 14, settle=60)
+    set_facing(g, 'up')
+    g.press('a', 4, 30)
+    mash(g, 1800, until=lambda g: g.rd('wPartyCount') == 6)
+    mash(g, 1200, until=clean, button='b')
+    moves = [g.rd('wPartyMon6Moves', i) for i in range(4)]
+    ctx.expect(flag(g, collected) and g.rd('wPartyMon6Species') == C['HORSEA'],
+               'Lyra should award Horsea to a player with a prior completion')
+    ctx.expect(g.rd('wPartyMon6Level') == 5 and C['DISABLE'] in moves, 'Horsea lost its level or inherited move')
+    g.wr('wPartyCount', 5)
+    act(g, COVE, (8, 14), 'up', frames=900)
+    ctx.expect(g.rd('wPartyCount') == 5, 'Lyra gave Horsea twice')

@@ -9,7 +9,7 @@ HEADER = '''; Olivine's harbor wreck (decision D28, local adventure 4; docs/loca
 ; decks, no tide and no waiting): a plate on each deck powers the door above it, and Amphy's spark does the powering (Amphy appears on the platform
 ; when the plate is pressed). One deck has two plates: the bronze one is rusted and Amphy will not touch it (Jasmine says so; the plates say so);
 ; the polished one works. Three stranded Pokemon (a Staryu in a net, a Shellder in a crate, a Lanturn in a dry tank in the captain's cabin) are freed;
-; the third brings Jasmine to the cabin, and a short scene with Amphy. Reward: hook only.
+; the third brings Jasmine to the cabin, and a short scene with Amphy.
 ; Wreck objects: 1 Jasmine, 2 Amphy, 3 Staryu, 4 Shellder, 5 Lanturn. Olivine City: object 14 (Jasmine at the hatch).
 
 '''
@@ -89,12 +89,18 @@ WreckJasmineFar:
 	faceplayer
 	opentext
 	advflagcheck ADVF_WRECK_DONE
-	iftrue_jumpopenedtext WreckJasmineDoneText
+	iftruefwd .Done
 	advflagcheck ADVF_WRECK_P2
 	iftrue_jumpopenedtext WreckJasmineDeepText
 	advflagcheck ADVF_WRECK_P1
 	iftrue_jumpopenedtext WreckJasmineMidText
 	jumpopenedtext WreckJasmineStartText
+.Done:
+	writetext WreckJasmineDoneText
+	waitbutton
+	closetext
+	reward_point REWARD_WRECK
+	end
 
 WreckPlate1Far:
 	advflagcheck ADVF_WRECK_P1

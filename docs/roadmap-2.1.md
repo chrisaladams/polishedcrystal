@@ -6,6 +6,8 @@
 
 The current release sequence starts with the [v1.0 rewards, progression and pacing review](v1-rewards-progression-review.md) on `d0f54a0`, accepted at `c0a5cb4`. Owner-approved [rewards and progression implementation](v1-rewards-implementation.md) is in progress, followed by a separate Story Atlas checkpoint integrating the existing Town Map and Adventure Album. Keep the accepted seamless six-slot overworld baseline. Content finalization, natural play and original hardware and link validation remain release gates.
 
+Current checkpoints cover retryable reward claims, the legendary acquisition ledger, and the first Johto rewards and lesson. The remaining adventure services, tournament and merchant progression, and final validation are tracked in the implementation record.
+
 The deferred 2.1 scope includes Galarian Articuno, Zapdos and Moltres as additional roamers after Kanto, the original beast stories and capture of the original trio. The existing static acquisitions remain available and will need shared capture identity with any future roaming routes. Also deferred are the Shadow Lugia adventure and form, manifestations and dynamic environmental effects across all six legendaries, and ordinary residents retreating from manifestations while preserving their state. Further overworld capacity, the full R5 audiovisual overhaul, the three-hour real-world clock cycle, recurring events, advanced Pokémon ecology and nature-driven follower interactions remain 2.1 milestones.
 
 The owner's consolidated roadmap (November 2026). It brings together the

@@ -3,7 +3,7 @@
 ; Three bottles lie on Cherrygrove's shore (map objects 7-9 at low or falling tide, 10-12 at high or rising: each tide shows all three, in other places,
 ; so nothing needs waiting for). Each holds one short line. The third brings Lyra, who reads them aloud, decides they are a treasure map and races
 ; to a rock on the shore (object 13 at the gap). The gap leads to a hidden cove where an old harbor's last dusk is played in silhouette (the history
-; is shown, not told); a clean bottle waits at the water, and the player can send one back. Reward: hook only.
+; is shown, not told); a clean bottle waits at the water, and the player can send one back.
 ; Cherrygrove objects: 7-9 low-tide bottles, 10-12 high-tide bottles, 13 Lyra. Cove objects: 1 Lyra, 2-4 silhouettes, 5 the last bottle.
 
 
@@ -167,8 +167,12 @@ CoveOldSeeFar:
 CoveOldLyraFar:
 	faceplayer
 	advflagcheck ADVF_BOTTLES_DONE
-	iftrue_jumptextfaceplayer CoveLyraDoneText
+	iftruefwd .Done
 	jumptextfaceplayer CoveLyraWaitText
+.Done:
+	showtext CoveLyraDoneText
+	reward_point REWARD_BOTTLES
+	end
 
 CoveOldBottleFar:
 	opentext

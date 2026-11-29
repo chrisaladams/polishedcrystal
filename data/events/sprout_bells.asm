@@ -101,7 +101,26 @@ SproutSageUmeScriptFar:
 	advraise ADVC_SPROUT_BELLS, 1
 	end
 .Restored:
-	jumpopenedtext SproutSageUmeRestoredText
+	advflagcheck ADVF_SPROUT_LESSON_CLAIMED
+	iftrue_jumpopenedtext SproutSageUmeRestoredText
+	writetext SproutSageUmeRestoredText
+	promptbutton
+	writethistext
+		text "The bells wait"
+		line "between each note."
+		para "A #mon can"
+		line "learn that pause."
+		para "May I teach one"
+		line "of yours Protect?"
+		done
+	yesorno
+	iffalse_endtext
+	setval PROTECT
+	writetext ClearText
+	special Special_MoveTutor
+	iftrue_endtext
+	advflagset ADVF_SPROUT_LESSON_CLAIMED
+	endtext
 
 SproutSageRenScriptFar:
 	faceplayer

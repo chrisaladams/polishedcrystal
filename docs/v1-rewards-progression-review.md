@@ -2,6 +2,8 @@
 
 Review baseline: `d0f54a0`, November 29, 2026. Accepted as the technical foundation at `c0a5cb4`. The owner subsequently approved implementation with expanded rewards. See the [implementation record](v1-rewards-implementation.md) for current status. Effort ratings refer to implementation and verification on the existing engine. Source and emulator evidence are identified separately from playtest hypotheses. Adventure IDs follow the [existing inventory](review/adventure-inventory.md), which also indexes the underlying scripts and dialogue.
 
+> **Implementation status.** Reward claim retries and legendary acquisition history are implemented. The first Johto batch adds Protect, a Smoke Ball keepsake, Safeguard Slowpoke, Disable Horsea, the Agility Chinchou Egg and Kurt’s Dive Ball recipe. See the [implementation record](v1-rewards-implementation.md) for verified behavior and remaining work.
+
 ## 1. Executive summary
 
 Preserve the main campaign's badge rewards, existing catches, challenge formats and seamless six-slot overworld. The strongest new rewards are different in kind: **Hale's permanent Archive exhibit**, **Jasmine's rescued Chinchou Egg with Agility**, and **Kiyo's one-time Mach Punch lesson for Machop**. They recognize investigation, rescue and training, respectively. They fit existing systems and broaden team options at specific points in Johto. Avoid a journal-wide loot schedule. Many discoveries already culminate in a place changing, a recurring performance, an Album page or a useful service.

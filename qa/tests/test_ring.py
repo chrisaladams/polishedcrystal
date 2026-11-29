@@ -77,3 +77,50 @@ def ring_kurt_remembers(ctx):
     ctx.expect(flag(g, C['ADVF_RING_KURT']) and clean(g), 'told of the ring, Kurt should say what he makes of it')
     talk(g, KURT, (14, 3), 'up', frames=900)
     ctx.expect(clean(g), 'afterwards a shorter line')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.ring',), backends=('pyboy',),
+         provenance=PROVENANCE + '; Apricorn and Ball pockets injected', timeout=1800)
+def ring_kurt_permanent_dive_ball_recipe(ctx):
+    g = new_game(ctx)
+    for name in ('ADVF_KURT_FIXED', 'ADVF_KURT_PAID', 'ADVF_RING_SEEN', 'ADVF_RING_KURT'):
+        setflag(g, C[name])
+    g.wr('wCurKeyItem', C['APRICORN_BOX'])
+    g.call('ReceiveKeyItem')
+    color = C['BLU_APRICORN'] - 1
+    dive_ball = C['DIVE_BALL']
+    g.wr('wApricorns', 4, color)
+
+    def dive_balls():
+        return sum(g.rd('wBalls', 2 * i + 1) for i in range(g.rd('wNumBalls'))
+                   if g.rd('wBalls', 2 * i) == dive_ball)
+
+    talk(g, KURT, (14, 3), 'up', frames=900)
+    ctx.expect(dive_balls() == 0 and g.rd('wApricorns', color) == 4,
+               'the recipe should require completion of the Charcoal Seasons')
+
+    raise_counter(g, C['ADVC_ECHOES'], 3)
+    F.teleport(g, *map_ids(KURT), 14, 3, settle=120)
+    set_facing(g, 'up')
+    g.press('a', 4, 30)
+    mash(g, 900, button='b')
+    ctx.expect(dive_balls() == 0 and g.rd('wApricorns', color) == 4,
+               'declining should preserve ingredients')
+
+    count = C['MAX_BALLS']
+    g.wr('wNumBalls', count)
+    for i in range(count):
+        g.wr('wBalls', C['POKE_BALL'], 2 * i)
+        g.wr('wBalls', C['MAX_ITEM_STACK'], 2 * i + 1)
+    g.wr('wBalls', 0xff, 2 * count)
+    talk(g, KURT, (14, 3), 'up', frames=1400)
+    ctx.expect(dive_balls() == 0 and g.rd('wApricorns', color) == 4,
+               'a full Ball pocket should preserve ingredients')
+    g.wr('wNumBalls', count - 1)
+    g.wr('wBalls', 0xff, 2 * (count - 1))
+    talk(g, KURT, (14, 3), 'up', frames=1600)
+    ctx.expect(dive_balls() == 1 and g.rd('wApricorns', color) == 2, 'the recipe should craft at a fixed 2:1 cost')
+    talk(g, KURT, (14, 3), 'up', frames=1600)
+    ctx.expect(dive_balls() == 2 and g.rd('wApricorns', color) == 0, 'the permanent recipe should allow another paid craft')
+    talk(g, KURT, (14, 3), 'up', frames=900)
+    ctx.expect(dive_balls() == 2 and g.rd('wApricorns', color) == 0, 'Kurt should refuse a craft without ingredients')

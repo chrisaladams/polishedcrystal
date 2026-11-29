@@ -131,11 +131,16 @@ WellPastEntryFar:
 	advatleast ADVC_ECHO_WELL, 2
 	iffalsefwd .Open
 	advflagcheck ADVF_ECHO3_PRESENT
-	iftrue_jumptext WellLipSeenText
+	iftruefwd .Revisit
 	showtext WellLipNowText
 	advflagset ADVF_ECHO3_PRESENT
 	advflagset ADVF_NOTE_ECHO3_NOW
 	advraise ADVC_ECHO_WELL, 3
+	reward_point REWARD_ECHO3_WATER
+	end
+.Revisit:
+	showtext WellLipSeenText
+	reward_point REWARD_ECHO3_WATER
 	end
 .Open:
 	advflagcheck ADVF_WELL_ECHO
@@ -206,11 +211,16 @@ FirePastEntryFar:
 	advatleast ADVC_ECHO_FIRE, 2
 	iffalsefwd .Open
 	advflagcheck ADVF_ECHO2_PRESENT
-	iftrue_jumptext FireLookSeenText
+	iftruefwd .Revisit
 	showtext FireLookNowText
 	advflagset ADVF_ECHO2_PRESENT
 	advflagset ADVF_NOTE_ECHO2_NOW
 	advraise ADVC_ECHO_FIRE, 3
+	reward_point REWARD_ECHO2_SHAPES
+	end
+.Revisit:
+	showtext FireLookSeenText
+	reward_point REWARD_ECHO2_SHAPES
 	end
 .Open:
 	advatleast ADVC_FEATHER, 1

@@ -75,6 +75,46 @@ def palettes(g):
     return bytes(g.rd('wBGPals1', i) for i in range(64)) + bytes(g.rd('wOBPals1', i) for i in range(64))
 
 
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.slice0',), backends=('pyboy',),
+         provenance=PROVENANCE + '; earlier bell completion and party moves injected', timeout=1800)
+def slice0_sprout_protect_lesson(ctx):
+    """The restored bells unlock one successful Protect lesson, using the ordinary tutor menu."""
+    g = new_game(ctx)
+    learned = C['ADVF_SPROUT_LESSON_CLAIMED']
+    protect = C['PROTECT']
+
+    def visit():
+        F.teleport(g, *map_ids('SPROUT_TOWER_1F'), 7, 11, settle=120)
+        set_facing(g, 'left')
+        g.wr('wPutativeTMHMMove', 0)
+        g.press('a', 4, 30)
+        return mash(g, 1200, until=lambda g: g.rd('wPutativeTMHMMove') == protect)
+
+    ctx.expect(not visit() and not flag(g, learned), 'the lesson was offered before the bells were restored')
+    mash(g, 600, until=lambda g: not g.rd('wScriptRunning'), button='b')
+    raise_counter(g, C['ADVC_SPROUT_BELLS'], 3)
+    ctx.expect(visit(), 'Sage Ume should offer the lesson after an earlier bell completion')
+    g.tick(100)
+    mash(g, 900, until=lambda g: not g.rd('wScriptRunning'), button='b')
+    ctx.expect(not flag(g, learned), 'exiting the party menu consumed the lesson')
+
+    g.wr('wPartyMon1Moves', protect)
+    ctx.expect(visit(), 'the cancelled lesson was not offered again')
+    g.tick(100)
+    g.press('a', 4, 30)
+    mash(g, 900, until=lambda g: not g.rd('wScriptRunning'), button='b')
+    ctx.expect(not flag(g, learned), 'selecting a Pokémon that already knows Protect consumed the lesson')
+
+    for slot, move in enumerate(('SCRATCH', 'LEER', 'WATER_GUN', 'RAGE')):
+        g.wr('wPartyMon1Moves', C[move], slot)
+    ctx.expect(visit(), 'the pending lesson was not offered again')
+    mash(g, 1600, until=lambda g: flag(g, learned))
+    moves = [g.rd('wPartyMon1Moves', i) for i in range(4)]
+    ctx.expect(flag(g, learned) and protect in moves and all(moves), 'a full moveset should learn via ordinary move replacement')
+    mash(g, 600, until=lambda g: not g.rd('wScriptRunning'), button='b')
+    ctx.expect(not visit(), 'the completed lesson was offered a second time')
+
+
 @qa_test(suites=('general', 'regression', 'full'), covers=('story.slice0',), backends=('pyboy',), provenance=PROVENANCE, timeout=900)
 def slice0_dawn_scene_feather_and_notes(ctx):
     """New Game: the catching tutorial ends in the dawn sighting; the feather lies in the grass; picking it up and the Field

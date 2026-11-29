@@ -130,7 +130,10 @@ def adventure_accessors_and_bounds(ctx):
     """Counters and flags: set, raise (never lowers), get, check; an index outside the arrays changes
     nothing; neighbours are untouched."""
     g = ctx.boot('connections_base', build)
-    ctx.expect(payload(g) == bytes(PAYLOAD), 'the fixture adventure has no story state yet')
+    empty_story = bytearray(PAYLOAD)
+    n = C['ADVF_LEGENDARY_MIGRATED']
+    empty_story[NUM_COUNTERS + (n >> 3)] = 1 << (n & 7)
+    ctx.expect(payload(g) == bytes(empty_story), 'the fixture has only migration metadata')
     loaded = g.rd('wAdventureLoaded')       # the fixture was continued from a save, so its state came from a record
     ctx.expect(loaded == 1, 'a continued save with a record is marked as loaded from it')
 

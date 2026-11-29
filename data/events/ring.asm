@@ -3,7 +3,7 @@
 ; Once Kurt's oven burns, the charcoal pit in Ilex Forest smolders and its smoke leans west, through a gap in the trees (the smoke-direction hidden path):
 ; the gap leads to a clearing with the old burners' hearth. A player who was in the Charcoal Seasons camp (ADVC_ECHOES >= 2) recognises it (the third stone
 ; leans where a burner leaned and shouted); Kurt, told of it, remembers what his teachers said of the smoke. No new kiln adventure: a place that connects the
-; present to the past. The visible smoke and path are a hook for R5. Reward: hook only.
+; present to the past. The visible smoke and path are a hook for R5.
 
 
 IlexPitSmokeFar:
@@ -39,9 +39,14 @@ KurtRingFar:
 	advflagcheck ADVF_RING_SEEN
 	iffalse_jumptext KurtOvenFixedPlainText
 	advflagcheck ADVF_RING_KURT
-	iftrue_jumptext KurtRingAgainText
+	iftruefwd .Again
 	advflagset ADVF_RING_KURT
-	jumptext KurtRingText
+	showtext KurtRingText
+	sjumpfwd .Service
+.Again:
+	showtext KurtRingAgainText
+.Service:
+	farsjump KurtKilnServiceFar
 
 
 IlexPitSmokeText:
