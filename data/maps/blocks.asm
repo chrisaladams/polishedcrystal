@@ -1862,6 +1862,10 @@ SECTION "RocketStation2F_BlockData", ROMX
 RocketStation2F_BlockData:
 	INCBIN "maps/RocketStation2F.ablk.lzp"
 
+SECTION "EmberHollow_BlockData", ROMX
+EmberHollow_BlockData:
+	INCBIN "maps/EmberHollow.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

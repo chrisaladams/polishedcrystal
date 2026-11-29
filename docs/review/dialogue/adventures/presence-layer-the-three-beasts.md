@@ -2,7 +2,7 @@
 
 # Adventure: Presence layer / the Three Beasts
 
-28 text blocks, 451 words.
+39 text blocks, 654 words.
 
 ## `data/events/presence.asm`
 
@@ -216,43 +216,46 @@
 
 ## `data/events/beast_ends.asm`
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:48`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:57`
 
 > Old ash, grey and
 > cold. A mark in it
 > might be a paw.
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:54`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:63`
 
 > The ash is warm,
-> the way a hearth
-> is warm.
-
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:60`
-
-> The ash is warm.
-> Deep prints lead
-> to it and stop.
+> and the steps
+> beneath it glow.
 >
-> Entei comes back
-> to the place it
-> was made. The heat
-> in the ground has
-> never gone.
+> Go down?
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:72`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:70`
+
+> The warm ash
+> shivers. Then it
+> slides apart like
+> a door, and hot
+> air rushes up!
+>
+> Steps lead down
+> into red light,
+> and Entei's tracks
+> go that way.
+
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:82`
 
 > The wall's stone
 > is black and
 > smooth in places.
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:78`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:88`
 
 > Glass in the
 > stone, shaped like
 > a map.
 
-**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:84`
+**Scene / narration** _(scene)_ · `data/events/beast_ends.asm:94`
 
 > Glass lines in the
 > stone run like a
@@ -263,3 +266,109 @@
 > Raikou's ledger
 > ends where it
 > began.
+
+## `data/events/ember_hollow.asm`
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:91`
+
+> Warm rock, red
+> light, and the
+> smell of old
+> smoke.
+>
+> Three stone
+> hearths stand dark
+> in the cave. By
+> the steps, one
+> fire burns bright
+> and alone.
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:104`
+
+> The cave is warm,
+> the way a kitchen
+> is warm.
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:110`
+
+> A fire burns here,
+> steady and bright,
+> the only one in
+> the cave.
+>
+> Take a spark from
+> it?
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:119`
+
+> You cup a spark in
+> your hands. It
+> glows and stays
+> warm. Quick, to a
+> cold hearth!
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:127`
+
+> You're already
+> carrying a spark.
+> It's warm, and it's
+> waiting for a
+> hearth.
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:135`
+
+> The fire by the
+> steps burns warm
+> and content.
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:141`
+
+> A cold stone
+> hearth, black with
+> old ash. A fire
+> from the steps
+> might wake it up.
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:149`
+
+> The spark catches,
+> and the hearth
+> blazes!
+>
+> The whole cave
+> gets a little
+> warmer.
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:158`
+
+> The hearth glows,
+> warm and orange.
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:163`
+
+> Something big
+> moves in the red
+> light. Entei steps
+> out of the dark,
+> fire in its mane,
+> and stops.
+>
+> It looks at the
+> three hearths.
+> Then it looks at
+> you. It sits down
+> by the warmest
+> fire and lets out
+> a long, warm
+> breath, as if it
+> had been waiting
+> for someone to
+> bring the warmth
+> back.
+
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:184`
+
+> Entei's warm breath
+> fogs the cold air.
+> It doesn't mind if
+> you stay.

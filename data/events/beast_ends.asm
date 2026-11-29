@@ -5,22 +5,31 @@
 DEF BEAST_CHAIN_LENGTH EQU 4
 
 EnteiEndFar:
-; the warm ash on the Burned Tower's first floor (a read at (4, 0), from (4, 1))
+; the warm ash on the Burned Tower's first floor (a read at (4, 0), from (4, 1)): when Entei's chain is complete it opens onto
+; the Ember Hollow (data/events/ember_hollow.asm), Entei's own place
 	advflagcheck ADVF_ENTEI_END
-	iftrue_jumptext EnteiEndSeenText
+	iftruefwd .Again
 	advatleast ADVC_TRAIL_ENTEI, BEAST_CHAIN_LENGTH
 	iffalse_jumptext AshPlainText
 	scene_begin
 	musicfadeout MUSIC_NONE, 8
 	scene_tint TINT_RED
 	pause 20
-	cry ENTEI
 	earthquake 20
 	scene_pulse TINT_GOLD
 	scene_end
 	showtext EnteiEndText
 	advflagset ADVF_ENTEI_END
 	advflagset ADVF_NOTE_ENTEI_END
+	sjumpfwd .Go
+.Again:
+	opentext
+	writetext EnteiEndSeenText
+	yesorno
+	iffalse_endtext
+	closetext
+.Go:
+	warp EMBER_HOLLOW, 6, 3
 	end
 
 RaikouEndFar:
@@ -52,20 +61,21 @@ AshPlainText:
 
 EnteiEndSeenText:
 	text "The ash is warm,"
-	line "the way a hearth"
-	cont "is warm."
+	line "and the steps"
+	cont "beneath it glow."
+	para "Go down?"
 	done
 
 EnteiEndText:
-	text "The ash is warm."
-	line "Deep prints lead"
-	cont "to it and stop."
-
-	para "Entei comes back"
-	line "to the place it"
-	cont "was made. The heat"
-	cont "in the ground has"
-	cont "never gone."
+	text "The warm ash"
+	line "shivers. Then it"
+	cont "slides apart like"
+	cont "a door, and hot"
+	cont "air rushes up!"
+	para "Steps lead down"
+	line "into red light,"
+	cont "and Entei's tracks"
+	cont "go that way."
 	done
 
 GlassPlainText:

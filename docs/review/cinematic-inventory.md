@@ -14,19 +14,20 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | base | staged: camera, picture, silhouette or title | 23 | 86 | 16.4 |
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
-| expansion | colour, flash and sound over a static screen | 29 | 60 | 10.9 |
-| expansion | staged: camera, picture, silhouette or title | 6 | 179 | 15.0 |
+| expansion | colour, flash and sound over a static screen | 30 | 60 | 11.3 |
+| expansion | staged: camera, picture, silhouette or title | 7 | 169 | 15.1 |
+| expansion | staging by text and walking only | 1 | 0 | 0.0 |
 
 ## Techniques used (scenes using each)
 
 | Technique | Base game | Expansion |
 |---|---:|---:|
-| Pokemon picture | 9 | 4 |
+| Pokemon picture | 9 | 5 |
 | camera | 5 | 2 |
 | character movement | 60 | 0 |
-| colour | 18 | 35 |
+| colour | 18 | 37 |
 | emote/particles | 56 | 13 |
-| flash | 10 | 15 |
+| flash | 10 | 17 |
 | shake | 29 | 10 |
 | silhouette | 7 | 0 |
 | staging | 7 | 0 |
@@ -39,11 +40,13 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 |---|---|---|---:|---:|---|
 | `alph.asm` | `AlphGlyphWallScriptFar` | colour, emote/particles, flash, shake | 40 | 13 | colour, flash and sound over a static screen |
 | `alph.asm` | `AlphHumSpotScriptFar` | colour, emote/particles | 36 | 14 | colour, flash and sound over a static screen |
-| `beast_ends.asm` | `EnteiEndFar` | colour, shake | 84 | 10 | colour, flash and sound over a static screen |
+| `beast_ends.asm` | `EnteiEndFar` | colour, shake | 84 | 12 | colour, flash and sound over a static screen |
 | `beast_ends.asm` | `RaikouEndFar` | colour, flash | 103 | 10 | colour, flash and sound over a static screen |
 | `echoes.asm` | `EchoesShrineCheck` | colour, emote/particles | 16 | 6 | colour, flash and sound over a static screen |
 | `echoes.asm` | `FirePastEntryFar` | colour, emote/particles | 16 | 12 | colour, flash and sound over a static screen |
 | `echoes.asm` | `WellPastEntryFar` | colour, emote/particles | 16 | 13 | colour, flash and sound over a static screen |
+| `ember_hollow.asm` | `EmberCheckAllLit` | Pokemon picture, colour, flash | 112 | 16 | staged: camera, picture, silhouette or title |
+| `ember_hollow.asm` | `EmberSourceFar` | colour, flash | 67 | 23 | colour, flash and sound over a static screen |
 | `field_notes.asm` | `FieldBookFeather` | colour, flash | 188 | 25 | colour, flash and sound over a static screen |
 | `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 26 | colour, flash and sound over a static screen |
 | `kurt.asm` | `WellEchoFar` | colour | 64 | 3 | colour, flash and sound over a static screen |
@@ -69,6 +72,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `BurnedTowerPast.asm` | `FirePastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `BurnedTowerPast.asm` | `FirePastSageScript` | colour, flash, shake | 103 | 9 | colour, flash and sound over a static screen |
 | `BurnedTowerPast.asm` | `FirePastTrainerScript` | colour | 64 | 7 | colour, flash and sound over a static screen |
+| `EmberHollow.asm` | `EmberHollowObjects` |  | 0 | 0 | staging by text and walking only |
 | `IlexForestPast.asm` | `IlexPastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `SlowpokeWellPast.asm` | `WellPastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `SlowpokeWellPast.asm` | `WellPastShaftScript` | colour | 61 | 9 | colour, flash and sound over a static screen |
@@ -138,5 +142,5 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | CeruleanCape | `CeruleanCapeDateInterruptedTrigger3` | character movement, emote/particles | 306 | 13 | staged: characters move |  |
 | TinTower1F | `TinTower1FNPCsCallback` |  | 0 | 1 | staging by text and walking only |  |
 
-Total: 134 scripted scenes found (99 base game, 35 expansion).
+Total: 137 scripted scenes found (99 base game, 38 expansion).
 

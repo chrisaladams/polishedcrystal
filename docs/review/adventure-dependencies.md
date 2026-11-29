@@ -35,6 +35,9 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Presence layer / the Three Beasts | BurnedTower1F bg (4, 0) | `EnteiEndFar` | flag ADVF_ENTEI_END | needs a four-map chain of tracks; the end is a wall tile in the Burned Tower | obscure |
 | Presence layer / the Three Beasts | BurnedTowerB1F bg (8, 2) | `RaikouEndFar` | flag ADVF_RAIKOU_END | needs a four-map chain of tracks in storms; the end is a wall tile | obscure |
 | Presence layer / the Three Beasts | EcruteakCity npc (16, 22) | `PresenceRumorFar` | (none) | a visible NPC in Ecruteak; but the sightings themselves need the right hour/weather on a roam route | hinted |
+| Presence layer / the Three Beasts | EmberHollow npc (7, 4) | `EmberSourceFar` | flag ADVF_EMBER_DONE; flag ADVF_EMBER_SPARK |  |  |
+| Presence layer / the Three Beasts | EmberHollow npc (8, 6) | `EmberEnteiFar` | (none) |  |  |
+| Presence layer / the Three Beasts | EmberHollow step (6, 4) | `EmberSeeFar` | flag ADVF_EMBER_SEEN |  |  |
 | Presence layer / the Three Beasts | LakeOfRage bg (24, 26) | `QuietWaterFar` | flag ADVF_QUIET_DONE; flag ADVF_EUSINE_PAGE; ENGINE_PLAYER_CAUGHT_SUICUNE; time of day: MORN | needs Eusine's page (after a Suicune sighting) and dawn at a wall tile on the lake | obscure |
 | Rocket Research Station | LakeOfRage bg (18, 28) | `StationEntryFar` | flag ADVF_STATION_FOUND; weather: thunderstorm | a rock face on the lake shore; only a storm opens it | obscure |
 | Rocket Research Station | RocketStation1F bg (0, 13) | `StationSwitchCFar` | (none) |  |  |
@@ -70,7 +73,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Sprout Tower bells | SproutTower3F npc (11, 3) | `SproutSageRenScriptFar` | ADVC_SPROUT_BELLS ≥ 3 | sages in the tower | signposted |
 | Tin Tower dawn | TinTowerRoof step (6, 8) | `TinTowerDawnVigilFar` | flag ADVF_VIGIL_DONE; flag ADVF_FEATHER_RAIN; flag ADVF_NOTE_LYRA_SAW; ADVC_FEATHER ≥ 1; ADVC_SPROUT_BELLS ≥ 3; ADVC_ECHO_FIRE ≥ 2; ADVC_ECHOES ≥ 2; ADVC_ALPH_RECORDS ≥ 1; ADVC_BEASTS ≥ 1; ADVC_ELM_RESEARCH ≥ 1; EVENT_FOUGHT_HO_OH; key item RAINBOW_WING; time of day: MORN | feather in the rain, then dawn on the roof: no hint | obscure |
 
-**Ratings across 59 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 26.
+**Ratings across 62 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 29.
 
 ## Dependencies between adventures
 
@@ -185,6 +188,9 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_ELM_R_QUIET` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_R_RECORDS` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_R_VIGIL` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_EMBER_DONE` | ember_hollow.asm | EmberHollow.asm, ember_hollow.asm | read by other content |
+| `ADVF_EMBER_SEEN` | ember_hollow.asm | ember_hollow.asm | once-only guard (read only where set) |
+| `ADVF_EMBER_SPARK` | ember_hollow.asm | ember_hollow.asm | once-only guard (read only where set) |
 | `ADVF_ENTEI_END` | beast_ends.asm | beast_ends.asm | once-only guard (read only where set) |
 | `ADVF_EUSINE_PAGE` | presence.asm | quiet_water.asm | read by other content |
 | `ADVF_EXEC_ARCHER` | station.asm | station.asm | once-only guard (read only where set) |
@@ -233,5 +239,5 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
 
-**17 of 106 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**17 of 109 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 

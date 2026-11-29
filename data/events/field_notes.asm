@@ -57,6 +57,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_TRACKS_SUICUNE, FieldNoteTracksSuicune, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_ENTEI_END, FieldNoteEnteiEnd, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_RAIKOU_END, FieldNoteRaikouEnd, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_EMBER_HOLLOW, FieldNoteEmberHollow, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_EMBER_ENTEI, FieldNoteEmberEntei, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EUSINE_PAGE, FieldNoteEusinePage, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_QUIET_WATER, FieldNoteQuietWater, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EUSINE_MORNING, FieldNoteEusineMorning, ADVALBUM_BEASTS
@@ -912,6 +914,33 @@ FieldNoteRaikouEnd:
 	cont "Burned Tower's"
 	cont "lower hall, fused"
 	cont "into glass."
+	done
+
+FieldNoteEmberHollow:
+	text "Under the Burned"
+	line "Tower."
+	para "The warm ash"
+	line "opened like a"
+	cont "door! Steps lead"
+	cont "down to a cave"
+	cont "full of red light"
+	cont "and three cold"
+	cont "stone hearths."
+	done
+
+FieldNoteEmberEntei:
+	text "The Ember Hollow."
+	para "I carried a spark"
+	line "from the steps to"
+	cont "light all three"
+	cont "hearths. Then"
+	cont "Entei walked out"
+	cont "of the dark and"
+	cont "settled by the"
+	cont "fire, like it had"
+	cont "been waiting for"
+	cont "someone to bring"
+	cont "the warmth back."
 	done
 
 FieldNoteStationFound:

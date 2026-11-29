@@ -129,7 +129,7 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Ace Trainer M | 138 | 1794 | 13.0 |
 | Scientist | 125 | 2019 | 16.2 |
 | Schoolboy | 124 | 1477 | 11.9 |
-| Pokemaniac | 122 | 1500 | 12.3 |
+| Pokemaniac | 123 | 1504 | 12.2 |
 | Ace Trainer F | 115 | 1298 | 11.3 |
 | Pokefan M | 113 | 1429 | 12.6 |
 | Battle Girl | 113 | 1404 | 12.4 |
@@ -150,13 +150,13 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Black Belt | 74 | 992 | 13.4 |
 | Picnicker | 73 | 699 | 9.6 |
 | Camper | 70 | 763 | 10.9 |
-| Granny | 70 | 871 | 12.4 |
+| Granny | 69 | 867 | 12.6 |
 | Psychic | 66 | 653 | 9.9 |
 | Youngster | 66 | 722 | 10.9 |
 | Cool Dude | 66 | 856 | 13.0 |
 | Clerk | 58 | 442 | 7.6 |
 | Beauty | 57 | 624 | 10.9 |
-| Mon Icon | 57 | 423 | 7.4 |
+| Mon Icon | 56 | 421 | 7.5 |
 | Gym Guy | 53 | 1128 | 21.3 |
 | Twin | 52 | 403 | 7.8 |
 | Receptionist | 52 | 689 | 13.2 |

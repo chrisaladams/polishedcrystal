@@ -13,7 +13,7 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | J0 Start to Violet (0 badges) | 24 | 6 | 10 | 2 | 1 | 68 |
 | J1 Badge 1 (Falkner): Alph to Azalea | 12 | 6 | 2 | 1 | 0 | 19 |
 | J2 Badge 2 (Bugsy): Goldenrod | 12 | 3 | 5 | 2 | 2 | 40 |
-| J3 Badge 3 (Whitney): Ecruteak | 10 | 1 | 2 | 2 | 2 | 50 |
+| J3 Badge 3 (Whitney): Ecruteak | 12 | 1 | 2 | 2 | 3 | 51 |
 | J4 Badge 4 (Morty): the western sea | 84 | 5 | 30 | 2 | 6 | 89 |
 | J5 Badges 5-6: Mahogany and the Lake | 50 | 3 | 8 | 0 | 0 | 109 |
 | J6 Badges 7-8: Blackthorn and the road to the League | 2 | 2 | 1 | 0 | 0 | 17 |

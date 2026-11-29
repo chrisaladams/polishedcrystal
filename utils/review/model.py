@@ -20,11 +20,12 @@ EXPANSION_EVENT_FILES = {
     'data/events/vigil.asm': 'Tin Tower dawn', 'data/events/lost_found.asm': "Goldenrod lost and found", 'data/events/sea.asm': 'Beneath the Whirl Islands',
     'data/events/whirl.asm': 'Beneath the Whirl Islands', 'data/events/rite.asm': 'Dragon Legacy', 'data/events/quiet_water.asm': 'Presence layer / the Three Beasts',
     'data/events/beast_ends.asm': 'Presence layer / the Three Beasts', 'data/events/station.asm': 'Rocket Research Station',
+    'data/events/ember_hollow.asm': 'Presence layer / the Three Beasts',
 }
 EXPANSION_MAPS = {
     'IlexForestPast': 'Echoes of the Forest', 'SlowpokeWellPast': 'Echoes of the Forest', 'BurnedTowerPast': 'Echoes of the Forest',
     'WhirlIslandTideCave': 'Beneath the Whirl Islands', 'WhirlIslandSealedHall': 'Beneath the Whirl Islands',
-    'RocketStation1F': 'Rocket Research Station', 'RocketStation2F': 'Rocket Research Station',
+    'RocketStation1F': 'Rocket Research Station', 'RocketStation2F': 'Rocket Research Station', 'EmberHollow': 'Presence layer / the Three Beasts',
 }
 # base-game maps the expansion touched with new events (their *new* texts are in the data/events files; the maps' own texts are base game)
 

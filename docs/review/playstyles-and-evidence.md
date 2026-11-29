@@ -28,9 +28,9 @@ MODEL. Which adventures a player of each style *meets*, by the entry rating of e
 
 | Playstyle | Adventures met | Text blocks | Words | Button presses | Reading time (model) |
 |---|---:|---:|---:|---:|---:|
-| Casual: follows the Field Book, talks to who is in the way | 3 of 12 | 143 | 3348 | 935 | 25 min |
-| Explorer: also follows hints and tries visible things | 9 of 12 | 234 | 4698 | 1277 | 34 min |
-| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 302 | 5656 | 1512 | 41 min |
+| Casual: follows the Field Book, talks to who is in the way | 3 of 12 | 145 | 3413 | 953 | 25 min |
+| Explorer: also follows hints and tries visible things | 9 of 12 | 247 | 4966 | 1349 | 36 min |
+| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 315 | 5924 | 1584 | 43 min |
 
 By adventure:
 
@@ -40,10 +40,10 @@ By adventure:
 | Dragon Legacy | hidden | 5 | 78 | 18 | 0.5 min |
 | Echoes of the Forest | obscure | 33 | 547 | 132 | 3.8 min |
 | Elm research | signposted | 23 | 672 | 190 | 4.9 min |
-| Field Notes | signposted | 87 | 1903 | 542 | 14.0 min |
+| Field Notes | signposted | 89 | 1968 | 560 | 14.5 min |
 | Goldenrod lost and found | hidden | 9 | 161 | 44 | 1.2 min |
 | Kurt's season | hinted | 8 | 144 | 34 | 1.0 min |
-| Presence layer / the Three Beasts | hinted | 28 | 451 | 118 | 3.2 min |
+| Presence layer / the Three Beasts | hinted | 39 | 654 | 172 | 4.7 min |
 | Rocket Research Station | obscure | 25 | 304 | 79 | 2.2 min |
 | Secrets of Alph | signposted | 33 | 773 | 203 | 5.6 min |
 | Sprout Tower bells | hinted | 11 | 182 | 48 | 1.3 min |
@@ -57,4 +57,4 @@ Whether a player reads an ordinary NPC is their choice, so the base game gets a 
 |---|---:|---:|---:|
 | Lower: scripted scene triggers only | 3220 | 691 | 22 min |
 | Upper: every base-game text block | 81532 | 17156 | 551 min |
-| The expansion, all of it | 5656 | 1512 | 41 min |
+| The expansion, all of it | 5924 | 1584 | 43 min |

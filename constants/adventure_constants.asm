@@ -176,6 +176,13 @@ DEF ADVF_ELM_L_LOST       EQU 100
 DEF ADVF_ELM_L_SEA        EQU 101
 DEF ADVF_ELM_L_VIGIL      EQU 102
 DEF ADVF_ELM_L_STATION    EQU 103
+; Entei's Ember Hollow (data/events/ember_hollow.asm)
+DEF ADVF_EMBER_SPARK      EQU 104 ; the player is carrying a spark from the fire by the steps
+DEF ADVF_EMBER_H1         EQU 105 ; the three hearths lit (contiguous)
+DEF ADVF_EMBER_H2         EQU 106
+DEF ADVF_EMBER_H3         EQU 107
+DEF ADVF_EMBER_DONE       EQU 108 ; Entei has come to the fire
+DEF ADVF_EMBER_SEEN       EQU 109 ; the hollow has been seen from the steps
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -241,6 +248,8 @@ DEF ADVF_ELM_L_STATION    EQU 103
 	const ADVF_NOTE_STATION_TANKS   ; the tanks
 	const ADVF_NOTE_STATION_EXECS   ; the executives, from what they left
 	const ADVF_NOTE_STATION_RECORDS ; what became of the records
+	const ADVF_NOTE_EMBER_HOLLOW    ; the cave under the Burned Tower
+	const ADVF_NOTE_EMBER_ENTEI     ; the hearths lit and Entei at the fire
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
