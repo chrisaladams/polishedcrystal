@@ -54,6 +54,13 @@ BlackthornGymStatue:
 	jumpstd gymstatue3
 
 BlackthornGymClairScript:
+	advflagcheck ADVF_LEGACY_DONE
+	iffalsefwd .NoLegacy
+	advflagcheck ADVF_RECOG_CLAIR
+	iftruefwd .NoLegacy
+	advflagset ADVF_RECOG_CLAIR
+	farsjump RecogClairFar ; (R4-2, data/events/recognition.asm)
+.NoLegacy:
 	checkflag ENGINE_RISINGBADGE
 	iftrue_jumptextfaceplayer ClairPokemonLeagueDirectionsText
 	checkevent EVENT_BEAT_CLAIR

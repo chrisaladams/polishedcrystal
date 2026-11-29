@@ -289,6 +289,11 @@ DEF ADVF_RING_SEEN        EQU 199 ; the old hearth in the clearing has been foun
 DEF ADVF_RING_KURT        EQU 200 ; Kurt has been told of the ring
 ; The Awakening's conclusion (R4-1; data/events/awakening.asm)
 DEF ADVF_AWAKENING        EQU 201 ; Elm has presented the player's Album after the vigil
+; Johto recognition (R4-2; data/events/recognition.asm): each said once
+DEF ADVF_RECOG_JASMINE    EQU 202
+DEF ADVF_RECOG_CHUCK      EQU 203
+DEF ADVF_RECOG_MORTY      EQU 204
+DEF ADVF_RECOG_CLAIR      EQU 205
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125

@@ -566,6 +566,22 @@ RuinsOfAlphResearchCenterMollyScript:
 	writetext .IntroText
 	sjumpfwd .Ask
 .MetIntro:
+; R4-2 (ledger C9): the reading the player gave Hale is the first thing Molly says
+	advflagcheck ADVF_INTERP_MESSAGE
+	iftruefwd .MessageIntro
+	advflagcheck ADVF_INTERP_PLACE
+	iftruefwd .PlaceIntro
+	advflagcheck ADVF_INTERP_MEMORY
+	iffalsefwd .PlainMet
+	writetext .MemoryIntroText
+	sjumpfwd .Ask
+.MessageIntro:
+	writetext .MessageIntroText
+	sjumpfwd .Ask
+.PlaceIntro:
+	writetext .PlaceIntroText
+	sjumpfwd .Ask
+.PlainMet:
 	writetext .IntroMetText
 	sjumpfwd .Ask
 
@@ -645,6 +661,74 @@ RuinsOfAlphResearchCenterMollyScript:
 	para "Papa went into the"
 	line "Ruins to study the"
 	cont "Unown…"
+
+	para "…and he never came"
+	line "back."
+	para "I asked for him."
+	line "They sent Entei."
+	para "He says I can stay"
+	line "in the dream."
+	cont "Everyone stays."
+
+	para "Will you play"
+	line "with us?"
+	done
+
+.MessageIntroText:
+	text "Molly: Oh! It's"
+	line "you! You said the"
+	cont "Unown were a"
+	cont "message. Papa went"
+	cont "to read it."
+
+	para "Papa went into the"
+	line "Ruins to find out"
+	cont "what they meant…"
+
+	para "…and he never came"
+	line "back."
+	para "I asked for him."
+	line "They sent Entei."
+	para "He says I can stay"
+	line "in the dream."
+	cont "Everyone stays."
+
+	para "Will you play"
+	line "with us?"
+	done
+
+.PlaceIntroText:
+	text "Molly: Oh! It's"
+	line "you! You said they"
+	cont "point at a place."
+	cont "Papa went to find"
+	cont "it."
+
+	para "Papa went into the"
+	line "Ruins to find out"
+	cont "what they meant…"
+
+	para "…and he never came"
+	line "back."
+	para "I asked for him."
+	line "They sent Entei."
+	para "He says I can stay"
+	line "in the dream."
+	cont "Everyone stays."
+
+	para "Will you play"
+	line "with us?"
+	done
+
+.MemoryIntroText:
+	text "Molly: Oh! It's"
+	line "you! You said they"
+	cont "remember. Papa"
+	cont "went to ask them."
+
+	para "Papa went into the"
+	line "Ruins to find out"
+	cont "what they meant…"
 
 	para "…and he never came"
 	line "back."

@@ -151,6 +151,13 @@ CianwoodGymChuckScript:
 	givebadge STORMBADGE, JOHTO_REGION
 	specialphonecall SPECIALCALL_YELLOWFOREST
 .FightDone:
+	advflagcheck ADVF_RUN_DONE
+	iffalsefwd .NoRun
+	advflagcheck ADVF_RECOG_CHUCK
+	iftruefwd .NoRun
+	advflagset ADVF_RECOG_CHUCK
+	farsjump RecogChuckFar ; (R4-2, data/events/recognition.asm)
+.NoRun:
 	checkevent EVENT_GOT_TM01_DYNAMICPUNCH
 	iftrue_jumpopenedtext ChuckAfterText
 	setevent EVENT_BEAT_BLACKBELT_YOSHI

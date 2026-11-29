@@ -168,6 +168,10 @@ ENDM
 	endcallback
 
 FightingDojoBlackBelt:
+	advflagcheck ADVF_MORTAR_DONE
+	iffalsefwd .NoFalls
+	farsjump RecogDojoFar ; (R4-2, data/events/recognition.asm: Kiyo's falls have a graduate)
+.NoFalls:
 	checkevent EVENT_BEAT_BLUE
 	iftrue_jumptextfaceplayer BlackBeltText_ExplainsRematches
 	jumpthistextfaceplayer

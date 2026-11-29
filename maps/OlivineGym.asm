@@ -37,6 +37,13 @@ OlivineGymJasmineScript:
 	clearevent EVENT_GOLDENROD_CITY_ROCKET_TAKEOVER
 	setmapscene ROUTE_42, SCENE_ROUTE42_LYRA
 .FightDone:
+	advflagcheck ADVF_WRECK_DONE
+	iffalsefwd .NoWreck
+	advflagcheck ADVF_RECOG_JASMINE
+	iftruefwd .NoWreck
+	advflagset ADVF_RECOG_JASMINE
+	farsjump RecogJasmineFar ; (R4-2, data/events/recognition.asm)
+.NoWreck:
 	checkevent EVENT_GOT_TM23_IRON_TAIL
 	iftrue_jumpopenedtext Jasmine_GoodLuck
 	writetext Jasmine_BadgeSpeech

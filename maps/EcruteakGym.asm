@@ -97,6 +97,13 @@ EcruteakGymMortyScript:
 	setevent EVENT_RANG_CLEAR_BELL_1
 	setevent EVENT_RANG_CLEAR_BELL_2
 .FightDone:
+	advflagcheck ADVF_THEATRE_DONE
+	iffalsefwd .NoDance
+	advflagcheck ADVF_RECOG_MORTY
+	iftruefwd .NoDance
+	advflagset ADVF_RECOG_MORTY
+	farsjump RecogMortyFar ; (R4-2, data/events/recognition.asm)
+.NoDance:
 	checkevent EVENT_GOT_TM30_SHADOW_BALL
 	iftrue_jumpopenedtext MortyFightDoneText
 	setevent EVENT_BEAT_SAGE_JEFFREY
