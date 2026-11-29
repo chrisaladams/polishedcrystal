@@ -37,6 +37,16 @@ CeladonEusine:
 	opentext
 	writetext CeladonEusineText1
 	promptbutton
+	advflagcheck ADVF_RECOG_EUSINE ; (R4-2b: the two hollows)
+	iftruefwd .NoHollows
+	advflagcheck ADVF_EMBER_DONE
+	iffalsefwd .NoHollows
+	advflagcheck ADVF_STORM_DONE
+	iffalsefwd .NoHollows
+	advflagset ADVF_RECOG_EUSINE
+	writetext EusineHollowsText
+	promptbutton
+.NoHollows:
 	special SpecialBeastsCheck
 	iffalsefwd .NoBeasts
 
@@ -267,4 +277,19 @@ EusinesHouseGrampsEusineTravelingWorldText:
 
 	para "I'm so proud of"
 	line "him!"
+	done
+
+EusineHollowsText:
+	text "Eusine: Entei came"
+	line "to a fire you lit."
+	cont "Raikou crossed a"
+	cont "hill you followed"
+	cont "the lightning to."
+	para "I have chased them"
+	line "for years, and you"
+	cont "simply paid"
+	cont "attention."
+	para "I'm not jealous."
+	line "...I'm a little"
+	cont "jealous. Teach me."
 	done

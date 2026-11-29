@@ -122,6 +122,19 @@ PlateauRivalBattleTrigger2:
 	special DeleteSavedMusic
 	playmusic MUSIC_RIVAL_AFTER
 	showtext PlateauRivalText2
+	advflagcheck ADVF_RECOG_SILVER ; (R4-2b: what he has not said, once)
+	iftruefwd .SilverDone
+	advflagcheck ADVF_SILVER_STATION
+	iftruefwd .SilverStation
+	advflagcheck ADVF_SILVER_LEGACY
+	iffalsefwd .SilverDone
+	advflagset ADVF_RECOG_SILVER
+	showtext PlateauSilverFestivalText
+	sjumpfwd .SilverDone
+.SilverStation:
+	advflagset ADVF_RECOG_SILVER
+	showtext PlateauSilverStationText
+.SilverDone:
 	turnobject PLAYER, DOWN
 	applymovement INDIGOPLATEAUPOKECENTER1F_RIVAL, PlateauRivalLeavesMovement
 	disappear INDIGOPLATEAUPOKECENTER1F_RIVAL
@@ -868,4 +881,22 @@ IndigoPlateauCooltrainermText:
 
 	para "lose, you have to"
 	line "start all over!"
+	done
+
+PlateauSilverFestivalText:
+	text "...That festival."
+	line "You didn't say"
+	cont "anything."
+	para "I'd have hit you if"
+	line "you had."
+	done
+
+PlateauSilverStationText:
+	text "...You left"
+	line "something where I'd"
+	cont "find it."
+	para "I'm not thanking"
+	line "you. I'm only"
+	cont "telling you that I"
+	cont "found it."
 	done

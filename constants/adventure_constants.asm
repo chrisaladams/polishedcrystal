@@ -301,6 +301,11 @@ DEF ADVF_LETTER_EUSINE    EQU 207
 DEF ADVF_LETTER_CLAIR     EQU 208
 DEF ADVF_LETTER_LANCE     EQU 209
 DEF ADVF_LETTER_SILVER    EQU 210
+; In-world recognition (R4-2b; said once each): Silver at the Plateau, Lance after the League, Hale after his rescue, Eusine in Celadon
+DEF ADVF_RECOG_SILVER     EQU 211
+DEF ADVF_RECOG_LANCE      EQU 212
+DEF ADVF_RECOG_HALE       EQU 213
+DEF ADVF_RECOG_EUSINE     EQU 214
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125

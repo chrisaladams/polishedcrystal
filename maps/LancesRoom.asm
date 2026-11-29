@@ -94,6 +94,13 @@ LanceScript:
 	reloadmapafterbattle
 	showtext .AfterRematchText
 .EndBattle:
+	advflagcheck ADVF_RECOG_LANCE ; (R4-2b: he says it once)
+	iftruefwd .NoLegacy
+	advflagcheck ADVF_LEGACY_DONE
+	iffalsefwd .NoLegacy
+	advflagset ADVF_RECOG_LANCE
+	showtext LanceLegacyText
+.NoLegacy:
 	setevent EVENT_BEAT_CHAMPION_LANCE
 	playsound SFX_ENTER_DOOR
 	changeblock 6, 0, $13
@@ -404,3 +411,14 @@ ApproachLanceFromRightMovement:
 	step_up
 	turn_head_right
 	step_end
+
+LanceLegacyText:
+	text "Lance: Between us,"
+	line "the best duel I"
+	cont "saw this year was"
+	cont "in the Elders'"
+	cont "hall."
+	para "Not this one."
+	para "Don't tell the"
+	line "Elite Four."
+	done

@@ -26,9 +26,9 @@ Each batch: a short design note in this file's register, the change, a test that
 | Item | Batch | State |
 |---|---|---|
 | The Awakening's conclusion: the vigil, then Elm | R4-1 | **first pass, tested** (batch 29) |
-| C4/C9 Hale, Molly and the *Spell of the Unown* | R4-2 | **C9 resolved** (Molly names the reading); C4's Hale-rescue acknowledgement remains |
+| C4/C9 Hale, Molly and the *Spell of the Unown* | R4-2 | **resolved** (Molly names the reading, batch 30; Hale remembers the player after his rescue, batch 35) |
 | L59 the Saffron Dojo and the Falls | R4-2 | **resolved** (batch 30) |
-| Jasmine, Chuck, Clair, Morty | R4-2 | **first pass, tested** (batch 30); Lance, Silver, Lyra, Elm's phone, the Well's keeper remain |
+| Jasmine, Chuck, Clair, Morty | R4-2 | **first pass, tested** (batch 30); Lance, Silver, Lyra, the Well (via the Azalea Gramps) and Eusine's hollows **first pass, tested** (batch 35); Elm's phone: a judgement, not added |
 | C7 the Orange Crew's voices | R4-3 | **first pass, text** (batch 31); staged introductions remain (R5) |
 | C8 Rudy's rules text | R4-3 | **resolved** (batch 31) |
 | C5 Celebi and the movie campaigns | R4-4 | **done** (Sammy and Oak, batch 32; the Cinnabar event deliberately unchanged); Celebi's beats inside the Echoes are R5 staging |
@@ -40,3 +40,5 @@ Each batch: a short design note in this file's register, the change, a test that
 R4-1 (conclusion), R4-2 (recognition, first pass), R4-3 (the Crew's voices), R4-4 (Celebi's through-line), R4-5 (pacing analysis, no gate moves) and R4-6 (Mom's letters) are each **first pass**; full suites pass (regression 121, general 113). **Open inside R4:** Lance's and Silver's recognition in the world, Lyra, Elm's phone, the Well keeper, the Hale-rescue acknowledgement (C4), Eusine's Ember and Storm Hollow lines and his departure, in-world farewells. Beyond R4: staged introductions and the Echoes' Celebi beats (R5), balance and rewards (R5b).
 
 **Elm's phone and journal reactions (judgement, batch 34 follow-up):** Elm reacts to the older discoveries (bells, Kurt, lost and found, Alph, Quiet Water, records, vigil, hall, breath). For the eleven adventures built since, **no per-adventure reaction was added**: the vigil's three chords and Elm's presentation of the Album (R4-1) are where he sees the whole of what the player did, and eleven more one-off lines would add exposition for its own sake (D1). If natural playtesting shows that Elm feels absent between the vigil and the end, reactions for the larger ones (the Tide Run, the Archive, the tower) are the first to add.
+
+**Update (batch 35):** Lance's, Silver's, Lyra's, Hale's, Eusine's and the Well's recognition are done (first pass). **The only R4 item left is the character endings as places** (R4-6's in-world farewells).

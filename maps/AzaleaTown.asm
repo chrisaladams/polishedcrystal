@@ -302,7 +302,12 @@ AzaleaTownAdvancedTipsSignText:
 
 AzaleaTownGrampsScript:
 	checkevent EVENT_CLEARED_SLOWPOKE_WELL
-	iftrue_jumptextfaceplayer .Text2
+	iffalsefwd .NotCleared
+	advatleast ADVC_ECHO_WELL, 3 ; (R4-2b: the Well's lip, for a player who has seen the digging)
+	iftrue_jumptextfaceplayer .WellText
+	jumptextfaceplayer .Text2
+
+.NotCleared:
 	jumpthistextfaceplayer
 
 	text "The Slowpoke have"
@@ -323,6 +328,21 @@ AzaleaTownGrampsScript:
 
 	para "goofing off some-"
 	line "where."
+	done
+
+.WellText:
+	text "The Well's stone"
+	line "lip is worn smooth"
+	cont "on one side."
+	cont "Always was."
+	para "My father said a"
+	line "child wore it,"
+	cont "sitting there"
+	cont "waiting for a"
+	cont "pebble to answer."
+	para "Nobody knows that."
+	line "I just like saying"
+	cont "it."
 	done
 
 AzaleaTownTeacherScript:

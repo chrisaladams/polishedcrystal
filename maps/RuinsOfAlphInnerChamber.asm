@@ -281,6 +281,15 @@ HaleStatueScript:
 	waitsfx
 	scene_end ; (the chamber's own music back)
 	showtext .Rescue
+	advflagcheck ADVF_ALPH_INTERP ; (R4-2b, ledger C4: Hale remembers who he met)
+	iftruefwd .HaleKnowsReading
+	advflagcheck ADVF_HALE_MET
+	iffalsefwd .HaleDone
+	showtext .HaleKnowsMet
+	sjumpfwd .HaleDone
+.HaleKnowsReading:
+	showtext .HaleKnowsReadingText
+.HaleDone:
 	disappear ALPH_PROF_HALE
 	setevent EVENT_RESCUED_PROF_HALE
 	opentext
@@ -312,6 +321,30 @@ HaleStatueScript:
 	cont "heard us both."
 	para "Let's tell her I'm"
 	line "coming home."
+	done
+
+
+.HaleKnowsReadingText:
+	text "Hale: You! The one"
+	line "who sat at the"
+	cont "table of records"
+	cont "with me."
+	para "I recited your"
+	line "reading to the"
+	cont "dark to keep my"
+	cont "head. It held up."
+	para "Thank you."
+	done
+
+.HaleKnowsMet:
+	text "Hale: You're the"
+	line "one I told that"
+	cont "the glyphs hum at"
+	cont "night."
+	para "I should have"
+	line "added: and"
+	cont "sometimes they"
+	cont "keep people."
 	done
 
 .Note:
