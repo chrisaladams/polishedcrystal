@@ -63,8 +63,7 @@ LostPay:
 	opentext
 	writetext LostFindText
 	promptbutton
-	verbosegiveitem SILK_SCARF, iffalse_endtext
-	advflagset ADVF_LOST_PAID
+	verbosegiveitem SILK_SCARF, claim_adventure_reward ADVF_LOST_PAID
 	closetext
 	end
 

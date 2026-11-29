@@ -2,7 +2,7 @@ SpecialBeastsCheck::
 ; Check if the player has caught all three legendary beasts.
 ; Return the result in hScriptVar.
 
-	ld a, [wPlayerCaught]
+	farcall GetAcquiredLegendaryMask
 	or ~CAUGHT_BEASTS_MASK
 	inc a
 	jr nz, SpecialMonCheckFailed
@@ -14,7 +14,7 @@ SpecialBirdsCheck::
 ; Check if the player has caught all three legendary birds.
 ; Return the result in hScriptVar.
 
-	ld a, [wPlayerCaught]
+	farcall GetAcquiredLegendaryMask
 	or ~CAUGHT_BIRDS_MASK
 	inc a
 	jr nz, SpecialMonCheckFailed
@@ -26,7 +26,7 @@ SpecialDuoCheck:
 ; Check if the player has caught Lugia and Ho-Oh.
 ; Return the result in hScriptVar.
 
-	ld a, [wPlayerCaught]
+	farcall GetAcquiredLegendaryMask
 	or ~CAUGHT_DUO_MASK
 	inc a
 	jr nz, SpecialMonCheckFailed

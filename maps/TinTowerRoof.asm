@@ -37,6 +37,8 @@ TinTowerRoofHoOh:
 	endcallback
 
 TinTowerHoOh:
+	checklegendary ENGINE_PLAYER_CAUGHT_HO_OH
+	iftruefwd .AlreadyAcquired
 	faceplayer
 	opentext
 	writetext HoOhText
@@ -57,6 +59,15 @@ TinTowerHoOh:
 	iffalsefwd .nocatch
 	setflag ENGINE_PLAYER_CAUGHT_HO_OH
 .nocatch
+	end
+
+.AlreadyAcquired:
+	farscall LegendaryReunionFar
+	disappear TINTOWERROOF_HO_OH
+	setevent EVENT_FOUGHT_HO_OH
+	setevent EVENT_EUSINE_LEFT_CELADON
+	setevent EVENT_EUSINE_HO_OH_ENCOUNTER
+	special UpdateEusineVisibility
 	end
 
 HoOhText:

@@ -48,6 +48,8 @@ CherrygroveBayGalarianBirdsScript:
 	ifequalfwd POTENT_LURE_MENU_OPT, .Galarian_Articuno
 	ifequalfwd MALIGN_LURE_MENU_OPT, .Galarian_Zapdos
 ; HARSH_LURE_MENU_OPT, .Galarian_Moltres
+	checklegendary ENGINE_PLAYER_CAUGHT_GALARIAN_MOLTRES
+	iftruefwd .NothingHappens
 	checkevent EVENT_CHERRYGROVE_BAY_FOUGHT_GALARIAN_MOLTRES
 	iftruefwd .NothingHappens
 	closetext
@@ -69,6 +71,8 @@ CherrygroveBayGalarianBirdsScript:
 	end
 
 .Galarian_Articuno
+	checklegendary ENGINE_PLAYER_CAUGHT_GALARIAN_ARTICUNO
+	iftruefwd .NothingHappens
 	checkevent EVENT_CHERRYGROVE_BAY_FOUGHT_GALARIAN_ARTICUNO
 	iftruefwd .NothingHappens
 	closetext
@@ -90,6 +94,8 @@ CherrygroveBayGalarianBirdsScript:
 	end
 
 .Galarian_Zapdos
+	checklegendary ENGINE_PLAYER_CAUGHT_GALARIAN_ZAPDOS
+	iftruefwd .NothingHappens
 	checkevent EVENT_CHERRYGROVE_BAY_FOUGHT_GALARIAN_ZAPDOS
 	iftruefwd .NothingHappens
 	closetext

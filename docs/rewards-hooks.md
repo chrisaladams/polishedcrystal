@@ -1,6 +1,6 @@
 # Rewards, legendary captures and the hooks prepared for them (decision D22, ledger L53)
 
-Status: **hooks prepared and wired; no reward is given; nothing here is final.** The owner has deferred gifts, additional Pokémon rewards, capture conditions and reward balance to a dedicated whole-game **Rewards, Progression and Pacing Review** that follows the story, adventure and audiovisual refinement passes. This document records the owner's constraints, what exists, the recommendations to bring to that review, and how a reward is attached later without editing adventures.
+Status: the owner approved implementation following the review at `c0a5cb4`. The [v1.0 implementation record](v1-rewards-implementation.md) supersedes this earlier design where they differ. The shared `claim_adventure_reward FLAG` helper expects an open textbox and a success value from the grant command. A failed grant closes the current script, leaving the claim available. The owner has deferred gifts, additional Pokémon rewards, capture conditions and reward balance to a dedicated whole-game **Rewards, Progression and Pacing Review** that follows the story, adventure and audiovisual refinement passes. This document records the owner's constraints, what exists, the recommendations to bring to that review, and how a reward is attached later without editing adventures.
 
 ## Owner's constraints (2026-11-29)
 

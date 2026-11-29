@@ -19,11 +19,12 @@ def at(g, mapname, stand, direction, until=None, frames=700):
 
 
 def charcoal(g):
-    from qa.gb import saves
-    return g.rd('wNumItems') and any(g.rd('wItems', 2 * i) == C['CHARCOAL'] for i in range(g.rd('wNumItems')))
+    return sum(g.rd('wItems', 2 * i + 1) for i in range(g.rd('wNumItems'))
+               if g.rd('wItems', 2 * i) == C['CHARCOAL'])
 
 
-@qa_test(suites=('general', 'regression', 'full'), covers=('story.slice3',), backends=('pyboy',), provenance=PROVENANCE, timeout=900)
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.slice3',), backends=('pyboy',),
+         provenance=PROVENANCE + '; full item pocket injected', timeout=900)
 def slice3_kurts_season(ctx):
     """Kurt's oven fails; the Ilex charcoal pit shows what it needs; the oven then burns, once, and pays once. The
     order of the two observations does not matter and nothing else is needed (no feather, no other adventure)."""
@@ -38,18 +39,22 @@ def slice3_kurts_season(ctx):
     at(g, 'ILEX_FOREST', (8, 31), 'up', until=lambda g: flag(g, F_PIT))
     ctx.expect(flag(g, F_PIT) and counter(g, ADVC_KURT) == 2, 'the charcoal pit was not noted')
     # the oven again: offer, accept
+    F.fill_item_pocket(g)
     F.teleport(g, *map_ids('KURTS_HOUSE'), ox, oy, settle=120)
     g.tick(150)
     set_facing(g, 'up')
     g.press('a', 4, 30)
-    mash(g, 1500, until=lambda g: flag(g, F_PAID), button='a')
+    mash(g, 1500, until=lambda g: flag(g, F_FIXED) and not g.rd('wScriptRunning'), button='a')
     g.tick(60)
     ctx.expect(flag(g, F_FIXED) and counter(g, ADVC_KURT) == 3, 'the oven did not burn')
-    ctx.expect(flag(g, F_PAID) and charcoal(g), 'Kurt\'s thanks (the Charcoal) were not given')
+    ctx.expect(not flag(g, F_PAID) and charcoal(g) == 0, 'a full pocket consumed the Charcoal claim')
+    ctx.expect(g.rd('wScriptRunning') == 0, 'the full-pocket response left a script running')
     ctx.expect(g.rd('wCinematicFlags') == 0, 'the oven scene left a scene on')
-    n = g.rd('wNumItems')
+    F.fill_item_pocket(g, slots_available=1)
+    at(g, 'KURTS_HOUSE', (ox, oy), 'up', frames=700)
+    ctx.expect(flag(g, F_PAID) and charcoal(g) == 1, 'Kurt did not give one Charcoal on retry')
     at(g, 'KURTS_HOUSE', (ox, oy), 'up', frames=300)
-    ctx.expect(g.rd('wNumItems') == n, 'the oven paid twice')
+    ctx.expect(charcoal(g) == 1, 'the oven paid twice')
 
 
 @qa_test(suites=('general', 'regression', 'full'), covers=('story.slice3',), backends=('pyboy',), provenance=PROVENANCE, timeout=900)

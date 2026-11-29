@@ -48,9 +48,17 @@ SaveMenu:
 
 SaveAfterLinkTrade:
 	call SetWRAMStateForSave
+	farcall RecordPartyLegendaryHistory
+	farcall RetireAcquiredRoamers
 	call SavePokemonData
+	ld hl, sAdventureState
+	ld a, BANK(sAdventureState)
+	call SaveTradeLegendaryHistory
 	call SaveChecksum
 	call SaveBackupPokemonData
+	ld hl, sBackupAdventureState
+	ld a, BANK(sBackupAdventureState)
+	call SaveTradeLegendaryHistory
 	call SaveBackupChecksum
 	farcall BackupPartyMonMail
 	; fallthrough
@@ -441,6 +449,8 @@ TryLoadSaveFile:
 	call z, WriteBackupSave
 	farcall RestorePartyMonMail
 	call LoadStorageSystem
+	farcall MigrateLegendaryHistory
+	farcall RetireAcquiredRoamers
 
 	; Just in case
 	call WriteBackupSave
@@ -458,6 +468,8 @@ TryLoadSaveFile:
 	call InitCampaignFlags
 	farcall RestorePartyMonMail
 	call LoadStorageSystem
+	farcall MigrateLegendaryHistory
+	farcall RetireAcquiredRoamers
 	call SaveGameData
 	and a
 	ret
@@ -760,6 +772,29 @@ SaveAdventureState:
 	ld hl, sAdventureState
 	ld a, BANK(sAdventureState)
 	jr WriteAdventureRecord
+
+SaveTradeLegendaryHistory:
+; Link entry takes a full save before any trade. Carry just the acquisition
+; bytes into each copy before its checksum, like the party write. Other
+; adventure state stays at the value in that copy.
+	push hl
+	call GetSRAMBank
+	pop hl
+	ld a, [hli]
+	cp ADV_STATE_MARKER
+	jmp nz, CloseSRAM
+	ld a, [hli]
+	cp ADV_STATE_VERSION
+	jmp nz, CloseSRAM
+	ld de, ADV_LEGENDARY_OFFSET
+	add hl, de
+	ld d, h
+	ld e, l
+	ld hl, wAdventureState + ADV_LEGENDARY_OFFSET
+	ld bc, LEGENDARY_ACQUIRED_BYTES
+	ld a, BANK(wAdventureState)
+	call FarCopyWRAM
+	jmp CloseSRAM
 
 SaveBackupAdventureState:
 	ld hl, sBackupAdventureState

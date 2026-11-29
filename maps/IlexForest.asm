@@ -491,9 +491,14 @@ GenericTrainerBugCatcherWayne:
 
 IlexForestShrineScript:
 	checkevent EVENT_FOREST_IS_RESTLESS
-	iffalsefwd .DontDoCelebiEvent
+	iffalsefwd .CheckRecovery
 	checkkeyitem GS_BALL
 	iftruefwd .AskCelebiEvent
+.CheckRecovery:
+	checklegendary ENGINE_PLAYER_CAUGHT_CELEBI
+	iftruefwd .DontDoCelebiEvent
+	advatleast ADVC_CELEBI_SHRINE, CELEBI_SHRINE_READY
+	iftruefwd .OfferRecovery
 .DontDoCelebiEvent:
 	checkevent EVENT_TIME_TRAVEL_FINISHED
 	iftruefwd .DontDoGiovanniEvent
@@ -507,6 +512,19 @@ IlexForestShrineScript:
 	jumptext Text_IlexForestShrine
 .EchoesHandled:
 	end
+
+.OfferRecovery:
+	opentext
+	writethistext
+		text "The shrine pulses"
+		line "like the GS Ball."
+		para "Wait for the"
+		line "#mon to return?"
+		done
+	yesorno
+	closetext
+	iftruefwd .ReturnEncounter
+	sjump .DontDoCelebiEvent
 
 .ForestDisturbance:
 	opentext
@@ -550,7 +568,11 @@ IlexForestShrineScript:
 	turnobject PLAYER, DOWN
 	pause 20
 	clearflag ENGINE_HAVE_EXAMINED_GS_BALL
+.Appear:
 	special Special_CelebiShrineEvent
+	checklegendary ENGINE_PLAYER_CAUGHT_CELEBI
+	iftruefwd .Kurt
+	advset ADVC_CELEBI_SHRINE, CELEBI_SHRINE_WAITING
 	loadwildmon CELEBI, 30
 	startbattle
 	reloadmapafterbattle
@@ -558,12 +580,19 @@ IlexForestShrineScript:
 	special CheckBattleCaughtResult
 	iffalse DoNothingScript
 	setflag ENGINE_PLAYER_CAUGHT_CELEBI
+.Kurt:
 	appear ILEXFOREST_KURT
 	applymovement ILEXFOREST_KURT, IlexForestKurtStepsUpMovement
 	showtext Text_KurtCaughtCelebi
 	applymovement ILEXFOREST_KURT, IlexFOrestKurtStepsDownMovement
 	disappear ILEXFOREST_KURT
 	end
+
+.ReturnEncounter:
+	pause 20
+	applymovement PLAYER, IlexForestPlayerStepsDownMovement
+	turnobject PLAYER, DOWN
+	sjump .Appear
 
 .StartGiovanniEvent:
 	showtext Text_IlexForestShrine

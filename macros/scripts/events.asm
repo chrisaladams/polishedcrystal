@@ -1515,6 +1515,20 @@ MACRO advflagset
 	dw \1 ; adventure flag
 ENDM
 
+; Use after an item, Pokemon, or lesson command that reports success in
+; hScriptVar. The claim stays pending on failure or cancellation.
+MACRO claim_adventure_reward
+	iffalse_endtext
+	advflagset \1
+ENDM
+
+MACRO checklegendary
+	assert (\1) >= ENGINE_PLAYER_CAUGHT_HO_OH && (\1) <= ENGINE_PLAYER_CAUGHT_GALARIAN_MOLTRES
+	assert (\1) != ENGINE_PLAYER_CAUGHT_SUDOWOODO
+	setval \1
+	callasm ScriptCheckLegendaryAcquisition
+ENDM
+
 	const advflagclear_command
 MACRO advflagclear
 	assert (\1) >= 0 && (\1) < NUM_ADV_FLAGS, "\1 is not an adventure flag"

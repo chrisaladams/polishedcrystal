@@ -362,39 +362,39 @@ RespawnOneOffs:
 	eventflagreset EVENT_MURKY_SWAMP_BLOODMOON_URSALUNA
 .CaughtBloodmoonUrsaluna
 
-	ld de, ENGINE_PLAYER_CAUGHT_ARTICUNO
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_ARTICUNO
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtArticuno
 	eventflagreset EVENT_SEAFOAM_ISLANDS_ARTICUNO
 .CaughtArticuno
 
-	ld de, ENGINE_PLAYER_CAUGHT_ZAPDOS
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_ZAPDOS
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtZapdos
 	eventflagreset EVENT_ROUTE_10_ZAPDOS
 	eventflagreset EVENT_ZAPDOS_GONE
 .CaughtZapdos
 
-	ld de, ENGINE_PLAYER_CAUGHT_MOLTRES
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_MOLTRES
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtMoltres
 	eventflagreset EVENT_CINNABAR_VOLCANO_MOLTRES
 .CaughtMoltres
 
-	ld de, ENGINE_PLAYER_CAUGHT_MEWTWO
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_MEWTWO
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtMewtwo
 	eventflagreset EVENT_CERULEAN_CAVE_MEWTWO
 .CaughtMewtwo
 
-	ld de, ENGINE_PLAYER_CAUGHT_MEW
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_MEW
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtMew
 	eventflagreset EVENT_FARAWAY_JUNGLE_MEW
 .CaughtMew
 
-	ld de, ENGINE_PLAYER_CAUGHT_RAIKOU
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_RAIKOU
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtRaikou
 	ld hl, wRoamMon1Species
 	ld a, [hl]
@@ -402,8 +402,8 @@ RespawnOneOffs:
 	call z, RespawnRoamingRaikou
 .CaughtRaikou
 
-	ld de, ENGINE_PLAYER_CAUGHT_ENTEI
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_ENTEI
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtEntei
 	ld hl, wRoamMon2Species
 	ld a, [hl]
@@ -413,8 +413,8 @@ RespawnOneOffs:
 
 	eventflagcheck EVENT_FOUGHT_SUICUNE
 	jr z, .CaughtOrNeverFoughtSuicune
-	ld de, ENGINE_PLAYER_CAUGHT_SUICUNE
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_SUICUNE
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtOrNeverFoughtSuicune
 	ld hl, wRoamMon3Species
 	ld a, [hl]
@@ -422,34 +422,34 @@ RespawnOneOffs:
 	call z, RespawnRoamingSuicune
 .CaughtOrNeverFoughtSuicune
 
-	ld de, ENGINE_PLAYER_CAUGHT_LUGIA
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_LUGIA
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtLugia
 	eventflagreset EVENT_WHIRL_ISLAND_LUGIA_CHAMBER_LUGIA
 	eventflagreset EVENT_FOUGHT_LUGIA
 .CaughtLugia
 
-	ld de, ENGINE_PLAYER_CAUGHT_HO_OH
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_HO_OH
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtHoOh
 	eventflagreset EVENT_TIN_TOWER_ROOF_HO_OH
 	eventflagreset EVENT_FOUGHT_HO_OH
 .CaughtHoOh
 
-	ld de, ENGINE_PLAYER_CAUGHT_GALARIAN_ARTICUNO
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_GALARIAN_ARTICUNO
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtGalarianArticuno
 	eventflagreset EVENT_CHERRYGROVE_BAY_FOUGHT_GALARIAN_ARTICUNO
 .CaughtGalarianArticuno
 
-	ld de, ENGINE_PLAYER_CAUGHT_GALARIAN_ZAPDOS
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_GALARIAN_ZAPDOS
+	farcall CheckLegendaryAcquisition
 	jr nz, .CaughtGalarianZapdos
 	eventflagreset EVENT_CHERRYGROVE_BAY_FOUGHT_GALARIAN_ZAPDOS
 .CaughtGalarianZapdos
 
-	ld de, ENGINE_PLAYER_CAUGHT_GALARIAN_MOLTRES
-	farcall EngineFlagAction
+	ld a, ENGINE_PLAYER_CAUGHT_GALARIAN_MOLTRES
+	farcall CheckLegendaryAcquisition
 	ret nz
 	eventflagreset EVENT_CHERRYGROVE_BAY_FOUGHT_GALARIAN_MOLTRES
 	ret

@@ -39,6 +39,16 @@ def give_mon(g, species, level, form=0):
     g.tick(60)
 
 
+def fill_item_pocket(g, slots_available=0):
+    """Fill the regular item pocket with placeholder stacks (INJECTED)."""
+    count = C['MAX_ITEMS'] - slots_available
+    g.wr('wNumItems', count)
+    for i in range(count):
+        g.wr('wItems', C['BIG_NUGGET'], 2 * i)
+        g.wr('wItems', C['MAX_ITEM_STACK'], 2 * i + 1)
+    g.wr('wItems', 0xff, 2 * count)
+
+
 def wait_idle(g, frames=12):
     """Tick until the game's main thread is waiting for VBlank (DelayFrame zeroes hVBlankOccurred before it halts; after a frame that ran over, the
     handler has set it and the main thread is still in the middle of its work)."""

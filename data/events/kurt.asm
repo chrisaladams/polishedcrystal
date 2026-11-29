@@ -39,8 +39,7 @@ KurtOvenFar:
 	opentext
 	writetext KurtOvenThanksText
 	promptbutton
-	verbosegiveitem CHARCOAL, iffalse_endtext
-	advflagset ADVF_KURT_PAID
+	verbosegiveitem CHARCOAL, claim_adventure_reward ADVF_KURT_PAID
 	closetext
 	; the player was in the burners' camp (Echoes 1): the lesson is one they remember being shouted
 	advatleast ADVC_ECHOES, 2

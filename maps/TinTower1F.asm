@@ -118,6 +118,8 @@ TinTower1FSuicuneBattleScript:
 	playsound SFX_EXIT_BUILDING
 	waitsfx
 .Next2:
+	checklegendary ENGINE_PLAYER_CAUGHT_SUICUNE
+	iftruefwd .AlreadyAcquired
 	turnobject PLAYER, UP
 	pause 10
 	applymovement PLAYER, TinTower1FPlayerBacksUpMovement
@@ -128,6 +130,17 @@ TinTower1FSuicuneBattleScript:
 	loadvar VAR_BATTLETYPE, BATTLETYPE_LEGENDARY
 	startbattle
 	dontrestartmapmusic
+	scall .ResolveEncounter
+	reloadmapafterbattle
+	special CheckBattleCaughtResult
+	iffalsefwd .Eusine
+	setflag ENGINE_PLAYER_CAUGHT_SUICUNE
+	sjumpfwd .Eusine
+.AlreadyAcquired:
+	farscall LegendaryReunionFar
+	scall .ResolveEncounter
+	sjumpfwd .Eusine
+.ResolveEncounter:
 	disappear TINTOWER1F_SUICUNE
 	setevent EVENT_FOUGHT_SUICUNE
 	setevent EVENT_SAW_SUICUNE_ON_ROUTE_42
@@ -138,11 +151,8 @@ TinTower1FSuicuneBattleScript:
 	setmapscene CIANWOOD_CITY, SCENE_CIANWOODCITY_NOOP
 	setscene SCENE_TINTOWER1F_NOOP
 	special UpdateEusineVisibility
-	reloadmapafterbattle
-	special CheckBattleCaughtResult
-	iffalsefwd .nocatch
-	setflag ENGINE_PLAYER_CAUGHT_SUICUNE
-.nocatch
+	end
+.Eusine
 	turnobject PLAYER, DOWN
 	pause 20
 	playmusic MUSIC_MYSTICALMAN_ENCOUNTER

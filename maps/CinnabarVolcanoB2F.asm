@@ -81,6 +81,8 @@ CinnabarVolcanoB2FLawrenceEncounterScript:
 	end
 
 CinnabarVolcanoMoltres:
+	checklegendary ENGINE_PLAYER_CAUGHT_MOLTRES
+	iftruefwd .AlreadyAcquired
 	faceplayer
 	opentext
 	writetext MoltresText
@@ -106,6 +108,12 @@ CinnabarVolcanoMoltres:
 	sjump CinnabarVolcanoB2FLawrenceEncounterScript
 .end
 	end
+
+.AlreadyAcquired:
+	farscall LegendaryReunionFar
+	disappear CINNABARVOLCANOB2F_MOLTRES
+	setevent EVENT_CINNABAR_VOLCANO_MOLTRES
+	sjump .NoCatch
 
 MoltresText::
 	text "Gyaoo!"

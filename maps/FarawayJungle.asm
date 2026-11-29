@@ -18,6 +18,8 @@ FarawayJungle_MapScriptHeader:
 	const FARAWAYJUNGLE_MEW
 
 FarawayJungleMew:
+	checklegendary ENGINE_PLAYER_CAUGHT_MEW
+	iftruefwd .AlreadyAcquired
 	faceplayer
 	opentext
 	writetext MewText
@@ -34,6 +36,12 @@ FarawayJungleMew:
 	iffalsefwd .nocatch
 	setflag ENGINE_PLAYER_CAUGHT_MEW
 .nocatch
+	end
+
+.AlreadyAcquired:
+	farscall LegendaryReunionFar
+	disappear FARAWAYJUNGLE_MEW
+	setevent EVENT_FARAWAY_JUNGLE_MEW
 	end
 
 MewText:

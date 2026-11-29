@@ -215,6 +215,8 @@ Route10NorthLawrenceEncounter2Script:
 	end
 
 Route10Zapdos:
+	checklegendary ENGINE_PLAYER_CAUGHT_ZAPDOS
+	iftruefwd .AlreadyAcquired
 	faceplayer
 	opentext
 	writetext ZapdosText
@@ -241,6 +243,13 @@ Route10Zapdos:
 	sjump Route10NorthLawrenceEncounter2Script
 .end
 	end
+
+.AlreadyAcquired:
+	farscall LegendaryReunionFar
+	disappear ROUTE10_ZAPDOS
+	setevent EVENT_ZAPDOS_GONE
+	setevent EVENT_ROUTE_10_ZAPDOS
+	sjump .NoCatch
 
 ZapdosText:
 	text_far MoltresText

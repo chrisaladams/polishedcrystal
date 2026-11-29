@@ -96,6 +96,8 @@ SeafoamIslandsB4FLawrenceEncounterScript:
 	end
 
 SeafoamIslandsArticuno:
+	checklegendary ENGINE_PLAYER_CAUGHT_ARTICUNO
+	iftruefwd .AlreadyAcquired
 	faceplayer
 	opentext
 	writetext ArticunoText
@@ -121,6 +123,12 @@ SeafoamIslandsArticuno:
 	sjump SeafoamIslandsB4FLawrenceEncounterScript
 .end
 	end
+
+.AlreadyAcquired:
+	farscall LegendaryReunionFar
+	disappear SEAFOAMISLANDSB4F_ARTICUNO
+	setevent EVENT_SEAFOAM_ISLANDS_ARTICUNO
+	sjump .NoCatch
 
 ArticunoText:
 	text_far MoltresText

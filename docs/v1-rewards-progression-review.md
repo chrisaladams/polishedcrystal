@@ -1,6 +1,6 @@
 # Pokémon Polished Crystal Link Edition — v1.0 rewards, progression and pacing
 
-Review baseline: `d0f54a0`, November 29, 2026. This is a proposal for owner approval. Effort ratings refer to implementation and verification on the existing engine. Source and emulator evidence are identified separately from playtest hypotheses. Adventure IDs follow the [existing inventory](review/adventure-inventory.md), which also indexes the underlying scripts and dialogue.
+Review baseline: `d0f54a0`, November 29, 2026. Accepted as the technical foundation at `c0a5cb4`. The owner subsequently approved implementation with expanded rewards. See the [implementation record](v1-rewards-implementation.md) for current status. Effort ratings refer to implementation and verification on the existing engine. Source and emulator evidence are identified separately from playtest hypotheses. Adventure IDs follow the [existing inventory](review/adventure-inventory.md), which also indexes the underlying scripts and dialogue.
 
 ## 1. Executive summary
 
@@ -235,7 +235,7 @@ A future consumer should use stable identifiers, maps and flags already present.
 | O3 Optional refinement | Adjust pacing, level, EXP, prize or shop parameters only after logged natural play finds a specific gap. | Medium per validated change |
 | D1 Deferred to 2.1 | Galarian roaming after Kanto, the original beast stories and three original catches. Shadow Lugia boss/form, six manifestations and effects, resident retreats, further capacity, full R5 audiovisual, three-hour clock, recurring events, ecology and nature-driven followers. | Separate roadmap |
 
-The Story Atlas is the next independent milestone after approved rewards and progression changes. Decisions in this table leave implementation pending owner approval.
+The Story Atlas is the next independent milestone after rewards and progression. This table records the review proposals. The [implementation record](v1-rewards-implementation.md) tracks the revised owner-approved direction, including the broader adventure rewards.
 
 ## 13. Estimated implementation complexity
 

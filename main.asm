@@ -828,6 +828,11 @@ INCLUDE "data/events/lost_found.asm"
 INCLUDE "data/events/sea.asm"
 INCLUDE "data/events/whirl.asm"
 
+SECTION "Legendary Acquisition", ROMX
+
+INCLUDE "engine/events/legendary_acquisition.asm"
+INCLUDE "data/events/legendary_reunion.asm"
+
 
 SECTION "Adventure Album", ROMX
 
@@ -851,6 +856,7 @@ INCLUDE "data/events/echoes_ilex.asm"
 INCLUDE "data/events/echoes_well.asm"
 INCLUDE "data/events/echoes_fire.asm"
 INCLUDE "data/events/rewards.asm"
+INCLUDE "data/events/celebi_shrine_recovery.asm"
 
 
 SECTION "Adventure Content 3", ROMX

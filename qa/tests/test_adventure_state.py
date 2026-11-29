@@ -69,8 +69,10 @@ def record(sram, g, backup=False):
 
 def make_state(rng):
     cs = bytes(rng.randrange(256) if i < 40 else 0 for i in range(NUM_COUNTERS))
-    fl = bytes(rng.randrange(256) for _ in range(NUM_FLAGS // 8))
-    return cs, fl
+    fl = bytearray(rng.randrange(256) for _ in range(NUM_FLAGS // 8))
+    n = C['ADVF_LEGENDARY_MIGRATED']
+    fl[n >> 3] |= 1 << (n & 7)
+    return cs, bytes(fl)
 
 
 def continue_fp(ctx, sram, expect_where, label):
@@ -333,7 +335,11 @@ def adventure_older_saves_migrate(ctx):
             want_c[62] = 1 if beaten else 0
             ctx.expect(ad[:NUM_COUNTERS] == bytes(want_c), f'legacy ({pname}, Falkner {beaten}): counters {ad[:64].hex()} '
                        f'(only the migration row may be set)')
-            ctx.expect(ad[NUM_COUNTERS:] == bytes(NUM_FLAGS // 8), f'legacy ({pname}): flags must start clear')
+            want_flags = bytearray(NUM_FLAGS // 8)
+            n = C['ADVF_LEGENDARY_MIGRATED']
+            want_flags[n >> 3] |= 1 << (n & 7)
+            ctx.expect(ad[NUM_COUNTERS:] == bytes(want_flags),
+                       f'legacy ({pname}): only the legendary migration marker may be set')
             results[(beaten, pname)] = got
     ctx.note('%d legacy variants loaded' % len(results))
     # the migrated state is then saved like any other, and reloads without migrating again

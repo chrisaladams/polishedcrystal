@@ -36,6 +36,8 @@ CeruleanCaveB1FCastCallback:
 	endcallback
 
 CeruleanCaveMewtwo:
+	checklegendary ENGINE_PLAYER_CAUGHT_MEWTWO
+	iftruefwd CeruleanCavePsychicEcho
 	faceplayer
 	opentext
 	writetext MewtwoText
@@ -81,7 +83,10 @@ CeruleanCavePsychicEcho:
 ; A captured or defeated Mewtwo must not make the later story missable.
 ; The echo only battles with clones: it never creates a second wild Mewtwo.
 	checkevent EVENT_CERULEAN_CAVE_MEWTWO
+	iftruefwd .Story
+	checklegendary ENGINE_PLAYER_CAUGHT_MEWTWO
 	iffalsefwd .Quiet
+.Story:
 	checkevent EVENT_GOT_MYSTICTICKET_FROM_RED
 	iffalsefwd .Quiet
 	checkevent EVENT_BEAT_MEWTWO_CLONES

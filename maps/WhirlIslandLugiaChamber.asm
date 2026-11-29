@@ -33,6 +33,8 @@ WhirlIslandLugiaChamberLugia:
 	endcallback
 
 Lugia:
+	checklegendary ENGINE_PLAYER_CAUGHT_LUGIA
+	iftruefwd .AlreadyAcquired
 	faceplayer
 	opentext
 	writetext LugiaText
@@ -49,6 +51,12 @@ Lugia:
 	iffalsefwd .nocatch
 	setflag ENGINE_PLAYER_CAUGHT_LUGIA
 .nocatch
+	end
+
+.AlreadyAcquired:
+	farscall LegendaryReunionFar
+	disappear WHIRLISLANDLUGIACHAMBER_LUGIA
+	setevent EVENT_FOUGHT_LUGIA
 	end
 
 LugiaText:

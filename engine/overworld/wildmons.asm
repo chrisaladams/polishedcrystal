@@ -815,7 +815,7 @@ InitRoamMons:
 	ld [wRoamMon1HP], a
 	ld [wRoamMon2HP], a
 
-	ret
+	farjp RetireAcquiredRoamers
 
 CheckEncounterRoamMon:
 	push hl

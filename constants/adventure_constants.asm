@@ -70,6 +70,12 @@ DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 le
 DEF ADVC_LEGACY        EQU 19 ; The Dragon Legacy, the Elders' Hall: 1 entered, 2 the torches answered, 3 the duel fought, 4 the festival (done)
 DEF ADVC_ECHO_SCALE    EQU 15 ; Echoes of the Forest 4, The First Scale: 1 slipped to the Dragon Clan's first rite, 2 helped the young master answer the water, 3 saw the present's answer
 
+DEF ADVC_CELEBI_SHRINE EQU 20 ; GS Ball encounter recovery, independent of the forest stories
+	const_def
+	const CELEBI_SHRINE_UNTRIED
+	const CELEBI_SHRINE_WAITING
+	const CELEBI_SHRINE_READY
+
 ; flags 0 to 255: story discoveries
 DEF ADVF_DAWN_SEEN        EQU 0 ; the dawn sighting on Route 29 has played
 DEF ADVF_FEATHER_LIGHT    EQU 1 ; the feather has been held to the light
@@ -419,6 +425,14 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_RING            ; the old burners' hearth in the forest
 	const ADVF_NOTE_AWAKENING       ; the Album, presented
 DEF NUM_FIELD_NOTES EQU const_value - 256
+
+; Trade and legacy ownership evidence, indexed by the exact capture engine
+; flags from Ho-Oh through Galarian Moltres. Sudowoodo's bit is unused.
+DEF ADVF_LEGENDARY_ACQUIRED EQU 512
+DEF LEGENDARY_ACQUIRED_BYTES EQU 2
+DEF ADVF_LEGENDARY_MIGRATED EQU ADVF_LEGENDARY_ACQUIRED + LEGENDARY_ACQUIRED_BYTES * 8
+DEF ADV_LEGENDARY_OFFSET EQU NUM_ADV_COUNTERS + ADVF_LEGENDARY_ACQUIRED / 8
+assert ADVF_LEGENDARY_ACQUIRED % 8 == 0
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
 	const_def
