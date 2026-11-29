@@ -1,6 +1,6 @@
 # Character arcs and the remaining approved adventures (decisions D6, D9, D12, D26)
 
-Status: **design, plus built first passes: Eusine's morning (batch 15), the Dragon Legacy with Clair, Lance and Silver (batch 17, `docs/legacy-screens/`) Secrets of Alph part 3, the annex and the Archive (batch 18, `docs/archive-screens/`) and the Rocket Conspiracy's signal tower (batch 19, `docs/tower-screens/`).** The rest is planned. Evidence kinds: STATIC (source facts), JUDGEMENT (the designer's reasoning). Nothing has been played by a person. The owner's rules for all of it: development through **actions, encounters, relationships, battles and memorable moments, not exposition**; **canon characterization preserved**; each adventure with **meaningful gameplay, a satisfying conclusion and distinctive character interactions**; **no exposition added merely to connect storylines**; consequences and recognition after the historical and legendary adventures; and the order in `creative-decisions-2.1.md` (D26).
+Status: **design, plus built first passes: Eusine's morning (batch 15), the Dragon Legacy with Clair, Lance and Silver (batch 17, `docs/legacy-screens/`) Secrets of Alph part 3, the annex and the Archive (batch 18, `docs/archive-screens/`) the Rocket Conspiracy's signal tower (batch 19, `docs/tower-screens/`) and the Whirl Islands' Tide Run with Chuck and Lugia (batch 20, `docs/tide-run-screens/`).** The rest is planned. Evidence kinds: STATIC (source facts), JUDGEMENT (the designer's reasoning). Nothing has been played by a person. The owner's rules for all of it: development through **actions, encounters, relationships, battles and memorable moments, not exposition**; **canon characterization preserved**; each adventure with **meaningful gameplay, a satisfying conclusion and distinctive character interactions**; **no exposition added merely to connect storylines**; consequences and recognition after the historical and legendary adventures; and the order in `creative-decisions-2.1.md` (D26).
 
 ## 1. What the base game already gives these characters (STATIC: `docs/review/dialogue/characters/*`)
 
@@ -77,7 +77,7 @@ The Champion as a *person who came to see something*: he is **present, not narra
 1. Clair and the Dragon Legacy (with Lance and Silver as supporting beats): it is the lull in late Johto (D17) and carries the most characters.
 2. ~~Secrets of Alph part 3 (decoding and the glyph-reading consequence)~~ **built as a first pass (batch 18)**; Molly's *Spell of the Unown* acknowledgement (C9) remains for R4.
 3. ~~The Rocket Conspiracy and Silver's Station beat~~ **built as a first pass (batch 19)**; the optional stealth route and the deleted-record consequence remain (R4/R5).
-4. The Whirl Islands' remaining parts.
+4. ~~The Whirl Islands' remaining parts~~ **built as a first pass (batch 20)**: currents and sluices, Chuck's storm, Lugia beneath the player, answering the hall choice. Next: the owner's per-adventure evaluation of the remaining approved local adventures (D27) before R4.
 5. Eusine's remaining beats; recognition and consequences throughout; then whole-game narrative integration (R4).
 
 Each is built in a vertical slice with its test, frames, analyzer figures, Album page, conclusion, a reward hook (no reward) and an honest "first pass" label.

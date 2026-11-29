@@ -40,11 +40,15 @@ WhirlHallDoorFar:
 WhirlHallPoolFar:
 ; the sealed hall's pool: disturb it, leave it, or listen. Once.
 	advflagcheck ADVF_HALL_DISTURBED
-	iftrue_jumptext WhirlPoolEmptyText
+	iftruefwd .Down
 	advflagcheck ADVF_HALL_LEFT
-	iftrue_jumptext WhirlPoolSleepingText
+	iftruefwd .Down
 	advflagcheck ADVF_HALL_LISTENED
-	iftrue_jumptext WhirlPoolSleepingText
+	iffalsefwd .Ask
+.Down:
+; decided: the pool is a stair to the Tide Run (data/events/tide_run.asm)
+	farsjump TideRunDownFar
+.Ask:
 	opentext
 	writetext WhirlPoolText
 	promptbutton

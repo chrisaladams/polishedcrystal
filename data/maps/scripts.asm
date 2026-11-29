@@ -1018,6 +1018,7 @@ INCLUDE "maps/EldersHall.asm"
 INCLUDE "maps/RuinsOfAlphAnnex.asm"
 INCLUDE "maps/RuinsOfAlphArchive.asm"
 INCLUDE "maps/RocketStationTower.asm"
+INCLUDE "maps/WhirlIslandTideRun.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

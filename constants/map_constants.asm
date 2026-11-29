@@ -649,6 +649,7 @@ ENDM
 	map_const RUINS_OF_ALPH_ANNEX,                        10,  7 ; 34
 	map_const RUINS_OF_ALPH_ARCHIVE,                      10, 12 ; 35
 	map_const ROCKET_STATION_TOWER,                       15, 10 ; 36
+	map_const WHIRL_ISLAND_TIDE_RUN,                      12, 16 ; 37
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

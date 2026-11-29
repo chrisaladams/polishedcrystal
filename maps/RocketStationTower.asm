@@ -26,10 +26,6 @@ RocketStationTower_MapScriptHeader:
 	object_event 12,  9, SPRITE_ARCHER, SPRITEMOVEDATA_STANDING_RIGHT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketStationTowerArcherScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_4
 	object_event 18,  9, SPRITE_RIVAL, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketStationTowerSilverScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_5
 
-RocketStationTowerObjects:
-; who is still here: executives who have been met have gone; once the signal is off nobody is; Silver is here only if the records were left
-	farsjump TowerObjectsFar
-
 RocketStationTowerExitScript:
 	warp ROCKET_STATION_2F, 27, 2
 	end
@@ -60,3 +56,7 @@ RocketStationTowerArcherScript:
 
 RocketStationTowerSilverScript:
 	farsjump TowerSilverFar
+
+RocketStationTowerObjects:
+; who is still here: executives who have been met have gone; once the signal is off nobody is; Silver is here only if the records were left
+	farsjump TowerObjectsFar

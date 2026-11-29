@@ -10,12 +10,35 @@ DEF STORM_MARK4 EQU 4
 DEF STORM_RAIKOU EQU 5
 
 StormHollowStorm::
-; Called from SetCurrentWeather (engine/overworld/weather.asm) on this map: carry and a = a thunderstorm while Raikou has not been found.
+; Called from SetCurrentWeather (engine/overworld/weather.asm) on every map of this group: carry and a = story weather, or no carry.
+; Raikou's Storm Hollow: a thunderstorm until Raikou has been found. The Whirl Islands' Tide Run (data/events/tide_run.asm): a thunderstorm if
+; the player disturbed the sealed hall, rain if they left it or listened, and clear once Lugia has risen.
+	ld a, [wMapNumber]
+	cp MAP_STORM_HOLLOW
+	jr z, .hollow
+	cp MAP_WHIRL_ISLAND_TIDE_RUN
+	jr z, .run
+	jr .cleared
+.hollow
 	ld de, ADVF_STORM_DONE
 	ld b, CHECK_FLAG
 	farcall AdventureFlagAction
 	jr nz, .cleared
 	ld a, OW_WEATHER_THUNDERSTORM
+	scf
+	ret
+.run
+	ld de, ADVF_RUN_DONE
+	ld b, CHECK_FLAG
+	farcall AdventureFlagAction
+	jr nz, .cleared
+	ld de, ADVF_HALL_DISTURBED
+	ld b, CHECK_FLAG
+	farcall AdventureFlagAction
+	ld a, OW_WEATHER_THUNDERSTORM
+	jr nz, .storm
+	ld a, OW_WEATHER_RAIN
+.storm
 	scf
 	ret
 .cleared

@@ -82,6 +82,9 @@ FieldNotesTable:
 	field_note ADVF_NOTE_HALL_DISTURBED, FieldNoteHallDisturbed, ADVALBUM_SEA
 	field_note ADVF_NOTE_HALL_LEFT, FieldNoteHallLeft, ADVALBUM_SEA
 	field_note ADVF_NOTE_HALL_LISTENED, FieldNoteHallListened, ADVALBUM_SEA
+	field_note ADVF_NOTE_TIDE_RUN, FieldNoteTideRun, ADVALBUM_SEA
+	field_note ADVF_NOTE_STUDENTS, FieldNoteStudents, ADVALBUM_SEA
+	field_note ADVF_NOTE_LUGIA_PASSES, FieldNoteLugiaPasses, ADVALBUM_SEA
 	field_note ADVF_NOTE_BREATH, FieldNoteBreath, ADVALBUM_DRAGON
 	field_note ADVF_NOTE_LEGACY_HALL, FieldNoteLegacyHall, ADVALBUM_DRAGON
 	field_note ADVF_NOTE_LEGACY_DONE, FieldNoteLegacyDone, ADVALBUM_DRAGON
@@ -754,6 +757,41 @@ FieldNoteSignal:
 	cont "him."
 	done
 
+FieldNoteTideRun:
+	text "Under the hall's"
+	line "pool: three pools,"
+	cont "two channels, and"
+	cont "a wheel in every"
+	cont "pool. A channel"
+	cont "runs one way in a"
+	cont "flood and the"
+	cont "other in an ebb."
+	cont "The wheels turn"
+	cont "the tide."
+	done
+
+FieldNoteStudents:
+	text "Chuck's students"
+	line "each sat on a rock"
+	cont "in a different"
+	cont "pool, and each"
+	cont "thanked me"
+	cont "politely. One"
+	cont "apologised to the"
+	cont "rock."
+	done
+
+FieldNoteLugiaPasses:
+	text "Lugia rose under"
+	line "me once, and what"
+	cont "it did, it did"
+	cont "because of what I"
+	cont "did in the hall. I"
+	cont "will be a long"
+	cont "time forgetting"
+	cont "it."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1249,7 +1287,7 @@ AdvAlbumPages:
 	adv_album_page ADVF_NOTE_LOST_SOLVED, AlbumHeaderLostOpen, AlbumHeaderLostDone
 	adv_album_page -1, AlbumHeaderBeasts, AlbumHeaderBeasts
 	adv_album_page -1, AlbumHeaderVigil, AlbumHeaderVigil
-	adv_album_page -1, AlbumHeaderSea, AlbumHeaderSea
+	adv_album_page ADVF_NOTE_LUGIA_PASSES, AlbumHeaderSea, AlbumHeaderSeaDone
 	adv_album_page ADVF_NOTE_LEGACY_DONE, AlbumHeaderDragonOpen, AlbumHeaderDragonDone
 	adv_album_page ADVF_NOTE_SIGNAL, AlbumHeaderStationOpen, AlbumHeaderStationDone
 
@@ -1382,6 +1420,19 @@ AlbumHeaderSea:
 	cont "hours. Watch the"
 	cont "tide and the"
 	cont "lighthouse."
+	done
+
+AlbumHeaderSeaDone:
+	text "Beneath the Whirl"
+	line "Islands"
+	para "I read the tides,"
+	line "lit the beacon,"
+	cont "listened at the"
+	cont "hall, and went"
+	cont "down to the Run."
+	cont "Lugia rose under"
+	cont "me once, and"
+	cont "answered."
 	done
 
 AlbumHeaderDragonOpen:

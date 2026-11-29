@@ -1906,6 +1906,10 @@ SECTION "RocketStationTower_BlockData", ROMX
 RocketStationTower_BlockData:
 	INCBIN "maps/RocketStationTower.ablk.lzp"
 
+SECTION "WhirlIslandTideRun_BlockData", ROMX
+WhirlIslandTideRun_BlockData:
+	INCBIN "maps/WhirlIslandTideRun.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

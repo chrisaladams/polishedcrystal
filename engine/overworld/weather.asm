@@ -1421,10 +1421,7 @@ ShamoutiStoryStorm:
 	ld a, [wMapGroup]
 	cp GROUP_STORM_HOLLOW
 	jr nz, .not_hollow
-	ld a, [wMapNumber]
-	cp MAP_STORM_HOLLOW
-	jr nz, .ordinary
-	farjp StormHollowStorm ; (Raikou's Storm Hollow: stormy until Raikou has been found)
+	farjp StormHollowStorm ; (every map of this group asks: Raikou's Storm Hollow and the Whirl Islands' Tide Run answer, the others do not)
 .not_hollow
 	cp GROUP_SHAMOUTI_COAST
 	jr z, .coast
