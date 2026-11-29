@@ -98,6 +98,7 @@ FieldNotesTable:
 	field_note ADVF_NOTE_THEATRE_SHOW, FieldNoteTheatreShow, ADVALBUM_THEATRE
 	field_note ADVF_NOTE_BOTTLES, FieldNoteBottles, ADVALBUM_BOTTLES
 	field_note ADVF_NOTE_BOTTLES_COVE, FieldNoteBottlesCove, ADVALBUM_BOTTLES
+	field_note ADVF_NOTE_PARK, FieldNotePark, ADVALBUM_PARK
 	dw -1
 
 FieldNoteFirstLight:
@@ -849,6 +850,20 @@ FieldNoteBottlesCove:
 	cont "and sent one back."
 	done
 
+FieldNotePark:
+	text "The National Park's"
+	line "cartographer draws"
+	cont "what he wishes was"
+	cont "there. A fountain"
+	cont "that is a sleeping"
+	cont "Slowpoke, a"
+	cont "reserved bench"
+	cont "that is a"
+	cont "Snubbull. I am to"
+	cont "check four places"
+	cont "and tell him."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1349,6 +1364,7 @@ AdvAlbumPages:
 	adv_album_page ADVF_NOTE_SIGNAL, AlbumHeaderStationOpen, AlbumHeaderStationDone
 	adv_album_page ADVF_NOTE_THEATRE_SHOW, AlbumHeaderTheatreOpen, AlbumHeaderTheatreDone
 	adv_album_page ADVF_NOTE_BOTTLES_COVE, AlbumHeaderBottlesOpen, AlbumHeaderBottlesDone
+	adv_album_page ADVF_PARK_DONE, AlbumHeaderParkOpen, AlbumHeaderParkDone
 
 AlbumHeaderFeather:
 	text "The Rainbow"
@@ -1581,5 +1597,25 @@ AlbumHeaderBottlesDone:
 	cont "a harbor's last"
 	cont "dusk. I sent one"
 	cont "back."
+	done
+
+AlbumHeaderParkOpen:
+	text "The Cartographer"
+	para "A man in the"
+	line "National Park"
+	cont "draws it from"
+	cont "memory, and gets"
+	cont "it wrong in"
+	cont "interesting ways."
+	cont "He wants four"
+	cont "places checked."
+	done
+
+AlbumHeaderParkDone:
+	text "The Cartographer"
+	para "The map is redrawn"
+	line "with the Slowpoke"
+	cont "in the middle. It"
+	cont "is a better map."
 	done
 

@@ -254,6 +254,11 @@ DEF ADVF_BOTTLE_3         EQU 170
 DEF ADVF_BOTTLE_LYRA      EQU 171 ; Lyra has read them with the player and run to the rock
 DEF ADVF_COVE_OLD_SEEN    EQU 172 ; the old harbor's last dusk has been seen at the hidden cove
 DEF ADVF_BOTTLES_DONE     EQU 173 ; the player has sent a bottle of their own
+; The National Park cartographer (maps/NationalPark.asm, data/events/park.asm)
+DEF ADVF_PARK_1           EQU 174 ; the three places on the cartographer's map that the player has checked (contiguous)
+DEF ADVF_PARK_2           EQU 175
+DEF ADVF_PARK_3           EQU 176
+DEF ADVF_PARK_DONE        EQU 177 ; the map has been corrected
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -353,6 +358,7 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_THEATRE_SHOW    ; the dance remembers what I have seen
 	const ADVF_NOTE_BOTTLES         ; the bottles on Cherrygrove's shore
 	const ADVF_NOTE_BOTTLES_COVE    ; the hidden cove and its last dusk
+	const ADVF_NOTE_PARK            ; the cartographer's map and what is really there
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -388,6 +394,7 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const ADVALBUM_STATION
 	const ADVALBUM_THEATRE
 	const ADVALBUM_BOTTLES
+	const ADVALBUM_PARK
 DEF NUM_ADVALBUM_PAGES EQU const_value
 
 ; reward points: places where an adventure ends and a reward could be attached (data/events/rewards.asm). Every point is a no-op until the
@@ -410,4 +417,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_WHIRL_LUGIA      ; Lugia rises beneath the player (a sighting: not a capture)
 	const REWARD_THEATRE          ; the first performance at the dance theatre
 	const REWARD_BOTTLES          ; a bottle sent from the hidden cove
+	const REWARD_PARK             ; the cartographer's map corrected
 DEF NUM_REWARD_POINTS EQU const_value

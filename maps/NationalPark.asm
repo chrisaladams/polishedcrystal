@@ -17,6 +17,8 @@ NationalPark_MapScriptHeader:
 	bg_event 29, 31, BGEVENT_JUMPTEXT, NationalParkBattleNoticeText
 	bg_event 14,  4, BGEVENT_JUMPTEXT, NationalParkTrainerTipsText
 	bg_event  8, 47, BGEVENT_ITEM + FULL_HEAL, EVENT_NATIONAL_PARK_HIDDEN_FULL_HEAL
+	bg_event 30, 38, BGEVENT_READ, NationalParkPlace2Script ; the cartographer's places 2 and 3 are read from the scenery: the map's object table holds 19 usable objects
+	bg_event 26,  6, BGEVENT_READ, NationalParkPlace3Script
 
 	def_object_events
 	object_event 17, 24, SPRITE_PICNICKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, NationalParkLassText, -1
@@ -36,6 +38,9 @@ NationalPark_MapScriptHeader:
 	itemball_event 37, 12, SHINY_STONE, 1, EVENT_NATIONAL_PARK_SHINY_STONE
 	tmhmball_event  3, 43, TM_DIG, EVENT_NATIONAL_PARK_TM_DIG
 	object_event 23, 22, SPRITE_PICNICKER, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, CameoCaseyScript, EVENT_ANIME_CAMEOS_HIDDEN
+	; the cartographer and the three places on his map (data/events/park.asm)
+	object_event 16, 43, SPRITE_GENTLEMAN, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, NationalParkCartographerScript, -1
+	object_event 14, 45, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, SLOWPOKE, -1, PAL_MON_PINK, OBJECTTYPE_SCRIPT, PLAIN_FORM, NationalParkPlace1Script, -1
 
 NationalParkTeacher1Script:
 	faceplayer
@@ -585,3 +590,15 @@ CameoCaseyScript:
 	line "always root for"
 	cont "the Electabuzz!"
 	done
+
+NationalParkCartographerScript:
+	farsjump ParkCartographerFar
+
+NationalParkPlace1Script:
+	farsjump ParkPlace1Far
+
+NationalParkPlace2Script:
+	farsjump ParkPlace2Far
+
+NationalParkPlace3Script:
+	farsjump ParkPlace3Far
