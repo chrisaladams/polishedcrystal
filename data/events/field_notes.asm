@@ -33,6 +33,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_REC_ILEX, FieldNoteRecIlex, ADVALBUM_ALPH
 	field_note ADVF_NOTE_REC_WHIRL, FieldNoteRecWhirl, ADVALBUM_ALPH
 	field_note ADVF_NOTE_ALPH_READING, FieldNoteAlphReading, ADVALBUM_ALPH
+	field_note ADVF_NOTE_DECODED, FieldNoteDecoded, ADVALBUM_ALPH
+	field_note ADVF_NOTE_ARCHIVE, FieldNoteArchive, ADVALBUM_ALPH
 	field_note ADVF_NOTE_WELL_ECHO, FieldNoteWellEcho, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO1_WITNESSES, FieldNoteEcho1Witnesses, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO1_CLUES, FieldNoteEcho1Clues, ADVALBUM_ECHOES
@@ -702,6 +704,31 @@ FieldNoteAlphReading:
 	cont "him."
 	done
 
+FieldNoteDecoded:
+	text "We laid the six"
+	line "records in the"
+	cont "hollows of the"
+	cont "annex table. Only"
+	cont "one order reads,"
+	cont "and it depends on"
+	cont "what you think"
+	cont "they are. Mine"
+	cont "read."
+	done
+
+FieldNoteArchive:
+	text "The Archive asked"
+	line "three things:"
+	cont "walk, wait, carry."
+	cont "I answered each"
+	cont "with my feet and"
+	cont "my patience. Then"
+	cont "every glyph in the"
+	cont "hall turned to"
+	cont "face me, and said"
+	cont "thank you."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1191,7 +1218,7 @@ ENDM
 AdvAlbumPages:
 	adv_album_page -1, AlbumHeaderFeather, AlbumHeaderFeather
 	adv_album_page ADVF_NOTE_BELLS_RESTORED, AlbumHeaderBellsOpen, AlbumHeaderBellsDone
-	adv_album_page ADVF_NOTE_ALPH_READING, AlbumHeaderAlphOpen, AlbumHeaderAlphDone
+	adv_album_page ADVF_NOTE_ARCHIVE, AlbumHeaderAlphOpen, AlbumHeaderAlphDone
 	adv_album_page -1, AlbumHeaderEchoes, AlbumHeaderEchoes
 	adv_album_page ADVF_NOTE_KURT_FIXED, AlbumHeaderKurtOpen, AlbumHeaderKurtDone
 	adv_album_page ADVF_NOTE_LOST_SOLVED, AlbumHeaderLostOpen, AlbumHeaderLostDone
@@ -1248,13 +1275,16 @@ AlbumHeaderAlphOpen:
 
 AlbumHeaderAlphDone:
 	text "The Ruins of Alph"
-	para "Hale and I"
-	line "compared every"
-	cont "record. Nobody"
-	cont "agrees what the"
-	cont "Unown are, and"
-	cont "Hale couldn't be"
-	cont "happier about it."
+	para "We laid the"
+	line "records in an"
+	cont "order that reads,"
+	cont "and then went down"
+	cont "to the Archive. It"
+	cont "asked three"
+	cont "things, and"
+	cont "answered. Hale"
+	cont "could not be"
+	cont "happier."
 	done
 
 AlbumHeaderEchoes:

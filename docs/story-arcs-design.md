@@ -1,6 +1,6 @@
 # Character arcs and the remaining approved adventures (decisions D6, D9, D12, D26)
 
-Status: **design, plus built first passes: Eusine's morning (batch 15) and the Dragon Legacy with Clair, Lance and Silver (batch 17, `docs/legacy-screens/`).** The rest is planned. Evidence kinds: STATIC (source facts), JUDGEMENT (the designer's reasoning). Nothing has been played by a person. The owner's rules for all of it: development through **actions, encounters, relationships, battles and memorable moments, not exposition**; **canon characterization preserved**; each adventure with **meaningful gameplay, a satisfying conclusion and distinctive character interactions**; **no exposition added merely to connect storylines**; consequences and recognition after the historical and legendary adventures; and the order in `creative-decisions-2.1.md` (D26).
+Status: **design, plus built first passes: Eusine's morning (batch 15), the Dragon Legacy with Clair, Lance and Silver (batch 17, `docs/legacy-screens/`) and Secrets of Alph part 3, the annex and the Archive (batch 18, `docs/archive-screens/`).** The rest is planned. Evidence kinds: STATIC (source facts), JUDGEMENT (the designer's reasoning). Nothing has been played by a person. The owner's rules for all of it: development through **actions, encounters, relationships, battles and memorable moments, not exposition**; **canon characterization preserved**; each adventure with **meaningful gameplay, a satisfying conclusion and distinctive character interactions**; **no exposition added merely to connect storylines**; consequences and recognition after the historical and legendary adventures; and the order in `creative-decisions-2.1.md` (D26).
 
 ## 1. What the base game already gives these characters (STATIC: `docs/review/dialogue/characters/*`)
 
@@ -75,7 +75,7 @@ The Champion as a *person who came to see something*: he is **present, not narra
 ## 10. Order of work
 
 1. Clair and the Dragon Legacy (with Lance and Silver as supporting beats): it is the lull in late Johto (D17) and carries the most characters.
-2. Secrets of Alph part 3 (decoding and the glyph-reading consequence).
+2. ~~Secrets of Alph part 3 (decoding and the glyph-reading consequence)~~ **built as a first pass (batch 18)**; Molly's *Spell of the Unown* acknowledgement (C9) remains for R4.
 3. The Rocket Conspiracy and Silver's Station beat.
 4. The Whirl Islands' remaining parts.
 5. Eusine's remaining beats; recognition and consequences throughout; then whole-game narrative integration (R4).

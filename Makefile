@@ -32,7 +32,7 @@ POCKET_LOGO = gfx/logo/pocket.bin
 
 RGBASMFLAGS    = -Weverything -Wtruncation=1 -E -Q8 -P includes.asm
 RGBASMVCFLAGS  = $(RGBASMFLAGS) -DVIRTUAL_CONSOLE
-RGBLINKFLAGS   = -Weverything -Wtruncation=1 -M -n $(ROM_NAME).sym -m $(ROM_NAME).map -p $(FILLER)
+RGBLINKFLAGS   = -Weverything -Wtruncation=1 -Werror=truncation -M -n $(ROM_NAME).sym -m $(ROM_NAME).map -p $(FILLER)
 RGBLINKVCFLAGS = -Weverything -M -n $(ROM_NAME)_vc.sym -m $(ROM_NAME)_vc.map -p $(FILLER)
 # Link Edition: MBC5 (4 MiB carts; the world clock is software, so MBC3's
 # real-time clock isn't needed). The ROM grows past 2 MiB once its banks fill.

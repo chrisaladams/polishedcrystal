@@ -1015,6 +1015,8 @@ INCLUDE "maps/IlexClearingPast.asm"
 INCLUDE "maps/WellHillPast.asm"
 INCLUDE "maps/FireTowerPast.asm"
 INCLUDE "maps/EldersHall.asm"
+INCLUDE "maps/RuinsOfAlphAnnex.asm"
+INCLUDE "maps/RuinsOfAlphArchive.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

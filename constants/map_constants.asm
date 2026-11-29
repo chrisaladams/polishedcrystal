@@ -646,6 +646,8 @@ ENDM
 	map_const WELL_HILL_PAST,                              8, 10 ; 31
 	map_const FIRE_TOWER_PAST,                             8,  8 ; 32
 	map_const ELDERS_HALL,                                10, 10 ; 33
+	map_const RUINS_OF_ALPH_ANNEX,                        10,  7 ; 34
+	map_const RUINS_OF_ALPH_ARCHIVE,                      10, 12 ; 35
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

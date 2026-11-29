@@ -821,6 +821,7 @@ INCLUDE "data/events/echoes.asm"
 INCLUDE "data/events/kurt.asm"
 INCLUDE "data/events/presence.asm"
 INCLUDE "data/events/alph_records.asm"
+INCLUDE "data/events/alph_archive_texts.asm"
 INCLUDE "data/events/vigil.asm"
 INCLUDE "data/events/lost_found.asm"
 INCLUDE "data/events/sea.asm"
@@ -849,3 +850,8 @@ INCLUDE "data/events/echoes_ilex.asm"
 INCLUDE "data/events/echoes_well.asm"
 INCLUDE "data/events/echoes_fire.asm"
 INCLUDE "data/events/rewards.asm"
+
+
+SECTION "Adventure Content 3", ROMX
+
+INCLUDE "data/events/archive.asm"

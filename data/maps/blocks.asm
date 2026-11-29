@@ -1894,6 +1894,14 @@ SECTION "EldersHall_BlockData", ROMX
 EldersHall_BlockData:
 	INCBIN "maps/EldersHall.ablk.lzp"
 
+SECTION "RuinsOfAlphAnnex_BlockData", ROMX
+RuinsOfAlphAnnex_BlockData:
+	INCBIN "maps/RuinsOfAlphAnnex.ablk.lzp"
+
+SECTION "RuinsOfAlphArchive_BlockData", ROMX
+RuinsOfAlphArchive_BlockData:
+	INCBIN "maps/RuinsOfAlphArchive.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

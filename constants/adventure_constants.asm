@@ -217,6 +217,13 @@ DEF ADVF_CLAIR_STAYED     EQU 138 ; Clair took the Elders' seat
 DEF ADVF_CLAIR_WENT       EQU 139 ; Clair went on travelling
 DEF ADVF_LEGACY_DONE      EQU 140 ; the festival has happened
 DEF ADVF_SILVER_LEGACY    EQU 141 ; Silver has been spoken to at the festival
+; Secrets of Alph part 3: the annex and the Archive (maps/RuinsOfAlphAnnex.asm, RuinsOfAlphArchive.asm, data/events/archive.asm)
+DEF ADVF_TABLE_SOLVED     EQU 142 ; the six records have been laid in an order that reads (by the player's reading)
+DEF ADVF_ARCHIVE_ROAD     EQU 143 ; the Archive's question of the place has been answered by walking to it
+DEF ADVF_ARCHIVE_HUM      EQU 144 ; the question of the sound has been answered by waiting
+DEF ADVF_ARCHIVE_CARRY    EQU 145 ; the player is carrying the Archive's sealed letter
+DEF ADVF_ARCHIVE_LETTER   EQU 146 ; the letter has been delivered
+DEF ADVF_ARCHIVE_DONE     EQU 147 ; the Archive has answered
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -305,6 +312,8 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_EUSINE_COVE     ; Eusine's morning at the cove
 	const ADVF_NOTE_LEGACY_HALL     ; the Elders' Hall and the rite of the torches
 	const ADVF_NOTE_LEGACY_DONE     ; the duel, Clair's choice and the festival
+	const ADVF_NOTE_DECODED         ; the records laid in an order that reads
+	const ADVF_NOTE_ARCHIVE         ; the Archive's three questions and its answer
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -355,4 +364,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_VIGIL            ; the Tin Tower dawn
 	const REWARD_EUSINE_COVE      ; Eusine's morning at the cove
 	const REWARD_LEGACY_DONE      ; the Dragon Legacy's festival
+	const REWARD_ARCHIVE          ; the Archive answers
 DEF NUM_REWARD_POINTS EQU const_value

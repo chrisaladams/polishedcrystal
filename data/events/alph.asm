@@ -30,18 +30,57 @@ AlphHaleScriptFar:
 .Glyph:
 	jumpopenedtext AlphHaleGlyphText
 .Interpreted:
-; Hale remembers which reading the player chose
+; Hale remembers which reading the player chose; once the records are decoded and the Archive has answered he says what it meant
+	advflagcheck ADVF_ARCHIVE_DONE
+	iffalsefwd .BeforeArchive
+	sjump AlphHaleDoneTalk
+.BeforeArchive:
+	advflagcheck ADVF_TABLE_SOLVED
+	iftrue_jumpopenedtext AlphHaleArchiveWaitText
 	advflagcheck ADVF_INTERP_MESSAGE
-	iftrue_jumpopenedtext AlphHaleAfterMessageText
+	iffalsefwd .NotMessage
+	writetext AlphHaleAfterMessageText
+	sjumpfwd .Invite
+.NotMessage:
 	advflagcheck ADVF_INTERP_PLACE
-	iftrue_jumpopenedtext AlphHaleAfterPlaceText
-	jumpopenedtext AlphHaleAfterMemoryText
+	iffalsefwd .NotPlace
+	writetext AlphHaleAfterPlaceText
+	sjumpfwd .Invite
+.NotPlace:
+	writetext AlphHaleAfterMemoryText
+.Invite:
+	promptbutton
+	writetext AlphHaleAnnexOfferText
+	yesorno
+	iffalse_jumpopenedtext AlphHaleAnnexLaterText
+	closetext
+	warp RUINS_OF_ALPH_ANNEX, 5, 9
+	end
+
+AlphHaleDoneTalk:
+; with the text window open: what the Archive meant, by the player's reading (also reached from the Archive itself)
+	advflagcheck ADVF_INTERP_MESSAGE
+	iftrue_jumpopenedtext AlphHaleArchiveDoneMessageText
+	advflagcheck ADVF_INTERP_PLACE
+	iftrue_jumpopenedtext AlphHaleArchiveDonePlaceText
+	jumpopenedtext AlphHaleArchiveDoneMemoryText
+
+AlphMollyDoneTalk:
+	advflagcheck ADVF_INTERP_MESSAGE
+	iftrue_jumpopenedtext AlphMollyArchiveDoneMessageText
+	advflagcheck ADVF_INTERP_PLACE
+	iftrue_jumpopenedtext AlphMollyArchiveDonePlaceText
+	jumpopenedtext AlphMollyArchiveDoneMemoryText
 
 AlphMollyEarlyScriptFar:
 	faceplayer
 	opentext
 	advflagcheck ADVF_ALPH_INTERP
 	iffalsefwd .NoReading
+	advflagcheck ADVF_ARCHIVE_DONE
+	iffalsefwd .BeforeArchive
+	sjump AlphMollyDoneTalk
+.BeforeArchive:
 	advflagcheck ADVF_INTERP_MESSAGE
 	iftrue_jumpopenedtext AlphMollyAfterMessageText
 	advflagcheck ADVF_INTERP_PLACE

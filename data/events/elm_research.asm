@@ -8,7 +8,7 @@ ElmResearchTalk:
 	advflagcheck ADVF_ELM_JOURNAL
 	iftruefwd .HaveJournal
 	advflagcheck ADVF_DAWN_SEEN
-	iffalsefwd .Nothing
+	iffalse .Nothing
 	writetext ElmJournalText1
 	promptbutton
 	closetext

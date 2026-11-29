@@ -106,11 +106,13 @@ GlyphRecordIlexFar:
 
 AlphHaleRecordsFar:
 ; Hale compares the records and asks for a reading (reached from AlphHaleScriptFar with text open)
+.Ask:
 	writetext AlphHaleRecordsText
 	promptbutton
 	loadmenu .Menu
 	verticalmenu
 	closewindow
+	ifequal 0, .Ask ; B repeats the question: the reading is a choice, not a default
 	ifequalfwd 1, .Message
 	ifequalfwd 2, .Place
 	advflagset ADVF_INTERP_MEMORY
