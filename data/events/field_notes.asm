@@ -101,6 +101,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_PARK, FieldNotePark, ADVALBUM_PARK
 	field_note ADVF_NOTE_WRECK, FieldNoteWreck, ADVALBUM_WRECK
 	field_note ADVF_NOTE_WRECK_DONE, FieldNoteWreckDone, ADVALBUM_WRECK
+	field_note ADVF_NOTE_MORTAR, FieldNoteMortar, ADVALBUM_MORTAR
+	field_note ADVF_NOTE_MORTAR_DONE, FieldNoteMortarDone, ADVALBUM_MORTAR
 	dw -1
 
 FieldNoteFirstLight:
@@ -891,6 +893,31 @@ FieldNoteWreckDone:
 	cont "once."
 	done
 
+FieldNoteMortar:
+	text "Kiyo trains behind"
+	line "Mt. Mortar's falls."
+	cont "Boulders to push,"
+	cont "three stones to"
+	cont "raise with the"
+	cont "right stance, and"
+	cont "a Machop who"
+	cont "telegraphs. The"
+	cont "head turns before"
+	cont "the fist."
+	done
+
+FieldNoteMortarDone:
+	text "I fought Kiyo"
+	line "after the training"
+	cont "and won. He"
+	cont "admitted it"
+	cont "loudly. He says a"
+	cont "boulder beat him"
+	cont "once, and he will"
+	cont "not let a trainer"
+	cont "do it as well."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1393,6 +1420,7 @@ AdvAlbumPages:
 	adv_album_page ADVF_NOTE_BOTTLES_COVE, AlbumHeaderBottlesOpen, AlbumHeaderBottlesDone
 	adv_album_page ADVF_PARK_DONE, AlbumHeaderParkOpen, AlbumHeaderParkDone
 	adv_album_page ADVF_WRECK_DONE, AlbumHeaderWreckOpen, AlbumHeaderWreckDone
+	adv_album_page ADVF_NOTE_MORTAR_DONE, AlbumHeaderMortarOpen, AlbumHeaderMortarDone
 
 AlbumHeaderFeather:
 	text "The Rainbow"
@@ -1666,5 +1694,26 @@ AlbumHeaderWreckDone:
 	cont "meant. Amphy"
 	cont "glowed the whole"
 	cont "time."
+	done
+
+AlbumHeaderMortarOpen:
+	text "Kiyo's Training"
+	para "The Karate King"
+	line "trains behind the"
+	cont "falls on Mt."
+	cont "Mortar. He wants a"
+	cont "trainer who will"
+	cont "do it properly."
+	done
+
+AlbumHeaderMortarDone:
+	text "Kiyo's Training"
+	para "Rocks, stones and"
+	line "a sparring Machop,"
+	cont "and then the"
+	cont "battle. I am a"
+	cont "better trainer,"
+	cont "and my partner is"
+	cont "a better partner."
 	done
 

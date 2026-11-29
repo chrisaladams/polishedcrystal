@@ -653,6 +653,7 @@ ENDM
 	map_const DANCE_STAGE,                                 8,  8 ; 38
 	map_const CHERRYGROVE_COVE,                            8,  8 ; 39
 	map_const OLIVINE_WRECK,                              12, 13 ; 40
+	map_const TRAINING_FALLS,                             12, 12 ; 41
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

@@ -267,6 +267,13 @@ DEF ADVF_WRECK_S1         EQU 181 ; the three stranded #mon freed (Staryu, Shell
 DEF ADVF_WRECK_S2         EQU 182
 DEF ADVF_WRECK_S3         EQU 183
 DEF ADVF_WRECK_DONE       EQU 184 ; the wreck is empty and Jasmine has said her piece
+; Mt. Mortar's waterfall training (maps/TrainingFalls.asm, data/events/mortar.asm)
+DEF ADVF_MORTAR_ASKED     EQU 185 ; Kiyo has invited the player to the Training Falls
+DEF ADVF_MORTAR_S1        EQU 186 ; the three stepping stones behind the falls have been raised (contiguous)
+DEF ADVF_MORTAR_S2        EQU 187
+DEF ADVF_MORTAR_S3        EQU 188
+DEF ADVF_MORTAR_SPAR      EQU 189 ; the player has read Machop's three strikes
+DEF ADVF_MORTAR_DONE      EQU 190 ; the training is complete (the bout fought, Tyrogue given as ever)
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -369,6 +376,8 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_PARK            ; the cartographer's map and what is really there
 	const ADVF_NOTE_WRECK           ; the wreck under Olivine's pier
 	const ADVF_NOTE_WRECK_DONE      ; the stranded #mon, and Amphy's light
+	const ADVF_NOTE_MORTAR          ; the training under the falls
+	const ADVF_NOTE_MORTAR_DONE     ; the bout with Kiyo
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -406,6 +415,7 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const ADVALBUM_BOTTLES
 	const ADVALBUM_PARK
 	const ADVALBUM_WRECK
+	const ADVALBUM_MORTAR
 DEF NUM_ADVALBUM_PAGES EQU const_value
 
 ; reward points: places where an adventure ends and a reward could be attached (data/events/rewards.asm). Every point is a no-op until the
@@ -430,4 +440,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_BOTTLES          ; a bottle sent from the hidden cove
 	const REWARD_PARK             ; the cartographer's map corrected
 	const REWARD_WRECK            ; the wreck emptied
+	const REWARD_MORTAR           ; the training completed (Tyrogue stays Kiyo's existing gift until R5b)
 DEF NUM_REWARD_POINTS EQU const_value

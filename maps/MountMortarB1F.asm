@@ -67,18 +67,17 @@ MountMortarB1FTutorDefenseCurlScript:
 	done
 
 MountMortarB1FKiyoScript:
+; The waterfall training (data/events/mortar.asm, docs/mortar-design.md): a player who has his Tyrogue is offered the training for its own sake;
+; one who has beaten him but not yet taken the gift gets it here, as ever; anyone else is invited behind the falls, where the same battle waits.
 	checkevent EVENT_GOT_TYROGUE_FROM_KIYO
-	iftrue_jumptextfaceplayer MountMortarB1FKiyoGotTyrogueText
-	faceplayer
+	iffalsefwd .NoTyrogue
+	farsjump MortarKiyoAgainFar
+.NoTyrogue:
 	checkevent EVENT_BEAT_KIYO
 	iftruefwd .BeatKiyo
-	showtext MountMortarB1FKiyoIntroText
-	winlosstext MountMortarB1FKiyoWinText, 0
-	loadtrainer KARATE_KING, KIYO
-	startbattle
-	reloadmapafterbattle
-	setevent EVENT_BEAT_KIYO
+	farsjump MortarKiyoInviteFar
 .BeatKiyo:
+	faceplayer
 	opentext
 	writetext MountMortarB1FTyrogueRewardText
 	promptbutton
