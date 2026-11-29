@@ -1702,7 +1702,7 @@
 
 ## RuinsOfAlphResearchCenter
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:615`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:620`
 
 > I'm Molly. Papa
 > went into the
@@ -1726,7 +1726,7 @@
 > Will you play
 > with us?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:636`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:662`
 
 > Molly: Last night
 > Papa knocked on my
@@ -1738,32 +1738,32 @@
 > Want to battle my
 > dream team again?
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:647`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:673`
 
 > Come play again!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:651`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:677`
 
 > Molly: Entei!
 > Come play!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:656`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:682`
 
 > Molly: Then don't
 > come into my
 > dream!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:662`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:688`
 
 > Molly: Entei, my
 > Papa, help me!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:667`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:693`
 
 > The Unown's spell
 > is fading…
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:672`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:698`
 
 > Molly: I made a
 > world just for me,
@@ -1777,14 +1777,14 @@
 > this behind.
 > Take it!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:686`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:712`
 
 > Molly: I'm going
 > to be a #mon
 > trainer one day,
 > just like you!
 
-**Molly** · `maps/RuinsOfAlphResearchCenter.asm:693`
+**Molly** · `maps/RuinsOfAlphResearchCenter.asm:719`
 
 > Molly: Listen! The
 > knocking is real!
@@ -1794,7 +1794,7 @@
 > the nearer statue
 > on its left!
 
-**Sign / inspected thing** _(sign)_ · `maps/RuinsOfAlphResearchCenter.asm:706`
+**Sign / inspected thing** _(sign)_ · `maps/RuinsOfAlphResearchCenter.asm:732`
 
 > Hale's field notes
 >
@@ -2045,7 +2045,7 @@
 > a steady beam over
 > the water.
 
-**Gramps** · `maps/ShamoutiShrineRuins.asm:375`
+**Lawrence** · `maps/ShamoutiShrineRuins.asm:375`
 
 > Three shapes wheel
 > through the storm,
@@ -2055,7 +2055,7 @@
 > The sea itself
 > seems to answer.
 
-**Gramps** · `maps/ShamoutiShrineRuins.asm:384`
+**Lawrence** · `maps/ShamoutiShrineRuins.asm:384`
 
 > Lugia! The guard-
 > ian of the sea
@@ -2065,7 +2065,7 @@
 > The three calm as
 > it sings.
 
-**Gramps** · `maps/ShamoutiShrineRuins.asm:393`
+**Lawrence** · `maps/ShamoutiShrineRuins.asm:393`
 
 > Melody's song
 > carries out where
@@ -2074,7 +2074,7 @@
 > Something huge
 > passes underneath.
 
-**Gramps** · `maps/ShamoutiShrineRuins.asm:400`
+**Lawrence** · `maps/ShamoutiShrineRuins.asm:400`
 
 > The waves settle.
 >

@@ -2,7 +2,7 @@
 
 # Adventure: Presence layer / the Three Beasts
 
-28 text blocks, 447 words.
+28 text blocks, 451 words.
 
 ## `data/events/presence.asm`
 
@@ -168,19 +168,21 @@
 **Scene / narration** _(scene)_ · `data/events/quiet_water.asm:113`
 
 > Dawn. The lake is
-> still.
+> perfectly still.
 >
-> Eusine's page said
-> it comes only when
-> you stop. Stand
+> Eusine's notebook
+> said Suicune only
+> shows up when you
+> stop moving. Stand
 > still and touch
 > nothing. Wait?
 
 **Scene / narration** _(scene)_ · `data/events/quiet_water.asm:124`
 
-> You moved. The
+> You moved! The
 > water ripples and
-> closes again.
+> closes up again.
+>
 > Try again?
 
 **Scene / narration** _(scene)_ · `data/events/quiet_water.asm:131`
@@ -189,29 +191,28 @@
 > clear to the
 > bottom. Something
 > pale and blue
-> stands at the far
+> stands on the far
 > shore, then is
-> gone.
+> gone in a splash
+> of light!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:141`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:142`
 
-> You think of
-> Eusine. He would
-> give anything for
-> this morning.
-> You keep it for
-> him.
+> You can't wait to
+> tell Eusine. He'd
+> go wild over this!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:150`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:148`
 
 > The Suicune you
 > carry stirs. It
 > knows this place,
-> and is quiet.
+> and keeps very
+> quiet.
 >
-> You think of
-> Eusine, and what
-> he'd ask.
+> You wonder what
+> Eusine would ask
+> it.
 
 ## `data/events/beast_ends.asm`
 

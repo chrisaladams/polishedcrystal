@@ -157,7 +157,7 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_EXEC_PROTON` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_FEATHER_LIGHT` | field_notes.asm | - | NOTHING READS IT |
 | `ADVF_GLYPH_SEEN` | alph.asm | alph.asm, alph_records.asm | read by other content |
-| `ADVF_HALE_MET` | alph.asm | alph.asm | once-only guard (read only where set) |
+| `ADVF_HALE_MET` | alph.asm | RuinsOfAlphResearchCenter.asm, alph.asm | read by other content |
 | `ADVF_HALL_DISTURBED` | whirl.asm | whirl.asm | once-only guard (read only where set) |
 | `ADVF_HALL_LEFT` | whirl.asm | whirl.asm | once-only guard (read only where set) |
 | `ADVF_HALL_LISTENED` | whirl.asm | whirl.asm | once-only guard (read only where set) |

@@ -111,20 +111,20 @@ QuietWaterLaterText:
 
 QuietWaterOfferText:
 	text "Dawn. The lake is"
-	line "still."
-
-	para "Eusine's page said"
-	line "it comes only when"
-	cont "you stop. Stand"
+	line "perfectly still."
+	para "Eusine's notebook"
+	line "said Suicune only"
+	cont "shows up when you"
+	cont "stop moving. Stand"
 	cont "still and touch"
 	cont "nothing. Wait?"
 	done
 
 QuietWaterMovedText:
-	text "You moved. The"
+	text "You moved! The"
 	line "water ripples and"
-	cont "closes again."
-	cont "Try again?"
+	cont "closes up again."
+	para "Try again?"
 	done
 
 QuietWaterClearText:
@@ -132,27 +132,25 @@ QuietWaterClearText:
 	line "clear to the"
 	cont "bottom. Something"
 	cont "pale and blue"
-	cont "stands at the far"
+	cont "stands on the far"
 	cont "shore, then is"
-	cont "gone."
+	cont "gone in a splash"
+	cont "of light!"
 	done
 
 QuietWaterMorningText:
-	text "You think of"
-	line "Eusine. He would"
-	cont "give anything for"
-	cont "this morning."
-	cont "You keep it for"
-	cont "him."
+	text "You can't wait to"
+	line "tell Eusine. He'd"
+	cont "go wild over this!"
 	done
 
 QuietWaterOwnedText:
 	text "The Suicune you"
 	line "carry stirs. It"
 	cont "knows this place,"
-	cont "and is quiet."
-
-	para "You think of"
-	line "Eusine, and what"
-	cont "he'd ask."
+	cont "and keeps very"
+	cont "quiet."
+	para "You wonder what"
+	line "Eusine would ask"
+	cont "it."
 	done

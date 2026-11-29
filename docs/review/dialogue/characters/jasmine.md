@@ -2,7 +2,7 @@
 
 # Character: Jasmine
 
-17 text blocks, 250 words, in 3 places. Order: by progression stage, then map.
+16 text blocks, 247 words, in 3 places. Order: by progression stage, then map.
 
 **Jasmine** · OlivineGym · `maps/OlivineGym.asm:48`
 
@@ -149,11 +149,6 @@
 **Jasmine** · OlivineLighthouse6F · `maps/OlivineLighthouse6F.asm:226`
 
 > Jasmine: …I see…
-
-**Jasmine** · OlivineLighthouse6F · `maps/OlivineLighthouse6F.asm:237`
-
-> Amphy: Palu!
-> Palulu!
 
 **Jasmine** · FightingDojo · `maps/FightingDojo.asm:501`
 

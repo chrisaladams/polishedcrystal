@@ -15,14 +15,14 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Oak | 25 | 566 | 2 | johto, kanto | J0 | K  | 0 | 0 | 57 |
 | Kurt | 20 | 392 | 4 | johto | J1 | J1 | 0 | 0 | 81 |
 | Buena | 20 | 314 | 1 | johto | J2 | J2 | 0 | 26 | 54 |
-| Jasmine | 17 | 250 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
 | Eusine | 16 | 477 | 5 | johto, kanto | J3 | K  | 0 | 0 | 75 |
+| Jasmine | 16 | 247 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
 | Sabrina | 16 | 233 | 3 | johto, kanto | J3 | K  | 0 | 0 | 53 |
 | Falkner | 15 | 303 | 3 | johto, kanto | J0 | K  | 0 | 0 | 52 |
 | Red | 15 | 174 | 5 | johto, kanto | J0 | X  | 0 | 0 | 24 |
 | Clair | 14 | 276 | 4 | johto, kanto | J6 | K  | 0 | 0 | 67 |
 | Giovanni | 13 | 298 | 3 | kanto | K  | K  | 0 | 0 | 51 |
-| Molly | 12 | 182 | 2 | johto | J1 | J1 | 2 | 0 | 47 |
+| Molly | 13 | 233 | 2 | johto | J1 | J1 | 2 | 0 | 47 |
 | Copycat | 12 | 242 | 1 | kanto | K  | K  | 0 | 0 | 40 |
 | Whitney | 11 | 179 | 3 | johto, kanto | J2 | K  | 0 | 0 | 27 |
 | Blue | 11 | 257 | 3 | kanto | K  | K  | 0 | 0 | 84 |
@@ -75,12 +75,12 @@ A row is a stage; the number is how many text blocks the character speaks there.
 | Blue |  |  |  |  |  |  |  | 11 |  |  |  |
 | Eusine |  |  |  | 5 | 4 |  |  | 7 |  |  |  |
 | Kurt |  | 20 |  |  |  |  |  |  |  |  |  |
-| Molly |  | 10 |  |  |  |  |  |  |  |  |  |
+| Molly |  | 11 |  |  |  |  |  |  |  |  |  |
 | Giovanni |  |  |  |  |  |  |  | 13 |  |  |  |
 | Misty |  |  |  |  |  |  |  | 8 |  |  |  |
 | Morty |  |  |  | 6 |  |  |  | 2 |  |  |  |
 | Clair |  |  |  |  |  |  | 12 | 2 |  |  |  |
-| Jasmine |  |  |  |  | 15 |  |  | 2 |  |  |  |
+| Jasmine |  |  |  |  | 14 |  |  | 2 |  |  |  |
 | Falkner | 6 |  |  |  |  |  | 7 | 2 |  |  |  |
 | Bugsy |  | 5 |  |  |  |  |  | 2 |  |  |  |
 | Whitney |  |  | 9 |  |  |  |  | 2 |  |  |  |
@@ -113,7 +113,7 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 
 **Kurt** (20 blocks, 4 places): AzaleaTown [J1] → KurtsHouse ×17 [J1] → SlowpokeWellB1F [J1] → SlowpokeWellEntrance [J1]
 
-**Molly** (12 blocks, 2 places): RuinsOfAlphResearchCenter ×10 [J1] → (expansion script) ×2
+**Molly** (13 blocks, 2 places): RuinsOfAlphResearchCenter ×11 [J1] → (expansion script) ×2
 
 **Oak** (25 blocks, 2 places): MrPokemonsHouse ×2 [J0] → OaksLab ×23 [K ]
 
@@ -126,19 +126,19 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Class | Blocks | Words | Avg words |
 |---|---:|---:|---:|
 | Hiker | 154 | 1619 | 10.5 |
-| Ace Trainer M | 138 | 1794 | 13.0 |
+| Ace Trainer M | 139 | 1798 | 12.9 |
 | Scientist | 125 | 2019 | 16.2 |
-| Schoolboy | 124 | 1477 | 11.9 |
-| Pokemaniac | 123 | 1504 | 12.2 |
+| Schoolboy | 123 | 1473 | 12.0 |
+| Pokemaniac | 122 | 1500 | 12.3 |
 | Ace Trainer F | 115 | 1298 | 11.3 |
 | Pokefan M | 113 | 1429 | 12.6 |
 | Battle Girl | 113 | 1404 | 12.4 |
 | Fisher | 109 | 1220 | 11.2 |
 | Pokefan F | 107 | 1355 | 12.7 |
 | Fat Guy | 104 | 1431 | 13.8 |
-| Gramps | 103 | 1848 | 17.9 |
 | Gentleman | 101 | 1394 | 13.8 |
 | Swimmer Guy | 100 | 927 | 9.3 |
+| Gramps | 99 | 1787 | 18.1 |
 | Cute Girl | 97 | 1473 | 15.2 |
 | Rocket | 92 | 1056 | 11.5 |
 | Swimmer Girl | 91 | 809 | 8.9 |
@@ -149,14 +149,14 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Super Nerd | 76 | 838 | 11.0 |
 | Black Belt | 74 | 992 | 13.4 |
 | Picnicker | 73 | 699 | 9.6 |
+| Granny | 71 | 881 | 12.4 |
 | Camper | 70 | 763 | 10.9 |
-| Granny | 70 | 877 | 12.5 |
 | Psychic | 66 | 653 | 9.9 |
 | Youngster | 66 | 722 | 10.9 |
 | Cool Dude | 66 | 856 | 13.0 |
 | Clerk | 58 | 442 | 7.6 |
 | Beauty | 57 | 624 | 10.9 |
-| Mon Icon | 56 | 421 | 7.5 |
+| Mon Icon | 57 | 424 | 7.4 |
 | Gym Guy | 53 | 1128 | 21.3 |
 | Twin | 52 | 403 | 7.8 |
 | Receptionist | 52 | 689 | 13.2 |
@@ -178,5 +178,5 @@ A strand is a set of maps (patterns in `model.py`). Blocks and words are the str
 | Mt. Silver / Red | 6 | 18 | 232 | Red (2) |
 | Orange League | 12 | 124 | 1376 | Rudy (10), Luana (7), Cissy (6), Danny (4) |
 | Pokemon League / Indigo | 25 | 231 | 3608 | Lance (14), Rival (13), Lyra (12), Will (5) |
-| Spell of the Unown | 2 | 52 | 810 | Molly (10) |
+| Spell of the Unown | 2 | 53 | 856 | Molly (11) |
 | The Power of One (Shamouti beacons) | 28 | 149 | 1957 | Drake (8), Leaf (3), Melody (3) |

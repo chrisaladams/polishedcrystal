@@ -1,5 +1,7 @@
 # Whole-game creative review: materials and tools
 
+> The owner's decisions on the review are in [`../creative-decisions-2.1.md`](../creative-decisions-2.1.md); they take precedence over the review's recommendations. The review itself is a snapshot of the state at commit `24c0f74`; regenerate the generated files after each batch.
+
 Start with [`master-creative-review.md`](master-creative-review.md) (12 parts, ends with the decision register for the owner). The chronological story is [`narrative-overview.md`](narrative-overview.md).
 
 ## Evidence kinds

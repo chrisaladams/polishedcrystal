@@ -3367,54 +3367,57 @@
 
 **Elm (phone)** _(phone)_ · `data/phone/text/elm.asm:564`
 
-> Elm: <PLAYER>?
-> It's about the
-> Pidgey and Sentret
-> on Route 30.
+> Elm: <PLAYER>? It's
+> about the Pidgey
+> and Sentret on
+> Route 30.
 >
 > Could you watch
 > them one morning?
-> Not for long. Just
-> what they do.
+> Not for long, just
+> what they do. I'd
+> go myself, but I
+> tripped over the
+> lab cables again.
 
-**Elm (phone)** _(phone)_ · `data/phone/text/elm.asm:576`
+**Elm (phone)** _(phone)_ · `data/phone/text/elm.asm:578`
 
 > Elm: Thank you for
-> the notes!
+> the notes! They're
+> on the wall
+> already.
 >
 > One more: Route
 > 30, the signpost
 > by the tall grass.
->
 > Hoothoot roost on
 > it at night. Could
-> you look in?
+> you take a look?
 
-**Elm (phone)** _(phone)_ · `data/phone/text/elm.asm:589`
+**Elm (phone)** _(phone)_ · `data/phone/text/elm.asm:591`
 
 > Elm: The Hoothoot
-> puzzle me. One
-> more place?
+> have me stumped!
+> One more place?
 >
 > Route 31 has a
 > pond. At night,
 > stand at its edge
-> and watch it.
+> and watch the
+> water.
 
-**Elm (phone)** _(phone)_ · `data/phone/text/elm.asm:600`
+**Elm (phone)** _(phone)_ · `data/phone/text/elm.asm:602`
 
 > Elm: Three facts,
-> one direction.
+> one direction!
 >
 > Violet City. The
 > sages of Sprout
 > Tower keep records
-> of old bells.
->
-> Ask them what
-> their bells did
-> before they went
-> silent.
+> of old bells. Ask
+> them what their
+> bells did before
+> they went silent.
 
 ## Erin (phone)
 

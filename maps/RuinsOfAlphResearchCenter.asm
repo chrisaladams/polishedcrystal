@@ -561,7 +561,12 @@ RuinsOfAlphResearchCenterMollyScript:
 	iftruefwd .Patch
 	checkevent EVENT_BEAT_MOLLY
 	iftruefwd .Again
+	advflagcheck ADVF_HALE_MET
+	iftruefwd .MetIntro
 	writetext .IntroText
+	sjumpfwd .Ask
+.MetIntro:
+	writetext .IntroMetText
 	sjumpfwd .Ask
 
 .Again:
@@ -622,6 +627,27 @@ RuinsOfAlphResearchCenterMollyScript:
 	para "His notebook said"
 	line "the Unown listen"
 	cont "when you dream."
+	para "I asked for him."
+	line "They sent Entei."
+	para "He says I can stay"
+	line "in the dream."
+	cont "Everyone stays."
+
+	para "Will you play"
+	line "with us?"
+	done
+
+.IntroMetText:
+	text "Molly: Oh! It's"
+	line "you! Papa said you"
+	cont "keep a journal."
+
+	para "Papa went into the"
+	line "Ruins to study the"
+	cont "Unown…"
+
+	para "…and he never came"
+	line "back."
 	para "I asked for him."
 	line "They sent Entei."
 	para "He says I can stay"

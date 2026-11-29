@@ -2,7 +2,7 @@
 
 # Adventure: Goldenrod lost and found
 
-9 text blocks, 134 words.
+9 text blocks, 161 words.
 
 ## `data/events/lost_found.asm`
 
@@ -14,69 +14,82 @@
 > scarf. Each has a
 > corner bitten off.
 >
-> Neatly.
+> Neatly. Who bites
+> cloth neatly?
 
 **Scene / narration** _(scene)_ · `data/events/lost_found.asm:82`
 
-> Gloves, scarves,
-> each missing a
-> neat corner.
+> Gloves and
+> scarves, each
+> missing a neat
+> corner.
 
-**Scene / narration** _(scene)_ · `data/events/lost_found.asm:88`
+**Scene / narration** _(scene)_ · `data/events/lost_found.asm:89`
 
 > A heap of cloth by
 > the wall: scarves,
 > all missing a
 > corner. A trail of
 > tiny paw prints
-> leads off.
+> leads off!
 
-**Scene / narration** _(scene)_ · `data/events/lost_found.asm:97`
+**Scene / narration** _(scene)_ · `data/events/lost_found.asm:98`
 
-> The cloth heap and
-> the tiny prints.
+> The heap of cloth
+> and the tiny paw
+> prints.
 
-**Scene / narration** _(scene)_ · `data/events/lost_found.asm:102`
+**Scene / narration** _(scene)_ · `data/events/lost_found.asm:104`
 
 > A luggage trolley.
 > Under it, a nest
 > of scarves and one
-> very small shape,
+> small, round
+> shape, fast
 > asleep.
 
-**Scene / narration** _(scene)_ · `data/events/lost_found.asm:110`
+**Scene / narration** _(scene)_ · `data/events/lost_found.asm:113`
 
 > Something small
-> sleeps in a nest
+> snores in a nest
 > of scarves.
 >
-> You'd like to know
-> where else it has
-> been taking from.
+> You wonder where
+> else it has been
+> taking things
+> from.
 
-**Scene / narration** _(scene)_ · `data/events/lost_found.asm:120`
+**Scene / narration** _(scene)_ · `data/events/lost_found.asm:123`
 
 > A Meowth blinks at
 > you from the nest.
+> “Nyaa?” It doesn't
+> look the least bit
+> ashamed.
 >
 > The gloves, the
 > scarves, the lone
-> umbrella: it took
-> only what was left
-> behind, and kept
-> it warm.
+> umbrella: it only
+> took what people
+> left behind, and
+> kept it all warm.
 
-**Scene / narration** _(scene)_ · `data/events/lost_found.asm:132`
+**Scene / narration** _(scene)_ · `data/events/lost_found.asm:137`
 
 > The nest holds one
 > scarf nobody
-> claimed, soft
-> and clean.
+> claimed, soft and
+> clean.
 >
 > You take it. The
-> Meowth lets you.
+> Meowth lets you,
+> and goes straight
+> back to sleep.
 
-**Scene / narration** _(scene)_ · `data/events/lost_found.asm:142`
+**Scene / narration** _(scene)_ · `data/events/lost_found.asm:148`
 
 > The Meowth sleeps
-> in its nest.
+> in its nest,
+> looking very
+> pleased with
+> itself.

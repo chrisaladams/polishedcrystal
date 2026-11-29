@@ -8,7 +8,7 @@ Organized four ways: by **region and progression stage** (`by-stage/`), by **sto
 ## By region and progression stage
 
 - [J0 Start to Violet (0 badges)](by-stage/j0-start-to-violet-0-badges.md): 430 blocks, 6306 words
-- [J1 Badge 1 (Falkner): Alph to Azalea](by-stage/j1-badge-1-falkner-alph-to-azalea.md): 421 blocks, 6086 words
+- [J1 Badge 1 (Falkner): Alph to Azalea](by-stage/j1-badge-1-falkner-alph-to-azalea.md): 422 blocks, 6132 words
 - [J2 Badge 2 (Bugsy): Goldenrod](by-stage/j2-badge-2-bugsy-goldenrod.md): 876 blocks, 10909 words
 - [J3 Badge 3 (Whitney): Ecruteak](by-stage/j3-badge-3-whitney-ecruteak.md): 318 blocks, 4802 words
 - [J4 Badge 4 (Morty): the western sea](by-stage/j4-badge-4-morty-the-western-sea.md): 649 blocks, 8431 words
@@ -29,7 +29,7 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 - [Mt. Silver / Red](strands/mt-silver-red.md): 18 blocks
 - [Orange League](strands/orange-league.md): 124 blocks
 - [Pokemon League / Indigo](strands/pokemon-league-indigo.md): 231 blocks
-- [Spell of the Unown](strands/spell-of-the-unown.md): 52 blocks
+- [Spell of the Unown](strands/spell-of-the-unown.md): 53 blocks
 - [The Power of One (Shamouti beacons)](strands/the-power-of-one-shamouti-beacons.md): 149 blocks
 
 ## The Awakening of Johto v2, by adventure
@@ -37,14 +37,14 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 - [Beneath the Whirl Islands](adventures/beneath-the-whirl-islands.md): 27 blocks, 293 words
 - [Dragon Legacy](adventures/dragon-legacy.md): 5 blocks, 78 words
 - [Echoes of the Forest](adventures/echoes-of-the-forest.md): 33 blocks, 547 words
-- [Elm research](adventures/elm-research.md): 5 blocks, 158 words
-- [Field Notes](adventures/field-notes.md): 70 blocks, 1422 words
-- [Goldenrod lost and found](adventures/goldenrod-lost-and-found.md): 9 blocks, 134 words
-- [Kurt's season](adventures/kurt-s-season.md): 8 blocks, 130 words
-- [Presence layer / the Three Beasts](adventures/presence-layer-the-three-beasts.md): 28 blocks, 447 words
+- [Elm research](adventures/elm-research.md): 5 blocks, 181 words
+- [Field Notes](adventures/field-notes.md): 70 blocks, 1601 words
+- [Goldenrod lost and found](adventures/goldenrod-lost-and-found.md): 9 blocks, 161 words
+- [Kurt's season](adventures/kurt-s-season.md): 8 blocks, 144 words
+- [Presence layer / the Three Beasts](adventures/presence-layer-the-three-beasts.md): 28 blocks, 451 words
 - [Rocket Research Station](adventures/rocket-research-station.md): 25 blocks, 304 words
-- [Secrets of Alph](adventures/secrets-of-alph.md): 27 blocks, 506 words
-- [Sprout Tower bells](adventures/sprout-tower-bells.md): 11 blocks, 176 words
+- [Secrets of Alph](adventures/secrets-of-alph.md): 27 blocks, 620 words
+- [Sprout Tower bells](adventures/sprout-tower-bells.md): 11 blocks, 182 words
 - [Tin Tower dawn](adventures/tin-tower-dawn.md): 10 blocks, 107 words
 
 ## By origin (who wrote it)
@@ -52,7 +52,7 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 Origin is found by comparing each text block with the repository at its first commit (Polished Crystal upstream, `2085c5f`) and at the last commit before the Awakening of Johto began (`ffb01cb`): *base* = already there at the start; *link* = added by the Link Edition 2.0 work (movie campaigns, Orange League presentation, cups, Field Book, cameos...); *awakening* = added since. A block edited slightly counts as new.
 
 - [Link Edition 2.0 additions](by-origin/link.md): 271 blocks, 3287 words
-- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 276 blocks, 4553 words
+- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 277 blocks, 4966 words
 
 - [Phone calls](phone.md): 768 blocks
 
@@ -67,15 +67,15 @@ Origin is found by comparing each text block with the repository at its first co
 - [Oak](characters/oak.md): 25 blocks
 - [Bill](characters/bill.md): 23 blocks
 - [Kurt](characters/kurt.md): 20 blocks
-- [Jasmine](characters/jasmine.md): 17 blocks
+- [Jasmine](characters/jasmine.md): 16 blocks
 - [Eusine](characters/eusine.md): 16 blocks
 - [Sabrina](characters/sabrina.md): 16 blocks
 - [Red](characters/red.md): 15 blocks
 - [Falkner](characters/falkner.md): 15 blocks
 - [Clair](characters/clair.md): 14 blocks
 - [Giovanni](characters/giovanni.md): 13 blocks
+- [Molly](characters/molly.md): 13 blocks
 - [Copycat](characters/copycat.md): 12 blocks
-- [Molly](characters/molly.md): 12 blocks
 - [Whitney](characters/whitney.md): 11 blocks
 - [Blue](characters/blue.md): 11 blocks
 - [Daisy](characters/daisy.md): 10 blocks

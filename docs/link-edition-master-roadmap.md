@@ -1,5 +1,7 @@
 # Pokémon Polished Crystal: Link Edition — Master Development Roadmap
 
+> **Update 2026-11-29: the owner approved the version 2.1 creative direction (decisions D1-D20) and the refinement roadmap R0-R7.** The authoritative record is [`creative-decisions-2.1.md`](creative-decisions-2.1.md); where it differs from anything in this roadmap, it governs. Order of work: creative refinement (R1-R6, owner approves finalization) -> comprehensive QA (R7) -> the later 2.1 items in this roadmap (the clock and recurring world activities, the living Pokemon ecosystem, per-zone spawning, natural behavior, sprite allocation, follower personalities, final optimization and hardware validation). The later items remain approved and must not distract from the current phase.
+
 **Active milestones:** 2.0 Complete Edition and 2.1 Living World & Cinematic Update.
 
 **Current plan:** the owner's [updated roadmap for 2.1](roadmap-2.1.md) sets the

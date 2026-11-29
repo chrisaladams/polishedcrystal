@@ -74,10 +74,9 @@ WellEchoFar:
 KurtOvenText:
 	text "Kurt's oven. The"
 	line "flame burns pale"
-	cont "and cold. The char"
-	cont "in the grate is"
-	cont "grey."
-
+	cont "and cold, and the"
+	cont "charcoal in the"
+	cont "grate is grey."
 	para "The flue wheel is"
 	line "turned shut and"
 	cont "stuck."
@@ -85,33 +84,35 @@ KurtOvenText:
 
 KurtOvenAgainText:
 	text "The flue wheel is"
-	line "stuck shut. The"
-	cont "flame stays cold."
-
+	line "stuck shut, and"
+	cont "the flame stays"
+	cont "cold."
 	para "A fire needs"
-	line "something. What?"
+	line "something. But"
+	cont "what?"
 	done
 
 KurtOvenFixText:
 	text "The flue wheel is"
 	line "stuck, but a stick"
-	cont "would hold it open"
-	cont "the way the Ilex"
-	cont "pit's door is."
-
+	cont "would hold it"
+	cont "open, like the"
+	cont "door of the pit in"
+	cont "Ilex."
 	para "Prop it open?"
 	done
 
 KurtOvenThanksText:
 	text "The flame turns"
-	line "gold and roars."
-
-	para "Kurt: Ha! My old"
-	line "Ilex teachers said"
-	cont "so. I forgot."
-
-	para "Take this. It"
-	line "came out of the"
+	line "gold and roars!"
+	para "Kurt: Grr! Of"
+	line "course! My old"
+	cont "teachers in Ilex"
+	cont "drilled that into"
+	cont "me, and I forgot!"
+	para "Don't tell anyone."
+	line "Here, take this."
+	cont "It came out of the"
 	cont "first batch."
 	done
 
@@ -124,9 +125,9 @@ IlexPitText:
 	text "A charcoal pit."
 	line "Its door is held"
 	cont "open with a stick."
-
-	para "The char inside is"
-	line "black and fine."
+	para "The charcoal"
+	line "inside is black"
+	cont "and fine."
 	done
 
 IlexPitSeenText:
@@ -137,8 +138,7 @@ IlexPitSeenText:
 WellEchoText:
 	text "A drip falls into"
 	line "the dark water."
-
 	para "The sound comes"
-	line "back, late, after"
+	line "back late, after"
 	cont "it has stopped."
 	done

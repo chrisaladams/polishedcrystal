@@ -561,52 +561,51 @@ ElmPhoneEndText:
 	done
 
 ElmPhoneQ1Text:
-	text "Elm: <PLAYER>?"
-	line "It's about the"
-	cont "Pidgey and Sentret"
-	cont "on Route 30."
-
+	text "Elm: <PLAYER>? It's"
+	line "about the Pidgey"
+	cont "and Sentret on"
+	cont "Route 30."
 	para "Could you watch"
 	line "them one morning?"
-	cont "Not for long. Just"
-	cont "what they do."
+	cont "Not for long, just"
+	cont "what they do. I'd"
+	cont "go myself, but I"
+	cont "tripped over the"
+	cont "lab cables again."
 	done
 
 ElmPhoneQ2Text:
 	text "Elm: Thank you for"
-	line "the notes!"
-
+	line "the notes! They're"
+	cont "on the wall"
+	cont "already."
 	para "One more: Route"
 	line "30, the signpost"
 	cont "by the tall grass."
-
-	para "Hoothoot roost on"
-	line "it at night. Could"
-	cont "you look in?"
+	cont "Hoothoot roost on"
+	cont "it at night. Could"
+	cont "you take a look?"
 	done
 
 ElmPhoneQ3Text:
 	text "Elm: The Hoothoot"
-	line "puzzle me. One"
-	cont "more place?"
-
+	line "have me stumped!"
+	cont "One more place?"
 	para "Route 31 has a"
 	line "pond. At night,"
 	cont "stand at its edge"
-	cont "and watch it."
+	cont "and watch the"
+	cont "water."
 	done
 
 ElmPhoneBellsText:
 	text "Elm: Three facts,"
-	line "one direction."
-
+	line "one direction!"
 	para "Violet City. The"
 	line "sages of Sprout"
 	cont "Tower keep records"
-	cont "of old bells."
-
-	para "Ask them what"
-	line "their bells did"
-	cont "before they went"
-	cont "silent."
+	cont "of old bells. Ask"
+	cont "them what their"
+	cont "bells did before"
+	cont "they went silent."
 	done

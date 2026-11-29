@@ -72,139 +72,132 @@ FieldNotesTable:
 	dw -1
 
 FieldNoteFirstLight:
-	text "First light."
-	line "Route 29."
-
-	para "A rainbow stood in"
-	line "a clear sky."
-
-	para "Then a shadow, far"
-	line "too big for any"
-	cont "bird, passed over."
+	text "First light, Route"
+	line "29."
+	para "A rainbow in a"
+	line "clear sky! Then a"
+	cont "shadow went over,"
+	cont "far too big for"
+	cont "any bird."
 	done
 
 FieldNoteFeather:
-	text "The feather."
-
-	para "It fell where the"
-	line "shadow passed."
-
-	para "No bird I know"
-	line "has one like it."
-	cont "It has no single"
-	cont "color."
+	text "A feather fell"
+	line "where the shadow"
+	cont "passed."
+	para "I've never seen one"
+	line "like it. It isn't"
+	cont "any single color."
+	cont "Definitely keeping"
+	cont "it."
 	done
 
 FieldNoteLyraSaw:
-	text "Lyra saw it too."
-
+	text "Lyra saw it too!"
 	para "She says it was"
 	line "“bird-shaped,"
-	cont "mostly.”"
-
-	para "She was looking at"
-	line "the rainbow when"
-	cont "it went over."
+	cont "mostly.” She was"
+	cont "busy staring at"
+	cont "the rainbow."
+	cont "Typical."
 	done
 
 FieldNoteJournal:
-	text "Prof. Elm's"
-	line "request."
-
-	para "He asked for a"
-	line "journal. Not"
-	cont "answers: what I"
-	cont "actually see."
-
-	para "He says the best"
-	line "questions come"
-	cont "from small facts."
+	text "Prof. Elm wants a"
+	line "journal."
+	para "Not answers, he"
+	line "says. Just what I"
+	cont "actually see. “The"
+	cont "best questions"
+	cont "come from small"
+	cont "facts!” He said it"
+	cont "twice."
 	done
 
 FieldNoteFeatherLight:
-	text "In the light."
-
-	para "Held up to the"
+	text "Held up to the"
 	line "sky, the feather's"
 	cont "colors move."
-
 	para "They don't point"
 	line "anywhere. They"
-	cont "change with the"
-	cont "light."
+	cont "just follow the"
+	cont "light. Pretty,"
+	cont "though!"
 	done
 
 FieldNoteOddBirds:
-	text "Restless birds."
-	line "Routes 29 to 30."
-
-	para "Pidgey and Sentret"
-	line "keep looking up."
-	cont "They don't fight"
-	cont "and don't feed."
+	text "Routes 29 and 30."
+	para "The Pidgey and"
+	line "Sentret keep"
+	cont "looking up. No"
+	cont "fighting, no"
+	cont "eating. Like"
+	cont "they're waiting for"
+	cont "something."
 	done
 
 FieldNoteOldTree:
-	text "The signpost."
-	line "Route 30, night."
-
-	para "Hoothoot roosted"
-	line "on it. Every one"
-	cont "faced east. All"
+	text "Route 30, at"
+	line "night."
+	para "Every Hoothoot on"
+	line "the signpost faces"
+	cont "east. They stay"
+	cont "that way all"
 	cont "night."
 	done
 
 FieldNoteShore:
-	text "The pond."
-	line "Route 31, night."
-
+	text "Route 31, the"
+	line "pond, at night."
 	para "No wind, but the"
-	line "water kept"
-	cont "rippling the same"
-	cont "way: to Violet."
+	line "ripples all roll"
+	cont "the same way:"
+	cont "toward Violet"
+	cont "City."
 	done
 
 FieldNoteBellsSilent:
 	text "Sprout Tower."
-	line "The bells."
-
-	para "Three bells hang"
-	line "in the tower, one"
-	cont "to a floor."
-
-	para "None of them has"
-	line "rung since the"
-	cont "wind changed."
+	para "Three bells, one"
+	line "on each floor."
+	cont "None has rung"
+	cont "since the wind"
+	cont "changed. The tower"
+	cont "feels strange"
+	cont "without them."
 	done
 
 FieldNoteBellsOrder:
 	text "Sprout Tower."
-	line "The order."
-
-	para "The elder says the"
-	line "tower's bells"
-	cont "ring in the order"
-	cont "the light climbs."
+	para "The painting's"
+	line "second line shows"
+	cont "a light stepping"
+	cont "down three floors."
+	cont "The sages say the"
+	cont "bells ring in the"
+	cont "order the light"
+	cont "walks. Top floor"
+	cont "first!"
 	done
 
 FieldNoteBellsRestored:
 	text "Sprout Tower."
-	line "The chime."
-
-	para "The three bells"
-	line "rang together."
-	cont "The whole tower"
-	cont "answered."
+	para "All three bells"
+	line "rang together, and"
+	cont "the whole tower"
+	cont "hummed along. Even"
+	cont "the sages grinned."
 	done
 
 FieldNoteFeatherTower:
-	text "Sprout Tower,"
-	line "morning light."
-
-	para "Under the feather"
-	line "the painting"
+	text "Sprout Tower, in"
+	line "the morning light."
+	para "Under the feather's"
+	line "glow, the painting"
 	cont "shows a second"
 	cont "line of writing."
+	cont "It wasn't there"
+	cont "before!"
 	done
 
 FieldNotesNone:
@@ -363,168 +356,158 @@ FeatherStormText:
 
 FieldNoteHale:
 	text "Ruins of Alph."
-	line "Prof. Hale."
-
-	para "He studies the"
-	line "Unown. His girl,"
-	cont "Molly, says they"
-	cont "whisper."
-
-	para "He asked: does it"
-	line "hum at night? Is"
-	cont "there writing"
-	cont "scratched on a"
-	cont "wall?"
+	line "Prof. Hale studies"
+	cont "the Unown, and his"
+	cont "daughter Molly"
+	cont "says they whisper."
+	para "He asked me two"
+	line "things. Do the"
+	cont "ruins hum at"
+	cont "night? Is there"
+	cont "writing scratched"
+	cont "into a wall, not"
+	cont "carved?"
 	done
 
 FieldNoteHum:
 	text "The ruins hum."
-	line "Night, outside."
-
-	para "A low sound, from"
-	line "no one place."
-	cont "It rose when I"
-	cont "stopped moving."
+	para "Night, outside. A"
+	line "low sound with no"
+	cont "source. It got"
+	cont "louder when I"
+	cont "stopped walking."
+	cont "Creepy, but kind"
+	cont "of nice."
 	done
 
 FieldNoteGlyph:
 	text "The entrance"
 	line "chamber wall."
-
-	para "Scratches, then"
-	line "letters, floating"
-	cont "off the stone."
-
-	para "They're not any"
-	line "word I know. They"
+	para "Scratches turned"
+	line "into letters and"
+	cont "floated off the"
+	cont "stone! I don't know"
+	cont "any of them. They"
 	cont "hold still when I"
 	cont "look straight at"
 	cont "them."
 	done
 
 FieldNoteEcho1Witnesses:
-	text "Ilex, long ago."
-	line "Three accounts."
-
-	para "The keeper: the"
-	line "bell rang and all"
-	cont "stopped. The"
-	cont "child: it rang,"
-	cont "low, once."
-	cont "The burner: it"
-	cont "never rang."
+	text "Ilex Forest, long"
+	line "ago. Three people,"
+	cont "three stories."
+	para "The keeper says"
+	line "the bell rang and"
+	cont "everything"
+	cont "stopped. The child"
+	cont "says it rang once,"
+	cont "low. The charcoal"
+	cont "burner says it"
+	cont "never rang at all."
 	done
 
 FieldNoteEcho1Clues:
-	text "Ilex, long ago."
-	line "The glade."
-
+	text "Ilex Forest, long"
+	line "ago."
 	para "The bell's clapper"
-	line "was muffled. The"
-	cont "kiln door was"
-	cont "propped open. Ash"
-	cont "was carried to the"
+	line "was wrapped in"
+	cont "cloth. The kiln"
+	cont "door was propped"
+	cont "open. Ash was"
+	cont "carried to the"
 	cont "shrine."
-
-	para "Not one account is"
-	line "wholly right."
+	para "Nobody's story was"
+	line "completely right,"
+	cont "but nobody was"
+	cont "lying either."
 	done
 
 FieldNoteEcho1Now:
-	text "Ilex, now."
-	line "The shrine's bell."
-
-	para "It still hangs at"
-	line "the shrine's foot,"
-	cont "gone grey, the"
-	cont "clapper wrapped in"
-	cont "old cloth."
+	text "Ilex Forest, now."
+	para "The shrine's bell"
+	line "still hangs at its"
+	cont "foot, gone grey,"
+	cont "the clapper"
+	cont "wrapped in old"
+	cont "cloth. I know why"
+	cont "now."
 	done
 
 FieldNoteKurtOven:
-	text "Azalea. Kurt's"
+	text "Azalea, Kurt's"
 	line "workshop."
-
-	para "The oven's flame"
-	line "burns pale and"
-	cont "cold. The char in"
-	cont "the grate is grey."
-	cont "Its flue wheel is"
+	para "The oven burns"
+	line "pale and cold. The"
+	cont "charcoal is grey."
+	cont "The flue wheel is"
 	cont "turned shut."
 	done
 
 FieldNoteKurtAir:
-	text "Ilex, the charcoal"
-	line "pit."
-
-	para "Its door is held"
-	line "open with a stick."
-	cont "The char inside is"
+	text "Ilex Forest, the"
+	line "charcoal pit."
+	para "The door is"
+	line "propped open with"
+	cont "a stick. The"
+	cont "charcoal inside is"
 	cont "black and fine."
-
-	para "A fire that works"
-	line "is given air."
+	para "A good fire needs"
+	line "air!"
 	done
 
 FieldNoteKurtFixed:
-	text "Azalea. Kurt's"
+	text "Azalea, Kurt's"
 	line "oven."
-
-	para "With its flue"
+	para "With the flue"
 	line "propped open the"
 	cont "flame turned gold"
-	cont "and roared."
-
-	para "Kurt says his old"
-	line "teachers in Ilex"
+	cont "and roared! Kurt"
+	cont "says his old"
+	cont "teachers in Ilex"
 	cont "taught him that,"
-	cont "and he forgot."
+	cont "and he forgot. He"
+	cont "looked"
+	cont "embarrassed."
 	done
 
 FieldNoteWellEcho:
-	text "Slowpoke Well."
-	line "The lowest water."
-
-	para "A drip returns as"
-	line "an echo after the"
-	cont "sound has stopped."
-
-	para "The shaft is long"
-	line "and the walls are"
-	cont "smooth. Nothing"
-	cont "stranger than"
-	cont "stone and water."
+	text "Slowpoke Well, the"
+	line "lowest water."
+	para "A drip comes back"
+	line "as an echo after"
+	cont "the sound has"
+	cont "stopped. The shaft"
+	cont "is long and the"
+	cont "walls are smooth."
+	cont "Just stone and"
+	cont "water. Probably."
 	done
 
 FieldNoteSawRaikou:
 	text "Raikou, in the"
-	line "storm."
-
+	line "storm!"
 	para "A flash, a long"
 	line "yellow and violet"
 	cont "body, and every"
 	cont "Electric-type near"
-	cont "me humming."
-
-	para "It was gone before"
-	line "the thunder came."
+	cont "me humming. It was"
+	cont "gone before the"
+	cont "thunder came."
 	done
 
 FieldNoteSawEntei:
-	text "Entei, at night."
-
+	text "Entei, at night!"
 	para "A shape the color"
 	line "of embers at the"
 	cont "field's edge. The"
 	cont "ground steamed."
-
-	para "When it left, the"
-	line "grass stayed warm."
+	cont "When it left, the"
+	cont "grass stayed warm."
 	done
 
 FieldNoteSawSuicune:
-	text "Suicune, at dawn."
-
+	text "Suicune, at dawn!"
 	para "The water near me"
 	line "ran clear to the"
 	cont "bottom, and"
@@ -534,424 +517,430 @@ FieldNoteSawSuicune:
 	done
 
 FieldNoteEcho3People:
-	text "The Well, then."
-	line "Three people."
-
-	para "The keeper: the"
-	line "spring failed in a"
-	cont "drought."
-
-	para "The digger: six"
-	line "winters to dig"
-	cont "down to the water."
-
-	para "The child: the"
-	line "Slowpoke came for"
-	cont "water left at the"
-	cont "lip."
+	text "The Well, long"
+	line "ago. Three people,"
+	cont "three stories."
+	para "The keeper says"
+	line "the spring failed"
+	cont "in a drought. The"
+	cont "digger says it"
+	cont "took six winters"
+	cont "to dig down to the"
+	cont "water. The child"
+	cont "says the Slowpoke"
+	cont "came for the water"
+	cont "left at the lip."
 	done
 
 FieldNoteEcho3Shaft:
-	text "The Well, then."
-	line "The shaft."
-
+	text "The Well, long"
+	line "ago."
 	para "A pebble dropped"
-	line "down it comes back"
-	cont "late, from far"
-	cont "below."
-
-	para "The diggers meant"
-	line "it so, to know the"
+	line "down the shaft"
+	cont "comes back late,"
+	cont "from far below."
+	cont "The diggers built"
+	cont "it that way, so"
+	cont "they'd know the"
 	cont "water was still"
 	cont "there."
 	done
 
 FieldNoteEcho3Now:
 	text "The Well, now."
-	line "The stone lip."
-
-	para "Worn smooth by"
-	line "hands that left"
-	cont "water here for"
-	cont "generations."
-
-	para "The echo is the"
-	line "diggers' signal."
+	para "The stone lip is"
+	line "worn smooth by"
+	cont "hands that left"
+	cont "water out for"
+	cont "generations. The"
+	cont "echo is the"
+	cont "diggers' signal."
+	cont "Neat!"
 	done
 
 FieldNoteEcho2Sage:
 	text "The fire night."
-	line "The sage's view."
-
+	line "The sage's story."
 	para "Lightning struck a"
 	line "beam of the tower."
 	cont "The fire climbed"
-	cont "from the roof."
+	cont "down from the"
+	cont "roof."
 	done
 
 FieldNoteEcho2Boy:
 	text "The fire night."
-	line "The boy's view."
-
-	para "A lantern was"
-	line "left by a window"
-	cont "and tipped. The"
+	line "The boy's story."
+	para "A lantern was left"
+	line "by a window and"
+	cont "tipped over. The"
 	cont "fire started low."
 	done
 
 FieldNoteEcho2Trainer:
 	text "The fire night."
-	line "The trainer's view."
-
+	line "The trainer's"
+	cont "story."
 	para "Rain put out the"
 	line "fire. Three shapes"
-	cont "left the ashes and"
-	cont "ran into the"
+	cont "ran out of the"
+	cont "ashes and into the"
 	cont "storm."
 	done
 
 FieldNoteEcho2Now:
-	text "The tower, now."
-	line "A scorched beam."
-
+	text "The Burned Tower,"
+	line "now."
 	para "The burn climbs"
 	line "the wall, then"
-	cont "bends toward the"
-	cont "beam."
-
-	para "No one account"
-	line "explains both."
+	cont "bends toward one"
+	cont "beam. No single"
+	cont "story explains"
+	cont "both marks. I"
+	cont "wonder who's right."
 	done
 
 FieldNoteRecSprout:
-	text "Record: Sprout"
-	line "Tower, at night."
-
-	para "A tower keeper:"
-	line "we are the quiet"
-	cont "between two bell"
-	cont "strokes."
+	text "Another scratched"
+	line "record! Sprout"
+	cont "Tower, at night."
+	para "It says: “We are"
+	line "the quiet between"
+	cont "two bell strokes.”"
+	cont "Hale will want to"
+	cont "see this."
 	done
 
 FieldNoteRecBurned:
-	text "Record: Burned"
-	line "Tower, below."
-
-	para "A watcher in the"
-	line "fire: we are what"
-	cont "is left when a"
-	cont "thing is burned."
+	text "Another scratched"
+	line "record! The Burned"
+	cont "Tower, below."
+	para "It says: “We are"
+	line "what is left when"
+	cont "a thing is"
+	cont "burned.” Hale will"
+	cont "want to see this."
 	done
 
 FieldNoteRecWell:
-	text "Record: the Well,"
-	line "the lowest water."
-
-	para "A digger: we are"
+	text "Another scratched"
+	line "record! Slowpoke"
+	cont "Well, the lowest"
+	cont "water."
+	para "It says: “We are"
 	line "the echo. We come"
 	cont "back after the"
-	cont "sound is gone."
+	cont "sound is gone.”"
+	cont "Hale will want to"
+	cont "see this."
 	done
 
 FieldNoteRecUnion:
-	text "Record: Union"
-	line "Cave, lower floor."
-
-	para "A traveler: we are"
-	line "a road between two"
+	text "Another scratched"
+	line "record! Union"
+	cont "Cave, lower floor."
+	para "It says: “We are a"
+	line "road between two"
 	cont "places that never"
-	cont "meet."
+	cont "meet.” Hale will"
+	cont "want to see this."
 	done
 
 FieldNoteRecIlex:
-	text "Record: Ilex"
-	line "Forest, at dawn."
-
-	para "A forest keeper:"
-	line "we are the names"
-	cont "the forest has for"
-	cont "its own things."
+	text "Another scratched"
+	line "record! Ilex"
+	cont "Forest, at dawn."
+	para "It says: “We are"
+	line "the names the"
+	cont "forest has for its"
+	cont "own things.” Hale"
+	cont "will want to see"
+	cont "this."
 	done
 
 FieldNoteAlphReading:
-	text "Hale and I put the"
-	line "records side by"
-	cont "side."
-
-	para "No two agree on"
-	line "what Unown are."
-	cont "I wrote down which"
-	cont "reading I trust."
+	text "Hale and I laid"
+	line "the records side"
+	cont "by side."
+	para "No two of them"
+	line "agree on what the"
+	cont "Unown are! He"
+	cont "asked which"
+	cont "reading I trust"
+	cont "most, and I told"
+	cont "him."
 	done
 
 FieldNoteVigil:
-	text "Tin Tower, dawn."
-
-	para "After rain, I held"
-	line "the feather up at"
-	cont "the top of the"
-	cont "tower and waited."
-
-	para "Something vast"
-	line "crossed the light."
-	cont "It did not explain"
-	cont "itself."
+	text "The Tin Tower, at"
+	line "dawn."
+	para "After the rain I"
+	line "held the feather"
+	cont "up at the top of"
+	cont "the tower and"
+	cont "waited. Something"
+	cont "huge crossed the"
+	cont "light. It didn't"
+	cont "say a word. It"
+	cont "didn't have to."
 	done
 
 FieldNoteLostClues:
 	text "Goldenrod, lost"
 	line "and found."
-
-	para "Things go missing:"
-	line "gloves, scarves,"
-	cont "umbrellas. Each"
-	cont "has a corner"
-	cont "bitten off,"
-	cont "neatly."
+	para "Gloves, scarves,"
+	line "umbrellas, all"
+	cont "gone missing. Each"
+	cont "one has a corner"
+	cont "bitten off."
+	cont "Neatly."
 	done
 
 FieldNoteLostSolved:
-	text "Goldenrod, solved."
-
+	text "Goldenrod, case"
+	line "closed!"
 	para "A Meowth had made"
 	line "a nest of lost"
 	cont "scarves under the"
 	cont "station's trolley."
-
-	para "It only ever took"
-	line "what was left"
-	cont "behind."
+	cont "It only ever took"
+	cont "what people left"
+	cont "behind. Honest"
+	cont "thief."
 	done
 
 FieldNoteTides:
 	text "Cianwood lookout."
 	line "The tides."
-
-	para "Low from five to"
-	line "eight, high near"
-	cont "noon, twice a day."
-	cont "The sea routes"
-	cont "follow it."
+	para "Low tide from five"
+	line "to eight, high"
+	cont "near noon, twice a"
+	cont "day. The sea"
+	cont "routes follow it."
 	done
 
 FieldNoteBeacon:
-	text "Olivine tower."
-
+	text "Olivine"
+	line "Lighthouse."
 	para "Three mirrors, one"
 	line "on each floor. The"
 	cont "light only climbs"
-	cont "if each is right"
-	cont "after the last."
-
+	cont "if each is turned"
+	cont "right after the"
+	cont "last."
 	para "Sky, sea, lamp."
 	done
 
 FieldNoteAnswer:
-	text "Olivine tower,"
-	line "at night."
-
-	para "Three small"
-	line "lights, far out"
-	cont "beyond the harbor,"
-	cont "answered the beam."
+	text "Olivine"
+	line "Lighthouse, at"
+	cont "night."
+	para "Three small lights"
+	line "far out past the"
+	cont "harbor answered"
+	cont "the beam. Somebody"
+	cont "out there is"
+	cont "signaling back!"
 	done
 
 FieldNoteShadow:
 	text "Cianwood lookout,"
 	line "at night."
-
-	para "Under the water,"
-	line "a long shadow that"
-	cont "is not a ship,"
+	para "Under the water, a"
+	line "long shadow that"
+	cont "isn't a ship,"
 	cont "moving with the"
 	cont "tide."
 	done
 
 FieldNoteRecWhirl:
-	text "Record: the tide"
-	line "cave, Whirlpools."
-
-	para "A sailor: we are"
+	text "Another scratched"
+	line "record! The Whirl"
+	cont "Islands, the tide"
+	cont "cave."
+	para "It says: “We are"
 	line "the current. We"
 	cont "carry what is"
 	cont "dropped far from"
-	cont "where it began."
+	cont "where it began.”"
+	cont "Hale will want to"
+	cont "see this."
 	done
 
 FieldNoteHallDisturbed:
 	text "The sealed hall."
-
-	para "I disturbed the"
+	para "I stirred the"
 	line "water. Something"
-	cont "vast rose, looked,"
-	cont "and left. The"
-	cont "pool is empty now."
+	cont "huge rose, looked"
+	cont "at me, and left."
+	cont "The pool is empty"
+	cont "now. I hope that"
+	cont "was okay."
 	done
 
 FieldNoteHallLeft:
 	text "The sealed hall."
-
 	para "I left the water"
 	line "alone and went"
-	cont "home. It is still"
-	cont "there, sleeping."
+	cont "home. Whatever is"
+	cont "down there is"
+	cont "still sleeping."
 	done
 
 FieldNoteHallListened:
 	text "The sealed hall."
-
-	para "I stood still. A"
-	line "slow breath came"
-	cont "from far below, in"
-	cont "step with tide."
+	para "I stood still and"
+	line "listened. A slow"
+	cont "breath came from"
+	cont "far below, in step"
+	cont "with the tide."
 	done
 
 FieldNoteBreath:
 	text "Dragon's Den, the"
-	line "lake. Trial of"
+	line "lake. The Trial of"
 	cont "Breath."
-
 	para "The water gave a"
-	line "slow pattern, and"
-	cont "I answered it with"
-	cont "my own hands. It"
-	cont "is about listening"
-	cont "and not force."
+	line "slow pattern and I"
+	cont "answered it with"
+	cont "my own hands. It's"
+	cont "about listening,"
+	cont "not about force."
 	done
 
 FieldNoteEusinePage:
-	text "A page of Eusine's"
-	line "notebook, sent on"
-	cont "by Elm."
-
-	para "I chased it for"
-	line "years. It never"
-	cont "came. It only came"
-	cont "on the mornings I"
-	cont "stopped."
+	text "A page from"
+	line "Eusine's notebook,"
+	cont "sent on by Elm."
+	para "“Day 3,650 of"
+	line "chasing Suicune."
+	cont "Nothing! Again!!”"
+	para "“New theory: it"
+	line "only shows up when"
+	cont "I stop to eat"
+	cont "lunch. Must test."
+	cont "Pack more"
+	cont "sandwiches.”"
 	done
 
 FieldNoteQuietWater:
-	text "A lake, at dawn."
-
-	para "I stood still."
-	line "The water went"
-	cont "clear to the"
-	cont "bottom, and I did"
-	cont "nothing at all."
+	text "A lake at dawn."
+	para "I stood perfectly"
+	line "still, and the"
+	cont "water went clear"
+	cont "to the bottom."
+	cont "Something pale and"
+	cont "blue stood on the"
+	cont "far shore! Eusine's"
+	cont "sandwich theory"
+	cont "holds up."
 	done
 
 FieldNoteEusineMorning:
-	text "Eusine would know"
-	line "this morning."
-
-	para "He taught me, by"
-	line "his page, that"
-	cont "some things come"
-	cont "only to those who"
-	cont "stop."
+	text "Suicune!"
+	para "I have to tell"
+	line "Eusine. He'll fall"
+	cont "over. He'll"
+	cont "probably also say"
+	cont "“I told you so.”"
 	done
 
 FieldNoteTracksRaikou:
-	text "Reading tracks:"
-	line "Raikou."
-
+	text "Raikou's tracks."
 	para "Grass combed flat"
-	line "in long streaks,"
-	cont "a split tree, and"
-	cont "static in the air."
-	cont "Light, fast, and"
-	cont "high."
+	line "in long streaks, a"
+	cont "split tree, static"
+	cont "in the air. Light,"
+	cont "fast, and high. My"
+	cont "hair is standing"
+	cont "up."
 	done
 
 FieldNoteTracksEntei:
-	text "Reading tracks:"
-	line "Entei."
-
+	text "Entei's tracks."
 	para "Wide, deep paw"
-	line "prints with the"
-	cont "edges scorched."
-	cont "Heavy, and warm"
-	cont "long after it has"
+	line "prints with"
+	cont "scorched edges."
+	cont "Heavy, and still"
+	cont "warm long after it"
 	cont "passed."
 	done
 
 FieldNoteTracksSuicune:
-	text "Reading tracks:"
-	line "Suicune."
-
+	text "Suicune's tracks."
 	para "A line of clear,"
-	line "wet prints that do"
-	cont "not dry, even on"
+	line "wet prints that"
+	cont "don't dry, even on"
 	cont "dry ground."
 	done
 
 FieldNoteEnteiEnd:
 	text "Entei's place."
-
 	para "I followed its"
-	line "tracks road to"
-	cont "road. They ended"
-	cont "in the Burned"
-	cont "Tower's warm ash."
-
+	line "tracks from road"
+	cont "to road. They"
+	cont "ended in the"
+	cont "Burned Tower's warm"
+	cont "ash."
 	para "It runs back to"
 	line "where it was made."
 	done
 
 FieldNoteRaikouEnd:
 	text "Raikou's ledger."
-
-	para "Strike on strike,"
-	line "on road after"
-	cont "road, and every"
-	cont "line met"
-	cont "in the Burned"
-	cont "Tower's lower hall,"
-	cont "fused to glass."
+	para "Strike after"
+	line "strike on road"
+	cont "after road. Every"
+	cont "line met in the"
+	cont "Burned Tower's"
+	cont "lower hall, fused"
+	cont "into glass."
 	done
 
 FieldNoteStationFound:
 	text "Behind the Lake of"
 	line "Rage."
-
-	para "Under the storm's"
+	para "In the storm's"
 	line "static a rock face"
-	cont "opened. A hidden"
-	cont "Rocket station:"
-	cont "the Gyarados"
-	cont "experiments."
+	cont "slid open. A"
+	cont "hidden Rocket"
+	cont "station! The"
+	cont "Gyarados"
+	cont "experiments were"
+	cont "run here."
 	done
 
 FieldNoteStationTanks:
 	text "The Station's tanks"
-	line "held Pokemon made"
-	cont "to evolve, in"
-	cont "distress. Not all"
-	cont "disturbance in"
+	line "held #mon made"
+	cont "to evolve, and"
+	cont "they were in"
+	cont "distress."
+	para "Not every"
+	line "disturbance in"
 	cont "Johto is nature's."
 	done
 
 FieldNoteStationExecs:
 	text "The executives, by"
-	line "what they left:"
-
-	para "Archer, a loyal"
-	line "man's neat desk."
-	cont "Ariana, a cold"
-	cont "schedule. Proton,"
-	cont "loud boasts."
-	cont "Petrel, costumes."
+	line "what they left"
+	cont "behind."
+	para "Archer: a very"
+	line "neat desk. Ariana:"
+	cont "a cold schedule."
+	cont "Proton: loud"
+	cont "boasts. Petrel:"
+	cont "costumes. So many"
+	cont "costumes."
 	done
 
 FieldNoteStationRecords:
 	text "The Station's"
 	line "records."
-
-	para "Their pages tie"
+	para "The pages tie"
 	line "forced evolution"
 	cont "to the Cinnabar"
 	cont "cloning work. What"
-	cont "I did with them"
-	cont "is on me."
+	cont "I did with them is"
+	cont "on me."
 	done

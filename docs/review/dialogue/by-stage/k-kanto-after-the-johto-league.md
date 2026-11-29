@@ -541,7 +541,7 @@
 > Now your #mon
 > knows Counter.
 
-**Snes** · `maps/CeladonDeptStore3F.asm:75`
+**Gamecube** · `maps/CeladonDeptStore3F.asm:75`
 
 > Clerk: You can't
 > afford it!
@@ -598,7 +598,7 @@
 > Try them out for
 > yourself!
 
-**Snes** · `maps/CeladonDeptStore3F.asm:203`
+**Gamecube** · `maps/CeladonDeptStore3F.asm:203`
 
 > Clerk: Well, if
 > you say so.
@@ -3362,7 +3362,7 @@
 > Take this as a
 > memento!
 
-**Schoolboy** · `maps/CeladonUniversityCafeteria.asm:147`
+**Ace Trainer M** · `maps/CeladonUniversityCafeteria.asm:147`
 
 > You can't carry it.
 

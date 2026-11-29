@@ -2,7 +2,7 @@
 
 # Adventure: Kurt's season
 
-8 text blocks, 130 words.
+8 text blocks, 144 words.
 
 ## `data/events/kurt.asm`
 
@@ -10,70 +10,77 @@
 
 > Kurt's oven. The
 > flame burns pale
-> and cold. The char
-> in the grate is
-> grey.
+> and cold, and the
+> charcoal in the
+> grate is grey.
 >
 > The flue wheel is
 > turned shut and
 > stuck.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:87`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:86`
 
 > The flue wheel is
-> stuck shut. The
-> flame stays cold.
+> stuck shut, and
+> the flame stays
+> cold.
 >
 > A fire needs
-> something. What?
+> something. But
+> what?
 
 **Scene / narration** _(scene)_ · `data/events/kurt.asm:96`
 
 > The flue wheel is
 > stuck, but a stick
-> would hold it open
-> the way the Ilex
-> pit's door is.
+> would hold it
+> open, like the
+> door of the pit in
+> Ilex.
 >
 > Prop it open?
 
 **Scene / narration** _(scene)_ · `data/events/kurt.asm:106`
 
 > The flame turns
-> gold and roars.
+> gold and roars!
 >
-> Kurt: Ha! My old
-> Ilex teachers said
-> so. I forgot.
+> Kurt: Grr! Of
+> course! My old
+> teachers in Ilex
+> drilled that into
+> me, and I forgot!
 >
-> Take this. It
-> came out of the
+> Don't tell anyone.
+> Here, take this.
+> It came out of the
 > first batch.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:119`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:120`
 
 > The oven roars,
 > gold and steady.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:124`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:125`
 
 > A charcoal pit.
 > Its door is held
 > open with a stick.
 >
-> The char inside is
-> black and fine.
+> The charcoal
+> inside is black
+> and fine.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:133`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:134`
 
 > The pit's door,
 > propped open.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:138`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:139`
 
 > A drip falls into
 > the dark water.
 >
 > The sound comes
-> back, late, after
+> back late, after
 > it has stopped.

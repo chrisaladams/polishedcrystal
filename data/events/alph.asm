@@ -84,87 +84,94 @@ AlphGlyphWallScriptFar:
 
 AlphHaleIntroText:
 	text "Prof. Hale: Mind"
-	line "the cables!"
-
+	line "the cables! I keep"
+	cont "telling everyone"
+	cont "that, and I keep"
+	cont "tripping on them"
+	cont "myself."
 	para "I'm Hale. I study"
-	line "the Unown, the"
-	cont "letters drifting"
-	cont "in the ruins."
-
-	para "Molly keeps me"
-	line "honest. Elm wrote"
-	cont "that you keep a"
-	cont "journal. Good."
-
-	para "Here is a thing I"
-	line "can't explain: at"
-	cont "night, the ruins"
-	cont "hum. Stand outside"
-	cont "and listen."
-
-	para "And if you find"
-	line "writing scratched"
-	cont "into a wall, not"
-	cont "carved, tell me"
-	cont "where."
+	line "the Unown, those"
+	cont "letter-shaped"
+	cont "#mon drifting"
+	cont "around the ruins."
+	cont "Elm wrote that you"
+	cont "keep a journal."
+	cont "Wonderful! A fresh"
+	cont "pair of eyes."
+	para "My daughter Molly"
+	line "insists the ruins"
+	cont "hum at night. I"
+	cont "say, prove it!"
+	cont "Stand outside"
+	cont "after dark and"
+	cont "listen. Then tell"
+	cont "me what you hear."
+	para "And if you ever"
+	line "see writing"
+	cont "scratched into a"
+	cont "wall (scratched,"
+	cont "not carved!) come"
+	cont "and tell me where."
 	done
 
 AlphHaleAgainText:
 	text "Prof. Hale: The"
 	line "hum is faint, and"
 	cont "only at night."
-
-	para "Wall writing is"
-	line "rarer. The"
-	cont "chambers, perhaps."
+	cont "Wall writing is"
+	cont "rarer. Try the"
+	cont "chambers, maybe?"
+	para "And watch the"
+	line "cables!"
 	done
 
 AlphHaleHumText:
 	text "Prof. Hale: You"
-	line "heard it too? And"
-	cont "it rose when you"
-	cont "stood still?"
-
-	para "Molly has said so"
-	line "for weeks. I"
-	cont "owe her an apology"
-	cont "and a measurement."
-
-	para "Now the writing."
+	line "heard it too?! And"
+	cont "it got louder when"
+	cont "you stood still?"
+	para "Molly has been"
+	line "saying that for"
+	cont "weeks! I owe her"
+	cont "an apology and a"
+	cont "measurement."
+	para "Now, about that"
+	line "writing…"
 	done
 
 AlphHaleGlyphText:
 	text "Prof. Hale:"
-	line "Letters, floating"
-	cont "off stone, still"
-	cont "when watched."
-
+	line "Letters floating"
+	cont "off the stone,"
+	cont "holding still when"
+	cont "you look at them?"
+	cont "Fascinating!"
 	para "I won't tell you"
-	line "what they say."
-	cont "I don't know."
-
-	para "Write it down as"
-	line "you saw it. Others"
-	cont "may find more."
+	line "what they say,"
+	cont "because I honestly"
+	cont "don't know."
+	para "Write it down"
+	line "exactly as you saw"
+	cont "it. Someone else"
+	cont "may know more."
 	done
 
 AlphMollyText:
 	text "Molly: Papa says"
-	line "the Unown are"
+	line "the Unown are just"
 	cont "letters."
-
-	para "I think they're"
-	line "whispering. It's"
+	para "But I think they're"
+	line "whispering! It's"
 	cont "louder at night."
+	cont "Honest!"
 	done
 
 AlphMollyHeardText:
 	text "Molly: You heard"
 	line "it?! Really?!"
-
 	para "Papa never"
-	line "believes me. Thank"
-	cont "you!"
+	line "believes me! Thank"
+	cont "you, thank you!"
 	done
 
 AlphStonePlainText:
@@ -174,26 +181,28 @@ AlphStonePlainText:
 
 AlphHumSeenText:
 	text "You listen again."
-	line "The hum is there,"
-	cont "low and patient."
+	line "The low, patient"
+	cont "hum is still"
+	cont "there."
 	done
 
 AlphHumLaterText:
 	text "The stone is"
 	line "silent in the"
-	cont "light. At night,"
-	cont "maybe."
+	cont "daylight. Maybe at"
+	cont "night?"
 	done
 
 AlphHumText:
 	text "You stand beside"
-	line "the stone. It is"
-	cont "very quiet."
-
-	para "Then a hum, low,"
+	line "the stone and"
+	cont "wait. It's very"
+	cont "quiet."
+	para "Then a low hum,"
 	line "from no one place."
-	cont "It rises when you"
-	cont "stop moving."
+	cont "It gets louder"
+	cont "when you stop"
+	cont "moving."
 	done
 
 AlphWallPlainText:
@@ -202,27 +211,26 @@ AlphWallPlainText:
 	done
 
 AlphGlyphSeenText:
-	text "The scratches are"
-	line "plain stone again."
-	cont "You remember how"
-	cont "they looked."
+	text "The scratches look"
+	line "like plain stone"
+	cont "again. But you"
+	cont "remember them."
 	done
 
 AlphGlyphText1:
 	text "Faint scratches in"
-	line "the wall, lines"
-	cont "that seem almost"
-	cont "like letters."
+	line "the wall. They"
+	cont "almost look like"
+	cont "letters."
 	done
 
 AlphGlyphText2:
 	text "Letters lift off"
-	line "the stone, and"
-	cont "hold still when"
-	cont "you look straight"
-	cont "at them."
-
+	line "the stone and hold"
+	cont "still when you"
+	cont "look straight at"
+	cont "them!"
 	para "You can't read"
-	line "them. You can"
+	line "them. But you can"
 	cont "remember them."
 	done

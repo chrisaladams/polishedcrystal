@@ -2,7 +2,7 @@
 
 # Adventure: Sprout Tower bells
 
-11 text blocks, 176 words.
+11 text blocks, 182 words.
 
 ## `data/events/sprout_bells.asm`
 
@@ -10,62 +10,66 @@
 
 > The bell rings
 > dull and short,
-> like a stone in a
-> pail. It stops.
+> like a stone
+> dropped in a pail.
+> Clunk.
+>
+> That wasn't right.
 
-**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:149`
+**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:151`
 
-> The bell rings
+> The bell rings out
 > clear, and the
 > tower goes quiet,
 > as if listening.
 
-**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:156`
+**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:158`
 
 > The second bell
-> joins the first.
+> joins the first!
 > One more.
 
-**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:162`
+**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:164`
 
 > The bell rings
 > clear and long.
 
-**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:167`
+**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:169`
 
 > The third bell
-> answers. All three
+> answers! All three
 > ring at once, and
 > the whole tower
-> answers back.
+> rings back.
 >
 > Dust falls from
-> the beams. Some-
-> where above, the
+> the beams. Up
+> above, the
 > Bellsprout statues
-> seem to sway.
+> seem to sway
+> along.
 
-**Sage** · `data/events/sprout_bells.asm:181`
+**Sage** · `data/events/sprout_bells.asm:183`
 
 > Sage: Those
 > statues hold
-> bronze bells. One
+> bronze bells, one
 > to a floor.
 >
-> They have not rung
+> They haven't rung
 > together since the
-> wind changed.
+> wind changed. They
+> only ring true in
+> the right order.
 >
-> They ring true
-> only in the right
-> order. Ren, up-
-> stairs, knows it.
+> Ren, upstairs,
+> knows it.
 
 **Sage** · `data/events/sprout_bells.asm:197`
 
-> Sage: Listen.
-> The tower sounds
-> like itself again.
+> Sage: Listen! The
+> tower sounds like
+> itself again.
 
 **Sage** · `data/events/sprout_bells.asm:203`
 
@@ -73,19 +77,19 @@
 > Watch the morning
 > light. It walks
 > down the tower,
-> top to bottom.
+> from the top floor
+> to the bottom.
 >
 > The bells were
-> called as it
-> walked.
+> rung as it walked.
 
-**Sage** · `data/events/sprout_bells.asm:215`
+**Sage** · `data/events/sprout_bells.asm:214`
 
-> Sage: You called
+> Sage: You rang
 > them as the light
-> walks. Well rung.
+> walks. Well done!
 
-**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:221`
+**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:220`
 
 > In the morning
 > light the feather
@@ -94,13 +98,13 @@
 >
 > A second line of
 > writing shows on
-> the painting, a
+> the painting: a
 > light stepping
 > down three floors.
 
-**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:234`
+**Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:232`
 
 > The painting's
-> second line:
-> the light steps
-> down the tower.
+> second line: the
+> light steps down
+> the tower.

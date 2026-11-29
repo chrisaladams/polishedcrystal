@@ -89,77 +89,77 @@ ElmResearchPhoneScript:
 	end
 
 ElmJournalText1:
-	text "Prof. Elm: <PLAYER>!"
-	line "Lyra burst in a"
-	cont "minute ago, talk-"
-	cont "ing about a rain-"
-	cont "bow and a shadow."
-
-	para "A feather? May I"
-	line "see it?"
-
-	para "…Remarkable. I've"
-	line "no name for it."
-
-	para "I won't ask you"
-	line "to find answers."
-	cont "I'd like you to"
-	cont "keep a journal."
-
-	para "What you actually"
-	line "see: where, when,"
-	cont "and in what light."
-
+	text "Prof. Elm:"
+	line "<PLAYER>! Lyra"
+	cont "just burst in"
+	cont "babbling about a"
+	cont "rainbow and a"
+	cont "giant shadow!"
+	para "Wait. A feather?!"
+	line "May I see it? …Oh"
+	cont "my. I have no name"
+	cont "for this. None!"
+	cont "Isn't that"
+	cont "wonderful?"
+	para "I won't ask you for"
+	line "answers. I'd like"
+	cont "you to keep a"
+	cont "journal. Just what"
+	cont "you see: where,"
+	cont "when, and in what"
+	cont "light."
 	para "It's in your Field"
-	line "Book under Field"
-	cont "Notes. I'll put"
-	cont "mine on the wall."
+	line "Book, under Field"
+	cont "Notes. I'll pin"
+	cont "mine to the wall!"
 	done
 
 ElmJournalText2:
-	text "Prof. Elm: There."
-
-	para "Mine are up. Yours"
-	line "will join them as"
-	cont "you write them."
-
+	text "Prof. Elm: There!"
+	line "Mine are up. Yours"
+	cont "will join them as"
+	cont "you write."
 	para "I'll call when I"
 	line "have a question."
+	cont "And please keep"
+	cont "that feather away"
+	cont "from Lyra. She'll"
+	cont "want to wave it"
+	cont "around!"
 	done
 
 ElmQ1Text:
-	text "Prof. Elm: Birds"
-	line "that stop feeding"
-	cont "and look up."
-
-	para "Whatever passed"
-	line "over, they felt"
-	cont "it from below."
+	text "Prof. Elm: Hm!"
+	line "Pidgey and Sentret"
+	cont "that stop eating"
+	cont "and stare up?"
+	para "Whatever flew"
+	line "over, they felt it"
+	cont "from the ground."
+	cont "Isn't that"
+	cont "fascinating?"
 	done
 
 ElmQ2Text:
 	text "Prof. Elm: All the"
 	line "Hoothoot facing"
-	cont "east? Not one"
-	cont "turned away?"
-
-	para "That is a very"
-	line "specific habit."
-	cont "Keep writing."
+	cont "east? Not a single"
+	cont "one turned away?"
+	para "That's a VERY"
+	line "specific habit!"
+	cont "Keep writing,"
+	cont "<PLAYER>."
 	done
 
 ElmQ3Text:
 	text "Prof. Elm: Birds,"
-	line "owls and now a"
-	cont "pond, all toward"
-	cont "Violet City."
-
-	para "That's three small"
-	line "facts pointing the"
-	cont "same way."
-
-	para "The oldest tower"
-	line "in Johto is there."
+	line "owls, and now a"
+	cont "pond, all pointing"
+	cont "at Violet City!"
+	para "Three small facts,"
+	line "one direction. The"
+	cont "oldest tower in"
+	cont "Johto is there."
 	cont "Ask the sages"
 	cont "about its bells."
 	done

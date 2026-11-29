@@ -2,9 +2,9 @@
 
 # Character: Molly
 
-12 text blocks, 182 words, in 2 places. Order: by progression stage, then map.
+13 text blocks, 233 words, in 2 places. Order: by progression stage, then map.
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:615`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:620`
 
 > I'm Molly. Papa
 > went into the
@@ -28,7 +28,30 @@
 > Will you play
 > with us?
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:636`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:641`
+
+> Molly: Oh! It's
+> you! Papa said you
+> keep a journal.
+>
+> Papa went into the
+> Ruins to study the
+> Unown…
+>
+> …and he never came
+> back.
+>
+> I asked for him.
+> They sent Entei.
+>
+> He says I can stay
+> in the dream.
+> Everyone stays.
+>
+> Will you play
+> with us?
+
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:662`
 
 > Molly: Last night
 > Papa knocked on my
@@ -40,32 +63,32 @@
 > Want to battle my
 > dream team again?
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:647`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:673`
 
 > Come play again!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:651`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:677`
 
 > Molly: Entei!
 > Come play!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:656`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:682`
 
 > Molly: Then don't
 > come into my
 > dream!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:662`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:688`
 
 > Molly: Entei, my
 > Papa, help me!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:667`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:693`
 
 > The Unown's spell
 > is fading…
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:672`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:698`
 
 > Molly: I made a
 > world just for me,
@@ -79,14 +102,14 @@
 > this behind.
 > Take it!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:686`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:712`
 
 > Molly: I'm going
 > to be a #mon
 > trainer one day,
 > just like you!
 
-**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:693`
+**Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:719`
 
 > Molly: Listen! The
 > knocking is real!
@@ -96,21 +119,22 @@
 > the nearer statue
 > on its left!
 
-**Molly** · (expansion script) · `data/events/alph.asm:152`
+**Molly** · (expansion script) · `data/events/alph.asm:160`
 
 > Molly: Papa says
-> the Unown are
+> the Unown are just
 > letters.
 >
-> I think they're
-> whispering. It's
+> But I think they're
+> whispering! It's
 > louder at night.
+> Honest!
 
-**Molly** · (expansion script) · `data/events/alph.asm:162`
+**Molly** · (expansion script) · `data/events/alph.asm:170`
 
 > Molly: You heard
 > it?! Really?!
 >
 > Papa never
-> believes me. Thank
-> you!
+> believes me! Thank
+> you, thank you!

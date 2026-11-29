@@ -141,12 +141,14 @@ SproutTower3FPaintingScriptFar:
 SproutBellWrongText:
 	text "The bell rings"
 	line "dull and short,"
-	cont "like a stone in a"
-	cont "pail. It stops."
+	cont "like a stone"
+	cont "dropped in a pail."
+	cont "Clunk."
+	para "That wasn't right."
 	done
 
 SproutBellRight1Text:
-	text "The bell rings"
+	text "The bell rings out"
 	line "clear, and the"
 	cont "tower goes quiet,"
 	cont "as if listening."
@@ -154,7 +156,7 @@ SproutBellRight1Text:
 
 SproutBellRight2Text:
 	text "The second bell"
-	line "joins the first."
+	line "joins the first!"
 	cont "One more."
 	done
 
@@ -165,38 +167,36 @@ SproutBellDoneText:
 
 SproutBellCompleteText:
 	text "The third bell"
-	line "answers. All three"
+	line "answers! All three"
 	cont "ring at once, and"
 	cont "the whole tower"
-	cont "answers back."
-
+	cont "rings back."
 	para "Dust falls from"
-	line "the beams. Some-"
-	cont "where above, the"
+	line "the beams. Up"
+	cont "above, the"
 	cont "Bellsprout statues"
-	cont "seem to sway."
+	cont "seem to sway"
+	cont "along."
 	done
 
 SproutSageUmeText:
 	text "Sage: Those"
 	line "statues hold"
-	cont "bronze bells. One"
+	cont "bronze bells, one"
 	cont "to a floor."
-
-	para "They have not rung"
+	para "They haven't rung"
 	line "together since the"
-	cont "wind changed."
-
-	para "They ring true"
-	line "only in the right"
-	cont "order. Ren, up-"
-	cont "stairs, knows it."
+	cont "wind changed. They"
+	cont "only ring true in"
+	cont "the right order."
+	para "Ren, upstairs,"
+	line "knows it."
 	done
 
 SproutSageUmeRestoredText:
-	text "Sage: Listen."
-	line "The tower sounds"
-	cont "like itself again."
+	text "Sage: Listen! The"
+	line "tower sounds like"
+	cont "itself again."
 	done
 
 SproutSageRenText:
@@ -204,17 +204,16 @@ SproutSageRenText:
 	line "Watch the morning"
 	cont "light. It walks"
 	cont "down the tower,"
-	cont "top to bottom."
-
+	cont "from the top floor"
+	cont "to the bottom."
 	para "The bells were"
-	line "called as it"
-	cont "walked."
+	line "rung as it walked."
 	done
 
 SproutSageRenRestoredText:
-	text "Sage: You called"
+	text "Sage: You rang"
 	line "them as the light"
-	cont "walks. Well rung."
+	cont "walks. Well done!"
 	done
 
 SproutPaintingRevealText:
@@ -222,17 +221,16 @@ SproutPaintingRevealText:
 	line "light the feather"
 	cont "warms in your"
 	cont "pocket."
-
 	para "A second line of"
 	line "writing shows on"
-	cont "the painting, a"
+	cont "the painting: a"
 	cont "light stepping"
 	cont "down three floors."
 	done
 
 SproutPaintingSeenText:
 	text "The painting's"
-	line "second line:"
-	cont "the light steps"
-	cont "down the tower."
+	line "second line: the"
+	cont "light steps down"
+	cont "the tower."
 	done

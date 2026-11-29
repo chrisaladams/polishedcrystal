@@ -1,5 +1,7 @@
 # Checkpoint: The Awakening of Johto v2 at the end of feature implementation (pre-review)
 
+> **Superseded in part, 2026-11-29.** The ten checkpoint decisions below were answered by the owner after the whole-game review (decisions D1-D20, [`creative-decisions-2.1.md`](creative-decisions-2.1.md)). The Awakening's slices 0-16 are **first-pass content** (implemented and tested with staged evidence), not finalized; the refinement roadmap R1-R7 now governs what happens to them.
+
 **Status: feature implementation is stopped here, on the owner's instruction.** No further content is built until the Game Design, Narrative and Adventure Review
 ([`review-phase-plan.md`](review-phase-plan.md)) has been held and its decisions made. Comprehensive QA has **not** been started: it follows the review and the finalization of content.
 

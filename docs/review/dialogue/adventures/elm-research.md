@@ -2,82 +2,89 @@
 
 # Adventure: Elm research
 
-5 text blocks, 158 words.
+5 text blocks, 181 words.
 
 ## `data/events/elm_research.asm`
 
 **Prof. Elm** · `data/events/elm_research.asm:92`
 
-> Prof. Elm: <PLAYER>!
-> Lyra burst in a
-> minute ago, talk-
-> ing about a rain-
-> bow and a shadow.
+> Prof. Elm:
+> <PLAYER>! Lyra
+> just burst in
+> babbling about a
+> rainbow and a
+> giant shadow!
 >
-> A feather? May I
-> see it?
+> Wait. A feather?!
+> May I see it? …Oh
+> my. I have no name
+> for this. None!
+> Isn't that
+> wonderful?
 >
-> …Remarkable. I've
-> no name for it.
->
-> I won't ask you
-> to find answers.
-> I'd like you to
-> keep a journal.
->
-> What you actually
-> see: where, when,
-> and in what light.
+> I won't ask you for
+> answers. I'd like
+> you to keep a
+> journal. Just what
+> you see: where,
+> when, and in what
+> light.
 >
 > It's in your Field
-> Book under Field
-> Notes. I'll put
-> mine on the wall.
+> Book, under Field
+> Notes. I'll pin
+> mine to the wall!
 
-**Prof. Elm** · `data/events/elm_research.asm:120`
+**Prof. Elm** · `data/events/elm_research.asm:118`
 
-> Prof. Elm: There.
->
+> Prof. Elm: There!
 > Mine are up. Yours
 > will join them as
-> you write them.
+> you write.
 >
 > I'll call when I
 > have a question.
+> And please keep
+> that feather away
+> from Lyra. She'll
+> want to wave it
+> around!
 
-**Prof. Elm** · `data/events/elm_research.asm:131`
+**Prof. Elm** · `data/events/elm_research.asm:132`
 
-> Prof. Elm: Birds
-> that stop feeding
-> and look up.
+> Prof. Elm: Hm!
+> Pidgey and Sentret
+> that stop eating
+> and stare up?
 >
-> Whatever passed
-> over, they felt
-> it from below.
+> Whatever flew
+> over, they felt it
+> from the ground.
+> Isn't that
+> fascinating?
 
-**Prof. Elm** · `data/events/elm_research.asm:141`
+**Prof. Elm** · `data/events/elm_research.asm:144`
 
 > Prof. Elm: All the
 > Hoothoot facing
-> east? Not one
-> turned away?
+> east? Not a single
+> one turned away?
 >
-> That is a very
-> specific habit.
-> Keep writing.
+> That's a VERY
+> specific habit!
+> Keep writing,
+> <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:152`
+**Prof. Elm** · `data/events/elm_research.asm:155`
 
 > Prof. Elm: Birds,
-> owls and now a
-> pond, all toward
-> Violet City.
+> owls, and now a
+> pond, all pointing
+> at Violet City!
 >
-> That's three small
-> facts pointing the
-> same way.
->
-> The oldest tower
-> in Johto is there.
+> Three small facts,
+> one direction. The
+> oldest tower in
+> Johto is there.
 > Ask the sages
 > about its bells.

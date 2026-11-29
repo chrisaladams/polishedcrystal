@@ -9,10 +9,10 @@
 | Entei sighting | Presence layer | 500 | 8.3 | 16 | 1.2 | yes | starts by itself when the conditions hold |
 | Suicune sighting | Presence layer | 410 | 6.8 | 20 | 0.7 | yes | starts by itself when the conditions hold |
 | Echoes 1: offer to arrival in the past | Echoes of the Forest | 574 | 9.6 | 16 | 0.4 | yes | A presses accept the offer |
-| Goldenrod: the Meowth is found | Goldenrod lost and found | 822 | 13.7 | 20 | 0.6 | yes |  |
-| Kurt's oven is lit | Kurt's season | 982 | 16.4 | 12 | 0.6 | yes | A presses accept the offer |
+| Goldenrod: the Meowth is found | Goldenrod lost and found | 984 | 16.4 | 20 | 0.5 | yes |  |
+| Kurt's oven is lit | Kurt's season | 1144 | 19.1 | 12 | 0.5 | yes | A presses accept the offer |
 | Tin Tower dawn: nothing found | Tin Tower dawn | 1150 | 19.2 | 16 | 1.0 | yes |  |
 | Tin Tower dawn: everything found | Tin Tower dawn | 1978 | 33.0 | 16 | 1.5 | yes |  |
 | Whirl Islands sealed hall: disturb | Beneath the Whirl Islands | 1318 | 22.0 | 12 | 0.3 | yes |  |
 | Rocket Station: power restored (3 switches) | Rocket Research Station | 1498 | 25.0 | 4 | 0.4 | yes | includes the three switch interactions |
-| Suicune: the Quiet Water (10 s wait included) | Presence layer | 1556 | 25.9 | 20 | 0.7 | yes | ten seconds of required stillness |
+| Suicune: the Quiet Water (10 s wait included) | Presence layer | 1564 | 26.1 | 20 | 0.6 | yes | ten seconds of required stillness |

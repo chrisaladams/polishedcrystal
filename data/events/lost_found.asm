@@ -74,14 +74,15 @@ LostStoreText:
 	cont "umbrellas, a red"
 	cont "scarf. Each has a"
 	cont "corner bitten off."
-
-	para "Neatly."
+	para "Neatly. Who bites"
+	line "cloth neatly?"
 	done
 
 LostStoreSeenText:
-	text "Gloves, scarves,"
-	line "each missing a"
-	cont "neat corner."
+	text "Gloves and"
+	line "scarves, each"
+	cont "missing a neat"
+	cont "corner."
 	done
 
 LostUnderText:
@@ -90,55 +91,63 @@ LostUnderText:
 	cont "all missing a"
 	cont "corner. A trail of"
 	cont "tiny paw prints"
-	cont "leads off."
+	cont "leads off!"
 	done
 
 LostUnderSeenText:
-	text "The cloth heap and"
-	line "the tiny prints."
+	text "The heap of cloth"
+	line "and the tiny paw"
+	cont "prints."
 	done
 
 LostStationText:
 	text "A luggage trolley."
 	line "Under it, a nest"
 	cont "of scarves and one"
-	cont "very small shape,"
+	cont "small, round"
+	cont "shape, fast"
 	cont "asleep."
 	done
 
 LostStationSeenText:
 	text "Something small"
-	line "sleeps in a nest"
+	line "snores in a nest"
 	cont "of scarves."
-
-	para "You'd like to know"
-	line "where else it has"
-	cont "been taking from."
+	para "You wonder where"
+	line "else it has been"
+	cont "taking things"
+	cont "from."
 	done
 
 LostFindIntroText:
 	text "A Meowth blinks at"
 	line "you from the nest."
-
+	cont "“Nyaa?” It doesn't"
+	cont "look the least bit"
+	cont "ashamed."
 	para "The gloves, the"
 	line "scarves, the lone"
-	cont "umbrella: it took"
-	cont "only what was left"
-	cont "behind, and kept"
-	cont "it warm."
+	cont "umbrella: it only"
+	cont "took what people"
+	cont "left behind, and"
+	cont "kept it all warm."
 	done
 
 LostFindText:
 	text "The nest holds one"
 	line "scarf nobody"
-	cont "claimed, soft"
-	cont "and clean."
-
+	cont "claimed, soft and"
+	cont "clean."
 	para "You take it. The"
-	line "Meowth lets you."
+	line "Meowth lets you,"
+	cont "and goes straight"
+	cont "back to sleep."
 	done
 
 LostNestEmptyText:
 	text "The Meowth sleeps"
-	line "in its nest."
+	line "in its nest,"
+	cont "looking very"
+	cont "pleased with"
+	cont "itself."
 	done

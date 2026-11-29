@@ -1,5 +1,7 @@
 # Game Design, Narrative and Adventure Review: plan for the next phase
 
+> **Done.** The review was held ([`review/master-creative-review.md`](review/master-creative-review.md)); the owner answered the decisions on 2026-11-29 ([`creative-decisions-2.1.md`](creative-decisions-2.1.md)). This plan is kept for history.
+
 Purpose: judge Pokémon Polished Crystal: Link Edition **as a complete game**, and make it exceptional: immersive, memorable, natural and enjoyable, **without overwhelming the player**. The aim is
 not more content. This phase refines, reorders, merges, or (only with the owner's agreement) trims; it finishes the outstanding narrative and gameplay decisions; and it ends with finalized content. Only
 then does comprehensive QA begin. Regression testing stays incremental throughout.

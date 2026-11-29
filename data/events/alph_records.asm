@@ -152,10 +152,12 @@ GlyphRecordWhirlFar:
 	end
 
 GlyphRecordWhirlText:
-	text "The scratches lift"
-	line "from the stone as"
-	cont "letters."
-
+	text "Salt-crusted"
+	line "scratches by the"
+	cont "water lift off the"
+	cont "rock as letters."
+	cont "They drip like the"
+	cont "tide."
 	para "A sailor: We are"
 	line "the current. We"
 	cont "carry what is"
@@ -172,31 +174,35 @@ GlyphRecordPlainText:
 GlyphRecordFaintText:
 	text "Scratches in the"
 	line "stone. They almost"
-	cont "look like letters."
-	cont "Not now."
+	cont "look like letters,"
+	cont "but not right now."
 	done
 
 GlyphRecordSeenText:
 	text "The letters lie"
-	line "quiet in stone."
+	line "quiet in the"
+	cont "stone."
 	done
 
 GlyphRecordSproutText:
-	text "The scratches lift"
-	line "from the stone as"
-	cont "letters."
-
-	para "A tower keeper:"
-	line "We are the quiet"
+	text "In the dark,"
+	line "scratches near the"
+	cont "bell rope begin to"
+	cont "glow. Letters peel"
+	cont "off the wall with"
+	cont "a faint chime."
+	para "A tower keeper: We"
+	line "are the quiet"
 	cont "between two bell"
 	cont "strokes."
 	done
 
 GlyphRecordBurnedText:
-	text "The scratches lift"
-	line "from the stone as"
-	cont "letters."
-
+	text "Scorch marks on"
+	line "the wall rearrange"
+	cont "themselves into"
+	cont "letters, glowing"
+	cont "like embers."
 	para "A watcher in the"
 	line "fire: We are what"
 	cont "is left when a"
@@ -204,10 +210,12 @@ GlyphRecordBurnedText:
 	done
 
 GlyphRecordWellText:
-	text "The scratches lift"
-	line "from the stone as"
-	cont "letters."
-
+	text "Scratches near the"
+	line "water drift up as"
+	cont "letters. Their"
+	cont "glow comes back a"
+	cont "moment late, like"
+	cont "an echo."
 	para "A digger: We are"
 	line "the echo. We come"
 	cont "back after the"
@@ -215,10 +223,11 @@ GlyphRecordWellText:
 	done
 
 GlyphRecordUnionText:
-	text "The scratches lift"
-	line "from the stone as"
-	cont "letters."
-
+	text "The scratches in"
+	line "the cave wall"
+	cont "slide apart into"
+	cont "letters and line"
+	cont "up like a path."
 	para "A traveler: We are"
 	line "a road between two"
 	cont "places that never"
@@ -226,10 +235,11 @@ GlyphRecordUnionText:
 	done
 
 GlyphRecordIlexText:
-	text "The scratches lift"
-	line "from the stone as"
-	cont "letters."
-
+	text "Dawn light catches"
+	line "the scratches, and"
+	cont "they lift into the"
+	cont "air as green and"
+	cont "gold letters."
 	para "A forest keeper:"
 	line "We are the names"
 	cont "the forest has for"
@@ -239,45 +249,43 @@ GlyphRecordIlexText:
 AlphHaleRecordsText:
 	text "Prof. Hale: You've"
 	line "been reading the"
-	cont "records. So have"
+	cont "records! So have"
 	cont "I, in your notes."
-
 	para "Look: a quiet, a"
 	line "remnant, an echo,"
 	cont "a road, a name."
-
-	para "Many voices, all"
-	line "different. None of"
-	cont "them is wrong."
-
-	para "Which reading do"
-	line "you trust?"
+	cont "Many voices, all"
+	cont "different, and"
+	cont "none of them"
+	cont "wrong!"
+	para "So which reading"
+	line "do you trust?"
 	done
 
 AlphHaleMessageText:
 	text "Prof. Hale: A"
-	line "message. Then who"
+	line "message! Then who"
 	cont "is it for?"
-
 	para "I'll write it on"
-	line "the wall, with the"
-	cont "question."
+	line "the wall, along"
+	cont "with the question."
 	done
 
 AlphHalePlaceText:
 	text "Prof. Hale: A"
-	line "place. Then where?"
-
+	line "place! Then where?"
 	para "I'll write it on"
-	line "the wall, with the"
-	cont "road and the echo."
+	line "the wall, next to"
+	cont "the road and the"
+	cont "echo."
 	done
 
 AlphHaleMemoryText:
 	text "Prof. Hale: A"
-	line "memory. Whose?"
-
+	line "memory! Whose?"
 	para "I'll write it on"
 	line "the wall. We'll"
-	cont "find out, or not."
+	cont "find out, or we"
+	cont "won't. Either way,"
+	cont "marvelous!"
 	done

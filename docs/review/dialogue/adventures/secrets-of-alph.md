@@ -2,162 +2,185 @@
 
 # Adventure: Secrets of Alph
 
-27 text blocks, 506 words.
+27 text blocks, 620 words.
 
 ## `data/events/alph.asm`
 
 **Prof. Hale** · `data/events/alph.asm:86`
 
 > Prof. Hale: Mind
-> the cables!
+> the cables! I keep
+> telling everyone
+> that, and I keep
+> tripping on them
+> myself.
 >
 > I'm Hale. I study
-> the Unown, the
-> letters drifting
-> in the ruins.
+> the Unown, those
+> letter-shaped
+> #mon drifting
+> around the ruins.
+> Elm wrote that you
+> keep a journal.
+> Wonderful! A fresh
+> pair of eyes.
 >
-> Molly keeps me
-> honest. Elm wrote
-> that you keep a
-> journal. Good.
+> My daughter Molly
+> insists the ruins
+> hum at night. I
+> say, prove it!
+> Stand outside
+> after dark and
+> listen. Then tell
+> me what you hear.
 >
-> Here is a thing I
-> can't explain: at
-> night, the ruins
-> hum. Stand outside
-> and listen.
->
-> And if you find
-> writing scratched
-> into a wall, not
-> carved, tell me
-> where.
+> And if you ever
+> see writing
+> scratched into a
+> wall (scratched,
+> not carved!) come
+> and tell me where.
 
-**Prof. Hale** · `data/events/alph.asm:113`
+**Prof. Hale** · `data/events/alph.asm:118`
 
 > Prof. Hale: The
 > hum is faint, and
 > only at night.
->
 > Wall writing is
-> rarer. The
-> chambers, perhaps.
+> rarer. Try the
+> chambers, maybe?
+>
+> And watch the
+> cables!
 
-**Prof. Hale** · `data/events/alph.asm:123`
+**Prof. Hale** · `data/events/alph.asm:129`
 
 > Prof. Hale: You
-> heard it too? And
-> it rose when you
-> stood still?
+> heard it too?! And
+> it got louder when
+> you stood still?
 >
-> Molly has said so
-> for weeks. I
-> owe her an apology
-> and a measurement.
+> Molly has been
+> saying that for
+> weeks! I owe her
+> an apology and a
+> measurement.
 >
-> Now the writing.
+> Now, about that
+> writing…
 
-**Prof. Hale** · `data/events/alph.asm:137`
+**Prof. Hale** · `data/events/alph.asm:143`
 
 > Prof. Hale:
-> Letters, floating
-> off stone, still
-> when watched.
+> Letters floating
+> off the stone,
+> holding still when
+> you look at them?
+> Fascinating!
 >
 > I won't tell you
-> what they say.
-> I don't know.
+> what they say,
+> because I honestly
+> don't know.
 >
-> Write it down as
-> you saw it. Others
-> may find more.
+> Write it down
+> exactly as you saw
+> it. Someone else
+> may know more.
 
-**Molly** · `data/events/alph.asm:152`
+**Molly** · `data/events/alph.asm:160`
 
 > Molly: Papa says
-> the Unown are
+> the Unown are just
 > letters.
 >
-> I think they're
-> whispering. It's
+> But I think they're
+> whispering! It's
 > louder at night.
+> Honest!
 
-**Molly** · `data/events/alph.asm:162`
+**Molly** · `data/events/alph.asm:170`
 
 > Molly: You heard
 > it?! Really?!
 >
 > Papa never
-> believes me. Thank
-> you!
+> believes me! Thank
+> you, thank you!
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:171`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:178`
 
 > A weathered stone,
 > warm from the sun.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:176`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:183`
 
 > You listen again.
-> The hum is there,
-> low and patient.
+> The low, patient
+> hum is still
+> there.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:182`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:190`
 
 > The stone is
 > silent in the
-> light. At night,
-> maybe.
+> daylight. Maybe at
+> night?
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:189`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:197`
 
 > You stand beside
-> the stone. It is
-> very quiet.
+> the stone and
+> wait. It's very
+> quiet.
 >
-> Then a hum, low,
+> Then a low hum,
 > from no one place.
-> It rises when you
-> stop moving.
+> It gets louder
+> when you stop
+> moving.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:200`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:209`
 
 > Old stone, cool
 > to the touch.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:205`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:214`
 
-> The scratches are
-> plain stone again.
-> You remember how
-> they looked.
+> The scratches look
+> like plain stone
+> again. But you
+> remember them.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:212`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:221`
 
 > Faint scratches in
-> the wall, lines
-> that seem almost
-> like letters.
+> the wall. They
+> almost look like
+> letters.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:219`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:228`
 
 > Letters lift off
-> the stone, and
-> hold still when
-> you look straight
-> at them.
+> the stone and hold
+> still when you
+> look straight at
+> them!
 >
 > You can't read
-> them. You can
+> them. But you can
 > remember them.
 
 ## `data/events/alph_records.asm`
 
 **Scene / narration** _(scene)_ · `data/events/alph_records.asm:155`
 
-> The scratches lift
-> from the stone as
-> letters.
+> Salt-crusted
+> scratches by the
+> water lift off the
+> rock as letters.
+> They drip like the
+> tide.
 >
 > A sailor: We are
 > the current. We
@@ -165,121 +188,137 @@
 > dropped far from
 > where it began.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:167`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:169`
 
 > Scratches in the
 > stone. Old, and
 > meaningless.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:173`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:175`
 
 > Scratches in the
 > stone. They almost
-> look like letters.
-> Not now.
+> look like letters,
+> but not right now.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:180`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:182`
 
 > The letters lie
-> quiet in stone.
+> quiet in the
+> stone.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:185`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:188`
 
-> The scratches lift
-> from the stone as
-> letters.
+> In the dark,
+> scratches near the
+> bell rope begin to
+> glow. Letters peel
+> off the wall with
+> a faint chime.
 >
-> A tower keeper:
-> We are the quiet
+> A tower keeper: We
+> are the quiet
 > between two bell
 > strokes.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:196`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:201`
 
-> The scratches lift
-> from the stone as
-> letters.
+> Scorch marks on
+> the wall rearrange
+> themselves into
+> letters, glowing
+> like embers.
 >
 > A watcher in the
 > fire: We are what
 > is left when a
 > thing is burned.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:207`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:213`
 
-> The scratches lift
-> from the stone as
-> letters.
+> Scratches near the
+> water drift up as
+> letters. Their
+> glow comes back a
+> moment late, like
+> an echo.
 >
 > A digger: We are
 > the echo. We come
 > back after the
 > sound is gone.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:218`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:226`
 
-> The scratches lift
-> from the stone as
-> letters.
+> The scratches in
+> the cave wall
+> slide apart into
+> letters and line
+> up like a path.
 >
 > A traveler: We are
 > a road between two
 > places that never
 > meet.
 
-**Scene / narration** _(scene)_ · `data/events/alph_records.asm:229`
+**Scene / narration** _(scene)_ · `data/events/alph_records.asm:238`
 
-> The scratches lift
-> from the stone as
-> letters.
+> Dawn light catches
+> the scratches, and
+> they lift into the
+> air as green and
+> gold letters.
 >
 > A forest keeper:
 > We are the names
 > the forest has for
 > its own things.
 
-**Prof. Hale** · `data/events/alph_records.asm:240`
+**Prof. Hale** · `data/events/alph_records.asm:250`
 
 > Prof. Hale: You've
 > been reading the
-> records. So have
+> records! So have
 > I, in your notes.
 >
 > Look: a quiet, a
 > remnant, an echo,
 > a road, a name.
->
 > Many voices, all
-> different. None of
-> them is wrong.
+> different, and
+> none of them
+> wrong!
 >
-> Which reading do
-> you trust?
+> So which reading
+> do you trust?
 
-**Prof. Hale** · `data/events/alph_records.asm:258`
+**Prof. Hale** · `data/events/alph_records.asm:266`
 
 > Prof. Hale: A
-> message. Then who
+> message! Then who
 > is it for?
 >
 > I'll write it on
-> the wall, with the
-> question.
+> the wall, along
+> with the question.
 
-**Prof. Hale** · `data/events/alph_records.asm:268`
+**Prof. Hale** · `data/events/alph_records.asm:275`
 
 > Prof. Hale: A
-> place. Then where?
+> place! Then where?
 >
 > I'll write it on
-> the wall, with the
-> road and the echo.
+> the wall, next to
+> the road and the
+> echo.
 
-**Prof. Hale** · `data/events/alph_records.asm:277`
+**Prof. Hale** · `data/events/alph_records.asm:284`
 
 > Prof. Hale: A
-> memory. Whose?
+> memory! Whose?
 >
 > I'll write it on
 > the wall. We'll
-> find out, or not.
+> find out, or we
+> won't. Either way,
+> marvelous!

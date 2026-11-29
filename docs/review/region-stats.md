@@ -9,7 +9,7 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | Stage | Maps | Text blocks | Words | Button presses | Reading time (model) | Trainer fights | NPCs | Items | Scene triggers | Cinematic commands | Expansion blocks on its maps (words) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | J0 Start to Violet (0 badges) | 35 | 430 | 6306 | 1322 | 43 min | 17 | 113 | 18 | 24 | 162 | 0 (0) |
-| J1 Badge 1 (Falkner): Alph to Azalea | 40 | 408 | 5835 | 1212 | 39 min | 51 | 106 | 66 | 11 | 227 | 13 (251) |
+| J1 Badge 1 (Falkner): Alph to Azalea | 40 | 409 | 5881 | 1221 | 40 min | 51 | 106 | 66 | 11 | 227 | 13 (251) |
 | J2 Badge 2 (Bugsy): Goldenrod | 54 | 876 | 10909 | 2235 | 73 min | 86 | 217 | 47 | 12 | 81 | 0 (0) |
 | J3 Badge 3 (Whitney): Ecruteak | 34 | 311 | 4682 | 969 | 31 min | 22 | 103 | 23 | 9 | 77 | 7 (120) |
 | J4 Badge 4 (Morty): the western sea | 64 | 649 | 8431 | 1749 | 57 min | 71 | 171 | 70 | 81 | 74 | 0 (0) |
@@ -19,14 +19,14 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | S Mt. Silver, Red | 6 | 18 | 232 | 52 | 2 min | 0 | 13 | 13 | 0 | 0 | 0 (0) |
 | O Orange Islands | 45 | 299 | 3663 | 794 | 25 min | 36 | 81 | 26 | 2 | 101 | 0 (0) |
 | X Other and special | 18 | 204 | 2293 | 479 | 15 min | 30 | 29 | 0 | 6 | 32 | 0 (0) |
-| **Total (maps)** | 621 | 6302 | 81486 | 17147 | 550 min | 681 | 1582 | 572 | 281 | 1343 | 20 (371) |
-| Expansion scripts (no map) | | 238 | 3931 | 965 | 28 min | | | | | | |
+| **Total (maps)** | 621 | 6303 | 81532 | 17156 | 551 min | 681 | 1582 | 572 | 281 | 1343 | 20 (371) |
+| Expansion scripts (no map) | | 238 | 4298 | 1139 | 31 min | | | | | | |
 
 ## By region
 
 | Region | Maps | Base-game text blocks | Words | Trainer fights | Scene triggers |
 |---|---:|---:|---:|---:|---:|
-| johto | 294 | 3413 | 45547 | 346 | 195 |
+| johto | 294 | 3414 | 45593 | 346 | 195 |
 | kanto | 282 | 2590 | 32276 | 299 | 84 |
 | orange-islands | 45 | 299 | 3663 | 36 | 2 |
 
@@ -34,21 +34,21 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 
 | Kind | Blocks | Words | Average words per block | Average button presses |
 |---|---:|---:|---:|---:|
-| npc | 3318 | 52058 | 15.7 | 3.3 |
+| npc | 3319 | 52187 | 15.7 | 3.3 |
 | trainer | 2022 | 18622 | 9.2 | 1.9 |
 | sign | 752 | 8335 | 11.1 | 2.7 |
-| scene | 398 | 5351 | 13.4 | 3.0 |
-| phone | 768 | 12284 | 16.0 | 3.7 |
-| note | 70 | 1422 | 20.3 | 5.1 |
+| scene | 398 | 5456 | 13.7 | 3.1 |
+| phone | 768 | 12303 | 16.0 | 3.7 |
+| note | 70 | 1601 | 22.9 | 6.5 |
 
 ## The expansion against the base game
 
 | | Blocks | Words | Words per block | Presses per block |
 |---|---:|---:|---:|---:|
-| Base game (maps) | 6302 | 81486 | 12.9 | 2.7 |
-| Expansion, all | 258 | 4302 | 16.7 | 4.1 |
-| Expansion without Field Notes | 188 | 2880 | 15.3 | 3.7 |
-| Expansion Field Notes only | 70 | 1422 | 20.3 | 5.1 |
+| Base game (maps) | 6303 | 81532 | 12.9 | 2.7 |
+| Expansion, all | 258 | 4669 | 18.1 | 4.8 |
+| Expansion without Field Notes | 188 | 3068 | 16.3 | 4.1 |
+| Expansion Field Notes only | 70 | 1601 | 22.9 | 6.5 |
 
 ## The 25 most text-heavy maps (base game)
 
@@ -58,7 +58,7 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | IlexForest | johto | 885 | 46 |
 | OaksLab | kanto | 787 | 41 |
 | Route32 | johto | 734 | 55 |
-| RuinsOfAlphResearchCenter | johto | 635 | 40 |
+| RuinsOfAlphResearchCenter | johto | 681 | 41 |
 | GoldenrodUnderground | johto | 597 | 51 |
 | FightingDojo | kanto | 583 | 60 |
 | RadioTower2F | johto | 548 | 43 |

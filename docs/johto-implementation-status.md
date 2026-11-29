@@ -1,5 +1,7 @@
 # The Awakening of Johto v2: implementation status
 
+> **2026-11-29: feature implementation resumes as the owner-approved creative refinement (R1-R7), see [`creative-decisions-2.1.md`](creative-decisions-2.1.md).** Everything built so far is *first-pass*: implemented and tested with staged evidence, none reviewed by a person or finalized. Baseline: [`refinement-baseline.md`](refinement-baseline.md).
+
 > **Feature implementation is stopped at the checkpoint described in [`johto-checkpoint.md`](johto-checkpoint.md).** Next: the Game Design, Narrative and Adventure Review ([`review-phase-plan.md`](review-phase-plan.md)); comprehensive QA only after content is finalized.
 
 The running evidence index for [`johto-expansion-proposal.md`](johto-expansion-proposal.md). Everything here is **emulation evidence** (PyBoy; SameBoy for the power-cut test): no physical-cartridge

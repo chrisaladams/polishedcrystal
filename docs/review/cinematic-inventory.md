@@ -11,10 +11,10 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | Origin | Category | Scenes | Average effect frames | Average text presses |
 |---|---|---:|---:|---:|
 | base | colour, flash and sound over a static screen | 17 | 102 | 10.6 |
-| base | staged: camera, picture, silhouette or title | 23 | 86 | 16.0 |
+| base | staged: camera, picture, silhouette or title | 23 | 86 | 16.4 |
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
-| expansion | colour, flash and sound over a static screen | 33 | 64 | 10.3 |
+| expansion | colour, flash and sound over a static screen | 33 | 64 | 10.7 |
 | expansion | staged: camera, picture, silhouette or title | 2 | 336 | 19.5 |
 
 ## Techniques used (scenes using each)
@@ -38,16 +38,16 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | Source | Script | Techniques | Effect frames | Text presses | Category |
 |---|---|---|---:|---:|---|
 | `alph.asm` | `AlphGlyphWallScriptFar` | colour, emote/particles, flash, shake | 40 | 13 | colour, flash and sound over a static screen |
-| `alph.asm` | `AlphHumSpotScriptFar` | colour, emote/particles | 36 | 11 | colour, flash and sound over a static screen |
+| `alph.asm` | `AlphHumSpotScriptFar` | colour, emote/particles | 36 | 14 | colour, flash and sound over a static screen |
 | `beast_ends.asm` | `EnteiEndFar` | colour, shake | 84 | 10 | colour, flash and sound over a static screen |
 | `beast_ends.asm` | `RaikouEndFar` | colour, flash | 103 | 10 | colour, flash and sound over a static screen |
 | `echoes.asm` | `EchoesShrineCheck` | colour, emote/particles | 16 | 6 | colour, flash and sound over a static screen |
 | `echoes.asm` | `FirePastEntryFar` | colour, emote/particles | 16 | 12 | colour, flash and sound over a static screen |
 | `echoes.asm` | `WellPastEntryFar` | colour, emote/particles | 16 | 13 | colour, flash and sound over a static screen |
 | `field_notes.asm` | `FieldBookFeather` | colour, flash | 188 | 25 | colour, flash and sound over a static screen |
-| `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 20 | colour, flash and sound over a static screen |
+| `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 26 | colour, flash and sound over a static screen |
 | `kurt.asm` | `WellEchoFar` | colour | 64 | 3 | colour, flash and sound over a static screen |
-| `lost_found.asm` | `LostFind` | colour, emote/particles | 36 | 6 | colour, flash and sound over a static screen |
+| `lost_found.asm` | `LostFind` | colour, emote/particles | 36 | 9 | colour, flash and sound over a static screen |
 | `presence.asm` | `EnteiSightingScript` | colour, shake | 94 | 7 | colour, flash and sound over a static screen |
 | `presence.asm` | `RaikouSightingScript` | colour, flash, shake | 103 | 6 | colour, flash and sound over a static screen |
 | `presence.asm` | `SuicuneSightingScript` | colour, emote/particles | 64 | 6 | colour, flash and sound over a static screen |
@@ -56,7 +56,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `sea.asm` | `LighthouseWindowFar` | colour, flash | 112 | 13 | colour, flash and sound over a static screen |
 | `sea.asm` | `LookoutFar` | colour | 64 | 17 | colour, flash and sound over a static screen |
 | `sea.asm` | `MirrorCommon` | colour, flash | 88 | 11 | colour, flash and sound over a static screen |
-| `sprout_bells.asm` | `SproutBellCommon` | colour, flash | 68 | 17 | colour, flash and sound over a static screen |
+| `sprout_bells.asm` | `SproutBellCommon` | colour, flash | 68 | 20 | colour, flash and sound over a static screen |
 | `sprout_bells.asm` | `SproutTower3FPaintingScriptFar` | colour | 36 | 10 | colour, flash and sound over a static screen |
 | `station.asm` | `StationEntryFar` | colour, flash, shake | 71 | 8 | colour, flash and sound over a static screen |
 | `station.asm` | `StationSwitchCommon` | colour, flash | 62 | 9 | colour, flash and sound over a static screen |
@@ -107,7 +107,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | IndigoPlateauPokecenter1F | `PlateauRivalBattleTrigger2` | character movement, emote/particles | 286 | 38 | staged: characters move | Pokemon League / Indigo |
 | NavelRockRoof | `Leaf` | character movement | 179 | 3 | staged: characters move | The Power of One (Shamouti beacons) |
 | Route10North | `Route10NorthLawrenceEncounter2Script` | character movement, emote/particles | 316 | 20 | staged: characters move |  |
-| RuinsOfAlphResearchCenter | `RuinsOfAlphResearchCenterMollyScript` | colour, emote/particles, shake, title card | 20 | 33 | staged: camera, picture, silhouette or title | Spell of the Unown |
+| RuinsOfAlphResearchCenter | `RuinsOfAlphResearchCenterMollyScript` | colour, emote/particles, shake, title card | 20 | 42 | staged: camera, picture, silhouette or title | Spell of the Unown |
 | Route36NationalParkGate | `Route36NationalParkGateLeaveContestEarlyScene` | character movement | 79 | 2 | staged: characters move |  |
 | SproutTower3F | `SproutTower3FRivalScene` | character movement, emote/particles, shake | 331 | 18 | staged: characters move |  |
 | GiovannisCave | `GiovannisCavePastBattleScene` | character movement, emote/particles | 410 | 67 | staged: characters move |  |
