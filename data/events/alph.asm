@@ -33,7 +33,7 @@ AlphHaleScriptFar:
 ; Hale remembers which reading the player chose; once the records are decoded and the Archive has answered he says what it meant
 	advflagcheck ADVF_ARCHIVE_DONE
 	iffalsefwd .BeforeArchive
-	sjump AlphHaleDoneTalk
+	sjumpfwd AlphHaleDoneTalk
 .BeforeArchive:
 	advflagcheck ADVF_TABLE_SOLVED
 	iftrue_jumpopenedtext AlphHaleArchiveWaitText

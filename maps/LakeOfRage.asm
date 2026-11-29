@@ -420,6 +420,8 @@ FisherRaymondBeatenText:
 	done
 
 LakeOfRageGrampsScript:
+	advflagcheck ADVF_SIGNAL_OFF
+	iftrue_jumptextfaceplayer .TextCalm
 	checkevent EVENT_CLEARED_ROCKET_HIDEOUT
 	iftrue_jumptextfaceplayer .Text2
 	jumpthistextfaceplayer
@@ -428,6 +430,20 @@ LakeOfRageGrampsScript:
 	line "angry!"
 
 	para "It's a bad omen!"
+	done
+
+.TextCalm:
+; the Station's signal is off (data/events/tower.asm): the lake is calmer
+	text "Funny. The water's"
+	line "gone still. The"
+	cont "Gyarados just"
+	cont "float, like they're"
+	cont "listening for"
+	cont "something that"
+	cont "stopped."
+	para "Maybe now they'll"
+	line "listen to the"
+	cont "lake instead."
 	done
 
 .Text2:

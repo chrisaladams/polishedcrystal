@@ -4,6 +4,7 @@ RocketStation2F_MapScriptHeader:
 	def_scene_scripts
 
 	def_callbacks
+	callback MAPCALLBACK_OBJECTS, RocketStation2FObjects
 
 	def_warp_events
 
@@ -19,8 +20,10 @@ RocketStation2F_MapScriptHeader:
 	bg_event 20, 12, BGEVENT_READ, RocketStation2FPetrelScript
 	bg_event 23, 13, BGEVENT_READ, RocketStation2FRecordsScript
 	bg_event  0, 14, BGEVENT_READ, RocketStation2FUpScript
+	bg_event 27,  0, BGEVENT_READ, RocketStation2FLadderScript
 
 	def_object_events
+	object_event  9, 11, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketStation2FLanceScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
 
 RocketStation2FTank1Script:
 	farsjump StationTank1Far
@@ -48,3 +51,12 @@ RocketStation2FRecordsScript:
 
 RocketStation2FUpScript:
 	farsjump StationUpFar
+
+RocketStation2FObjects:
+	farsjump TowerLanceObjectsFar
+
+RocketStation2FLadderScript:
+	farsjump StationTowerUpFar
+
+RocketStation2FLanceScript:
+	farsjump TowerLanceFar

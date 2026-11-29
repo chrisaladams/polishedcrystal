@@ -545,6 +545,7 @@ ENDM
 	map_attributes EldersHall, ELDERS_HALL, $0
 	map_attributes RuinsOfAlphAnnex, RUINS_OF_ALPH_ANNEX, $0
 	map_attributes RuinsOfAlphArchive, RUINS_OF_ALPH_ARCHIVE, $0
+	map_attributes RocketStationTower, ROCKET_STATION_TOWER, $0
 	map_attributes UnionCave1F, UNION_CAVE_1F, $9
 	map_attributes UnionCaveB1FNorth, UNION_CAVE_B1F_NORTH, $9
 	map_attributes UnionCaveB1FSouth, UNION_CAVE_B1F_SOUTH, $9

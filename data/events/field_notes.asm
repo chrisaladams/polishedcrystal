@@ -89,6 +89,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_STATION_TANKS, FieldNoteStationTanks, ADVALBUM_STATION
 	field_note ADVF_NOTE_STATION_EXECS, FieldNoteStationExecs, ADVALBUM_STATION
 	field_note ADVF_NOTE_STATION_RECORDS, FieldNoteStationRecords, ADVALBUM_STATION
+	field_note ADVF_NOTE_TOWER, FieldNoteTower, ADVALBUM_STATION
+	field_note ADVF_NOTE_SIGNAL, FieldNoteSignal, ADVALBUM_STATION
 	dw -1
 
 FieldNoteFirstLight:
@@ -729,6 +731,29 @@ FieldNoteArchive:
 	cont "thank you."
 	done
 
+FieldNoteTower:
+	text "I met all four of"
+	line "them in the tower,"
+	cont "and none of them"
+	cont "fought me. A"
+	cont "cleaner who was"
+	cont "Petrel, a boaster,"
+	cont "a schedule and a"
+	cont "man with a very"
+	cont "neat desk."
+	done
+
+FieldNoteSignal:
+	text "I put the lever"
+	line "down. The signal"
+	cont "stopped and the"
+	cont "lake went quiet."
+	cont "Lance stayed"
+	cont "behind at the"
+	cont "tanks, and I let"
+	cont "him."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1226,7 +1251,7 @@ AdvAlbumPages:
 	adv_album_page -1, AlbumHeaderVigil, AlbumHeaderVigil
 	adv_album_page -1, AlbumHeaderSea, AlbumHeaderSea
 	adv_album_page ADVF_NOTE_LEGACY_DONE, AlbumHeaderDragonOpen, AlbumHeaderDragonDone
-	adv_album_page ADVF_NOTE_STATION_RECORDS, AlbumHeaderStationOpen, AlbumHeaderStationDone
+	adv_album_page ADVF_NOTE_SIGNAL, AlbumHeaderStationOpen, AlbumHeaderStationDone
 
 AlbumHeaderFeather:
 	text "The Rainbow"
@@ -1395,6 +1420,10 @@ AlbumHeaderStationDone:
 	para "The records are"
 	line "read, and what I"
 	cont "did with them is"
-	cont "on me."
+	cont "on me. The signal"
+	cont "is off, the lake"
+	cont "is quiet, and the"
+	cont "people who ran it"
+	cont "have gone."
 	done
 

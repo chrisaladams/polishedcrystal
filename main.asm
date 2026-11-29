@@ -855,3 +855,4 @@ INCLUDE "data/events/rewards.asm"
 SECTION "Adventure Content 3", ROMX
 
 INCLUDE "data/events/archive.asm"
+INCLUDE "data/events/tower.asm"

@@ -648,6 +648,7 @@ ENDM
 	map_const ELDERS_HALL,                                10, 10 ; 33
 	map_const RUINS_OF_ALPH_ANNEX,                        10,  7 ; 34
 	map_const RUINS_OF_ALPH_ARCHIVE,                      10, 12 ; 35
+	map_const ROCKET_STATION_TOWER,                       15, 10 ; 36
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

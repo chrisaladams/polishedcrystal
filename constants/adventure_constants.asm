@@ -224,6 +224,14 @@ DEF ADVF_ARCHIVE_HUM      EQU 144 ; the question of the sound has been answered 
 DEF ADVF_ARCHIVE_CARRY    EQU 145 ; the player is carrying the Archive's sealed letter
 DEF ADVF_ARCHIVE_LETTER   EQU 146 ; the letter has been delivered
 DEF ADVF_ARCHIVE_DONE     EQU 147 ; the Archive has answered
+; The Rocket Conspiracy, the signal tower (maps/RocketStationTower.asm, data/events/tower.asm)
+DEF ADVF_TOWER_PETREL     EQU 148 ; the executives met in person, in the tower
+DEF ADVF_TOWER_PROTON     EQU 149
+DEF ADVF_TOWER_ARIANA     EQU 150
+DEF ADVF_TOWER_ARCHER     EQU 151 ; Archer has been faced (his reaction depends on the records)
+DEF ADVF_SIGNAL_OFF       EQU 152 ; the signal has been shut down
+DEF ADVF_SILVER_STATION   EQU 153 ; Silver was at the tower (the records were left for him to find)
+DEF ADVF_LANCE_STATION    EQU 154 ; Lance has looked at the tanks (and opened what was left)
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -314,6 +322,8 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_LEGACY_DONE     ; the duel, Clair's choice and the festival
 	const ADVF_NOTE_DECODED         ; the records laid in an order that reads
 	const ADVF_NOTE_ARCHIVE         ; the Archive's three questions and its answer
+	const ADVF_NOTE_TOWER           ; the executives, met in the signal tower
+	const ADVF_NOTE_SIGNAL          ; the signal shut down
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -365,4 +375,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_EUSINE_COVE      ; Eusine's morning at the cove
 	const REWARD_LEGACY_DONE      ; the Dragon Legacy's festival
 	const REWARD_ARCHIVE          ; the Archive answers
+	const REWARD_SIGNAL           ; the Station's signal shut down
 DEF NUM_REWARD_POINTS EQU const_value
