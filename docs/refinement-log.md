@@ -165,3 +165,5 @@ First pass: a short line each, in each person's voice. **Not done:** the Well's 
 ## Batch 36 limits (R4-6, Clair on the road)
 
 First pass: one short scene. **Not done:** a farewell *scene* for Silver or Lance (each has a line where the player already meets them: the Plateau and the Champion's room); a place for the Eusine letter's "east, for the rainbow" (his base-game departure and farewell are unchanged); Clair has no battle on the road (her rematch is the Dojo's). Clair's position at Olivine Port is on the free tiles beside the ferry crowd, found by use, not by drawing.
+
+**R4 final checkpoint** (after batches 31 to 36, on the ROM with Clair at Olivine Port): full regression **125 pass, 0 fail**; general **117 pass, 0 fail**. ROM0 146 B and WRAM0 9 B free, unchanged. Tagged `r4-checkpoint`; the overworld wild-Pokemon density work (docs/wild-density.md) starts from this commit.
