@@ -26,6 +26,8 @@ PROVENANCE = 'walk: gameplay input; party/position/save: injected fixture'
 def build(g):
     """a Totodile in the party, standing on Route 43 (10,8)"""
     F.give_mon(g, C['TOTODILE'], 10)
+    # Isolate the player and follower structs from wild battle interruptions.
+    g.wr('wStatusFlags', g.rd('wStatusFlags') | (1 << C['STATUSFLAGS_NO_WILD_ENCOUNTERS_F']))
     F.teleport(g, *map_ids('ROUTE_43'), 10, 8)
 
 

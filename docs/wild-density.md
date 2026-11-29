@@ -1,5 +1,7 @@
 # Overworld wild Pokémon: the density rework
 
+Sections 1–9 describe the original four-slot rework. Section 10 describes the current seamless spawning and persistence changes.
+
 Status: **first pass, tested** (suite results in section 9). A targeted rework of the existing visible-wild-Pokémon system (`engine/overworld/wild_mons.asm`), requested before R5; it is *not* the living ecosystem planned for later. Evidence kinds: STATIC (the source), MEASURED (the emulator, PyBoy: a random walk by input on each map, 150 steps at each of morning, day and night; the map and start tile are placed directly), JUDGEMENT. Nothing was played by a person. Baseline: the R4 final commit (`8b981bf`; tag `r4-checkpoint`, local only).
 
 ## 1. The existing system and what held it back (STATIC, then MEASURED)
@@ -91,3 +93,46 @@ ROM0 146 bytes free (unchanged); WRAM0 3 bytes free (was 9); the new code is in 
 ## 9. Suites
 
 **Not yet recorded.** The regression suite on this build shows failures in `test_boundaries.map_edges` (the player walks off the edge of some cave maps); the R4 checkpoint passed them, so the rework is the suspect and is being investigated. Until that is resolved and the full regression and general suites pass, this rework is **not finished**.
+
+## 10. Seamless presence follow-up
+
+Six graphical slots are available where terrain, object and palette budgets allow. A separate cache holds up to 16 dormant Pokémon. Each dormant record stores its species, form, shininess, encounter data, behavior, settled position, territory anchor and map. It uses no map object, live object, palette, VRAM tiles or OAM entries. The cache is temporary and bounded. Walkable map connections preserve resident records and rebase the live objects without moving their sprites on screen. Covered map entries start a fresh population. Menus keep the current population.
+
+Covered entries populate up to three Pokémon before the LCD is enabled. The prefill samples reachable terrain and still applies the habitat and spacing checks. For species that can use several land habitats, 14 of the 20 placement attempts hold out for their preferred terrain. During exploration, the placement search is confined to the outside of the viewport. It favors the direction of travel on some attempts and samples other edges as well. New records and returning residents share the same activation budget of at most one graphical object per completed player step. The tile check includes the four-pixel lift of a 16×16 sprite, which makes part of the bottom row visible. The renderer and off-screen cleanup also account for sprite motion and camera scroll offsets. The cleanup waits for a wider band before releasing an object, so changing direction near the edge rarely requires reloading it.
+
+Dormant Pokémon stay on their last settled tile and resume their existing movement after activation. Active script triggers have a one-tile buffer so a wild Pokémon cannot block a scene entrance. Battle and Repel contact still remove the Pokémon through the encounter path. Cached roaming legendaries are checked against their current roaming locations before activation. Connected maps start filling gradually on completed steps, instead of placing a new group directly into the camera's view at the boundary.
+
+The ROM keeps the engine's 13 live object structs, 40 OAM entries and eight OBJ palettes. Admission leaves room for other actors and checks the proposed row. The RAM layout uses 297 bytes of banked RAM for active identity, map origin and the dormant cache. Fixed WRAM has four free bytes, compared with three at the four-slot baseline. The save format is unchanged.
+
+Run the measurement tool with the ROM and its matching symbols beside it.
+
+```sh
+python3 utils/wild/measure.py polishedcrystal-3.2.3.gbc /tmp/wild-presence.json 90
+python3 test/test_wild_reachability.py
+python3 qa/run.py regression --only seamless_wild_presence --backend pyboy
+```
+
+The JSON records covered prefill, visible creation and removal, off-screen activation, density on completed steps, OAM use and retracing outcomes. It also compares a resident's identity and settled tile when it is archived and when its graphical object is restored. Timing reports count VBlanks crossed by the instrumented work and estimate missed frames across walking steps. Spawn and graphics timings can overlap when a spawn activates immediately. The reported sprite and scanline peaks are samples from emulation.
+
+### Emulator comparison
+
+Nine maps were sampled at morning, day and night. Map entry and time were injected. Walking and retracing used button input. Interrupted walks explain the difference in sample counts.
+
+| Measure | Four-slot baseline | Six-slot build |
+|---|---:|---:|
+| Moving samples | 2,425 | 2,344 |
+| Visible creation events | 86 | 0 |
+| Visible exploration removals | 0 | 0 |
+| Off-screen graphical activations | — | 148 |
+| Exact identity and tile restores | — | 63 of 63 observed reactivations |
+| Average visible per sample | 1.30 | 1.44 |
+| Empty samples | 27.0% | 22.1% |
+| Peak active in walks | 4 | 5 |
+| Peak sprites and sprites per scanline | 32 / 10 | 34 / 10 |
+| Average walking lag across moving samples | 5.0% | 5.8% |
+| Longest measured spawn attempt | 7 VBlanks | 7 VBlanks |
+| Longest measured graphical activation | — | 2 VBlanks |
+
+A controlled emulator test allocated all six graphical slots. Completed out-and-back walks in Ilex Forest, Union Cave, Lake of Rage and Routes 26 and 30 reactivated original residents at their cached tiles. The National Park retrace retained a resident in the cache through the end of the walk. National Park had the largest walking-lag increase in this sample, from 6.9% to 10.7%. A separate frame-by-frame check sampled 6,464 overworld frames in National Park and on Routes 29 and 30, with a maximum of 32 sprites and 10 on a scanline. Original hardware testing is still outstanding.
+
+The final build passed 121 PyBoy regression checks, 117 PyBoy general checks and 17 direct ROM checks. The standalone behavior smoke test reported zero problems. The general suite skipped its Gearboy cross-check. SameBoy was unavailable in this environment.

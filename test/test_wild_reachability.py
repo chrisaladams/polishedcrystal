@@ -41,7 +41,8 @@ class SpawnPathTests(unittest.TestCase):
             'CHANSEY', 'MAGIKARP', 'HOOTHOOT', 'HABITAT_GRASS', 'COLL_WALL',
             'COLL_LEFT_WALL', 'WILD_STEP_QUICK_F',
             'GROUP_ROUTE_29', 'MAP_ROUTE_29', 'COLL_TALL_GRASS',
-            'GROUP_PLAYERS_HOUSE_1F', 'MAP_PLAYERS_HOUSE_1F'], None)
+            'GROUP_PLAYERS_HOUSE_1F', 'MAP_PLAYERS_HOUSE_1F', 'PLAYERSTEP_STOP_F',
+            'DISABLE_DYN_PAL_F', 'DORMANT_WILD_LENGTH', 'SPRITE_WILD_MON'], None)
 
     @classmethod
     def tearDownClass(cls):
@@ -52,6 +53,7 @@ class SpawnPathTests(unittest.TestCase):
         h.prepare()
         h.mem[h.addr('wMapWidth')] = 8
         h.mem[h.addr('wMapHeight')] = 8
+        h.mem[h.addr('wCurMapCoordEventCount')] = 0
         h.mem[h.addr('wWildMonSpawnHabitat')] = K['HABITAT_FLOOR']
         # A padded 14x14 block grid, each block with its own collision entry.
         for i in range(196):
@@ -62,10 +64,12 @@ class SpawnPathTests(unittest.TestCase):
         for name, count in (
                 ('wMapObjects', K['NUM_OBJECTS'] * K['MAPOBJECT_LENGTH']),
                 ('wWildMapObjects', K['NUM_WILD_MONS'] * K['MAPOBJECT_LENGTH']),
-                ('wWildMons', K['NUM_WILD_MONS'] * K['WILDMON_LENGTH']),
                 ('wObjectStructs', K['NUM_OBJECT_STRUCTS'] * K['OBJECT_LENGTH'])):
             for i in range(count):
                 h.mem[h.addr(name) + i] = 0
+        bank, start = h.symbols['wWildMons']
+        for addr in range(start, h.addr('wWildDormantEnd')):
+            h.mem[bank, addr] = 0
 
     def tile(self, x, y, collision):
         block = (y // 2 + 3) * 14 + x // 2 + 3
@@ -121,6 +125,7 @@ class SpawnPathTests(unittest.TestCase):
 
     def test_water_stays_connected_by_water(self):
         self.h.mem[self.h.addr('wWildMonSpawnHabitat')] = self.K['HABITAT_WATER']
+        self.write('wPlayerTileCollision', 0x29)
         for x in range(4, 9):
             self.tile(x, 8, 0x29)
         self.assertFalse(self.blocked())
@@ -147,7 +152,7 @@ class SpawnPathTests(unittest.TestCase):
         slot_addr = self.h.addr('wWildMons') + slot * self.K['WILDMON_LENGTH']
         for member, value in (('SPECIES', self.K[species]), ('LEVEL', 5),
                               ('TRAITS', profile), ('HABITAT', self.K[habitat])):
-            self.h.mem[slot_addr + self.K['WILDMON_' + member]] = value
+            self.h.mem[self.h.bank('wWildMons'), slot_addr + self.K['WILDMON_' + member]] = value
         assoc = self.h.addr('wWildMapObjects') + slot * self.K['MAPOBJECT_LENGTH']
         self.h.mem[assoc + self.K['MAPOBJECT_OBJECT_STRUCT_ID']] = slot + 1
         for member, value in (('MapObjectIndex', self.K['FIRST_WILD_OBJECT'] + slot),
@@ -242,7 +247,7 @@ class SpawnPathTests(unittest.TestCase):
         self.player()
         alert = self.wild('BEEDRILL', k['WILD_AGGRESSIVE'], (13, 12))
         self.assertIsNone(self.move_wild())
-        self.assertEqual(self.h.mem[alert], 1)
+        self.assertEqual(self.h.mem[self.h.bank('wWildMons'), alert], 1)
         self.assertEqual(self.read('wObject1Direction'), 4 * k['LEFT'])
         for collision, origin, bump in ((k['COLL_WALL'], 0, 0), (0, k['COLL_LEFT_WALL'], 0),
                                         (0, 0, k['FIRST_WILD_OBJECT'])):
@@ -272,19 +277,120 @@ class SpawnPathTests(unittest.TestCase):
         k = self.K
         self.player(x=14, y=12)
         alert = self.wild('URSARING', k['WILD_TERRITORIAL'], (13, 12), home=(12, 12))
-        self.h.mem[alert] = 1
+        self.h.mem[self.h.bank('wWildMons'), alert] = 1
         self.assertEqual(self.move_wild(), 4 * k['STEP_WALK'] + k['RIGHT'])
         flags = sum(1 << k['WILD_STEP_' + flag + '_F'] for flag in ('TERRITORY', 'ATTACK', 'QUICK'))
         self.assertEqual(self.read('wObject1Range'), flags)
         self.write('wPlayerMapX', 15)
         self.assertEqual(self.move_wild(), 4 * k['STEP_WALK'] + k['LEFT'])
-        self.assertEqual(self.h.mem[alert], 0)
+        self.assertEqual(self.h.mem[self.h.bank('wWildMons'), alert], 0)
         self.write('wObject1MapY', 14)
         self.move_wild('CheckWildMonStepTile')
         self.assertTrue(self.h.reg.F & 0x10)
         self.write('wObject1LastMapY', 15)
         self.move_wild('CheckWildMonStepTile')
         self.assertFalse(self.h.reg.F & 0x10)
+
+    def test_wild_visibility_uses_full_sprite_and_scroll_offsets(self):
+        h = self.h
+        self.write('wXCoord', 20)
+        self.write('wYCoord', 20)
+        for x, y, visible in ((-1, 4, False), (0, 4, True), (9, 4, True), (10, 4, False),
+                              (4, -1, False), (4, 8, True), (4, 9, True), (4, 10, False)):
+            h.reg.D, h.reg.E = 20 + x, 20 + y
+            h.call('WildMonTileMayBeVisible')
+            self.assertEqual(bool(h.reg.F & 0x10), visible, (x, y))
+
+        actor = h.addr('wObject1Struct')
+        self.write('wObject1SpriteX', 160)
+        self.write('wObject1SpriteY', 144)
+        self.write('wObject1SpriteXOffset', 0)
+        self.write('wObject1SpriteYOffset', 0)
+        self.write('wPlayerBGMapOffsetY', 0)
+        for scroll, visible in ((255, True), (0, False), (1, False)):
+            self.write('wPlayerBGMapOffsetX', scroll)
+            h.reg.B, h.reg.C = actor >> 8, actor & 255
+            h.call('WildMonPixelsVisible')
+            self.assertEqual(bool(h.reg.F & 0x10), visible, scroll)
+
+    def test_connection_and_archive_preserve_identity_and_settled_position(self):
+        h, k = self.h, self.K
+        self.wild('GEODUDE', k['WILD_TERRITORIAL'], (30, 15), home=(29, 16))
+        self.write('wObject1LastMapX', 31)
+        self.write('wObject1Sprite', k['SPRITE_WILD_MON'])
+        self.write('wObject1SpriteX', 48)
+        self.write('wObject1SpriteY', 67)
+        self.write('wPalFlags', 1 << k['DISABLE_DYN_PAL_F'])
+        self.write('wObjectFollow_Leader', 255)
+        self.write('wObjectFollow_Follower', 255)
+        b, origins = h.symbols['wWildActiveOrigins']
+        h.mem[b, h.addr('wWildDormantCursor')] = 0
+        old_map = (k['GROUP_ROUTE_29'], k['MAP_ROUTE_29'])
+        for i, value in enumerate((*old_map, 0, 0)):
+            h.mem[b, origins + i] = value
+        for axis, old, new in (('X', 30, 0), ('Y', 14, 12)):
+            self.write('wLastMap' + axis + 'Coord', old)
+            self.write('w' + axis + 'Coord', new)
+        actor = h.addr('wObject1Struct')
+        h.reg.B, h.reg.C = actor >> 8, actor & 255
+        h.call('RebaseWildMonConnection')
+        self.assertEqual((self.read('wObject1MapX'), self.read('wObject1MapY')), (0, 13))
+        self.assertEqual((self.read('wObject1SpriteX'), self.read('wObject1SpriteY')), (48, 67))
+
+        self.write('wXCoord', 15)
+        self.write('wObject1SpriteX', 208)
+        self.write('wObject1SpriteXOffset', 0)
+        self.write('wPlayerBGMapOffsetX', 0)
+        self.write('hMapObjectIndexBuffer', 1)
+        h.reg.B, h.reg.C = actor >> 8, actor & 255
+        h.call('ArchiveWildMonIfFar')
+        self.assertEqual(self.read('hMapObjectIndexBuffer'), 1)
+        self.assertEqual(self.read('wObject1Sprite'), 0)
+        self.assertEqual(h.mem[b, h.addr('wWildMons')], 0)
+        dormant = h.addr('wWildDormant')
+        row = [h.mem[b, dormant + i] for i in range(k['DORMANT_WILD_LENGTH'])]
+        self.assertEqual(row[0], k['GEODUDE'])
+        self.assertEqual(row[6], k['WILD_TERRITORIAL'])
+        self.assertEqual(row[8:], [31, 15, 29, 16, *old_map])
+
+        # The record stays dormant while its tile is visible, then restores
+        # the same actor when the approach band can cover the graphics load.
+        self.write('wMapGroup', old_map[0])
+        self.write('wMapNumber', old_map[1])
+        self.write('wUsedObjectPals', 0)
+        self.write('wYCoord', 12)
+        self.write('wXCoord', 30)
+        h.mem[0xff40] = 0  # graphics requests complete immediately with LCD off
+        h.call('TryActivateDormantWildMon')
+        self.assertEqual(h.mem[b, dormant], k['GEODUDE'])
+        self.write('wXCoord', 32)
+        h.call('TryActivateDormantWildMon')
+        self.assertEqual(h.mem[b, dormant], 0)
+        self.assertEqual(h.mem[b, h.addr('wWildMons')], k['GEODUDE'])
+        self.assertEqual((self.read('wObject1MapX'), self.read('wObject1MapY')), (31, 15))
+        self.assertEqual((self.read('wObject1InitX'), self.read('wObject1InitY')), (29, 16))
+
+    def test_six_offscreen_actors_can_activate_when_budgets_allow(self):
+        h, k = self.h, self.K
+        self.write('wXCoord', 20)
+        self.write('wYCoord', 20)
+        self.write('wMapGroup', k['GROUP_ROUTE_29'])
+        self.write('wMapNumber', k['MAP_ROUTE_29'])
+        self.write('wUsedObjectPals', 0)
+        self.write('wPalFlags', 1 << k['DISABLE_DYN_PAL_F'])
+        for i in range(1, k['NUM_OBJECT_STRUCTS']):
+            self.write(f'wObject{i}MapObjectIndex', 255)
+        bank, base = h.symbols['wWildDormant']
+        h.mem[0xff40] = 0
+        for i, (x, y) in enumerate((x, y) for x in (18, 31) for y in (20, 24, 28)):
+            row = (k['GEODUDE'], 1, 0, 5, 0, k['HABITAT_FLOOR'], 0, 0,
+                   x, y, x, y, k['GROUP_ROUTE_29'], k['MAP_ROUTE_29'])
+            for j, value in enumerate(row):
+                h.mem[bank, base + i * k['DORMANT_WILD_LENGTH'] + j] = value
+        for _ in range(6):
+            h.call('TryActivateDormantWildMon')
+            self.assertTrue(h.reg.F & 0x10)
+        self.assertEqual(h.call('CountWildMons'), 6)
 
     def test_sweet_honey_lure_lasts_twelve_steps_and_uses_player_tile(self):
         k = self.K
@@ -303,7 +409,7 @@ class SpawnPathTests(unittest.TestCase):
         self.assertEqual(self.h.mem[script] | self.h.mem[script + 1] << 8, address)
         self.assertEqual((self.read('wWildHoneySteps'), self.read('wWildHoneyX'),
                           self.read('wWildHoneyY')), (12, 12, 12))
-        self.write('wWildMonSpawnPending', 0)
+        self.write('wPlayerStepFlags', 1 << k['PLAYERSTEP_STOP_F'])
         self.write('wGrassEncounterRate', 0)
         for remaining in (*range(11, -1, -1), 0):
             self.h.call('WildMonStep')

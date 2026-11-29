@@ -1,27 +1,8 @@
-; Link Edition: wild Pokemon you can see in the overworld.
-;
-; Instead of random battles, up to NUM_WILD_MONS wild Pokemon (3, or 4 while the
-; screen isn't busy) wander where you'd meet them: tall grass on routes, the
-; floor in caves, and the water while you're surfing. Walk into one, or face it and press A, to battle it.
-;
-; They're chosen just as random encounters are (ChooseWildEncounter: the same
-; tables and odds, time of day, swarms, roaming legendaries, lead abilities,
-; music and Cleanse Tag). Two are there when you arrive, and each step brings
-; one more, while there's room, with the map's usual encounter chance
-; (TryWildSpawn). Shininess is rolled when one appears, with the usual odds,
-; and kept for the battle (wWildMonForcedShiny), so a shiny one shows its shiny
-; colors. While a Repel works, the ones it would keep away run from you, and
-; run off if you walk into them. One that wanders off screen is gone, making
-; room for another.
-;
-; They're map objects FIRST_WILD_OBJECT on, after the follower, kept apart in
-; wWildMapObjects (see GetMapObject), so no map's own objects or the save are
-; touched. They're drawn with SPRITE_WILD_MON_1 on, using their walking sprites
-; (LoadWildMonSpriteGFX) in their overworld colors.
-;
-; The Pokemon Tower's ghosts, without the Silph Scope, are still met at random.
+; Visible wild Pokémon use the normal encounter tables and movement engine.
+; Graphical objects are loaded under cover during map setup or outside the
+; viewport. Off-screen residents can release their objects and be reused.
 
-DEF WILD_MON_PREFILL       EQU 2 ; how many are there when you arrive
+DEF WILD_MON_PREFILL       EQU 3 ; at most this many on a covered map entry
 ; sides of a tile with a wall along them
 	const_def
 	const EDGE_RIGHT_F
@@ -33,12 +14,12 @@ DEF EDGE_LEFT  EQU 1 << EDGE_LEFT_F
 DEF EDGE_UP    EQU 1 << EDGE_UP_F
 DEF EDGE_DOWN  EQU 1 << EDGE_DOWN_F
 
-DEF WILD_MON_SPOT_TRIES    EQU 16 ; places tried for each one
-DEF WILD_MON_EDGE_TRIES    EQU 8 ; of those, just off the edge of the screen
+DEF WILD_MON_SPOT_TRIES    EQU 20 ; places tried for each one
+DEF WILD_MON_EDGE_TRIES    EQU 10 ; directional preference on the first tries
 DEF WILD_MON_FLEE_DISTANCE EQU 4 ; how close you get before one runs (Repel)
 
 DEF WILD_MON_USUAL_MAX    EQU 3 ; more than this only while the screen isn't busy
-DEF WILD_MON_BUSY_SCREEN  EQU 7 ; objects on screen (you, your follower and
+DEF WILD_MON_BUSY_SCREEN  EQU 8 ; objects on screen (you, your follower and
                                 ; the rest) that leave no room for another
 DEF WILD_HONEY_DURATION EQU 12 ; completed player steps
 
@@ -49,34 +30,50 @@ DEF SPAWN_KEEP_REACH EQU 4 ; keep the reachable-tile window for the next try (on
 
 SpawnWildMons::
 ; Map setup command: the wild Pokemon you can see when you arrive.
+	ldh a, [hMapEntryMethod]
+	cp MAPSETUP_CONNECTION
+	jr z, .connection
 	call ClearWildMons
 	call CheckVisibleWildMons
 	ret nc
 	call UpdateWildMonRepelLevel
-	ld c, WILD_MON_PREFILL * 4 ; tries
+	ld c, 8
 .loop
 	push bc
-	ld a, SPAWN_ANYWHERE | SPAWN_NO_CHANCE | SPAWN_KEEP_REACH ; already here when you arrive
+	ld a, SPAWN_ANYWHERE | SPAWN_NO_CHANCE | SPAWN_KEEP_REACH
 	call TrySpawnWildMon
 	call CountWildMons
 	ld d, a
 	pop bc
-	; as many as the room supports, less one to come into view later (at
-	; least WILD_MON_PREFILL)
+	ld a, d
+	and a
+	jr z, .next
 	ld a, [wWildMonCap]
-	dec a
-	cp WILD_MON_PREFILL
-	jr nc, .got_target
-	ld a, WILD_MON_PREFILL
-.got_target
 	cp d
 	jr z, .done
-	jr c, .done
+	ld a, d
+	cp WILD_MON_PREFILL
+	jr nc, .done
+.next
 	dec c
 	jr nz, .loop
 .done
 	xor a
 	ld [wWildReachFresh], a
+	ld a, WILD_WAIT_NO_PLACE
+	ld [wWildSpawnWait], a
+	ret
+
+.connection
+	; The existing actors were rebased during object reassociation. Let the
+	; new map fill in gradually as the player explores it.
+	xor a
+	ld [wWildMonCap], a
+	ld [wWildReachFresh], a
+	ld [wWildMonBumped], a
+	ld [wWildHoneySteps], a
+	ld a, WILD_WAIT_NO_PLACE
+	ld [wWildSpawnWait], a
 	ret
 
 WildMonStep::
@@ -86,6 +83,9 @@ WildMonStep::
 	ld [wWildMonBumped], a ; (a bump is handled at once; never keep a stale one)
 	call CheckVisibleWildMons
 	ret nc
+	ld hl, wPlayerStepFlags
+	bit PLAYERSTEP_STOP_F, [hl]
+	jr z, .done
 	ld hl, wWildHoneySteps
 	ld a, [hl]
 	and a
@@ -93,9 +93,11 @@ WildMonStep::
 	dec [hl]
 .no_honey
 	call UpdateWildMonRepelLevel
-	call RemoveFarWildMons
-	xor a ; with the encounter chance, at the edge of the screen
+	call TryActivateDormantWildMon
+	jr c, .done
+	xor a ; with the encounter chance, outside the viewport
 	call TrySpawnWildMon
+.done
 	scf
 	ret
 
@@ -174,15 +176,11 @@ ClearWildMons:
 	dec a
 	jr nz, .unassociate
 
-	ld hl, wWildMons
-	ld bc, NUM_WILD_MONS * WILDMON_LENGTH
-	xor a
-	rst ByteFill
+	call ClearWildResidents
 	xor a
 	ld [wWildMonBattling], a
 	ld [wWildMonBumped], a
 	ld [wWildMonForcedShiny], a
-	ld [wWildMonSpawnPending], a
 	ld [wWildMonCap], a ; (worked out at the first spawn)
 	ld [wWildReachFresh], a
 	ld [wWildSpawnWait], a
@@ -199,7 +197,10 @@ GetWildMonSlot:
 	ret
 
 CountWildMons:
-; a = how many wild Pokemon you can see there are.
+; a = how many wild Pokémon currently own graphical slots.
+	ld a, BANK(wWildMons)
+	call StackCallInWRAMBankA
+
 	ld hl, wWildMons
 	ld de, WILDMON_LENGTH
 	lb bc, 0, NUM_WILD_MONS
@@ -255,40 +256,6 @@ UpdateWildMonRepelLevel:
 	ld [wWildMonRepelLevel], a
 	ret
 
-RemoveFarWildMons:
-; The ones that left the screen are gone (making room for others).
-	xor a
-.loop
-	push af
-	call GetWildMonSlot
-	ld a, [hl]
-	and a
-	jr z, .next
-	pop af
-	push af
-	add FIRST_WILD_OBJECT
-	call GetMapObject
-	ld hl, MAPOBJECT_OBJECT_STRUCT_ID
-	add hl, bc
-	ld a, [hl]
-	cp NUM_OBJECT_STRUCTS
-	jr nc, .remove ; its object struct is gone: it went too far
-	call GetObjectStruct
-	ld hl, OBJECT_FLAGS2
-	add hl, bc
-	bit OFF_SCREEN_F, [hl]
-	jr z, .next
-.remove
-	pop af
-	push af
-	call RemoveWildMon
-.next
-	pop af
-	inc a
-	cp NUM_WILD_MONS
-	jr c, .loop
-	ret
-
 RemoveWildMon:
 ; Take away wild Pokemon a.
 	push af
@@ -306,17 +273,14 @@ RemoveWildMon:
 	ld [hl], a ; y = -1
 	pop af
 	call GetWildMonSlot
+	ld a, BANK(wWildMons)
+	call StackCallInWRAMBankA
 	ld [hl], 0 ; no species
 	ret
 
 TrySpawnWildMon:
-; Maybe bring out one more wild Pokemon, if there's room. a = 0: with the
-; map's encounter chance, just off the edge of the screen if it can be;
-; a = SPAWN_ANYWHERE: always, anywhere near you. If the chance came up but
-; there was nowhere to put it, the next try doesn't roll it again.
-; Working out where one can go costs a couple of frames, so a step that did
-; waits a little (wWildSpawnWait), and the room around you is used for a second
-; one at the same time if the first came and there's room for it.
+	; At most one new actor per completed step. Failed places cool down
+	; without banking an encounter for a later burst.
 	ld b, a
 	and a
 	jr nz, .attempt
@@ -328,35 +292,9 @@ TrySpawnWildMon:
 	ret
 
 .attempt
-	push bc
-	call CountWildMons
-	pop bc
-	push af ; how many were out
-	push bc ; and the mode
 	ld a, b
+	ld [wWildMonSpawnMode], a
 	call .Try
-	pop bc
-	pop af
-	ld d, a
-	ld a, b
-	and a
-	jr nz, .finish ; (only a step's try brings a second)
-	ld a, [wWildReachFresh]
-	and a
-	jr z, .finish
-	call CountWildMons
-	cp d
-	jr z, .finish ; none came
-	ld b, a
-	ld a, [wWildMonCap]
-	cp b
-	jr z, .finish
-	jr c, .finish
-	ld a, SPAWN_NO_CHANCE
-	call .Try
-	xor a
-	ld [wWildMonSpawnPending], a ; (and a second that found no place is dropped)
-.finish
 	; what was chosen is kept with it: leave no battle set up (as
 	; TryWildEncounter does when there's no battle)
 	ld a, [wWildMonSpawnMode]
@@ -370,115 +308,41 @@ TrySpawnWildMon:
 	ld [wBattleType], a
 	ld [wTempWildMonSpecies], a
 	ld [wWildMonForm], a
+.done
 	ret
 
 .Try:
-	ld b, a
-	ld a, [wWildMonSpawnPending]
-	and a
-	ld a, b
-	jr z, .got_mode
-	or SPAWN_NO_CHANCE
-.got_mode
-	ld [wWildMonSpawnMode], a
-	; a free slot
-	ld hl, wWildMons
-	ld de, WILDMON_LENGTH
-	ld c, 0
-.find_slot
-	ld a, [hl]
-	and a
-	jr z, .got_slot
-	add hl, de
-	inc c
-	ld a, c
-	cp NUM_WILD_MONS
-	jr c, .find_slot
+	call FindFreeWildSlot
+	jr nc, .got_slot
 .no_room
-	; no room for another (every slot out, or no more allowed on this screen):
-	; a roaming legendary on this map still comes as often as it would in a
-	; random battle, in place of the one furthest from you
 	ld a, [wWildMonSpawnMode]
 	and a
 	ret nz
 	farcall TryRoamerSpawn
 	jr z, .special
-	; or today's rare Pokemon (TV news), on its map
 	call TrySightingWhenFull
 	ret nz
 .special
 	call IsSameRoamerOut
 	ret z
-	call FurthestOrdinaryWildMon ; a = which, or carry if none
-	ret c
-	ld [wWildMonSpawnSlot], a
-	; (roaming legendaries are only met on land)
-	ld a, [wEnvironment]
-	cp FIRST_DIGGABLE_ENV
 	ld a, HABITAT_FLOOR
-	jr nc, .roamer_habitat
-	ld a, HABITAT_GRASS
-.roamer_habitat
 	ld [wWildMonSpawnHabitat], a
-	xor a
-	assert WILDCLASS_LAND == 0
-	ld [wWildSpawnClass], a ; (roaming legendaries: grass or floor)
+	xor a ; WILDCLASS_LAND
+	ld [wWildSpawnClass], a
+	ld a, WILD_WAIT_NO_PLACE
+	ld [wWildSpawnWait], a
 	call FindWildMonSpot
 	ret nc
-	push de
-	ld a, [wWildMonSpawnSlot]
-	call RemoveWildMon
-	pop de
 	jmp .place
 
 .got_slot
-	ld a, c
 	ld [wWildMonSpawnSlot], a
-
-	; room for another, by what the surroundings supported when last worked
-	; out (0: not yet)
-	call CountWildMons
-	ld b, a
-	ld a, [wWildMonCap]
-	and a
-	jr z, .cap_unknown
-	cp b
-	jp z, .no_room
-	jp c, .no_room
-.cap_unknown
-
-	; leave one of the 8 object palettes free, for people coming into view
-	; (two for a 4th wild Pokemon)
-	call CountWildMons
-	cp WILD_MON_USUAL_MAX
-	ld e, 7
-	jr c, .got_pal_limit
-	dec e
-.got_pal_limit
-	ld a, [wUsedObjectPals]
-	ld c, 0
-.count_pals
-	and a
-	jr z, .counted_pals
-	ld b, a
-	dec a
-	and b ; clear the lowest set bit
-	inc c
-	jr .count_pals
-.counted_pals
-	ld a, c
-	cp e
-	jp nc, .no_room
-
-	; a 4th only while few others are on screen (the Game Boy shows 40
-	; sprites, 10 on a line, and each object here takes 4)
-	call CountWildMons
-	cp WILD_MON_USUAL_MAX
-	jr c, .room_on_screen
-	call CountVisibleObjects
-	cp WILD_MON_BUSY_SCREEN
-	jp nc, .no_room
-.room_on_screen
+	ld a, [wWildMonSpawnMode]
+	and SPAWN_ANYWHERE
+	jr z, .choose
+	call CanActivateWildMon
+	ret nc
+.choose
 	call DecideWildMonKind
 	ld a, [wWildMonSpawnMode]
 	and SPAWN_NO_CHANCE
@@ -520,29 +384,18 @@ TrySpawnWildMon:
 	ld b, a
 	ld a, [wWildMonCap]
 	cp b
-	ret z ; as many as it supports: nothing is due
-	ret c
+	jp z, .no_room
+	jp c, .no_room
 	call FindWildMonSpot
-	jr c, .found_spot
-	; nowhere for it now: it comes later, without rolling again
-	ld a, [wWildMonSpawnMode]
-	and SPAWN_ANYWHERE
-	ret nz
-	ld a, TRUE
-	ld [wWildMonSpawnPending], a
+	jr c, .place
 	ld a, WILD_WAIT_NO_PLACE
 	ld [wWildSpawnWait], a
 	ret
 
-.found_spot
-	xor a
-	ld [wWildMonSpawnPending], a
 .place
-
 	; what it is
 	push de
-	ld a, [wWildMonSpawnSlot]
-	call GetWildMonSlot
+	ld hl, wWildWorkingMon
 	ld a, [wTempWildMonSpecies]
 	ld [hli], a ; species
 	push hl
@@ -566,141 +419,25 @@ TrySpawnWildMon:
 	ld [hl], 0 ; alert
 	pop de
 
-	; its map object
+	ld a, [wWildMonSpawnMode]
+	and SPAWN_ANYWHERE
+	jmp z, RememberNewWildMon
+	push de
+	call SetWildMonOrigin
 	ld a, [wWildMonSpawnSlot]
-	add FIRST_WILD_OBJECT
-	call GetMapObject
-	ld h, b
-	ld l, c
-	ld a, UNASSOCIATED_MAPOBJECT
-	ld [hli], a ; object struct
-	ld a, [wWildMonSpawnSlot]
-	add SPRITE_WILD_MON_1
-	ld [hli], a ; sprite
-	ld a, e
-	ld [hli], a ; y
-	ld a, d
-	ld [hli], a ; x
-	ld a, [wWildMonSpawnHabitat]
-	cp HABITAT_WATER
-	ld a, SPRITEMOVEDATA_WILD_MON
-	jr nz, .got_movement
-	ld a, SPRITEMOVEDATA_WILD_MON_SWIM
-.got_movement
-	ld [hli], a ; movement
-	xor a
-	ld [hli], a ; radius
-	ld [hli], a ; palette (its own colors)
-	dec a
-	ld [hli], a ; time of day: always
-	ld a, OBJECTTYPE_SCRIPT
-	ld [hli], a ; type
-	xor a
-	ld [hli], a ; sight range
-	ld [hli], a
-	ld [hli], a ; script (WildMonEncounter instead)
-	dec a
-	ld [hli], a
-	ld [hl], a ; event flag: none
-
-	; and its object struct (it's in range)
-	ld a, [wWildMonSpawnSlot]
-	add FIRST_WILD_OBJECT
-	ldh [hMapObjectIndexBuffer], a
-	call GetMapObject
-	farcall CopyObjectStruct
-	ret nc
-	; no free object struct
-	ld a, [wWildMonSpawnSlot]
-	jmp RemoveWildMon
+	call StoreWorkingWildMon
+	pop de
+	jmp ActivateWildMon
 
 IsSameRoamerOut:
-; Return z if the chosen Pokemon is a roaming legendary that's already out.
 	ld a, [wBattleType]
 	cp BATTLETYPE_ROAMING
 	jr nz, .no
 	ld a, [wTempWildMonSpecies]
-	ld b, a
-	ld hl, wWildMons
-	ld de, WILDMON_LENGTH
-	ld c, NUM_WILD_MONS
-.loop
-	ld a, [hl]
-	cp b
-	ret z
-	add hl, de
-	dec c
-	jr nz, .loop
+	jmp IsSpeciesOut
+
 .no
 	or 1
-	ret
-
-FurthestOrdinaryWildMon:
-; a = the wild Pokemon furthest from the player that isn't a roaming
-; legendary or today's rare Pokemon (to make room for one), or carry if
-; there's none.
-	ld a, -1
-	ld [wWildMonSpawnSlot], a
-	ld e, 0 ; furthest so far
-	xor a
-.loop
-	push af
-	call GetWildMonSlot
-	ld a, [hl]
-	and a
-	jr z, .next
-	call IsTodaysSighting
-	jr z, .next
-	ld bc, WILDMON_BATTLETYPE
-	add hl, bc
-	ld a, [hl]
-	cp BATTLETYPE_ROAMING
-	jr z, .next
-	pop af
-	push af
-	add FIRST_WILD_OBJECT
-	call GetMapObject
-	ld hl, MAPOBJECT_OBJECT_STRUCT_ID
-	add hl, bc
-	ld a, [hl]
-	cp NUM_OBJECT_STRUCTS
-	jr nc, .next
-	call GetObjectStruct
-	; distance = |dx| + |dy|
-	ld hl, OBJECT_MAP_X
-	add hl, bc
-	ld a, [wPlayerMapX]
-	sub [hl]
-	jr nc, .x_ok
-	cpl
-	inc a
-.x_ok
-	ld d, a
-	ld hl, OBJECT_MAP_Y
-	add hl, bc
-	ld a, [wPlayerMapY]
-	sub [hl]
-	jr nc, .y_ok
-	cpl
-	inc a
-.y_ok
-	add d
-	cp e
-	jr c, .next
-	ld e, a
-	pop af
-	push af
-	ld [wWildMonSpawnSlot], a
-.next
-	pop af
-	inc a
-	cp NUM_WILD_MONS
-	jr c, .loop
-	ld a, [wWildMonSpawnSlot]
-	cp -1
-	scf
-	ret z
-	and a
 	ret
 
 ChooseWildMon:
@@ -778,13 +515,19 @@ FindWildMonSpot:
 	ld a, [wWildMonSpawnMode]
 	and SPAWN_ANYWHERE
 	jr nz, .anywhere
-	ld a, b
-	cp WILD_MON_SPOT_TRIES - WILD_MON_EDGE_TRIES + 1
-	jr c, .anywhere
 	call .EdgeSpot
 	jr .got_spot
 .anywhere
 	call .NearbySpot
+	jr c, .got_spot
+	ld a, b
+	cp WILD_MON_SPOT_TRIES / 4 + 1
+	jr c, .prefill_relaxed
+	call WildMonTileMayBeVisible
+	ccf
+	jr .got_spot
+.prefill_relaxed
+	and a
 .got_spot
 	push af
 	; the first tries hold out for the kind's own place (WILD_STRICT_TRIES)
@@ -807,16 +550,42 @@ FindWildMonSpot:
 	ret
 
 .NearbySpot:
-; Anywhere an object stays in range (just past each edge of the screen), but
-; not right by the player.
+; On a covered entry, sample the reachable habitat directly. Shore water
+; uses its own collision rules and is outside the land reach queue.
+	ld a, [wWildSpawnKind]
+	and a
+	jr nz, .random
+	ld hl, wWildMonReachWrite
+	ld a, BANK(wWildMonReachWrite)
+	call GetFarWRAMByte
+	and a
+	jr z, .random
+	call RandomRange
+	ld hl, wWildMonReachQueue
+	assert LOW(wWildMonReachQueue) == 0
+	ld l, a
+	ld a, BANK(wWildMonReachQueue)
+	call GetFarWRAMByte
+	ld e, -WILD_REACH_UP
+.row
+	sub WILD_REACH_WIDTH
+	jr c, .column
+	inc e
+	jr .row
+.column
+	add WILD_REACH_WIDTH - WILD_REACH_LEFT
+	ld d, a
+	jr .near_player
+.random
 	call .RandomOffsets
+.near_player
 	ld a, d
-	add 2
-	cp 5
+	inc a
+	cp 3
 	jr nc, .Offset
 	ld a, e
-	add 2
-	cp 5
+	inc a
+	cp 3
 	ret c ; too close
 	jr .Offset
 
@@ -824,6 +593,9 @@ FindWildMonSpot:
 ; Just past an edge of the screen: half the time the one the player faces, so
 ; it comes into view as they walk.
 	call .RandomOffsets
+	ld a, b
+	cp WILD_MON_SPOT_TRIES - WILD_MON_EDGE_TRIES + 1
+	jr c, .any_edge
 	call Random
 	cp 50 percent
 	jr nc, .any_edge
@@ -840,17 +612,27 @@ FindWildMonSpot:
 	dec a
 	jr z, .top
 	dec a
-	ld d, -5
-	jr z, .Offset
+	jr z, .left
 	ld d, 6
+	bit 0, b
+	jr z, .Offset
+	inc d
 	jr .Offset
-
+.left
+	ld d, -5
+	bit 0, b
+	jr z, .Offset
+	dec d
+	jr .Offset
 .top
 	ld e, -5
+	bit 0, b
+	jr z, .Offset
+	dec e
 	jr .Offset
 
 .bottom
-	ld e, 5
+	ld e, 6
 .Offset:
 	ld a, [wPlayerMapX]
 	add d
@@ -862,15 +644,14 @@ FindWildMonSpot:
 	ret
 
 .RandomOffsets:
-; d = -5 to 6, e = -5 to 5 (the player is 4 tiles from the top left of the
-; screen, and objects stay in range one tile past each edge)
-	ld a, 12
+; Cover the near surroundings as well as the outer approach band.
+	ld a, 14
 	call RandomRange
-	sub 5
+	sub 6
 	ld d, a
-	ld a, 11
+	ld a, 13
 	call RandomRange
-	sub 5
+	sub 6
 	ld e, a
 	ret
 
@@ -878,6 +659,10 @@ CheckWildMonSpot:
 ; Carry if a new wild Pokemon can't be put at (d, e). The cheap questions
 ; first: most of the places tried are walls or out of reach.
 	call IsOutsideMap
+	ret c
+	ld a, [wWildMonSpawnMode]
+	and SPAWN_ANYWHERE
+	call z, WildMonTileMayBeVisible
 	ret c
 	; somewhere you can get to (not, say, the rock outside a cave's walls),
 	; unless it's water you only see from the shore
@@ -931,7 +716,11 @@ CheckWildMonSpot:
 	ret c
 	call CheckWildMonDoors
 	ret c
-	jmp CheckWildMonClassSpot
+	call CheckWildMonCoordRoom
+	ret c
+	call CheckWildMonClassSpot
+	ret c
+	jmp CheckDormantWildMonRoom
 
 CheckWildMonObjects:
 	; nobody there, or coming there
@@ -1993,7 +1782,12 @@ GetWildMonStep::
 	sub FIRST_WILD_OBJECT
 	cp NUM_WILD_MONS
 	jmp nc, WildMonWait
-	call GetWildMonSlot
+	push af
+	call WildMonIsOnOriginMap
+	pop de ; d = graphical slot
+	jmp nz, WildMonWait
+	ld a, d
+	call LoadWorkingWildMon
 	ld a, [hl]
 	and a
 	jmp z, WildMonWait
@@ -2087,14 +1881,29 @@ GetWildMonStep::
 	ld hl, OBJECT_FLAGS1
 	add hl, bc
 	res MOVE_ANYWHERE_F, [hl]
+	ld hl, wWildWorkingMon + WILDMON_TRAITS
+	call ResolveWildMonBehavior
+	push af
+	ld a, [wWildWorkingMon + WILDMON_ALERT]
+	ld e, a
 	ld hl, OBJECT_MAP_OBJECT_INDEX
 	add hl, bc
 	ld a, [hl]
 	sub FIRST_WILD_OBJECT
 	call GetWildMonSlot
-	ld de, WILDMON_TRAITS
-	add hl, de
-	jmp ResolveWildMonBehavior
+	push bc
+	ld bc, WILDMON_ALERT
+	add hl, bc
+	pop bc
+	ld a, BANK(wWildMons)
+	call .SaveAlert
+	pop af
+	ret
+
+.SaveAlert:
+	call StackCallInWRAMBankA
+	ld [hl], e
+	ret
 
 WildMonWander:
 	call Random
@@ -2170,7 +1979,9 @@ CheckWildMonStepTile::
 	call GetWildMonSlot
 	ld de, WILDMON_HABITAT
 	add hl, de
-	ld e, [hl]
+	ld a, BANK(wWildMons)
+	call GetFarWRAMByte
+	ld e, a
 	ld hl, OBJECT_TILE_COLLISION
 	add hl, bc
 	ld a, [hl]
@@ -2184,6 +1995,8 @@ CheckWildMonStepTile::
 	add hl, bc
 	ld e, [hl]
 	call IsOutsideMap
+	ret c
+	call CheckWildMonCoordRoom
 	ret c
 	; A lunge at the player never occupies their tile, even if the follower
 	; is sharing it after a transition or turn.
@@ -2255,7 +2068,7 @@ WildMonEncounter::
 	ldh [hLastTalked], a
 	sub FIRST_WILD_OBJECT
 	ld [wWildMonSpawnSlot], a
-	call GetWildMonSlot
+	call LoadWorkingWildMon
 	ld a, [hl]
 	and a
 	ret z ; nobody there now (no carry)
@@ -2361,9 +2174,24 @@ FinishWildMonBattle::
 	jmp RemoveWildMon
 
 GetWildMonSpriteSpecies::
-; a = SPRITE_WILD_MON_* -> a = species, d = shininess, e = form.
-	sub SPRITE_WILD_MON_1
+; bc describes either a map object or a live object (hIsMapObject).
+; Return a = species, d = shininess, e = form.
+	ldh a, [hIsMapObject]
+	and a
+	ld hl, MAPOBJECT_SIGHT_RANGE
+	jr nz, .map_object
+	ld hl, OBJECT_MAP_OBJECT_INDEX
+	add hl, bc
+	ld a, [hl]
+	sub FIRST_WILD_OBJECT
+	jr .got_slot
+.map_object
+	add hl, bc
+	ld a, [hl]
+.got_slot
 	call GetWildMonSlot
+	ld a, BANK(wWildMons)
+	call StackCallInWRAMBankA
 	ld a, [hli]
 	push af
 	ld a, [hli]
@@ -2374,7 +2202,7 @@ GetWildMonSpriteSpecies::
 	ret
 
 LoadWildMonSpriteGFX::
-; Called by GetUsedSprite for SPRITE_WILD_MON_*: put the Pokemon's walking
+; Called by GetUsedSprite for SPRITE_WILD_MON: put the Pokemon's walking
 ; sprite in its tiles and return carry.
 	ldh a, [hUsedSpriteIndex]
 	call GetWildMonSpriteSpecies
@@ -2489,8 +2317,26 @@ IsTodaysSighting:
 	ret
 
 IsSpeciesOut:
-; Return z if a wild Pokemon of species a is out.
+; Return z if the species is active or already waiting nearby on this map.
 	ld b, a
+	call .Active
+	ret z
+	ld c, 0
+.dormant
+	ld a, c
+	call DormantWildMonPosition
+	cp b
+	ret z
+	inc c
+	ld a, c
+	cp NUM_DORMANT_WILD_MONS
+	jr c, .dormant
+	or 1
+	ret
+
+.Active:
+	ld a, BANK(wWildMons)
+	call StackCallInWRAMBankA
 	ld hl, wWildMons
 	ld de, WILDMON_LENGTH
 	ld c, NUM_WILD_MONS

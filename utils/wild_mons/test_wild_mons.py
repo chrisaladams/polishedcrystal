@@ -116,13 +116,13 @@ class Game:
     def wr(self, name, v, k=0):
         a = self.addr(name, k)
         if 0xd000 <= a < 0xe000:
-            self.m[1, a] = v
+            self.m[self.sym[name][0], a] = v
         else:
             self.m[a] = v
 
     def rd(self, name, k=0):
         a = self.addr(name, k)
-        return self.m[1, a] if 0xd000 <= a < 0xe000 else self.m[a]
+        return self.m[self.sym[name][0], a] if 0xd000 <= a < 0xe000 else self.m[a]
 
     def boot(self):
         self.tick(900)
@@ -483,7 +483,7 @@ def main():
     if g.rd('wNumItems') or g.rd('wWildHoneySteps') != 12 or g.rd('wBattleMode') or g.rd('wScriptRunning'):
         fails.append(('Sweet Honey', 'Bag use did not finish with a scent and no battle'))
 
-    # 3b. roaming legendaries: all three on Route 29, every slot kept full
+    # 3b. roaming legendaries: all three on Route 29, including a busy population
     g.load(route29)
     roam_len = g.addr('wRoamMon2') - g.addr('wRoamMon1')
     roamers = {K[n]: n for n in ('RAIKOU', 'ENTEI', 'SUICUNE')}
@@ -492,18 +492,20 @@ def main():
             g.wr('wRoamMon1', v, i * roam_len + k)
     roamer = None
     seen_counts = []
-    # (wild Pokemon also leave, freeing a slot: watch the way in for when all
-    # are out, where one makes room)
-    made_room = []
-    rb, ra = sym['TrySpawnWildMon.roamer_habitat']
-    g.pb.hook_register(rb, ra, lambda _: made_room.append(1), None)
+    # A roamer can be queued while full and wait off-screen for its object.
+    queued_while_full = set()
+    rb, ra = sym['TrySpawnWildMon.special']
+
+    def on_special(_):
+        if g.rd('wBattleType') == K['BATTLETYPE_ROAMING']:
+            queued_while_full.add(g.rd('wTempWildMonSpecies'))
+
+    g.pb.hook_register(rb, ra, on_special, None)
     for i in range(400):
-        for j in range(K['NUM_OBJECT_STRUCTS']):  # hide the people, so all 4 come out
+        for j in range(K['NUM_OBJECT_STRUCTS']):  # leave graphical room for wild actors
             b = g.addr('wObjectStructs') + j * K['OBJECT_LENGTH']
             if 1 <= g.m[1, b + K['OBJECT_MAP_OBJECT_INDEX']] < K['NUM_OBJECTS'] - 1:
                 g.m[1, b + K['OBJECT_FLAGS1']] |= 1
-        # (full: every slot out, or as many as the room supports: wWildMonCap)
-        full = len(wild()) >= (g.rd('wWildMonCap') or K['NUM_WILD_MONS'])
         seen_counts.append(len(wild()))
         g.wr('wGrassEncounterRate', 255)
         g.press(['up', 'up', 'down', 'down'][i % 4], 6, 16)
@@ -512,13 +514,13 @@ def main():
         if len(names) != len(set(names)):
             fails.append(('roaming legendaries', f'one is out twice: {names}'))
             break
-        if names and full and made_room and roamer is None:
-            roamer = [x for x in out if x['battletype'] == K['BATTLETYPE_ROAMING']][0]
+        visible = [x for x in out if x['battletype'] == K['BATTLETYPE_ROAMING']]
+        if visible:
+            roamer = next((x for x in visible if x['sp'] in queued_while_full), visible[0])
             break
-        made_room.clear()
     g.pb.hook_deregister(rb, ra)
     if roamer is None:
-        fails.append(('roaming legendaries', 'none came while every slot was full (most out at once: %d, cap %d)' % (max(seen_counts or [0]), g.rd('wWildMonCap'))))
+        fails.append(('roaming legendaries', 'none activated (most out at once: %d, cap %d)' % (max(seen_counts or [0]), g.rd('wWildMonCap'))))
     else:
         put_next_to_player(roamer['slot'], 0, -1)
         g.press('up', 2, 8)

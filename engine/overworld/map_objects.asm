@@ -116,6 +116,14 @@ _CheckObjectStillVisible:
 	jr c, .yes
 
 .ok
+	ld hl, OBJECT_MAP_OBJECT_INDEX
+	add hl, bc
+	ld a, [hl]
+	sub FIRST_WILD_OBJECT
+	cp NUM_WILD_MONS
+	jr nc, .ordinary_object
+	farjp ArchiveWildMonIfFar
+.ordinary_object
 	ld hl, OBJECT_FLAGS2
 	add hl, bc
 	set OFF_SCREEN_F, [hl]
@@ -3120,6 +3128,23 @@ InitSprites:
 	ld a, [wPlayerBGMapOffsetY]
 	add h
 	ldh [hCurSpriteYPixel], a
+	; Wild residents may own graphics outside the viewport. Do not consume
+	; OAM entries until the rendered 16x16 sprite reaches the screen.
+	ld a, [bc]
+	cp SPRITE_WILD_MON
+	jr nz, .draw
+	ldh a, [hCurSpriteXPixel]
+	add 16 - OAM_X_OFS - 1
+	cp SCREEN_WIDTH_PX + 16 - 1
+	jr nc, .culled
+	ldh a, [hCurSpriteYPixel]
+	add 16 - OAM_Y_OFS - 1
+	cp SCREEN_HEIGHT_PX + 16 - 1
+	jr c, .draw
+.culled
+	xor a
+	ret
+.draw
 	ld hl, OBJECT_FACING
 	add hl, bc
 	ld a, [hl]

@@ -53,22 +53,26 @@ def teleport(g, group, number, x, y, settle=600):
     """Warp by writing the map and coordinates and replaying map setup (INJECTED).
 
     The write is made while the game's main thread waits for VBlank (wait_idle): in a frame that ran over (a heavy step, as with the visible wild
-    Pokemon's spawns) a write can land in the middle of the code that sets wMapStatus, and the warp is lost. If the player's object still did not
-    move although the target is elsewhere, the warp is written again."""
-    for attempt in range(4):
+    Pokémon's spawns) the write can be lost. Wait for map setup to finish and the
+    player object to reach the requested tile before accepting the injection."""
+    target = (group, number, x + 4, y + 4)
+    waited = 0
+    for _ in range(4):
         wait_idle(g)
-        before = (g.rd('wMapGroup'), g.rd('wMapNumber'), g.rd('wPlayerMapX'), g.rd('wPlayerMapY'))
         for n, v in (('wMapGroup', group), ('wMapNumber', number), ('wXCoord', x), ('wYCoord', y),
                      ('wDefaultSpawnpoint', 255), ('wMapStatus', 1)):
             g.wr(n, v)
-        g.write(0xff92, 0xf1)        # hMapEntryMethod = MAPSETUP_WARP
-        g.tick(min(settle, 30))
-        now = (g.rd('wMapGroup'), g.rd('wMapNumber'), g.rd('wPlayerMapX'), g.rd('wPlayerMapY'))
-        target = (group, number, x + 4, y + 4)
-        if now != before or before == target:
-            break                    # the setup ran (or there was nothing to move)
-    if settle > 30:
-        g.tick(settle - 30)
+        g.wr('hMapEntryMethod', 0xf1)  # MAPSETUP_WARP
+        budget = min(max(settle, 60), 120)
+        for _ in range(budget):
+            g.tick(1)
+            waited += 1
+            if g.rd('hMapEntryMethod') == 0 and g.rd('wMapStatus') == 2:
+                current = (g.rd('wMapGroup'), g.rd('wMapNumber'), g.rd('wPlayerMapX'), g.rd('wPlayerMapY'))
+                if current == target:
+                    g.tick(max(0, settle - waited))
+                    return
+    g.tick(max(0, settle - waited))
 
 
 def where(g):

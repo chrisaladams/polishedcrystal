@@ -192,6 +192,7 @@ SECTION "Wild Mons Code", ROMX
 
 INCLUDE "engine/overworld/wild_mons.asm"
 INCLUDE "engine/overworld/wild_behavior.asm"
+INCLUDE "engine/overworld/wild_presence.asm"
 
 
 SECTION "Random Battle", ROMX

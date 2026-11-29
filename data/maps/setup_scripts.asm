@@ -75,10 +75,10 @@ MapSetupScript_BadWarp:
 	mapsetup DecompressMetatiles
 	mapsetup LoadMapTimeOfDay
 	mapsetup FadeOutMapMusic
-	mapsetup EnableLCD
 	mapsetup LoadMapObjects
 	mapsetup SpawnFollower
 	mapsetup SpawnWildMons
+	mapsetup EnableLCD
 	mapsetup LoadMapPalettes
 	mapsetup SpawnInFacingDown
 	mapsetup EnableDynPalUpdatesNoApply
@@ -138,10 +138,10 @@ MapSetupScript_Train:
 	mapsetup DecompressMetatiles
 	mapsetup LoadMapTimeOfDay
 	mapsetup FadeOutMapMusic
-	mapsetup EnableLCD
 	mapsetup LoadMapObjects
 	mapsetup SpawnFollower
 	mapsetup SpawnWildMons
+	mapsetup EnableLCD
 	mapsetup GrottoUpdatePlayerTallGrassFlags
 	mapsetup LoadMapPalettes
 	mapsetup EnableDynPalUpdatesNoApply
@@ -211,11 +211,11 @@ MapSetupScript_Continue:
 	mapsetup LoadMapGraphics
 	mapsetup DecompressMetatiles
 	mapsetup LoadMapTimeOfDay
-	mapsetup EnableLCD
 	mapsetup LoadMapPalettes
 	mapsetup EnableDynPalUpdatesNoApply
 	mapsetup SpawnFollower
 	mapsetup SpawnWildMons
+	mapsetup EnableLCD
 	mapsetup RefreshMapSprites
 	mapsetup PlayMapMusicBike
 	mapsetup FadeInPalettes

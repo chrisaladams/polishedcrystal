@@ -50,10 +50,9 @@ def main():
     T.raise_counter(g, 0, 1)
     result = {}
     lag = LagMeter(g)
+    presence = wildpop.PresenceProbe(g)
     base = g.snap()                                   # every map starts from the same machine state: a battle or a script left by one must not reach the next
     for m in maps:
-        if m not in map_ids.__globals__.get('MAP_IDS', {}) and False:
-            pass
         try:
             ids = map_ids(m)
         except Exception as e:
@@ -62,32 +61,52 @@ def main():
         g.unsnap(base)
         lag.prev = g.rd('hVBlankCounter')
         F.teleport(g, *map_ids('NEW_BARK_TOWN'), 6, 8, settle=60)
+        approach = g.snap()
         F.teleport(g, *ids, 0, 0, settle=30)         # (load the map to read its collision)
         st = start_tile(g)
         if st is None:
             print(m, 'no walkable tile')
             continue
         census = wildpop.map_census(g)
-        per_hour = {}
-        total = None
         samp = wildpop.Sampler(g, seed=7)
         samp.lag = lag
+        samp.presence = presence
+        presence.reset()
+        entries, retraces = {}, {}
         samp.profile = bool(os.environ.get('WILD_PROBES'))   # lag sorted by what the step did (tried to spawn / placed one)
         for hname, hour in HOURS:
+            g.unsnap(approach)
+            lag.prev = g.rd('hVBlankCounter')
             T.set_hour(g, hour)
-            F.teleport(g, *ids, *st, settle=240)
+            presence.enabled = True
+            before = presence.counts['prefill_spawn_events']
+            F.teleport(g, *ids, *st, settle=120)
+            presence.enabled = False
+            entries[hname] = presence.counts['prefill_spawn_events'] - before
             g.save_point()                               # (after a trainer's sight line or a warp, the walk starts again from here)
             samp.restart = (*ids, *st)
+            samp.interruptions = 0
             target = len(samp.samples) + steps
             while len(samp.samples) < target and samp.interruptions <= 40:
-                samp.walk(target - len(samp.samples))
+                if not samp.walk(target - len(samp.samples)):
+                    break
+            g.restore_point()
+            g.tick(12)
+            retraces[hname] = samp.retrace(st)
         summary = samp.summary()
+        summary.update(presence.summary())
+        summary['covered_prefill'] = entries
+        summary['retrace'] = retraces
+        g.frame_hooks.remove(samp._zero_bump)
         if samp.by_probe:
             summary['by_probe'] = {k: {'steps': v[0], 'lag_percent': round(100.0 * v[2] / max(1, v[1]), 1)} for k, v in samp.by_probe.items()}
         result[m] = {'census': census, 'start': st, 'walk': summary}
         print('%-28s visible %.2f (max %d)  sprites<=%d line<=%d lag %.2f%% empty %s%% adj %s%%  tiles %s  bumps %d' % (
             m, summary.get('visible_mean', 0), summary.get('visible_max', 0), summary.get('sprites_max', 0), summary.get('line_max', 0), summary.get('lag_percent', 0), summary.get('empty_pct'), summary.get('adjacent_pct'),
             summary.get('tile_share'), summary.get('bumps', 0)), flush=True)
+        print('     visible spawn/despawn %d/%d, off-screen activations %d, frame costs %s' % (
+            summary['visible_spawn_events'], summary['visible_despawn_events'], summary['offscreen_activation_events'],
+            summary['frame_costs_vblanks']), flush=True)
         if summary.get('by_probe'):
             print('     lag by what ran:', summary['by_probe'], flush=True)
     json.dump(result, open(out, 'w'), indent=1, sort_keys=True)

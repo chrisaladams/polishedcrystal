@@ -241,21 +241,24 @@ WildMonSchoolmateOffset:
 	ld a, [hl]
 	sub FIRST_WILD_OBJECT
 	ret z
-	ld d, a
-	ld e, FIRST_WILD_OBJECT
-	ld hl, wWildMons
+	ld d, a ; only earlier graphical slots
+	ld e, 0
 .loop
-	ld a, [hl]
+	ld a, e
+	call GetWildMonSlot
+	ld a, BANK(wWildMons)
+	call GetFarWRAMByte
 	cp MAGIKARP
 	jr nz, .next
 	inc hl
-	bit MON_EXTSPECIES_F, [hl]
-	dec hl
+	ld a, BANK(wWildMons)
+	call GetFarWRAMByte
+	bit MON_EXTSPECIES_F, a
 	jr nz, .next
-	push hl
 	push de
 	push bc
 	ld a, e
+	add FIRST_WILD_OBJECT
 	call GetMapObject
 	ld hl, MAPOBJECT_OBJECT_STRUCT_ID
 	add hl, bc
@@ -264,12 +267,7 @@ WildMonSchoolmateOffset:
 	jr c, .found
 	pop bc
 	pop de
-	pop hl
 .next
-	push de
-	ld de, WILDMON_LENGTH
-	add hl, de
-	pop de
 	inc e
 	dec d
 	jr nz, .loop
@@ -285,7 +283,6 @@ WildMonSchoolmateOffset:
 	ld hl, OBJECT_WALKING
 	add hl, bc
 	pop bc
-	pop af
 	pop af
 	push hl
 	call WildMonTargetOffset

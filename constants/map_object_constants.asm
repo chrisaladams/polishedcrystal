@@ -106,7 +106,8 @@ DEF PLAYER_OBJECT EQU 0
 ; Link Edition: the wild Pokemon you can see use NUM_WILD_MONS more map objects
 ; after those, kept outside the saved table in wWildMapObjects (see GetMapObject
 ; and engine/overworld/wild_mons.asm)
-DEF NUM_WILD_MONS EQU 4 ; (the 4th only while the screen isn't busy)
+DEF NUM_WILD_MONS EQU 6 ; graphical slots, subject to local object and palette budgets
+DEF NUM_DORMANT_WILD_MONS EQU 16
 DEF FIRST_WILD_OBJECT EQU NUM_OBJECTS
 
 ; the window around you that ComputeWildMonReach looks at (you're at
@@ -136,7 +137,7 @@ DEF WILD_KIND_WATER   EQU 1
 ; water in the window to bother with it: tiles of the 56 looked at
 DEF WILD_WATER_MIN    EQU 6
 ; tries, of WILD_MON_SPOT_TRIES, that still hold out for the kind's own place
-DEF WILD_STRICT_TRIES EQU 11
+DEF WILD_STRICT_TRIES EQU 14
 ; steps to wait after working out where one can go, and after finding nowhere
 DEF WILD_WAIT_AFTER_REACH EQU 1
 DEF WILD_WAIT_NO_PLACE    EQU 4
@@ -160,6 +161,15 @@ DEF WILDMON_HABITAT    rb
 DEF WILDMON_TRAITS     rb
 DEF WILDMON_ALERT      rb
 DEF WILDMON_LENGTH EQU _RS
+
+; Dormant residents store identity and position without a map or object struct.
+DEF DORMANT_WILD_X     rb
+DEF DORMANT_WILD_Y     rb
+DEF DORMANT_WILD_HOME_X rb
+DEF DORMANT_WILD_HOME_Y rb
+DEF DORMANT_WILD_GROUP rb
+DEF DORMANT_WILD_MAP   rb
+DEF DORMANT_WILD_LENGTH EQU _RS
 
 ; OBJECT_RANGE flags for visible wild Pokémon.
 DEF WILD_STEP_REPEL_F     EQU 0 ; may leave its habitat

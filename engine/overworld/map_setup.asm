@@ -80,6 +80,15 @@ ReassociateMapObjectsOrDelete:
 	ld e, NUM_OBJECT_STRUCTS - 1
 .loop_objects
 	push de
+	ld hl, OBJECT_MAP_OBJECT_INDEX
+	add hl, bc
+	ld a, [hl]
+	sub FIRST_WILD_OBJECT
+	cp NUM_WILD_MONS
+	jr nc, .map_object
+	farcall RebaseWildMonConnection
+	jr .continue
+.map_object
 	ld hl, OBJECT_LAST_MAP_X
 	add hl, bc
 	ld a, [hli]

@@ -1686,7 +1686,28 @@ wWildMonReach:: ds WILD_REACH_WIDTH * WILD_REACH_HEIGHT
 ; the tiles still to walk out from (their places in wWildMonReach)
 wWildMonReachQueue:: ds WILD_REACH_WIDTH * WILD_REACH_HEIGHT
 wWildMonReachWrite:: db
+wWildReachHalf:: db ; 2 in a block's bottom half
 
+
+SECTION "Wild Honey", WRAMX, BANK[1]
+
+; Sweet Honey’s remaining player steps and where it was used.
+
+wWildHoneySteps:: db
+wWildHoneyX:: db
+wWildHoneyY:: db
+
+
+SECTION "Wild Residents", WRAMX
+
+wWildMons:: ds NUM_WILD_MONS * WILDMON_LENGTH
+wWildMonsEnd::
+; Origin map (group and number), followed by the X and Y translation into
+; the current map's coordinates. Both offsets start at zero.
+wWildActiveOrigins:: ds NUM_WILD_MONS * 4
+wWildDormant:: ds NUM_DORMANT_WILD_MONS * DORMANT_WILD_LENGTH
+wWildDormantEnd::
+wWildDormantCursor:: db
 
 SECTION "Cup Party Backup", WRAMX
 

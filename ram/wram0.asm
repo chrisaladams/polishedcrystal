@@ -1600,8 +1600,8 @@ wWildMapObjects::
 for n, NUM_WILD_MONS
 wWildMap{d:n}Object:: map_object wWildMap{d:n}
 endr
-; What each one is (WILDMON_* struct, species 0 if none).
-wWildMons:: ds NUM_WILD_MONS * WILDMON_LENGTH
+; Unbanked copy for behavior and encounter logic that also needs map WRAM.
+wWildWorkingMon:: ds WILDMON_LENGTH
 ; 1 + which one you're battling, so it's gone afterwards.
 wWildMonBattling:: db
 ; 1 + which one the player just walked into.
@@ -1615,8 +1615,6 @@ wWildMonRepelLevel:: db
 wWildMonSpawnMode:: db
 wWildMonSpawnSlot:: db
 wWildMonSpawnHabitat:: db
-; Set when one was due but there was nowhere to put it (it comes next step).
-wWildMonSpawnPending:: db
 ; How many wild Pokemon the room around you supports (UpdateWildMonCap), and
 ; whether ComputeWildMonReach was just done for this spawn.
 wWildMonCap:: db
@@ -1636,7 +1634,6 @@ wWildReachMapWidth:: db ; in tiles
 wWildReachMapHeight:: db ; in tiles
 wWildReachBlockRow:: db ; wMapWidth + 6 (with the border)
 wWildReachKind:: db ; LAND_TILE or WATER_TILE, what you're on
-wWildReachHalf:: db ; 2 in a block's bottom half
 
 ; Link Edition: during a cup (engine/events/cups.asm), its level (no
 ; experience or items in its battles), else 0; and which cup
@@ -1659,7 +1656,3 @@ wWorldCupPairCursor:: db
 wWorldCupSeed:: dw ; its draw's: who wins the trainers' own matches (WorldCupWinner)
 wWorldCupMatch:: db ; the next trainers' match (WorldCupAdvance)
 wCinematicFlags:: db ; CINEMATIC_*_F (engine/events/cinematic.asm)
-; Sweet Honey's remaining player steps and where it was used.
-wWildHoneySteps:: db
-wWildHoneyX:: db
-wWildHoneyY:: db

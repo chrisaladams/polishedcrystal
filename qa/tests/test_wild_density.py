@@ -51,7 +51,10 @@ class Spawns:
         g = self.g
         r = g.reg
         x, y = r.D - 4, r.E - 4
-        others = [(m[1], m[2]) for m in wildpop.wild_mons(g)]   # (tile coordinates already)
+        others = [(g.rd('wWildMapObjects', i * wildpop.MAPOBJECT_LENGTH + 3) - 4,
+                   g.rd('wWildMapObjects', i * wildpop.MAPOBJECT_LENGTH + 2) - 4)
+                  for i in wildpop.active_slots(g)]
+        others += [(m[1], m[2]) for m in wildpop.dormant_mons(g)]
         cls, strict, hab = g.rd('wWildSpawnClass'), g.rd('wWildSpawnStrict'), g.rd('wWildMonSpawnHabitat')
         c = collision.tile_collision(g, x, y)
         near_door = any(0x60 <= (collision.tile_collision(g, x + dx, y + dy) or 0) < 0x80 for dx, dy in ((0, 0), (0, -1), (0, 1), (-1, 0), (1, 0)))
@@ -80,22 +83,28 @@ def start_tile(g):
 
 def walk_map(ctx, g, const, steps, hours=(('morn', 7), ('day', 13), ('nite', 22))):
     ids = map_ids(const)
+    if not hasattr(g, '_density_base'):
+        g._density_base = g.snap()
+    g.unsnap(g._density_base)
     F.teleport(g, *map_ids('NEW_BARK_TOWN'), 6, 8, settle=60)
-    F.teleport(g, *ids, 0, 0, settle=30)
+    approach = g.snap()
+    F.teleport(g, *ids, 0, 0, settle=60)
     st = start_tile(g)
     sp = Spawns(g) if not hasattr(g, '_spawns') else g._spawns
     g._spawns = sp
     sp.rows = []
     samp = wildpop.Sampler(g, seed=11)
-    caps = Counter()
     for _, hour in hours:
+        g.unsnap(approach)
+        samp.interruptions = 0
         T.set_hour(g, hour)
         F.teleport(g, *ids, *st, settle=240)
         g.save_point()
         samp.restart = (*ids, *st)
         target = len(samp.samples) + steps
         while len(samp.samples) < target and samp.interruptions <= 40:
-            samp.walk(target - len(samp.samples))
+            if not samp.walk(target - len(samp.samples)):
+                break
     g.frame_hooks.remove(samp._zero_bump)
     return samp, list(sp.rows)
 
