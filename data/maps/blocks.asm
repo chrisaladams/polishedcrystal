@@ -1934,6 +1934,10 @@ SECTION "LakeOfRageOutlet_BlockData", ROMX
 LakeOfRageOutlet_BlockData:
 	INCBIN "maps/LakeOfRageOutlet.ablk.lzp"
 
+SECTION "IlexKilnRing_BlockData", ROMX
+IlexKilnRing_BlockData:
+	INCBIN "maps/IlexKilnRing.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

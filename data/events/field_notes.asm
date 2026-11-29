@@ -54,6 +54,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_KURT_OVEN, FieldNoteKurtOven, ADVALBUM_KURT
 	field_note ADVF_NOTE_KURT_AIR, FieldNoteKurtAir, ADVALBUM_KURT
 	field_note ADVF_NOTE_KURT_FIXED, FieldNoteKurtFixed, ADVALBUM_KURT
+	field_note ADVF_NOTE_SMOKE, FieldNoteSmoke, ADVALBUM_KURT
+	field_note ADVF_NOTE_RING, FieldNoteRing, ADVALBUM_KURT
 	field_note ADVF_NOTE_LOST_CLUES, FieldNoteLostClues, ADVALBUM_LOST
 	field_note ADVF_NOTE_LOST_SOLVED, FieldNoteLostSolved, ADVALBUM_LOST
 	field_note ADVF_NOTE_SAW_RAIKOU, FieldNoteSawRaikou, ADVALBUM_BEASTS
@@ -975,6 +977,31 @@ FieldNoteOutlet:
 	cont "run hasn't come in"
 	cont "years. Maybe it"
 	cont "will."
+	done
+
+FieldNoteSmoke:
+	text "Now that Kurt's"
+	line "oven burns, the"
+	cont "pit in Ilex Forest"
+	cont "smolders and its"
+	cont "smoke leans west,"
+	cont "through a gap in"
+	cont "the trees. It"
+	cont "leans there every"
+	cont "time."
+	done
+
+FieldNoteRing:
+	text "Behind the gap: a"
+	line "ring of old"
+	cont "stones, black with"
+	cont "smoke, and a"
+	cont "Slugma asleep in"
+	cont "the hearth. The"
+	cont "third stone leans"
+	cont "where somebody"
+	cont "once leaned. I"
+	cont "know who."
 	done
 
 FieldNoteVigil:

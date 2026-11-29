@@ -283,6 +283,10 @@ DEF ADVF_ROUTE_L1         EQU 195 ; the lamps of each stretch switched off
 DEF ADVF_ROUTE_L2         EQU 196
 ; The tank rescues and the lake's outlet (data/events/rescue.asm, maps/LakeOfRageOutlet.asm)
 DEF ADVF_OUTLET_SEEN      EQU 197 ; the released #mon have been seen swimming out at the lake's outlet
+; The Ilex kiln ring: the charcoal pit's smoke and the old burners' hearth (data/events/ring.asm, maps/IlexKilnRing.asm)
+DEF ADVF_SMOKE_READ       EQU 198 ; the pit's smoke has been read: it leans west, to a gap in the trees
+DEF ADVF_RING_SEEN        EQU 199 ; the old hearth in the clearing has been found
+DEF ADVF_RING_KURT        EQU 200 ; Kurt has been told of the ring
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -391,6 +395,8 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_ROUTE_LOG       ; the route's logbook
 	const ADVF_NOTE_RESCUE          ; the tank rescues
 	const ADVF_NOTE_OUTLET          ; the lake's outlet, and what swims there
+	const ADVF_NOTE_SMOKE           ; which way the pit's smoke leans
+	const ADVF_NOTE_RING            ; the old burners' hearth in the forest
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

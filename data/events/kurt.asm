@@ -7,8 +7,8 @@ KurtOvenFar:
 	advflagcheck ADVF_KURT_FIXED
 	iffalsefwd .NotFixed
 	advflagcheck ADVF_KURT_PAID
-	iftrue_jumptext KurtOvenFixedText
-	sjumpfwd .Pay
+	iffalsefwd .Pay
+	farsjump KurtRingFar ; (data/events/ring.asm: the oven's usual line, or what Kurt makes of the old hearth in the forest)
 .NotFixed:
 	advflagcheck ADVF_KURT_OVEN
 	iftruefwd .Seen
@@ -52,7 +52,11 @@ KurtOvenFar:
 IlexPitFar:
 ; the charcoal pit between the Charcoal Master and his apprentice
 	advflagcheck ADVF_KURT_PIT
-	iftrue_jumptext IlexPitSeenText
+	iffalsefwd .First
+	advflagcheck ADVF_KURT_FIXED
+	iffalse_jumptext IlexPitSeenText
+	farsjump IlexPitSmokeFar ; (data/events/ring.asm: once the oven burns, the pit's smoke leans toward a gap in the trees)
+.First:
 	showtext IlexPitText
 	advflagset ADVF_KURT_PIT
 	advflagset ADVF_NOTE_KURT_AIR

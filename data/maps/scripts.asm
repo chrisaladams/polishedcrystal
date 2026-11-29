@@ -1025,6 +1025,7 @@ INCLUDE "maps/OlivineWreck.asm"
 INCLUDE "maps/TrainingFalls.asm"
 INCLUDE "maps/SmugglersRoute.asm"
 INCLUDE "maps/LakeOfRageOutlet.asm"
+INCLUDE "maps/IlexKilnRing.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

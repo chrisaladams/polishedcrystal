@@ -27,6 +27,7 @@ IlexForest_MapScriptHeader:
 	bg_event 10, 24, BGEVENT_UP, IlexForestShrineScript
 	bg_event  9, 24, BGEVENT_READ, IlexForestPresentBellScript
 	bg_event  8, 30, BGEVENT_READ, IlexForestPitScript
+	bg_event  3, 30, BGEVENT_READ, IlexForestGapScript
 	bg_event 11, 24, BGEVENT_READ, IlexForestGlyphScript
 	bg_event 25, 24, BGEVENT_ITEM + SILVER_LEAF, EVENT_ILEX_FOREST_HIDDEN_SILVER_LEAF_1
 	bg_event 19,  8, BGEVENT_ITEM + SILVER_LEAF, EVENT_ILEX_FOREST_HIDDEN_SILVER_LEAF_2
@@ -1542,3 +1543,7 @@ IlexForestPitScript:
 
 IlexForestPresentBellScript:
 	farsjump EchoesPresentBellFar
+
+IlexForestGapScript:
+; a gap in the trees west of the charcoal pit (data/events/ring.asm)
+	farsjump IlexGapFar

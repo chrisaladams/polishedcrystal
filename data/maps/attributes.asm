@@ -553,6 +553,7 @@ ENDM
 	map_attributes TrainingFalls, TRAINING_FALLS, $0
 	map_attributes SmugglersRoute, SMUGGLERS_ROUTE, $0
 	map_attributes LakeOfRageOutlet, LAKE_OF_RAGE_OUTLET, $0
+	map_attributes IlexKilnRing, ILEX_KILN_RING, $0
 	map_attributes UnionCave1F, UNION_CAVE_1F, $9
 	map_attributes UnionCaveB1FNorth, UNION_CAVE_B1F_NORTH, $9
 	map_attributes UnionCaveB1FSouth, UNION_CAVE_B1F_SOUTH, $9

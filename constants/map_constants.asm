@@ -656,6 +656,7 @@ ENDM
 	map_const TRAINING_FALLS,                             12, 12 ; 41
 	map_const SMUGGLERS_ROUTE,                             8, 14 ; 42
 	map_const LAKE_OF_RAGE_OUTLET,                         8,  8 ; 43
+	map_const ILEX_KILN_RING,                             10, 10 ; 44
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1
