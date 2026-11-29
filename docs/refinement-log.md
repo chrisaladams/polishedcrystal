@@ -153,3 +153,5 @@ Analysis only: **no gate or balance was changed**, because the counts do not sho
 ## Batch 34 limits (R4-6, Mom's letters)
 
 First pass: letters only, delivered by Mom in the player's house. **Not done:** a *place* for each character's ending (the letters tell where they are, they do not take the player there); Silver's and Lance's own farewells in the world, Eusine's Ember and Storm Hollow lines and his Ho-Oh departure scene (`story-arcs-design.md`); letters for characters outside these four; re-reading the letters (each is shown once). The letters' wording is not reviewed by a reader: it is STATIC. Tested by placing the flags directly, not by playing each arc to its end.
+
+R4 checkpoint (after batches 31 to 34, on the ROM with the Orange Crew text, Celebi's through-line, the pacing catalogue and Mom's letters): full regression **121 pass, 0 fail**; general **113 pass, 0 fail**. ROM0 146 B free and WRAM0 9 B free, unchanged; the new code and texts are in ROMX ("Adventure Content 4") and the Maps banks. Added tests: `test_crew` (static), `test_celebi` (Oak played; Sammy's branch static), `test_letters` (played; wording static).

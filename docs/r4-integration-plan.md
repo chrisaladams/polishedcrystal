@@ -34,3 +34,7 @@ Each batch: a short design note in this file's register, the change, a test that
 | C5 Celebi and the movie campaigns | R4-4 | **done** (Sammy and Oak, batch 32; the Cinnabar event deliberately unchanged); Celebi's beats inside the Echoes are R5 staging |
 | D17 distribution and pacing | R4-5 | **analysis done** (batch 33, `pacing-analysis.md`): no gate moves recommended now; candidates recorded |
 | The endgame's closure and the character endings | R4-6 | **first pass** (batch 34: Mom's letters from Eusine, Clair, Lance and Silver after Red); in-world farewells remain |
+
+## Status after batches 29 to 34
+
+R4-1 (conclusion), R4-2 (recognition, first pass), R4-3 (the Crew's voices), R4-4 (Celebi's through-line), R4-5 (pacing analysis, no gate moves) and R4-6 (Mom's letters) are each **first pass**; full suites pass (regression 121, general 113). **Open inside R4:** Lance's and Silver's recognition in the world, Lyra, Elm's phone, the Well keeper, the Hale-rescue acknowledgement (C4), Eusine's Ember and Storm Hollow lines and his departure, in-world farewells. Beyond R4: staged introductions and the Echoes' Celebi beats (R5), balance and rewards (R5b).
