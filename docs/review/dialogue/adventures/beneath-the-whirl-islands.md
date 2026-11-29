@@ -2,42 +2,42 @@
 
 # Adventure: Beneath the Whirl Islands
 
-27 text blocks, 293 words.
+30 text blocks, 334 words.
 
 ## `data/events/sea.asm`
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:206`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:218`
 
 > The mirror turns
 > toward the city.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:211`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:223`
 
 > The mirror turns
 > toward the sea.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:216`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:228`
 
 > The mirror turns
 > toward the sky.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:221`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:233`
 
 > The mirror turns
 > toward the lamp.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:226`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:238`
 
 > It catches a
 > thread of light
 > and glows.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:232`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:244`
 
 > The mirror holds
 > the light, steady.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:237`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:249`
 
 > Light climbs from
 > mirror to mirror.
@@ -46,7 +46,7 @@
 > beam goes out
 > over the sea.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:246`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:258`
 
 > The sea, wide and
 > grey. A note is
@@ -55,7 +55,7 @@
 > then the sea, then
 > up to the lamp.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:255`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:267`
 
 > The beam turns, a
 > pale line in the
@@ -63,19 +63,19 @@
 > answers it. Not
 > now.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:263`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:275`
 
 > Far out beyond the
 > harbor, three
 > small lights
 > answer the beam.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:270`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:282`
 
 > The sea is dark.
 > The beam turns.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:275`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:287`
 
 > Low tide. Dark
 > rocks stand out of
@@ -83,32 +83,32 @@
 > bright sandbars
 > show.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:283`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:295`
 
 > The tide is
 > rising. The
 > sandbars are going
 > under.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:290`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:302`
 
 > High tide. The sea
 > is full and quiet.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:295`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:307`
 
 > The tide is going
 > out. The currents
 > tug at the
 > moorings.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:302`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:314`
 
 > At night the tele-
 > scope shows only
 > black water.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:308`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:320`
 
 > Under the water, a
 > long shadow, not a
@@ -117,6 +117,30 @@
 >
 > A sound like a far
 > song reaches you.
+
+**Scene / narration** _(scene)_ · `data/events/sea.asm:330`
+
+> Under the dark
+> water there's no
+> shadow tonight.
+> The sea feels
+> emptier, and a
+> little lighter.
+
+**Scene / narration** _(scene)_ · `data/events/sea.asm:339`
+
+> Under the water,
+> the long shadow
+> lies still.
+> Whatever it is,
+> it's sleeping.
+
+**Scene / narration** _(scene)_ · `data/events/sea.asm:347`
+
+> A far song reaches
+> you again, slow,
+> in time with the
+> tide.
 
 ## `data/events/whirl.asm`
 

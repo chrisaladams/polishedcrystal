@@ -158,6 +158,24 @@ DEF ADVF_EXEC_PETREL      EQU 84
 DEF ADVF_RECORDS_GIVEN    EQU 85 ; what the player did with the Station's records (one of three, once)
 DEF ADVF_RECORDS_DELETED  EQU 86
 DEF ADVF_RECORDS_LEFT     EQU 87
+; Elm has reacted to a discovery in the player's journal (once each, in his lab; data/events/elm_research.asm)
+DEF ADVF_ELM_R_BELLS      EQU 88
+DEF ADVF_ELM_R_KURT       EQU 89
+DEF ADVF_ELM_R_LOST       EQU 90
+DEF ADVF_ELM_R_ALPH       EQU 91
+DEF ADVF_ELM_R_QUIET      EQU 92
+DEF ADVF_ELM_R_RECORDS    EQU 93
+DEF ADVF_ELM_R_VIGIL      EQU 94
+DEF ADVF_ELM_R_HALL       EQU 95
+DEF ADVF_ELM_R_BREATH     EQU 96
+; Elm has pointed the player at an adventure (once each; data/events/elm_research.asm)
+DEF ADVF_ELM_L_ALPH       EQU 97
+DEF ADVF_ELM_L_ECHOES     EQU 98
+DEF ADVF_ELM_L_KURT       EQU 99
+DEF ADVF_ELM_L_LOST       EQU 100
+DEF ADVF_ELM_L_SEA        EQU 101
+DEF ADVF_ELM_L_VIGIL      EQU 102
+DEF ADVF_ELM_L_STATION    EQU 103
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256

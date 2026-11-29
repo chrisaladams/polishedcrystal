@@ -2,11 +2,11 @@
 
 # Adventure: Secrets of Alph
 
-27 text blocks, 620 words.
+33 text blocks, 773 words.
 
 ## `data/events/alph.asm`
 
-**Prof. Hale** · `data/events/alph.asm:86`
+**Prof. Hale** · `data/events/alph.asm:101`
 
 > Prof. Hale: Mind
 > the cables! I keep
@@ -41,7 +41,7 @@
 > not carved!) come
 > and tell me where.
 
-**Prof. Hale** · `data/events/alph.asm:118`
+**Prof. Hale** · `data/events/alph.asm:133`
 
 > Prof. Hale: The
 > hum is faint, and
@@ -53,7 +53,7 @@
 > And watch the
 > cables!
 
-**Prof. Hale** · `data/events/alph.asm:129`
+**Prof. Hale** · `data/events/alph.asm:144`
 
 > Prof. Hale: You
 > heard it too?! And
@@ -69,7 +69,7 @@
 > Now, about that
 > writing…
 
-**Prof. Hale** · `data/events/alph.asm:143`
+**Prof. Hale** · `data/events/alph.asm:158`
 
 > Prof. Hale:
 > Letters floating
@@ -88,7 +88,7 @@
 > it. Someone else
 > may know more.
 
-**Molly** · `data/events/alph.asm:160`
+**Molly** · `data/events/alph.asm:175`
 
 > Molly: Papa says
 > the Unown are just
@@ -99,7 +99,7 @@
 > louder at night.
 > Honest!
 
-**Molly** · `data/events/alph.asm:170`
+**Molly** · `data/events/alph.asm:185`
 
 > Molly: You heard
 > it?! Really?!
@@ -108,26 +108,26 @@
 > believes me! Thank
 > you, thank you!
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:178`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:193`
 
 > A weathered stone,
 > warm from the sun.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:183`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:198`
 
 > You listen again.
 > The low, patient
 > hum is still
 > there.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:190`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:205`
 
 > The stone is
 > silent in the
 > daylight. Maybe at
 > night?
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:197`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:212`
 
 > You stand beside
 > the stone and
@@ -140,26 +140,26 @@
 > when you stop
 > moving.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:209`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:224`
 
 > Old stone, cool
 > to the touch.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:214`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:229`
 
 > The scratches look
 > like plain stone
 > again. But you
 > remember them.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:221`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:236`
 
 > Faint scratches in
 > the wall. They
 > almost look like
 > letters.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:228`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:243`
 
 > Letters lift off
 > the stone and hold
@@ -170,6 +170,84 @@
 > You can't read
 > them. But you can
 > remember them.
+
+**Prof. Hale** · `data/events/alph.asm:254`
+
+> Prof. Hale: A
+> message, you said.
+> I've started
+> writing letters to
+> nobody in
+> particular, just
+> in case someone is
+> reading.
+>
+> Molly says that's
+> what I do all day
+> anyway.
+
+**Prof. Hale** · `data/events/alph.asm:268`
+
+> Prof. Hale: A
+> place, you said.
+> I've been marking
+> where each record
+> turned up. Do you
+> know, they almost
+> line up like a
+> road!
+>
+> Molly wants to
+> follow it. I said,
+> after lunch.
+
+**Prof. Hale** · `data/events/alph.asm:282`
+
+> Prof. Hale: A
+> memory, you said.
+> Whose, though?
+> Molly says we
+> should ask
+> politely.
+>
+> I said I'd think
+> about how to ask
+> an Unown anything
+> politely.
+
+**Molly** · `data/events/alph.asm:295`
+
+> Molly: Papa says
+> the Unown are
+> sending a message!
+> I told him it's for
+> me.
+>
+> He says it might
+> be for everyone. I
+> said, me first.
+
+**Molly** · `data/events/alph.asm:306`
+
+> Molly: Papa thinks
+> the Unown are
+> pointing at a
+> place! Can we go?
+> I bet it's full of
+> Unown!
+>
+> He keeps saying
+> “after lunch.”
+
+**Molly** · `data/events/alph.asm:317`
+
+> Molly: A memory!
+> Mine are mostly
+> about snacks.
+>
+> Do you think the
+> Unown remember
+> snacks?
 
 ## `data/events/alph_records.asm`
 

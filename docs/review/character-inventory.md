@@ -15,14 +15,14 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Oak | 25 | 566 | 2 | johto, kanto | J0 | K  | 0 | 0 | 57 |
 | Kurt | 20 | 392 | 4 | johto | J1 | J1 | 0 | 0 | 81 |
 | Buena | 20 | 314 | 1 | johto | J2 | J2 | 0 | 26 | 54 |
+| Jasmine | 17 | 250 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
 | Eusine | 16 | 477 | 5 | johto, kanto | J3 | K  | 0 | 0 | 75 |
-| Jasmine | 16 | 247 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
+| Molly | 16 | 298 | 2 | johto | J1 | J1 | 5 | 0 | 47 |
 | Sabrina | 16 | 233 | 3 | johto, kanto | J3 | K  | 0 | 0 | 53 |
 | Falkner | 15 | 303 | 3 | johto, kanto | J0 | K  | 0 | 0 | 52 |
 | Red | 15 | 174 | 5 | johto, kanto | J0 | X  | 0 | 0 | 24 |
 | Clair | 14 | 276 | 4 | johto, kanto | J6 | K  | 0 | 0 | 67 |
 | Giovanni | 13 | 298 | 3 | kanto | K  | K  | 0 | 0 | 51 |
-| Molly | 13 | 233 | 2 | johto | J1 | J1 | 2 | 0 | 47 |
 | Copycat | 12 | 242 | 1 | kanto | K  | K  | 0 | 0 | 40 |
 | Whitney | 11 | 179 | 3 | johto, kanto | J2 | K  | 0 | 0 | 27 |
 | Blue | 11 | 257 | 3 | kanto | K  | K  | 0 | 0 | 84 |
@@ -80,7 +80,7 @@ A row is a stage; the number is how many text blocks the character speaks there.
 | Misty |  |  |  |  |  |  |  | 8 |  |  |  |
 | Morty |  |  |  | 6 |  |  |  | 2 |  |  |  |
 | Clair |  |  |  |  |  |  | 12 | 2 |  |  |  |
-| Jasmine |  |  |  |  | 14 |  |  | 2 |  |  |  |
+| Jasmine |  |  |  |  | 15 |  |  | 2 |  |  |  |
 | Falkner | 6 |  |  |  |  |  | 7 | 2 |  |  |  |
 | Bugsy |  | 5 |  |  |  |  |  | 2 |  |  |  |
 | Whitney |  |  | 9 |  |  |  |  | 2 |  |  |  |
@@ -113,7 +113,7 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 
 **Kurt** (20 blocks, 4 places): AzaleaTown [J1] → KurtsHouse ×17 [J1] → SlowpokeWellB1F [J1] → SlowpokeWellEntrance [J1]
 
-**Molly** (13 blocks, 2 places): RuinsOfAlphResearchCenter ×11 [J1] → (expansion script) ×2
+**Molly** (16 blocks, 2 places): RuinsOfAlphResearchCenter ×11 [J1] → (expansion script) ×5
 
 **Oak** (25 blocks, 2 places): MrPokemonsHouse ×2 [J0] → OaksLab ×23 [K ]
 
@@ -126,9 +126,9 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Class | Blocks | Words | Avg words |
 |---|---:|---:|---:|
 | Hiker | 154 | 1619 | 10.5 |
-| Ace Trainer M | 139 | 1798 | 12.9 |
+| Ace Trainer M | 138 | 1794 | 13.0 |
 | Scientist | 125 | 2019 | 16.2 |
-| Schoolboy | 123 | 1473 | 12.0 |
+| Schoolboy | 124 | 1477 | 11.9 |
 | Pokemaniac | 122 | 1500 | 12.3 |
 | Ace Trainer F | 115 | 1298 | 11.3 |
 | Pokefan M | 113 | 1429 | 12.6 |
@@ -136,7 +136,7 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Fisher | 109 | 1220 | 11.2 |
 | Pokefan F | 107 | 1355 | 12.7 |
 | Fat Guy | 104 | 1431 | 13.8 |
-| Gramps | 104 | 1852 | 17.8 |
+| Gramps | 104 | 1858 | 17.9 |
 | Gentleman | 101 | 1394 | 13.8 |
 | Swimmer Guy | 100 | 927 | 9.3 |
 | Cute Girl | 97 | 1473 | 15.2 |
@@ -150,13 +150,13 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Black Belt | 74 | 992 | 13.4 |
 | Picnicker | 73 | 699 | 9.6 |
 | Camper | 70 | 763 | 10.9 |
-| Granny | 70 | 877 | 12.5 |
+| Granny | 70 | 871 | 12.4 |
 | Psychic | 66 | 653 | 9.9 |
 | Youngster | 66 | 722 | 10.9 |
 | Cool Dude | 66 | 856 | 13.0 |
 | Clerk | 58 | 442 | 7.6 |
 | Beauty | 57 | 624 | 10.9 |
-| Mon Icon | 57 | 424 | 7.4 |
+| Mon Icon | 57 | 423 | 7.4 |
 | Gym Guy | 53 | 1128 | 21.3 |
 | Twin | 52 | 403 | 7.8 |
 | Receptionist | 52 | 689 | 13.2 |

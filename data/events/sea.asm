@@ -190,6 +190,18 @@ LookoutFar:
 	advraise ADVC_SEA, 3
 	end
 .Tide:
+; after the sealed hall, the shadow under the water tells the player what they chose
+	advflagcheck ADVF_SEA_SHADOW
+	iffalsefwd .Plain
+	readvar VAR_TIMEOFDAY
+	ifnotequal NITE, .Plain
+	advflagcheck ADVF_HALL_DISTURBED
+	iftrue_jumptext LookoutDisturbedText
+	advflagcheck ADVF_HALL_LEFT
+	iftrue_jumptext LookoutLeftText
+	advflagcheck ADVF_HALL_LISTENED
+	iftrue_jumptext LookoutListenedText
+.Plain:
 	callasm GetTide
 	ifequalfwd TIDE_RISING, .Rising
 	ifequalfwd TIDE_HIGH, .High
@@ -313,3 +325,28 @@ LookoutShadowText:
 	para "A sound like a far"
 	line "song reaches you."
 	done
+
+LookoutDisturbedText:
+	text "Under the dark"
+	line "water there's no"
+	cont "shadow tonight."
+	cont "The sea feels"
+	cont "emptier, and a"
+	cont "little lighter."
+	done
+
+LookoutLeftText:
+	text "Under the water,"
+	line "the long shadow"
+	cont "lies still."
+	cont "Whatever it is,"
+	cont "it's sleeping."
+	done
+
+LookoutListenedText:
+	text "A far song reaches"
+	line "you again, slow,"
+	cont "in time with the"
+	cont "tide."
+	done
+

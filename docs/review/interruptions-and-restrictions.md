@@ -105,6 +105,7 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | GoldenrodCity | 1 | 0 | 0 | 2 | 0 |
 | EcruteakShrineInside | 0 | 0 | 0 | 0 | 3 |
 | data/events/echoes.asm | 3 | 0 | 0 | 0 | 0 |
+| data/events/sea.asm | 3 | 0 | 0 | 0 | 0 |
 | data/events/station.asm | 0 | 0 | 3 | 0 | 0 |
 | LakeOfRage | 0 | 2 | 0 | 0 | 0 |
 | Route37 | 0 | 2 | 0 | 0 | 0 |
@@ -129,7 +130,6 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | ShamoutiShrineRuins | 0 | 0 | 2 | 0 | 0 |
 | Route36 | 0 | 2 | 0 | 0 | 0 |
 | data/events/alph_records.asm | 2 | 0 | 0 | 0 | 0 |
-| data/events/sea.asm | 2 | 0 | 0 | 0 | 0 |
 | UnionCaveB2F | 0 | 1 | 0 | 0 | 0 |
 | IlexForest | 0 | 0 | 1 | 0 | 0 |
 | DragonsDenB1F | 0 | 1 | 0 | 0 | 0 |
@@ -149,7 +149,7 @@ A *scene trigger* fires when the player steps on a square. "Forced movement" mea
 | data/events/quiet_water.asm | 1 | 0 | 0 | 0 | 0 |
 | data/events/sprout_bells.asm | 1 | 0 | 0 | 0 | 0 |
 | data/events/vigil.asm | 1 | 0 | 0 | 0 | 0 |
-| **Total** | 52 | 40 | 7 | 179 | 27 |
+| **Total** | 53 | 40 | 7 | 179 | 27 |
 
 **Reading the table.** Base-game gates are mostly *cosmetic or scheduling* (NPCs that appear by hour, weekday trades and contests). The expansion's gates are *entry conditions to adventures* (night at the Well, morning at the Ilex shrine, a thunderstorm for the Station, dawn at the lake): the first kind never withholds a story; the second can.
 

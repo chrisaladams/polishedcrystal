@@ -2,11 +2,11 @@
 
 # Adventure: Elm research
 
-5 text blocks, 181 words.
+23 text blocks, 672 words.
 
 ## `data/events/elm_research.asm`
 
-**Prof. Elm** · `data/events/elm_research.asm:92`
+**Prof. Elm** · `data/events/elm_research.asm:249`
 
 > Prof. Elm:
 > <PLAYER>! Lyra
@@ -35,7 +35,7 @@
 > Notes. I'll pin
 > mine to the wall!
 
-**Prof. Elm** · `data/events/elm_research.asm:118`
+**Prof. Elm** · `data/events/elm_research.asm:275`
 
 > Prof. Elm: There!
 > Mine are up. Yours
@@ -50,7 +50,7 @@
 > want to wave it
 > around!
 
-**Prof. Elm** · `data/events/elm_research.asm:132`
+**Prof. Elm** · `data/events/elm_research.asm:289`
 
 > Prof. Elm: Hm!
 > Pidgey and Sentret
@@ -63,7 +63,7 @@
 > Isn't that
 > fascinating?
 
-**Prof. Elm** · `data/events/elm_research.asm:144`
+**Prof. Elm** · `data/events/elm_research.asm:301`
 
 > Prof. Elm: All the
 > Hoothoot facing
@@ -75,7 +75,7 @@
 > Keep writing,
 > <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:155`
+**Prof. Elm** · `data/events/elm_research.asm:312`
 
 > Prof. Elm: Birds,
 > owls, and now a
@@ -88,3 +88,252 @@
 > Johto is there.
 > Ask the sages
 > about its bells.
+
+**Prof. Elm** · `data/events/elm_research.asm:325`
+
+> Prof. Elm: The
+> sages of Sprout
+> Tower wrote to me!
+> The bells rang
+> together? Oh, I
+> wish I'd heard it.
+>
+> It's all in your
+> notes. Of course
+> it is. Wonderful
+> work!
+
+**Prof. Elm** · `data/events/elm_research.asm:338`
+
+> Prof. Elm:
+> Propping a flue
+> open, that's all it
+> took? The best
+> answers are always
+> small.
+>
+> Poor Kurt. I bet
+> he's still
+> grumbling about
+> it!
+
+**Prof. Elm** · `data/events/elm_research.asm:351`
+
+> Prof. Elm: A
+> Meowth with a nest
+> of lost scarves!
+> I've lost three
+> pens in Goldenrod.
+> I'm going to look
+> for them.
+>
+> …Don't tell Lyra I
+> said that.
+
+**Prof. Elm** · `data/events/elm_research.asm:363`
+
+> Prof. Elm: Hale
+> wrote that you
+> compared the
+> records together.
+> “Nobody agrees,”
+> he said, and he
+> sounded thrilled.
+>
+> That's science for
+> you!
+
+**Prof. Elm** · `data/events/elm_research.asm:375`
+
+> Prof. Elm: You
+> woke something
+> under the Whirl
+> Islands?! That was
+> brave. Or
+> reckless. Probably
+> both.
+>
+> I'm glad you're in
+> one piece,
+> <PLAYER>.
+
+**Prof. Elm** · `data/events/elm_research.asm:388`
+
+> Prof. Elm: You
+> found a sealed
+> hall under the
+> Whirl Islands, and
+> you left it
+> sleeping?
+>
+> That might be the
+> wisest note on my
+> wall. Some
+> questions can
+> wait.
+
+**Prof. Elm** · `data/events/elm_research.asm:402`
+
+> Prof. Elm: You
+> stood in a sealed
+> hall and listened
+> to the sea
+> breathe? Only you,
+> <PLAYER>.
+>
+> I'd have talked the
+> whole time. I
+> always do.
+
+**Prof. Elm** · `data/events/elm_research.asm:414`
+
+> Prof. Elm: A lake
+> in the Dragon's Den
+> that answers
+> patience, not
+> power? I should
+> tell my students.
+>
+> They'd never
+> believe it.
+
+**Prof. Elm** · `data/events/elm_research.asm:425`
+
+> Prof. Elm:
+> Suicune, at dawn,
+> because you stood
+> still?! Eusine
+> will faint.
+>
+> I'll mail him a
+> card. A very large
+> card.
+
+**Prof. Elm** · `data/events/elm_research.asm:436`
+
+> Prof. Elm: The
+> Station records.
+> I've read them
+> twice now. Forced
+> evolution, and the
+> Cinnabar lab
+> behind it all.
+>
+> It's awful. I'll
+> keep them safe.
+> Thank you for
+> bringing them to
+> me.
+
+**Prof. Elm** · `data/events/elm_research.asm:451`
+
+> Prof. Elm: You
+> were at the top of
+> the Tin Tower at
+> dawn?! What was it
+> like?
+>
+> …No, wait. I read
+> your note. I'm
+> very, very
+> jealous.
+
+**Prof. Elm** · `data/events/elm_research.asm:463`
+
+> Prof. Elm: Have
+> you met Prof. Hale
+> at the Ruins of
+> Alph? He studies
+> the Unown.
+>
+> He's written to me
+> three times about
+> a hum at night.
+> Take your journal!
+
+**Prof. Elm** · `data/events/elm_research.asm:475`
+
+> Prof. Elm: The
+> charcoal burners
+> in Ilex Forest say
+> the old shrine's
+> bell tells them
+> the hour. At first
+> light, they say.
+>
+> Maybe bring that
+> feather along. I'd
+> love to know what
+> you see.
+
+**Prof. Elm** · `data/events/elm_research.asm:489`
+
+> Prof. Elm: I hear
+> Kurt's oven in
+> Azalea has gone
+> cold. There's a
+> charcoal pit in
+> Ilex Forest that
+> might explain why.
+>
+> Just a hunch.
+> Hunches are
+> allowed.
+
+**Prof. Elm** · `data/events/elm_research.asm:502`
+
+> Prof. Elm: A man
+> at Goldenrod
+> Station swears his
+> gloves keep
+> vanishing. Neatly
+> bitten ones.
+> Nobody believes
+> him.
+>
+> I believe him. Go
+> and look,
+> <PLAYER>.
+
+**Prof. Elm** · `data/events/elm_research.asm:516`
+
+> Prof. Elm: The old
+> Olivine Lighthouse
+> has three mirrors
+> on its upper
+> floors. Sailors
+> say the beam
+> answers, if you
+> set them just
+> right.
+>
+> I'd love to know
+> who answers.
+
+**Prof. Elm** · `data/events/elm_research.asm:530`
+
+> Prof. Elm: You've
+> held the feather
+> in the rain? Then
+> try the top of the
+> Tin Tower at first
+> light.
+>
+> If I were a
+> feather, that's
+> where I'd want to
+> be.
+
+**Prof. Elm** · `data/events/elm_research.asm:543`
+
+> Prof. Elm: My
+> radio hisses
+> whenever I pass
+> the Lake of Rage
+> in a thunderstorm.
+> It's very odd.
+>
+> Static usually
+> comes from
+> somewhere. Be
+> careful out there.

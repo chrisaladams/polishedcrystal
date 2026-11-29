@@ -12,5 +12,5 @@ A running list of contradictions and disconnected storylines found, and what was
 | C6 | **Silver's** later scenes (Dragon's Den, Victory Road, Kanto) are thin; the Awakening has none | base maps | open (R3, D6) | arc to be designed with Lance and Clair |
 | C7 | **Orange League introductions** are black title cards, and the Crew's lines explain rules | `BeautifulBeach.asm` etc. | open (R4/R5, D15) | personality, staged introductions |
 | C8 | **Rudy's rules text** was missing a separator ("Water Each at level 50") | `BeautifulBeach.asm:276` | open (R4) | fixed when the Crew is rewritten |
-| C9 | **Alph readings** (message / place / memory) are recorded and read by nothing | `alph_records.asm` | open (R2, D12) | consequences designed in R2 |
-| C10 | **Hall and Station choices** are recorded and read by nothing | `whirl.asm`, `station.asm` | open (R2, D12) | as above |
+| C9 | **Alph readings** (message / place / memory) were recorded and read by nothing | `alph_records.asm` | partly resolved (R2) | Hale and Molly now remember the reading in their later lines; the Spell of the Unown (post-Red) does not yet (R4) |
+| C10 | **Hall and Station choices** were recorded and read by nothing | `whirl.asm`, `station.asm` | partly resolved (R2) | the Hall outcome changes what the Cianwood telescope shows at night and what Elm says; giving the Station records to Elm gets a reaction; *deleting* or *leaving* them still has no consequence: the Rocket Conspiracy (R3, with Silver and the executives) is where it belongs |

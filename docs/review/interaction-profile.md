@@ -8,19 +8,19 @@ Evidence: **STATIC** command counts in each adventure's scripts. It shows the *m
 
 | Adventure | Text boxes (presses) | Choices (yes/no, menus) | Battles started | Items or Pokemon given | Character movement | Pokemon seen or heard | Effects (tint, flash, shake, pan) | Puzzle or timing routines |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|
-| Beneath the Whirl Islands | 68 | 2 | 0 | 0 | 0 | 3 | 25 | 4 |
+| Beneath the Whirl Islands | 80 | 2 | 0 | 0 | 0 | 3 | 25 | 4 |
 | Dragon Legacy | 18 | 2 | 0 | 0 | 0 | 0 | 3 | 2 |
 | Echoes of the Forest | 132 | 6 | 0 | 0 | 0 | 7 | 18 | 0 |
-| Elm research | 49 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Elm research | 190 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | Field Notes | 542 | 4 | 0 | 0 | 0 | 0 | 6 | 0 |
 | Goldenrod lost and found | 44 | 0 | 0 | 1 | 0 | 1 | 1 | 0 |
 | Kurt's season | 34 | 1 | 0 | 1 | 0 | 0 | 5 | 0 |
-| Presence layer / the Three Beasts | 118 | 2 | 0 | 0 | 0 | 6 | 20 | 7 |
+| Presence layer / the Three Beasts | 118 | 2 | 0 | 0 | 0 | 10 | 20 | 7 |
 | Rocket Research Station | 79 | 5 | 0 | 0 | 0 | 1 | 9 | 1 |
-| Secrets of Alph | 161 | 2 | 0 | 0 | 0 | 0 | 6 | 1 |
+| Secrets of Alph | 203 | 2 | 0 | 0 | 0 | 0 | 6 | 1 |
 | Sprout Tower bells | 48 | 0 | 0 | 0 | 0 | 0 | 3 | 1 |
 | Tin Tower dawn | 24 | 0 | 0 | 0 | 0 | 3 | 14 | 0 |
-| **Total** | 1317 | 24 | 0 | 2 | 0 | 21 | 110 | 16 |
+| **Total** | 1512 | 24 | 0 | 2 | 0 | 25 | 110 | 16 |
 
 ## Base-game and Link Edition arcs, for comparison (the adventure catalogue's maps)
 

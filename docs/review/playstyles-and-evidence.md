@@ -28,24 +28,24 @@ MODEL. Which adventures a player of each style *meets*, by the entry rating of e
 
 | Playstyle | Adventures met | Text blocks | Words | Button presses | Reading time (model) |
 |---|---:|---:|---:|---:|---:|
-| Casual: follows the Field Book, talks to who is in the way | 3 of 12 | 119 | 2704 | 752 | 20 min |
-| Explorer: also follows hints and tries visible things | 9 of 12 | 207 | 4013 | 1082 | 29 min |
-| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 275 | 4971 | 1317 | 36 min |
+| Casual: follows the Field Book, talks to who is in the way | 3 of 12 | 143 | 3348 | 935 | 25 min |
+| Explorer: also follows hints and tries visible things | 9 of 12 | 234 | 4698 | 1277 | 34 min |
+| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 302 | 5656 | 1512 | 41 min |
 
 By adventure:
 
 | Adventure | Entry rating | Blocks | Words | Presses | Reading time (model) |
 |---|---|---:|---:|---:|---:|
-| Beneath the Whirl Islands | hinted | 27 | 293 | 68 | 2.0 min |
+| Beneath the Whirl Islands | hinted | 30 | 334 | 80 | 2.3 min |
 | Dragon Legacy | hidden | 5 | 78 | 18 | 0.5 min |
 | Echoes of the Forest | obscure | 33 | 547 | 132 | 3.8 min |
-| Elm research | signposted | 5 | 181 | 49 | 1.3 min |
+| Elm research | signposted | 23 | 672 | 190 | 4.9 min |
 | Field Notes | signposted | 87 | 1903 | 542 | 14.0 min |
 | Goldenrod lost and found | hidden | 9 | 161 | 44 | 1.2 min |
 | Kurt's season | hinted | 8 | 144 | 34 | 1.0 min |
 | Presence layer / the Three Beasts | hinted | 28 | 451 | 118 | 3.2 min |
 | Rocket Research Station | obscure | 25 | 304 | 79 | 2.2 min |
-| Secrets of Alph | signposted | 27 | 620 | 161 | 4.4 min |
+| Secrets of Alph | signposted | 33 | 773 | 203 | 5.6 min |
 | Sprout Tower bells | hinted | 11 | 182 | 48 | 1.3 min |
 | Tin Tower dawn | obscure | 10 | 107 | 24 | 0.7 min |
 
@@ -57,4 +57,4 @@ Whether a player reads an ordinary NPC is their choice, so the base game gets a 
 |---|---:|---:|---:|
 | Lower: scripted scene triggers only | 3220 | 691 | 22 min |
 | Upper: every base-game text block | 81532 | 17156 | 551 min |
-| The expansion, all of it | 4971 | 1317 | 36 min |
+| The expansion, all of it | 5656 | 1512 | 41 min |

@@ -2,11 +2,11 @@
 
 # Awakening of Johto v2 (all new text)
 
-294 text blocks, 5268 words.
+321 text blocks, 5953 words.
 
 ## (expansion script)
 
-**Prof. Hale** · `data/events/alph.asm:86`
+**Prof. Hale** · `data/events/alph.asm:101`
 
 > Prof. Hale: Mind
 > the cables! I keep
@@ -41,7 +41,7 @@
 > not carved!) come
 > and tell me where.
 
-**Prof. Hale** · `data/events/alph.asm:118`
+**Prof. Hale** · `data/events/alph.asm:133`
 
 > Prof. Hale: The
 > hum is faint, and
@@ -53,7 +53,7 @@
 > And watch the
 > cables!
 
-**Prof. Hale** · `data/events/alph.asm:129`
+**Prof. Hale** · `data/events/alph.asm:144`
 
 > Prof. Hale: You
 > heard it too?! And
@@ -69,7 +69,7 @@
 > Now, about that
 > writing…
 
-**Prof. Hale** · `data/events/alph.asm:143`
+**Prof. Hale** · `data/events/alph.asm:158`
 
 > Prof. Hale:
 > Letters floating
@@ -88,7 +88,7 @@
 > it. Someone else
 > may know more.
 
-**Molly** · `data/events/alph.asm:160`
+**Molly** · `data/events/alph.asm:175`
 
 > Molly: Papa says
 > the Unown are just
@@ -99,7 +99,7 @@
 > louder at night.
 > Honest!
 
-**Molly** · `data/events/alph.asm:170`
+**Molly** · `data/events/alph.asm:185`
 
 > Molly: You heard
 > it?! Really?!
@@ -108,26 +108,26 @@
 > believes me! Thank
 > you, thank you!
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:178`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:193`
 
 > A weathered stone,
 > warm from the sun.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:183`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:198`
 
 > You listen again.
 > The low, patient
 > hum is still
 > there.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:190`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:205`
 
 > The stone is
 > silent in the
 > daylight. Maybe at
 > night?
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:197`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:212`
 
 > You stand beside
 > the stone and
@@ -140,26 +140,26 @@
 > when you stop
 > moving.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:209`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:224`
 
 > Old stone, cool
 > to the touch.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:214`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:229`
 
 > The scratches look
 > like plain stone
 > again. But you
 > remember them.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:221`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:236`
 
 > Faint scratches in
 > the wall. They
 > almost look like
 > letters.
 
-**Scene / narration** _(scene)_ · `data/events/alph.asm:228`
+**Scene / narration** _(scene)_ · `data/events/alph.asm:243`
 
 > Letters lift off
 > the stone and hold
@@ -170,6 +170,84 @@
 > You can't read
 > them. But you can
 > remember them.
+
+**Prof. Hale** · `data/events/alph.asm:254`
+
+> Prof. Hale: A
+> message, you said.
+> I've started
+> writing letters to
+> nobody in
+> particular, just
+> in case someone is
+> reading.
+>
+> Molly says that's
+> what I do all day
+> anyway.
+
+**Prof. Hale** · `data/events/alph.asm:268`
+
+> Prof. Hale: A
+> place, you said.
+> I've been marking
+> where each record
+> turned up. Do you
+> know, they almost
+> line up like a
+> road!
+>
+> Molly wants to
+> follow it. I said,
+> after lunch.
+
+**Prof. Hale** · `data/events/alph.asm:282`
+
+> Prof. Hale: A
+> memory, you said.
+> Whose, though?
+> Molly says we
+> should ask
+> politely.
+>
+> I said I'd think
+> about how to ask
+> an Unown anything
+> politely.
+
+**Molly** · `data/events/alph.asm:295`
+
+> Molly: Papa says
+> the Unown are
+> sending a message!
+> I told him it's for
+> me.
+>
+> He says it might
+> be for everyone. I
+> said, me first.
+
+**Molly** · `data/events/alph.asm:306`
+
+> Molly: Papa thinks
+> the Unown are
+> pointing at a
+> place! Can we go?
+> I bet it's full of
+> Unown!
+>
+> He keeps saying
+> “after lunch.”
+
+**Molly** · `data/events/alph.asm:317`
+
+> Molly: A memory!
+> Mine are mostly
+> about snacks.
+>
+> Do you think the
+> Unown remember
+> snacks?
 
 **Scene / narration** _(scene)_ · `data/events/alph_records.asm:155`
 
@@ -472,7 +550,7 @@
 > The burn bends
 > toward it.
 
-**Prof. Elm** · `data/events/elm_research.asm:92`
+**Prof. Elm** · `data/events/elm_research.asm:249`
 
 > Prof. Elm:
 > <PLAYER>! Lyra
@@ -501,7 +579,7 @@
 > Notes. I'll pin
 > mine to the wall!
 
-**Prof. Elm** · `data/events/elm_research.asm:118`
+**Prof. Elm** · `data/events/elm_research.asm:275`
 
 > Prof. Elm: There!
 > Mine are up. Yours
@@ -516,7 +594,7 @@
 > want to wave it
 > around!
 
-**Prof. Elm** · `data/events/elm_research.asm:132`
+**Prof. Elm** · `data/events/elm_research.asm:289`
 
 > Prof. Elm: Hm!
 > Pidgey and Sentret
@@ -529,7 +607,7 @@
 > Isn't that
 > fascinating?
 
-**Prof. Elm** · `data/events/elm_research.asm:144`
+**Prof. Elm** · `data/events/elm_research.asm:301`
 
 > Prof. Elm: All the
 > Hoothoot facing
@@ -541,7 +619,7 @@
 > Keep writing,
 > <PLAYER>.
 
-**Prof. Elm** · `data/events/elm_research.asm:155`
+**Prof. Elm** · `data/events/elm_research.asm:312`
 
 > Prof. Elm: Birds,
 > owls, and now a
@@ -554,6 +632,255 @@
 > Johto is there.
 > Ask the sages
 > about its bells.
+
+**Prof. Elm** · `data/events/elm_research.asm:325`
+
+> Prof. Elm: The
+> sages of Sprout
+> Tower wrote to me!
+> The bells rang
+> together? Oh, I
+> wish I'd heard it.
+>
+> It's all in your
+> notes. Of course
+> it is. Wonderful
+> work!
+
+**Prof. Elm** · `data/events/elm_research.asm:338`
+
+> Prof. Elm:
+> Propping a flue
+> open, that's all it
+> took? The best
+> answers are always
+> small.
+>
+> Poor Kurt. I bet
+> he's still
+> grumbling about
+> it!
+
+**Prof. Elm** · `data/events/elm_research.asm:351`
+
+> Prof. Elm: A
+> Meowth with a nest
+> of lost scarves!
+> I've lost three
+> pens in Goldenrod.
+> I'm going to look
+> for them.
+>
+> …Don't tell Lyra I
+> said that.
+
+**Prof. Elm** · `data/events/elm_research.asm:363`
+
+> Prof. Elm: Hale
+> wrote that you
+> compared the
+> records together.
+> “Nobody agrees,”
+> he said, and he
+> sounded thrilled.
+>
+> That's science for
+> you!
+
+**Prof. Elm** · `data/events/elm_research.asm:375`
+
+> Prof. Elm: You
+> woke something
+> under the Whirl
+> Islands?! That was
+> brave. Or
+> reckless. Probably
+> both.
+>
+> I'm glad you're in
+> one piece,
+> <PLAYER>.
+
+**Prof. Elm** · `data/events/elm_research.asm:388`
+
+> Prof. Elm: You
+> found a sealed
+> hall under the
+> Whirl Islands, and
+> you left it
+> sleeping?
+>
+> That might be the
+> wisest note on my
+> wall. Some
+> questions can
+> wait.
+
+**Prof. Elm** · `data/events/elm_research.asm:402`
+
+> Prof. Elm: You
+> stood in a sealed
+> hall and listened
+> to the sea
+> breathe? Only you,
+> <PLAYER>.
+>
+> I'd have talked the
+> whole time. I
+> always do.
+
+**Prof. Elm** · `data/events/elm_research.asm:414`
+
+> Prof. Elm: A lake
+> in the Dragon's Den
+> that answers
+> patience, not
+> power? I should
+> tell my students.
+>
+> They'd never
+> believe it.
+
+**Prof. Elm** · `data/events/elm_research.asm:425`
+
+> Prof. Elm:
+> Suicune, at dawn,
+> because you stood
+> still?! Eusine
+> will faint.
+>
+> I'll mail him a
+> card. A very large
+> card.
+
+**Prof. Elm** · `data/events/elm_research.asm:436`
+
+> Prof. Elm: The
+> Station records.
+> I've read them
+> twice now. Forced
+> evolution, and the
+> Cinnabar lab
+> behind it all.
+>
+> It's awful. I'll
+> keep them safe.
+> Thank you for
+> bringing them to
+> me.
+
+**Prof. Elm** · `data/events/elm_research.asm:451`
+
+> Prof. Elm: You
+> were at the top of
+> the Tin Tower at
+> dawn?! What was it
+> like?
+>
+> …No, wait. I read
+> your note. I'm
+> very, very
+> jealous.
+
+**Prof. Elm** · `data/events/elm_research.asm:463`
+
+> Prof. Elm: Have
+> you met Prof. Hale
+> at the Ruins of
+> Alph? He studies
+> the Unown.
+>
+> He's written to me
+> three times about
+> a hum at night.
+> Take your journal!
+
+**Prof. Elm** · `data/events/elm_research.asm:475`
+
+> Prof. Elm: The
+> charcoal burners
+> in Ilex Forest say
+> the old shrine's
+> bell tells them
+> the hour. At first
+> light, they say.
+>
+> Maybe bring that
+> feather along. I'd
+> love to know what
+> you see.
+
+**Prof. Elm** · `data/events/elm_research.asm:489`
+
+> Prof. Elm: I hear
+> Kurt's oven in
+> Azalea has gone
+> cold. There's a
+> charcoal pit in
+> Ilex Forest that
+> might explain why.
+>
+> Just a hunch.
+> Hunches are
+> allowed.
+
+**Prof. Elm** · `data/events/elm_research.asm:502`
+
+> Prof. Elm: A man
+> at Goldenrod
+> Station swears his
+> gloves keep
+> vanishing. Neatly
+> bitten ones.
+> Nobody believes
+> him.
+>
+> I believe him. Go
+> and look,
+> <PLAYER>.
+
+**Prof. Elm** · `data/events/elm_research.asm:516`
+
+> Prof. Elm: The old
+> Olivine Lighthouse
+> has three mirrors
+> on its upper
+> floors. Sailors
+> say the beam
+> answers, if you
+> set them just
+> right.
+>
+> I'd love to know
+> who answers.
+
+**Prof. Elm** · `data/events/elm_research.asm:530`
+
+> Prof. Elm: You've
+> held the feather
+> in the rain? Then
+> try the top of the
+> Tin Tower at first
+> light.
+>
+> If I were a
+> feather, that's
+> where I'd want to
+> be.
+
+**Prof. Elm** · `data/events/elm_research.asm:543`
+
+> Prof. Elm: My
+> radio hisses
+> whenever I pass
+> the Lake of Rage
+> in a thunderstorm.
+> It's very odd.
+>
+> Static usually
+> comes from
+> somewhere. Be
+> careful out there.
 
 **Field Note (the player's writing)** _(note)_ · `data/events/field_notes.asm:79`
 
@@ -1747,7 +2074,7 @@
 > pleased with
 > itself.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:87`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:96`
 
 > A flash, and in it
 > a long body of
@@ -1761,7 +2088,7 @@
 > The thunder comes
 > after it is gone.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:101`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:110`
 
 > At the field's
 > edge, a vast shape
@@ -1774,7 +2101,7 @@
 > is gone, and the
 > grass is warm.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:114`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:123`
 
 > In the dawn light
 > the nearest water
@@ -1787,13 +2114,13 @@
 >
 > The day begins.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:127`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:136`
 
 > Nothing unusual
 > has gone through
 > lately.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:133`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:142`
 
 > They say a yellow
 > thing, all static,
@@ -1802,7 +2129,7 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:142`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:151`
 
 > They say something
 > big and warm like
@@ -1812,7 +2139,7 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:152`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:161`
 
 > They say clear
 > water follows
@@ -1822,14 +2149,14 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:199`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:208`
 
 > You look at the
 > ground. Nothing
 > unusual has passed
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:206`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:215`
 
 > Grass is combed
 > flat in long
@@ -1841,7 +2168,7 @@
 > Something fast and
 > yellow is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:218`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:227`
 
 > Deep paw prints,
 > scorched at the
@@ -1851,7 +2178,7 @@
 > Something heavy
 > and warm is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:228`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:237`
 
 > A line of clear
 > wet prints on dry
@@ -1861,7 +2188,7 @@
 > Something pale and
 > cool is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:238`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:247`
 
 > Streaks in the
 > grass and a split
@@ -1870,7 +2197,7 @@
 > clings: it was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:247`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:256`
 
 > Deep paw prints,
 > the scorch gone
@@ -1878,25 +2205,25 @@
 > cooling: it was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:255`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:264`
 
 > Wet prints, fading
 > at last. It was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:93`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:97`
 
 > The lake's far
 > shore, cold and
 > grey.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:99`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:103`
 
 > The water lies
 > clear to the
 > bottom, and quiet.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:105`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:109`
 
 > The water is dark
 > and busy with the
@@ -1904,7 +2231,7 @@
 > the hour to wait
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:113`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:117`
 
 > Dawn. The lake is
 > perfectly still.
@@ -1916,7 +2243,7 @@
 > still and touch
 > nothing. Wait?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:124`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:128`
 
 > You moved! The
 > water ripples and
@@ -1924,7 +2251,7 @@
 >
 > Try again?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:131`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:135`
 
 > The water goes
 > clear to the
@@ -1935,13 +2262,13 @@
 > gone in a splash
 > of light!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:142`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:146`
 
 > You can't wait to
 > tell Eusine. He'd
 > go wild over this!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:148`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:152`
 
 > The Suicune you
 > carry stirs. It
@@ -1995,38 +2322,38 @@
 > was never about
 > force.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:206`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:218`
 
 > The mirror turns
 > toward the city.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:211`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:223`
 
 > The mirror turns
 > toward the sea.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:216`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:228`
 
 > The mirror turns
 > toward the sky.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:221`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:233`
 
 > The mirror turns
 > toward the lamp.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:226`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:238`
 
 > It catches a
 > thread of light
 > and glows.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:232`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:244`
 
 > The mirror holds
 > the light, steady.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:237`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:249`
 
 > Light climbs from
 > mirror to mirror.
@@ -2035,7 +2362,7 @@
 > beam goes out
 > over the sea.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:246`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:258`
 
 > The sea, wide and
 > grey. A note is
@@ -2044,7 +2371,7 @@
 > then the sea, then
 > up to the lamp.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:255`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:267`
 
 > The beam turns, a
 > pale line in the
@@ -2052,19 +2379,19 @@
 > answers it. Not
 > now.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:263`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:275`
 
 > Far out beyond the
 > harbor, three
 > small lights
 > answer the beam.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:270`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:282`
 
 > The sea is dark.
 > The beam turns.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:275`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:287`
 
 > Low tide. Dark
 > rocks stand out of
@@ -2072,32 +2399,32 @@
 > bright sandbars
 > show.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:283`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:295`
 
 > The tide is
 > rising. The
 > sandbars are going
 > under.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:290`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:302`
 
 > High tide. The sea
 > is full and quiet.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:295`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:307`
 
 > The tide is going
 > out. The currents
 > tug at the
 > moorings.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:302`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:314`
 
 > At night the tele-
 > scope shows only
 > black water.
 
-**Scene / narration** _(scene)_ · `data/events/sea.asm:308`
+**Scene / narration** _(scene)_ · `data/events/sea.asm:320`
 
 > Under the water, a
 > long shadow, not a
@@ -2106,6 +2433,30 @@
 >
 > A sound like a far
 > song reaches you.
+
+**Scene / narration** _(scene)_ · `data/events/sea.asm:330`
+
+> Under the dark
+> water there's no
+> shadow tonight.
+> The sea feels
+> emptier, and a
+> little lighter.
+
+**Scene / narration** _(scene)_ · `data/events/sea.asm:339`
+
+> Under the water,
+> the long shadow
+> lies still.
+> Whatever it is,
+> it's sleeping.
+
+**Scene / narration** _(scene)_ · `data/events/sea.asm:347`
+
+> A far song reaches
+> you again, slow,
+> in time with the
+> tide.
 
 **Scene / narration** _(scene)_ · `data/events/sprout_bells.asm:142`
 

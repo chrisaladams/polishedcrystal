@@ -14,14 +14,14 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | base | staged: camera, picture, silhouette or title | 23 | 86 | 16.4 |
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
-| expansion | colour, flash and sound over a static screen | 33 | 64 | 10.7 |
-| expansion | staged: camera, picture, silhouette or title | 2 | 336 | 19.5 |
+| expansion | colour, flash and sound over a static screen | 29 | 60 | 10.9 |
+| expansion | staged: camera, picture, silhouette or title | 6 | 179 | 15.0 |
 
 ## Techniques used (scenes using each)
 
 | Technique | Base game | Expansion |
 |---|---:|---:|
-| Pokemon picture | 9 | 0 |
+| Pokemon picture | 9 | 4 |
 | camera | 5 | 2 |
 | character movement | 60 | 0 |
 | colour | 18 | 35 |
@@ -48,13 +48,13 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 26 | colour, flash and sound over a static screen |
 | `kurt.asm` | `WellEchoFar` | colour | 64 | 3 | colour, flash and sound over a static screen |
 | `lost_found.asm` | `LostFind` | colour, emote/particles | 36 | 9 | colour, flash and sound over a static screen |
-| `presence.asm` | `EnteiSightingScript` | colour, shake | 94 | 7 | colour, flash and sound over a static screen |
-| `presence.asm` | `RaikouSightingScript` | colour, flash, shake | 103 | 6 | colour, flash and sound over a static screen |
-| `presence.asm` | `SuicuneSightingScript` | colour, emote/particles | 64 | 6 | colour, flash and sound over a static screen |
-| `quiet_water.asm` | `QuietWaterFar` | colour, emote/particles | 110 | 32 | colour, flash and sound over a static screen |
+| `presence.asm` | `EnteiSightingScript` | Pokemon picture, colour, shake | 94 | 7 | staged: camera, picture, silhouette or title |
+| `presence.asm` | `RaikouSightingScript` | Pokemon picture, colour, flash, shake | 103 | 6 | staged: camera, picture, silhouette or title |
+| `presence.asm` | `SuicuneSightingScript` | Pokemon picture, colour, emote/particles | 64 | 6 | staged: camera, picture, silhouette or title |
+| `quiet_water.asm` | `QuietWaterFar` | Pokemon picture, colour, emote/particles | 140 | 32 | staged: camera, picture, silhouette or title |
 | `rite.asm` | `DragonLakeFar` | colour, emote/particles | 100 | 18 | colour, flash and sound over a static screen |
 | `sea.asm` | `LighthouseWindowFar` | colour, flash | 112 | 13 | colour, flash and sound over a static screen |
-| `sea.asm` | `LookoutFar` | colour | 64 | 17 | colour, flash and sound over a static screen |
+| `sea.asm` | `LookoutFar` | colour | 64 | 29 | colour, flash and sound over a static screen |
 | `sea.asm` | `MirrorCommon` | colour, flash | 88 | 11 | colour, flash and sound over a static screen |
 | `sprout_bells.asm` | `SproutBellCommon` | colour, flash | 68 | 20 | colour, flash and sound over a static screen |
 | `sprout_bells.asm` | `SproutTower3FPaintingScriptFar` | colour | 36 | 10 | colour, flash and sound over a static screen |

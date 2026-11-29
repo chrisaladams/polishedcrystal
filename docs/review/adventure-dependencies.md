@@ -10,7 +10,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 
 | Adventure | Entry (map, kind, x, y) | Script | Conditions (read from the script) | Hint source | Rating |
 |---|---|---|---|---|---|
-| Beneath the Whirl Islands | CianwoodCity bg (24, 35) | `LookoutFar` | flag ADVF_TIDE_NOTED; flag ADVF_BEACON_ANSWER; flag ADVF_SEA_SHADOW; time of day: NITE; tide: checked | a telescope tile in Cianwood | hidden |
+| Beneath the Whirl Islands | CianwoodCity bg (24, 35) | `LookoutFar` | flag ADVF_TIDE_NOTED; flag ADVF_BEACON_ANSWER; flag ADVF_SEA_SHADOW; flag ADVF_HALL_DISTURBED; flag ADVF_HALL_LEFT; flag ADVF_HALL_LISTENED; time of day: NITE; tide: checked | a telescope tile in Cianwood | hidden |
 | Beneath the Whirl Islands | OlivineLighthouse3F bg (4, 1) | `MirrorFloor3Far` | flag ADVF_BEACON_LIT | mirrors on three floors: the log and the window give the order | hinted |
 | Beneath the Whirl Islands | OlivineLighthouse4F bg (4, 1) | `MirrorFloor4Far` | flag ADVF_BEACON_LIT |  |  |
 | Beneath the Whirl Islands | OlivineLighthouse5F bg (4, 1) | `MirrorFloor5Far` | flag ADVF_BEACON_LIT |  |  |
@@ -23,7 +23,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Echoes of the Forest | IlexForest bg (10, 24) | `EchoesShrineCheck` | ADVC_ECHOES ≥ 3; ADVC_FEATHER ≥ 1; time of day: MORN | feather at first light at the Ilex shrine: no in-game hint beyond the Field Notes | hidden |
 | Echoes of the Forest | IlexForest bg (9, 24) | `EchoesPresentBellFar` | flag ADVF_ECHO1_PRESENT; ADVC_ECHOES ≥ 2 | only after the slip | hinted |
 | Echoes of the Forest | SlowpokeWellB2F bg (6, 11) | `WellPastEntryFar` | flag ADVF_ECHO3_PRESENT; flag ADVF_WELL_ECHO; ADVC_ECHO_WELL ≥ 2; ADVC_FEATHER ≥ 1; time of day: NITE | needs the echo, the feather and night at the water edge | obscure |
-| Elm research | ElmsLab npc (5, 2) | `ElmResearchTalk` | flag ADVF_ELM_JOURNAL; flag ADVF_DAWN_SEEN; flag ADVF_NOTE_ODD_BIRDS; flag ADVF_ELM_Q1_TALKED; flag ADVF_NOTE_OLD_TREE; flag ADVF_ELM_Q2_TALKED; flag ADVF_NOTE_SHORE; flag ADVF_ELM_Q3_TALKED | Elm asks, by phone and in the lab | signposted |
+| Elm research | ElmsLab npc (5, 2) | `ElmResearchTalk` | flag ADVF_ELM_JOURNAL; flag ADVF_DAWN_SEEN; flag ADVF_NOTE_ODD_BIRDS; flag ADVF_ELM_Q1_TALKED; flag ADVF_NOTE_OLD_TREE; flag ADVF_ELM_Q2_TALKED; flag ADVF_NOTE_SHORE; flag ADVF_ELM_Q3_TALKED; flag ADVF_NOTE_BELLS_RESTORED; flag ADVF_ELM_R_BELLS; flag ADVF_NOTE_KURT_FIXED; flag ADVF_ELM_R_KURT; flag ADVF_NOTE_LOST_SOLVED; flag ADVF_ELM_R_LOST; flag ADVF_NOTE_ALPH_READING; flag ADVF_ELM_R_ALPH; flag ADVF_ELM_R_HALL; flag ADVF_HALL_DISTURBED; flag ADVF_HALL_LEFT; flag ADVF_HALL_LISTENED; flag ADVF_NOTE_BREATH; flag ADVF_ELM_R_BREATH; flag ADVF_NOTE_QUIET_WATER; flag ADVF_ELM_R_QUIET; flag ADVF_RECORDS_GIVEN; flag ADVF_ELM_R_RECORDS; flag ADVF_NOTE_VIGIL; flag ADVF_ELM_R_VIGIL; flag ADVF_ELM_L_ALPH; flag ADVF_HALE_MET; flag ADVF_ELM_L_ECHOES; flag ADVF_ELM_L_KURT; flag ADVF_ELM_L_LOST; flag ADVF_NOTE_LOST_CLUES; flag ADVF_ELM_L_SEA; flag ADVF_NOTE_BEACON; flag ADVF_FEATHER_RAIN; flag ADVF_ELM_L_VIGIL; flag ADVF_ELM_L_STATION; flag ADVF_NOTE_STATION_FOUND; ADVC_ECHOES ≥ 1; ENGINE_HIVEBADGE; ENGINE_PLAINBADGE; ENGINE_FOGBADGE; ENGINE_GLACIERBADGE | Elm asks, by phone and in the lab | signposted |
 | Field Notes | ElmsLab bg (4, 1) | `FieldBookFieldNotes` | ADVC_FEATHER ≥ 1 |  |  |
 | Field Notes | ElmsLab bg (5, 1) | `FieldBookFieldNotes` | ADVC_FEATHER ≥ 1 |  |  |
 | Goldenrod lost and found | GoldenrodDeptStore1F bg (0, 2) | `LostStoreFar` | flag ADVF_LOST_STORE | a shelf in the Dept. Store west wall | hidden |
@@ -56,7 +56,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Secrets of Alph | IlexForest bg (11, 24) | `GlyphRecordIlexFar` | flag ADVF_REC_ILEX; flag ADVF_GLYPH_SEEN; time of day: MORN |  |  |
 | Secrets of Alph | RuinsOfAlphEntranceChamber bg (3, 0) | `AlphGlyphWallScriptFar` | flag ADVF_HALE_MET; flag ADVF_GLYPH_SEEN | Hale: "if you find scratches in the walls..." | hinted |
 | Secrets of Alph | RuinsOfAlphOutside bg (14, 12) | `AlphHumSpotScriptFar` | flag ADVF_HALE_MET; flag ADVF_HUM_HEARD; time of day: NITE | Hale says the ruins hum at night, stand outside | hinted |
-| Secrets of Alph | RuinsOfAlphResearchCenter npc (3, 3) | `AlphHaleScriptFar` | flag ADVF_HALE_MET; flag ADVF_ALPH_INTERP; flag ADVF_GLYPH_SEEN; flag ADVF_HUM_HEARD; ADVC_ALPH_RECORDS ≥ 3 | Hale stands in the Research Center, visible | signposted |
+| Secrets of Alph | RuinsOfAlphResearchCenter npc (3, 3) | `AlphHaleScriptFar` | flag ADVF_HALE_MET; flag ADVF_ALPH_INTERP; flag ADVF_GLYPH_SEEN; flag ADVF_HUM_HEARD; flag ADVF_INTERP_MESSAGE; flag ADVF_INTERP_PLACE; ADVC_ALPH_RECORDS ≥ 3 | Hale stands in the Research Center, visible | signposted |
 | Secrets of Alph | SlowpokeWellB2F bg (11, 11) | `GlyphRecordWellFar` | flag ADVF_REC_WELL; flag ADVF_GLYPH_SEEN; flag ADVF_WELL_ECHO |  |  |
 | Secrets of Alph | SproutTower3F bg (4, 0) | `GlyphRecordSproutFar` | flag ADVF_REC_SPROUT; flag ADVF_GLYPH_SEEN; time of day: NITE | scratches that look like letters | hinted |
 | Secrets of Alph | UnionCaveB2F bg (2, 4) | `GlyphRecordUnionFar` | flag ADVF_REC_UNION; flag ADVF_GLYPH_SEEN |  |  |
@@ -78,24 +78,44 @@ An arrow A → B means B's scripts check a flag or counter that A's scripts set.
 
 ```mermaid
 graph LR
-  n0["Echoes of the Forest"] -->|ADVC_ECHOES, ADVC_ECHO_FIRE| n1["Tin Tower dawn"]
-  n2["Elm research"] -->|ADVC_ELM_RESEARCH| n1["Tin Tower dawn"]
-  n3["Kurt's season"] -->|ADVF_WELL_ECHO| n0["Echoes of the Forest"]
-  n3["Kurt's season"] -->|ADVF_WELL_ECHO| n4["Secrets of Alph"]
-  n5["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n0["Echoes of the Forest"]
-  n5["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n1["Tin Tower dawn"]
-  n6["Sprout Tower bells"] -->|ADVC_SPROUT_BELLS| n1["Tin Tower dawn"]
+  n0["Beneath the Whirl Islands"] -->|ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_HALL_L| n1["Elm research"]
+  n2["Dragon Legacy"] -->|ADVF_NOTE_BREATH| n1["Elm research"]
+  n3["Echoes of the Forest"] -->|ADVC_ECHOES| n1["Elm research"]
+  n3["Echoes of the Forest"] -->|ADVC_ECHOES, ADVC_ECHO_FIRE| n4["Tin Tower dawn"]
+  n1["Elm research"] -->|ADVC_ELM_RESEARCH| n4["Tin Tower dawn"]
+  n5["Goldenrod lost and found"] -->|ADVF_NOTE_LOST_CLUES, ADVF_NOTE_LOST_SOLVED| n1["Elm research"]
+  n6["Kurt's season"] -->|ADVF_WELL_ECHO| n3["Echoes of the Forest"]
+  n6["Kurt's season"] -->|ADVF_NOTE_KURT_FIXED| n1["Elm research"]
+  n6["Kurt's season"] -->|ADVF_WELL_ECHO| n7["Secrets of Alph"]
+  n8["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n3["Echoes of the Forest"]
+  n8["Presence layer / the Three Beasts"] -->|ADVF_NOTE_QUIET_WATER| n1["Elm research"]
+  n8["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n4["Tin Tower dawn"]
+  n9["Rocket Research Station"] -->|ADVF_NOTE_STATION_FOUND, ADVF_RECORDS_GIVEN| n1["Elm research"]
+  n7["Secrets of Alph"] -->|ADVF_HALE_MET, ADVF_NOTE_ALPH_READING| n1["Elm research"]
+  n10["Sprout Tower bells"] -->|ADVF_NOTE_BELLS_RESTORED| n1["Elm research"]
+  n10["Sprout Tower bells"] -->|ADVC_SPROUT_BELLS| n4["Tin Tower dawn"]
+  n4["Tin Tower dawn"] -->|ADVF_NOTE_VIGIL| n1["Elm research"]
 ```
 
 | From | To | Through |
 |---|---|---|
+| Beneath the Whirl Islands | Elm research | ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_HALL_LISTENED, ADVF_NOTE_BEACON |
+| Dragon Legacy | Elm research | ADVF_NOTE_BREATH |
+| Echoes of the Forest | Elm research | ADVC_ECHOES |
 | Echoes of the Forest | Tin Tower dawn | ADVC_ECHOES, ADVC_ECHO_FIRE |
 | Elm research | Tin Tower dawn | ADVC_ELM_RESEARCH |
+| Goldenrod lost and found | Elm research | ADVF_NOTE_LOST_CLUES, ADVF_NOTE_LOST_SOLVED |
 | Kurt's season | Echoes of the Forest | ADVF_WELL_ECHO |
+| Kurt's season | Elm research | ADVF_NOTE_KURT_FIXED |
 | Kurt's season | Secrets of Alph | ADVF_WELL_ECHO |
 | Presence layer / the Three Beasts | Echoes of the Forest | ADVC_BEASTS |
+| Presence layer / the Three Beasts | Elm research | ADVF_NOTE_QUIET_WATER |
 | Presence layer / the Three Beasts | Tin Tower dawn | ADVC_BEASTS |
+| Rocket Research Station | Elm research | ADVF_NOTE_STATION_FOUND, ADVF_RECORDS_GIVEN |
+| Secrets of Alph | Elm research | ADVF_HALE_MET, ADVF_NOTE_ALPH_READING |
+| Sprout Tower bells | Elm research | ADVF_NOTE_BELLS_RESTORED |
 | Sprout Tower bells | Tin Tower dawn | ADVC_SPROUT_BELLS |
+| Tin Tower dawn | Elm research | ADVF_NOTE_VIGIL |
 
 Adventures whose scripts check the Rainbow Feather (`ADVC_FEATHER`): Echoes of the Forest, Field Notes, Sprout Tower bells, Tin Tower dawn.
 
@@ -109,7 +129,7 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVC_ALPH` | alph.asm, alph_records.asm | - | NOTHING READS IT |
 | `ADVC_BEASTS` | presence.asm | echoes.asm, vigil.asm | read by other content |
 | `ADVC_DAWN` | vigil.asm | - | NOTHING READS IT |
-| `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm | echoes.asm, vigil.asm | read by other content |
+| `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm | echoes.asm, elm_research.asm, vigil.asm | read by other content |
 | `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm | echoes.asm, vigil.asm | read by other content |
 | `ADVC_ECHO_WELL` | SlowpokeWellPast.asm, echoes.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVC_ELM_RESEARCH` | Route30.asm, Route31.asm, elm_research.asm | elm_research.asm, vigil.asm | read by other content |
@@ -146,9 +166,25 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_ECHO3_PRESENT` | echoes.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVF_ECHO3_SHAFT` | SlowpokeWellPast.asm | SlowpokeWellPast.asm | once-only guard (read only where set) |
 | `ADVF_ELM_JOURNAL` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_L_ALPH` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_L_ECHOES` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_L_KURT` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_L_LOST` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_L_SEA` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_L_STATION` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_L_VIGIL` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_Q1_TALKED` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_Q2_TALKED` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_Q3_TALKED` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_ALPH` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_BELLS` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_BREATH` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_HALL` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_KURT` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_LOST` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_QUIET` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_RECORDS` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
+| `ADVF_ELM_R_VIGIL` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ENTEI_END` | beast_ends.asm | beast_ends.asm | once-only guard (read only where set) |
 | `ADVF_EUSINE_PAGE` | presence.asm | quiet_water.asm | read by other content |
 | `ADVF_EXEC_ARCHER` | station.asm | station.asm | once-only guard (read only where set) |
@@ -157,15 +193,15 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_EXEC_PROTON` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_FEATHER_LIGHT` | field_notes.asm | - | NOTHING READS IT |
 | `ADVF_GLYPH_SEEN` | alph.asm | alph.asm, alph_records.asm | read by other content |
-| `ADVF_HALE_MET` | alph.asm | RuinsOfAlphResearchCenter.asm, alph.asm | read by other content |
-| `ADVF_HALL_DISTURBED` | whirl.asm | whirl.asm | once-only guard (read only where set) |
-| `ADVF_HALL_LEFT` | whirl.asm | whirl.asm | once-only guard (read only where set) |
-| `ADVF_HALL_LISTENED` | whirl.asm | whirl.asm | once-only guard (read only where set) |
+| `ADVF_HALE_MET` | alph.asm | RuinsOfAlphResearchCenter.asm, alph.asm, elm_research.asm | read by other content |
+| `ADVF_HALL_DISTURBED` | whirl.asm | elm_research.asm, sea.asm, whirl.asm | read by other content |
+| `ADVF_HALL_LEFT` | whirl.asm | elm_research.asm, sea.asm, whirl.asm | read by other content |
+| `ADVF_HALL_LISTENED` | whirl.asm | elm_research.asm, sea.asm, whirl.asm | read by other content |
 | `ADVF_HALL_OPENED` | whirl.asm | whirl.asm | once-only guard (read only where set) |
 | `ADVF_HUM_HEARD` | alph.asm | alph.asm | once-only guard (read only where set) |
 | `ADVF_INTERP_MEMORY` | alph_records.asm | - | NOTHING READS IT |
-| `ADVF_INTERP_MESSAGE` | alph_records.asm | - | NOTHING READS IT |
-| `ADVF_INTERP_PLACE` | alph_records.asm | - | NOTHING READS IT |
+| `ADVF_INTERP_MESSAGE` | alph_records.asm | alph.asm | read by other content |
+| `ADVF_INTERP_PLACE` | alph_records.asm | alph.asm | read by other content |
 | `ADVF_KURT_FIXED` | kurt.asm | kurt.asm | once-only guard (read only where set) |
 | `ADVF_KURT_OVEN` | kurt.asm | kurt.asm | once-only guard (read only where set) |
 | `ADVF_KURT_PAID` | kurt.asm | kurt.asm | once-only guard (read only where set) |
@@ -178,7 +214,7 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_QUIET_DONE` | quiet_water.asm | quiet_water.asm | once-only guard (read only where set) |
 | `ADVF_RAIKOU_END` | beast_ends.asm | beast_ends.asm | once-only guard (read only where set) |
 | `ADVF_RECORDS_DELETED` | station.asm | station.asm | once-only guard (read only where set) |
-| `ADVF_RECORDS_GIVEN` | station.asm | station.asm | once-only guard (read only where set) |
+| `ADVF_RECORDS_GIVEN` | station.asm | elm_research.asm, station.asm | read by other content |
 | `ADVF_RECORDS_LEFT` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_SAW_ENTEI` | presence.asm | - | NOTHING READS IT |
 | `ADVF_SAW_RAIKOU` | presence.asm | - | NOTHING READS IT |
@@ -197,5 +233,5 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
 
-**19 of 90 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_INTERP_MESSAGE`, `ADVF_INTERP_PLACE`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**17 of 106 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 

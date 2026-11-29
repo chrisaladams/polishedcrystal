@@ -2079,7 +2079,7 @@
 
 > Nidorino: Gyun…
 
-**Ivy** · `maps/IvysLab.asm:221`
+**Mon Icon** · `maps/IvysLab.asm:221`
 
 > Nidorino: Gyun!
 

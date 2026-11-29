@@ -2,7 +2,7 @@
 
 # Character: Molly
 
-13 text blocks, 233 words, in 2 places. Order: by progression stage, then map.
+16 text blocks, 298 words, in 2 places. Order: by progression stage, then map.
 
 **Molly** · RuinsOfAlphResearchCenter · `maps/RuinsOfAlphResearchCenter.asm:620`
 
@@ -119,7 +119,7 @@
 > the nearer statue
 > on its left!
 
-**Molly** · (expansion script) · `data/events/alph.asm:160`
+**Molly** · (expansion script) · `data/events/alph.asm:175`
 
 > Molly: Papa says
 > the Unown are just
@@ -130,7 +130,7 @@
 > louder at night.
 > Honest!
 
-**Molly** · (expansion script) · `data/events/alph.asm:170`
+**Molly** · (expansion script) · `data/events/alph.asm:185`
 
 > Molly: You heard
 > it?! Really?!
@@ -138,3 +138,37 @@
 > Papa never
 > believes me! Thank
 > you, thank you!
+
+**Molly** · (expansion script) · `data/events/alph.asm:295`
+
+> Molly: Papa says
+> the Unown are
+> sending a message!
+> I told him it's for
+> me.
+>
+> He says it might
+> be for everyone. I
+> said, me first.
+
+**Molly** · (expansion script) · `data/events/alph.asm:306`
+
+> Molly: Papa thinks
+> the Unown are
+> pointing at a
+> place! Can we go?
+> I bet it's full of
+> Unown!
+>
+> He keeps saying
+> “after lunch.”
+
+**Molly** · (expansion script) · `data/events/alph.asm:317`
+
+> Molly: A memory!
+> Mine are mostly
+> about snacks.
+>
+> Do you think the
+> Unown remember
+> snacks?

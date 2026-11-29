@@ -26,7 +26,7 @@ Frames: `docs/album-screens/album-reading.png` (header, notes, the three-choice 
 
 ## Not done yet (honest list)
 
-- **Hints for adventures the player has not found** cannot live in the Album (a page appears only once it has a note). Those hints belong to people and places (rumors, Elm, sages) and are the next R2 item (D2).
+- **Hints for adventures the player has not found** cannot live in the Album (a page appears only once it has a note). First pass: Elm points at seven of them when talked to in his lab (`data/events/elm_research.asm`, `refinement-log.md` batch 5). Phone calls, town rumors and changes in the world are still to do (D2).
 - **Conclusions** are one paragraph each; five pages have none because their adventures are being redesigned (Echoes, the Beasts, the Whirl Islands, the Vigil's role in the overall ending, and others). D10 is not satisfied by this work alone.
 - **Illustrations** and Pokémon imagery on pages (D3): not started.
 - A page for the **overall Awakening conclusion** (D16): not started.

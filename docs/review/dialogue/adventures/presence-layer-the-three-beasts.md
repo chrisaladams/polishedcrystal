@@ -6,7 +6,7 @@
 
 ## `data/events/presence.asm`
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:87`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:96`
 
 > A flash, and in it
 > a long body of
@@ -20,7 +20,7 @@
 > The thunder comes
 > after it is gone.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:101`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:110`
 
 > At the field's
 > edge, a vast shape
@@ -33,7 +33,7 @@
 > is gone, and the
 > grass is warm.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:114`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:123`
 
 > In the dawn light
 > the nearest water
@@ -46,13 +46,13 @@
 >
 > The day begins.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:127`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:136`
 
 > Nothing unusual
 > has gone through
 > lately.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:133`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:142`
 
 > They say a yellow
 > thing, all static,
@@ -61,7 +61,7 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:142`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:151`
 
 > They say something
 > big and warm like
@@ -71,7 +71,7 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:152`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:161`
 
 > They say clear
 > water follows
@@ -81,14 +81,14 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:199`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:208`
 
 > You look at the
 > ground. Nothing
 > unusual has passed
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:206`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:215`
 
 > Grass is combed
 > flat in long
@@ -100,7 +100,7 @@
 > Something fast and
 > yellow is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:218`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:227`
 
 > Deep paw prints,
 > scorched at the
@@ -110,7 +110,7 @@
 > Something heavy
 > and warm is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:228`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:237`
 
 > A line of clear
 > wet prints on dry
@@ -120,7 +120,7 @@
 > Something pale and
 > cool is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:238`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:247`
 
 > Streaks in the
 > grass and a split
@@ -129,7 +129,7 @@
 > clings: it was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:247`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:256`
 
 > Deep paw prints,
 > the scorch gone
@@ -137,7 +137,7 @@
 > cooling: it was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:255`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:264`
 
 > Wet prints, fading
 > at last. It was
@@ -145,19 +145,19 @@
 
 ## `data/events/quiet_water.asm`
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:93`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:97`
 
 > The lake's far
 > shore, cold and
 > grey.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:99`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:103`
 
 > The water lies
 > clear to the
 > bottom, and quiet.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:105`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:109`
 
 > The water is dark
 > and busy with the
@@ -165,7 +165,7 @@
 > the hour to wait
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:113`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:117`
 
 > Dawn. The lake is
 > perfectly still.
@@ -177,7 +177,7 @@
 > still and touch
 > nothing. Wait?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:124`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:128`
 
 > You moved! The
 > water ripples and
@@ -185,7 +185,7 @@
 >
 > Try again?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:131`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:135`
 
 > The water goes
 > clear to the
@@ -196,13 +196,13 @@
 > gone in a splash
 > of light!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:142`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:146`
 
 > You can't wait to
 > tell Eusine. He'd
 > go wild over this!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:148`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:152`
 
 > The Suicune you
 > carry stirs. It

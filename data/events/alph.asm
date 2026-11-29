@@ -16,7 +16,7 @@ AlphHaleScriptFar:
 	end
 .Again:
 	advflagcheck ADVF_ALPH_INTERP
-	iftruefwd .NotYet
+	iftruefwd .Interpreted
 	advatleast ADVC_ALPH_RECORDS, 3
 	iftrue AlphHaleRecordsFar
 .NotYet:
@@ -29,10 +29,25 @@ AlphHaleScriptFar:
 	jumpopenedtext AlphHaleHumText
 .Glyph:
 	jumpopenedtext AlphHaleGlyphText
+.Interpreted:
+; Hale remembers which reading the player chose
+	advflagcheck ADVF_INTERP_MESSAGE
+	iftrue_jumpopenedtext AlphHaleAfterMessageText
+	advflagcheck ADVF_INTERP_PLACE
+	iftrue_jumpopenedtext AlphHaleAfterPlaceText
+	jumpopenedtext AlphHaleAfterMemoryText
 
 AlphMollyEarlyScriptFar:
 	faceplayer
 	opentext
+	advflagcheck ADVF_ALPH_INTERP
+	iffalsefwd .NoReading
+	advflagcheck ADVF_INTERP_MESSAGE
+	iftrue_jumpopenedtext AlphMollyAfterMessageText
+	advflagcheck ADVF_INTERP_PLACE
+	iftrue_jumpopenedtext AlphMollyAfterPlaceText
+	jumpopenedtext AlphMollyAfterMemoryText
+.NoReading:
 	advflagcheck ADVF_HUM_HEARD
 	iftruefwd .Heard
 	jumpopenedtext AlphMollyText
@@ -234,3 +249,76 @@ AlphGlyphText2:
 	line "them. But you can"
 	cont "remember them."
 	done
+
+AlphHaleAfterMessageText:
+	text "Prof. Hale: A"
+	line "message, you said."
+	cont "I've started"
+	cont "writing letters to"
+	cont "nobody in"
+	cont "particular, just"
+	cont "in case someone is"
+	cont "reading."
+	para "Molly says that's"
+	line "what I do all day"
+	cont "anyway."
+	done
+
+AlphHaleAfterPlaceText:
+	text "Prof. Hale: A"
+	line "place, you said."
+	cont "I've been marking"
+	cont "where each record"
+	cont "turned up. Do you"
+	cont "know, they almost"
+	cont "line up like a"
+	cont "road!"
+	para "Molly wants to"
+	line "follow it. I said,"
+	cont "after lunch."
+	done
+
+AlphHaleAfterMemoryText:
+	text "Prof. Hale: A"
+	line "memory, you said."
+	cont "Whose, though?"
+	cont "Molly says we"
+	cont "should ask"
+	cont "politely."
+	para "I said I'd think"
+	line "about how to ask"
+	cont "an Unown anything"
+	cont "politely."
+	done
+
+AlphMollyAfterMessageText:
+	text "Molly: Papa says"
+	line "the Unown are"
+	cont "sending a message!"
+	cont "I told him it's for"
+	cont "me."
+	para "He says it might"
+	line "be for everyone. I"
+	cont "said, me first."
+	done
+
+AlphMollyAfterPlaceText:
+	text "Molly: Papa thinks"
+	line "the Unown are"
+	cont "pointing at a"
+	cont "place! Can we go?"
+	cont "I bet it's full of"
+	cont "Unown!"
+	para "He keeps saying"
+	line "“after lunch.”"
+	done
+
+AlphMollyAfterMemoryText:
+	text "Molly: A memory!"
+	line "Mine are mostly"
+	cont "about snacks."
+	para "Do you think the"
+	line "Unown remember"
+	cont "snacks?"
+	done
+
