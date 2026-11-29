@@ -37,6 +37,18 @@ RecogClairFar:
 RecogDojoFar:
 	jumptextfaceplayer RecogDojoText
 
+CelebiFollowedFar:
+; (R4-4) hScriptVar = TRUE if the player has followed Celebi into the past at least once (any of the four Echoes). Sammy and Prof. Oak say so, lightly.
+	advatleast ADVC_ECHOES, 1
+	iftruefwd .Yes
+	advatleast ADVC_ECHO_FIRE, 1
+	iftruefwd .Yes
+	advatleast ADVC_ECHO_WELL, 1
+	iftruefwd .Yes
+	advatleast ADVC_ECHO_SCALE, 1
+.Yes:
+	end
+
 '''
 
 T = {}

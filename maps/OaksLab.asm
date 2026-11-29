@@ -58,6 +58,12 @@ Oak:
 	showtext OakWasSammyMemoryText
 	scene_end
 	opentext
+	farscall CelebiFollowedFar ; (R4-4: a player who followed Celebi into the past is known to Oak)
+	iffalsefwd .NoFollow
+	advflagset ADVF_CELEBI_OAK
+	writetext OakFollowedCelebiText
+	promptbutton
+.NoFollow:
 	verbosegiveitem MASTER_BALL, iffalse_endtext
 	setevent EVENT_OAK_WAS_SAMMY
 	writetext OakWasSammyThanksText
@@ -699,6 +705,19 @@ OakWasSammyMemoryText:
 	line "that was all my"
 	cont "life! Here, with"
 	cont "my thanks!"
+	done
+
+OakFollowedCelebiText:
+	text "Oak: ...And Celebi"
+	line "has taken you into"
+	cont "the past as well?"
+	para "Then you know what"
+	line "I know: it isn't"
+	cont "running from the"
+	cont "world. It's looking"
+	cont "for company."
+	para "Keep it good"
+	line "company, will you?"
 	done
 
 OakWasSammyThanksText:

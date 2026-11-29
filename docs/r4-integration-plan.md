@@ -31,6 +31,6 @@ Each batch: a short design note in this file's register, the change, a test that
 | Jasmine, Chuck, Clair, Morty | R4-2 | **first pass, tested** (batch 30); Lance, Silver, Lyra, Elm's phone, the Well's keeper remain |
 | C7 the Orange Crew's voices | R4-3 | **first pass, text** (batch 31); staged introductions remain (R5) |
 | C8 Rudy's rules text | R4-3 | **resolved** (batch 31) |
-| C5 Celebi and the movie campaigns | R4-4 | planned |
+| C5 Celebi and the movie campaigns | R4-4 | **part one done** (Sammy and Oak, batch 32); Echoes beats, Cinnabar and Kanto connections remain |
 | D17 distribution and pacing | R4-5 | planned (analysis first) |
 | The endgame's closure and the character endings | R4-6 | planned |

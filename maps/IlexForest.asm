@@ -1450,6 +1450,10 @@ IlexForestSammyScene:
 	scene_restore
 	showemote EMOTE_SHOCK, ILEXFOREST_SAMMY, 15
 	showtext .SammyText
+	farscall CelebiFollowedFar ; (R4-4: Celebi's through-line: a player it has taken into the past)
+	iffalsefwd .SammyDone
+	showtext .SammyKnowsText
+.SammyDone:
 	turnobject ILEXFOREST_SAMMY, LEFT
 	musicfadeout MUSIC_CELESTIAL_TOWER_BW, 8 ; (a farewell)
 	cry CELEBI
@@ -1515,6 +1519,19 @@ IlexForestSammyScene:
 	line "never forget you!"
 	done
 
+.SammyKnowsText:
+	text "Sammy: Celebi"
+	line "keeps looking at"
+	cont "you like it"
+	cont "already knows you."
+	para "Has it taken you"
+	line "back, to somewhere"
+	cont "old? It did that"
+	cont "to me, too."
+	para "It isn't scary. It"
+	line "just wants someone"
+	cont "to come along."
+	done
 .GoneText:
 	text "Sammy and Celebi"
 	line "vanish into the"
