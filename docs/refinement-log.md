@@ -141,3 +141,5 @@ Batch 31 results: full regression 115 pass, 0 fail (run before the Crew edit was
 ## Batch 32 limits (R4-4, part one: Celebi's through-line)
 
 First pass: two lines, one helper. **Not done in this batch:** the *Voice of the Forest* campaign scenes are not changed (a player who has not yet met Sammy meets him as before); Celebi's small beats *inside* the four Echoes (that it learns the player's name by the fourth: `celebi-design.md` section 7) are not added; the Cinnabar lab Celebi event and the Kanto light connections from the Awakening are the rest of R4-4. Sammy's line is not replayed (his scene is the post-Red cinematic): its branch is checked in the source; Oak's is played.
+
+R4-4 closing note (batch 32): the **Cinnabar Lab Celebi event is deliberately unchanged**: the scene already shows Celebi's rescue, and a line saying the player knows this Celebi would describe what the staging shows (editorial standard, D1). The Awakening's light connection to Kanto is Oak's line above; no further Kanto connection is planned. Celebi's beats inside the four Echoes remain open for R5 (they are staging, not text).
