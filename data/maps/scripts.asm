@@ -1010,6 +1010,7 @@ INCLUDE "maps/RocketStation2F.asm"
 INCLUDE "maps/EmberHollow.asm"
 INCLUDE "maps/StormHollow.asm"
 INCLUDE "maps/SuicuneCove.asm"
+INCLUDE "maps/DragonsDenPast.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

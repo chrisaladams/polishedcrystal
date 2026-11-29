@@ -29,6 +29,7 @@ SlipMaps:
 	map_id ILEX_FOREST_PAST
 	map_id SLOWPOKE_WELL_PAST
 	map_id BURNED_TOWER_PAST
+	map_id DRAGONS_DEN_PAST
 	db -1
 
 EchoesShrineCheck:

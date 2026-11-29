@@ -433,7 +433,7 @@
 > have the time for
 > the likes of you!
 
-**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:201`
+**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:207`
 
 > …
 > Listen.
@@ -445,7 +445,7 @@
 > I don't need it.
 > Here. Take it.
 
-**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:213`
+**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:219`
 
 > Humph. Are you
 > through here?
@@ -453,13 +453,13 @@
 > Then stay out of
 > my way.
 
-**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:221`
+**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:227`
 
 > Humph. You don't
 > have any room…
 > Even in your Box…
 
-**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:227`
+**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:233`
 
 > …
 > What? <PLAYER>?
@@ -479,7 +479,7 @@
 > the greatest #-
 > mon trainer…
 
-**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:247`
+**Rival** · DragonsDenB1F · `maps/DragonsDenB1F.asm:253`
 
 > …
 >

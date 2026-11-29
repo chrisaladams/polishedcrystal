@@ -6,20 +6,20 @@
 
 ## `data/events/rite.asm`
 
-**Scene / narration** _(scene)_ · `data/events/rite.asm:139`
+**Scene / narration** _(scene)_ · `data/events/rite.asm:167`
 
 > The lake is black
 > and still. The
 > stone at its edge
 > is worn smooth.
 
-**Scene / narration** _(scene)_ · `data/events/rite.asm:146`
+**Scene / narration** _(scene)_ · `data/events/rite.asm:174`
 
 > The water rises
 > and falls, slow,
 > in its old way.
 
-**Scene / narration** _(scene)_ · `data/events/rite.asm:152`
+**Scene / narration** _(scene)_ · `data/events/rite.asm:180`
 
 > A worn flat stone.
 > The water rises
@@ -30,13 +30,13 @@
 > repeat it, in your
 > own time. Try?
 
-**Scene / narration** _(scene)_ · `data/events/rite.asm:163`
+**Scene / narration** _(scene)_ · `data/events/rite.asm:191`
 
 > The water is not
 > answered. It waits
 > Try again?
 
-**Scene / narration** _(scene)_ · `data/events/rite.asm:169`
+**Scene / narration** _(scene)_ · `data/events/rite.asm:197`
 
 > The water rises
 > and answers back:

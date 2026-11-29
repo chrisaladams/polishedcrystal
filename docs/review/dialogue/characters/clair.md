@@ -143,11 +143,11 @@
 > Even I haven't
 > been approved!
 
-**Clair** · DragonsDenB1F · `maps/DragonsDenB1F.asm:98`
+**Clair** · DragonsDenB1F · `maps/DragonsDenB1F.asm:104`
 
 > Wait!
 
-**Clair** · DragonsDenB1F · `maps/DragonsDenB1F.asm:102`
+**Clair** · DragonsDenB1F · `maps/DragonsDenB1F.asm:108`
 
 > Clair: I'm sorry
 > about this.
@@ -155,7 +155,7 @@
 > Here, take this as
 > my apology.
 
-**Clair** · DragonsDenB1F · `maps/DragonsDenB1F.asm:110`
+**Clair** · DragonsDenB1F · `maps/DragonsDenB1F.asm:116`
 
 > That contains
 > Dragon Pulse.

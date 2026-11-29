@@ -2,7 +2,7 @@
 
 # J6 Badges 7-8: Blackthorn and the road to the League
 
-198 text blocks, 2548 words.
+199 text blocks, 2559 words.
 
 ## BlackthornCity _(landmark BLACKTHORN_CITY)_
 
@@ -1127,11 +1127,11 @@
 
 ## DragonsDenB1F _(landmark DRAGONS_DEN)_
 
-**Clair** · `maps/DragonsDenB1F.asm:98`
+**Clair** · `maps/DragonsDenB1F.asm:104`
 
 > Wait!
 
-**Clair** · `maps/DragonsDenB1F.asm:102`
+**Clair** · `maps/DragonsDenB1F.asm:108`
 
 > Clair: I'm sorry
 > about this.
@@ -1139,7 +1139,7 @@
 > Here, take this as
 > my apology.
 
-**Clair** · `maps/DragonsDenB1F.asm:110`
+**Clair** · `maps/DragonsDenB1F.asm:116`
 
 > That contains
 > Dragon Pulse.
@@ -1148,7 +1148,7 @@
 > it, you don't have
 > to take it.
 
-**Sign / inspected thing** _(sign)_ · `maps/DragonsDenB1F.asm:133`
+**Sign / inspected thing** _(sign)_ · `maps/DragonsDenB1F.asm:139`
 
 > Dragon Shrine
 >
@@ -1158,7 +1158,7 @@
 > said to have lived
 > in Dragon's Den.
 
-**Rival** · `maps/DragonsDenB1F.asm:201`
+**Rival** · `maps/DragonsDenB1F.asm:207`
 
 > …
 > Listen.
@@ -1170,7 +1170,7 @@
 > I don't need it.
 > Here. Take it.
 
-**Rival** · `maps/DragonsDenB1F.asm:213`
+**Rival** · `maps/DragonsDenB1F.asm:219`
 
 > Humph. Are you
 > through here?
@@ -1178,13 +1178,13 @@
 > Then stay out of
 > my way.
 
-**Rival** · `maps/DragonsDenB1F.asm:221`
+**Rival** · `maps/DragonsDenB1F.asm:227`
 
 > Humph. You don't
 > have any room…
 > Even in your Box…
 
-**Rival** · `maps/DragonsDenB1F.asm:227`
+**Rival** · `maps/DragonsDenB1F.asm:233`
 
 > …
 > What? <PLAYER>?
@@ -1204,7 +1204,7 @@
 > the greatest #-
 > mon trainer…
 
-**Rival** · `maps/DragonsDenB1F.asm:247`
+**Rival** · `maps/DragonsDenB1F.asm:253`
 
 > …
 >
@@ -1213,7 +1213,7 @@
 > Learn to stay out
 > of my way…
 
-**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:258`
+**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:264`
 
 > The Shrine ahead
 > is home to the
@@ -1224,16 +1224,16 @@
 > You're not allowed
 > to just go in!
 
-**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:269`
+**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:275`
 
 > You! How dare you
 > enter uninvited!
 
-**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:274`
+**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:280`
 
 > S-strong!
 
-**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:280`
+**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:286`
 
 > Not even the power
 > of dragons could
@@ -1245,17 +1245,17 @@
 > our Master is
 > looking for.
 
-**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:292`
+**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:298`
 
 > You shouldn't be
 > in here!
 
-**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:297`
+**Dragon Tamer** _(trainer)_ · `maps/DragonsDenB1F.asm:303`
 
 > No! I was
 > defeated!
 
-**Ace Trainer M** _(trainer)_ · `maps/DragonsDenB1F.asm:304`
+**Ace Trainer M** _(trainer)_ · `maps/DragonsDenB1F.asm:310`
 
 > Dan: Soon I'll
 > get permission
@@ -1272,18 +1272,18 @@
 > our Master's
 > approval.
 
-**Ace Trainer M** _(trainer)_ · `maps/DragonsDenB1F.asm:321`
+**Ace Trainer M** _(trainer)_ · `maps/DragonsDenB1F.asm:327`
 
 > Dan: I may not
 > use dragons, but
 > I'm still strong!
 
-**Ace Trainer M** _(trainer)_ · `maps/DragonsDenB1F.asm:327`
+**Ace Trainer M** _(trainer)_ · `maps/DragonsDenB1F.asm:333`
 
 > Dan: You were
 > even stronger!
 
-**Ace Trainer F** _(trainer)_ · `maps/DragonsDenB1F.asm:334`
+**Ace Trainer F** _(trainer)_ · `maps/DragonsDenB1F.asm:340`
 
 > Cara: Dragons are
 > difficult to
@@ -1294,45 +1294,55 @@
 > They're not for
 > everyone.
 
-**Ace Trainer F** _(trainer)_ · `maps/DragonsDenB1F.asm:345`
+**Ace Trainer F** _(trainer)_ · `maps/DragonsDenB1F.asm:351`
 
 > Cara: Do you want
 > to train dragons
 > too?
 
-**Ace Trainer F** _(trainer)_ · `maps/DragonsDenB1F.asm:351`
+**Ace Trainer F** _(trainer)_ · `maps/DragonsDenB1F.asm:357`
 
 > Cara: Oh yikes,
 > I lost!
 
-**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:358`
+**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:364`
 
 > It was like having
 > to battle Lance.
 
-**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:363`
+**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:369`
 
 > It's a stranger we
 > don't know.
 
-**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:368`
+**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:374`
 
 > Ouchies.
 
-**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:374`
+**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:380`
 
 > We'll tell on you.
 >
 > Master will be
 > angry with you.
 
-**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:381`
+**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:387`
 
 > Who are you?
 
-**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:385`
+**Twin** _(trainer)_ · `maps/DragonsDenB1F.asm:391`
 
 > Meanie.
+
+## DragonsDenPast _(landmark DRAGONS_DEN)_
+
+**Celebi** · `maps/DragonsDenPast.asm:69`
+
+> Celebi chirps, a
+> small green sound
+> in the torchlight.
+>
+> Go home?
 
 ## Route45 _(landmark ROUTE_45)_
 

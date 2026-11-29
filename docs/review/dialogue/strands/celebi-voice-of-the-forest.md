@@ -2,7 +2,7 @@
 
 # Strand: Celebi: Voice of the Forest
 
-137 text blocks.
+138 text blocks.
 
 ## IlexForest
 
@@ -1530,3 +1530,13 @@
 > It seems ready to
 > take you home.
 > Go back?
+
+## DragonsDenPast
+
+**Celebi** · `maps/DragonsDenPast.asm:69`
+
+> Celebi chirps, a
+> small green sound
+> in the torchlight.
+>
+> Go home?

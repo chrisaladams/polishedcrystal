@@ -101,7 +101,35 @@ DragonLakeFar:
 	checkflag ENGINE_RISINGBADGE
 	iffalse_jumptext DragonLakePlainText
 	advflagcheck ADVF_BREATH_DONE
+	iffalsefwd .Trial
+; the trial done and the feather in the pocket: the water remembers its first rite (Echoes 4, data/events/echoes_scale.asm)
+	advatleast ADVC_ECHO_SCALE, 3
 	iftrue_jumptext DragonLakeDoneText
+	advatleast ADVC_FEATHER, 1
+	iffalse_jumptext DragonLakeDoneText
+	opentext
+	writetext EchoScaleOfferText
+	yesorno
+	iffalse_endtext
+	closetext
+	advflagset ADVF_ECHO4_ENTERED
+	advatleast ADVC_ECHO_SCALE, 1
+	iftruefwd .Go
+	advraise ADVC_ECHO_SCALE, 1
+.Go:
+	scene_begin
+	musicfadeout MUSIC_NONE, 8
+	scene_tint TINT_GREEN
+	showemote EMOTE_SPARKLE_GREEN, PLAYER, 20
+	cry CELEBI
+	scene_tint TINT_WHITE
+	playsound SFX_WARP_TO
+	special Special_FadeBlackQuickly
+	special Special_ReloadSpritesNoPalettes
+	scene_end
+	warp DRAGONS_DEN_PAST, 7, 17
+	end
+.Trial:
 	opentext
 	writetext DragonLakeOfferText
 	yesorno

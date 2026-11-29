@@ -2151,7 +2151,7 @@
 > Amphy: …
 > …Pa… paloo…
 
-**Mon Icon** · `maps/OlivineLighthouse6F.asm:237`
+**Jasmine** · `maps/OlivineLighthouse6F.asm:237`
 
 > Amphy: Palu!
 > Palulu!

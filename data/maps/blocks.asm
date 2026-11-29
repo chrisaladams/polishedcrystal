@@ -1874,6 +1874,10 @@ SECTION "SuicuneCove_BlockData", ROMX
 SuicuneCove_BlockData:
 	INCBIN "maps/SuicuneCove.ablk.lzp"
 
+SECTION "DragonsDenPast_BlockData", ROMX
+DragonsDenPast_BlockData:
+	INCBIN "maps/DragonsDenPast.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

@@ -641,6 +641,7 @@ ENDM
 	map_const EMBER_HOLLOW,                                8,  8 ; 26
 	map_const STORM_HOLLOW,                                8,  8 ; 27
 	map_const SUICUNE_COVE,                                8,  8 ; 28
+	map_const DRAGONS_DEN_PAST,                           10, 10 ; 29
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

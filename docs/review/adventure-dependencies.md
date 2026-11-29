@@ -18,8 +18,12 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Beneath the Whirl Islands | WhirlIslandB2F bg (11, 11) | `WhirlGapFar` | ADVC_SEA ≥ 3; tide: low | after the lookout shadow, low tide at the B2F wall | obscure |
 | Beneath the Whirl Islands | WhirlIslandSealedHall bg (9, 14) | `WhirlHallPoolFar` | flag ADVF_HALL_DISTURBED; flag ADVF_HALL_LEFT; flag ADVF_HALL_LISTENED | in the hall | signposted |
 | Beneath the Whirl Islands | WhirlIslandTideCave bg (6, 2) | `WhirlHallDoorFar` | flag ADVF_HALL_OPENED | in the tide cave | hinted |
-| Dragon Legacy | DragonsDenB1F bg (19, 20) | `DragonLakeFar` | flag ADVF_BREATH_DONE; ENGINE_RISINGBADGE; Rising Badge | the stone at the lake with the badge | hidden |
+| Dragon Legacy | DragonsDenB1F bg (19, 20) | `DragonLakeFar` | flag ADVF_BREATH_DONE; ADVC_ECHO_SCALE ≥ 3; ADVC_FEATHER ≥ 1; ADVC_ECHO_SCALE ≥ 1; ENGINE_RISINGBADGE; Rising Badge | the stone at the lake with the badge | hidden |
 | Echoes of the Forest | BurnedTowerB1F bg (12, 14) | `FirePastEntryFar` | flag ADVF_ECHO2_PRESENT; ADVC_ECHO_FIRE ≥ 2; ADVC_FEATHER ≥ 1; ADVC_BEASTS ≥ 1; EVENT_RELEASED_THE_BEASTS; time of day: NITE | needs a beast sighting, the feather and night at a basement wall | obscure |
+| Echoes of the Forest | DragonsDenB1F bg (18, 24) | `EchoScalePresentFar` | ADVC_ECHO_SCALE ≥ 3 |  |  |
+| Echoes of the Forest | DragonsDenPast npc (10, 11) | `EchoScaleDratiniFar` | (none) |  |  |
+| Echoes of the Forest | DragonsDenPast npc (6, 14) | `EchoScaleElderFar` | flag ADVF_ECHO4_DONE |  |  |
+| Echoes of the Forest | DragonsDenPast npc (9, 10) | `EchoScaleRinFar` | flag ADVF_ECHO4_DONE; flag ADVF_ECHO4_ELDER |  |  |
 | Echoes of the Forest | IlexForest bg (10, 24) | `EchoesShrineCheck` | ADVC_ECHOES ≥ 3; ADVC_FEATHER ≥ 1; time of day: MORN | feather at first light at the Ilex shrine: no in-game hint beyond the Field Notes | hidden |
 | Echoes of the Forest | IlexForest bg (9, 24) | `EchoesPresentBellFar` | flag ADVF_ECHO1_PRESENT; ADVC_ECHOES ≥ 2 | only after the slip | hinted |
 | Echoes of the Forest | SlowpokeWellB2F bg (6, 11) | `WellPastEntryFar` | flag ADVF_ECHO3_PRESENT; flag ADVF_WELL_ECHO; ADVC_ECHO_WELL ≥ 2; ADVC_FEATHER ≥ 1; time of day: NITE | needs the echo, the feather and night at the water edge | obscure |
@@ -85,7 +89,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Sprout Tower bells | SproutTower3F npc (11, 3) | `SproutSageRenScriptFar` | ADVC_SPROUT_BELLS ≥ 3 | sages in the tower | signposted |
 | Tin Tower dawn | TinTowerRoof step (6, 8) | `TinTowerDawnVigilFar` | flag ADVF_VIGIL_DONE; flag ADVF_FEATHER_RAIN; flag ADVF_NOTE_LYRA_SAW; ADVC_FEATHER ≥ 1; ADVC_SPROUT_BELLS ≥ 3; ADVC_ECHO_FIRE ≥ 2; ADVC_ECHOES ≥ 2; ADVC_ALPH_RECORDS ≥ 1; ADVC_BEASTS ≥ 1; ADVC_ELM_RESEARCH ≥ 1; EVENT_FOUGHT_HO_OH; key item RAINBOW_WING; time of day: MORN | feather in the rain, then dawn on the roof: no hint | obscure |
 
-**Ratings across 74 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 41.
+**Ratings across 78 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 45.
 
 ## Dependencies between adventures
 
@@ -94,7 +98,9 @@ An arrow A → B means B's scripts check a flag or counter that A's scripts set.
 ```mermaid
 graph LR
   n0["Beneath the Whirl Islands"] -->|ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_HALL_L| n1["Elm research"]
+  n2["Dragon Legacy"] -->|ADVC_ECHO_SCALE| n3["Echoes of the Forest"]
   n2["Dragon Legacy"] -->|ADVF_NOTE_BREATH| n1["Elm research"]
+  n3["Echoes of the Forest"] -->|ADVC_ECHO_SCALE| n2["Dragon Legacy"]
   n3["Echoes of the Forest"] -->|ADVC_ECHOES| n1["Elm research"]
   n3["Echoes of the Forest"] -->|ADVC_ECHOES, ADVC_ECHO_FIRE| n4["Tin Tower dawn"]
   n1["Elm research"] -->|ADVC_ELM_RESEARCH| n4["Tin Tower dawn"]
@@ -115,7 +121,9 @@ graph LR
 | From | To | Through |
 |---|---|---|
 | Beneath the Whirl Islands | Elm research | ADVF_HALL_DISTURBED, ADVF_HALL_LEFT, ADVF_HALL_LISTENED, ADVF_NOTE_BEACON |
+| Dragon Legacy | Echoes of the Forest | ADVC_ECHO_SCALE |
 | Dragon Legacy | Elm research | ADVF_NOTE_BREATH |
+| Echoes of the Forest | Dragon Legacy | ADVC_ECHO_SCALE |
 | Echoes of the Forest | Elm research | ADVC_ECHOES |
 | Echoes of the Forest | Tin Tower dawn | ADVC_ECHOES, ADVC_ECHO_FIRE |
 | Elm research | Tin Tower dawn | ADVC_ELM_RESEARCH |
@@ -132,7 +140,7 @@ graph LR
 | Sprout Tower bells | Tin Tower dawn | ADVC_SPROUT_BELLS |
 | Tin Tower dawn | Elm research | ADVF_NOTE_VIGIL |
 
-Adventures whose scripts check the Rainbow Feather (`ADVC_FEATHER`): Echoes of the Forest, Field Notes, Sprout Tower bells, Tin Tower dawn.
+Adventures whose scripts check the Rainbow Feather (`ADVC_FEATHER`): Dragon Legacy, Echoes of the Forest, Field Notes, Sprout Tower bells, Tin Tower dawn.
 
 
 ## State that nothing reads (dead ends)
@@ -146,9 +154,10 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVC_DAWN` | vigil.asm | - | NOTHING READS IT |
 | `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm | echoes.asm, elm_research.asm, vigil.asm | read by other content |
 | `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm | echoes.asm, vigil.asm | read by other content |
+| `ADVC_ECHO_SCALE` | echoes_scale.asm, rite.asm | DragonsDenB1F.asm, echoes_scale.asm, rite.asm | read by other content |
 | `ADVC_ECHO_WELL` | SlowpokeWellPast.asm, echoes.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVC_ELM_RESEARCH` | Route30.asm, Route31.asm, elm_research.asm | elm_research.asm, vigil.asm | read by other content |
-| `ADVC_FEATHER` | Route29.asm | Route29.asm, Route30.asm, Route31.asm, echoes.asm, field_notes.asm, sprout_bells.asm, vigil.asm | read by other content |
+| `ADVC_FEATHER` | Route29.asm | Route29.asm, Route30.asm, Route31.asm, echoes.asm, field_notes.asm, rite.asm, sprout_bells.asm, vigil.asm | read by other content |
 | `ADVC_GOLDENROD` | lost_found.asm | lost_found.asm | once-only guard (read only where set) |
 | `ADVC_KURT` | kurt.asm | - | NOTHING READS IT |
 | `ADVC_QUIET` | quiet_water.asm | - | NOTHING READS IT |
@@ -182,6 +191,10 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_ECHO3_KEEPER` | SlowpokeWellPast.asm | SlowpokeWellPast.asm | once-only guard (read only where set) |
 | `ADVF_ECHO3_PRESENT` | echoes.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVF_ECHO3_SHAFT` | SlowpokeWellPast.asm | SlowpokeWellPast.asm | once-only guard (read only where set) |
+| `ADVF_ECHO4_DONE` | echoes_scale.asm | DragonsDenPast.asm, echoes_scale.asm | read by other content |
+| `ADVF_ECHO4_ELDER` | echoes_scale.asm | echoes_scale.asm | once-only guard (read only where set) |
+| `ADVF_ECHO4_ENTERED` | rite.asm | - | NOTHING READS IT |
+| `ADVF_ECHO4_PRESENT` | echoes_scale.asm | - | NOTHING READS IT |
 | `ADVF_ELM_JOURNAL` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_L_ALPH` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
 | `ADVF_ELM_L_ECHOES` | elm_research.asm | elm_research.asm | once-only guard (read only where set) |
@@ -256,5 +269,5 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
 
-**17 of 114 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**19 of 119 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 

@@ -16,7 +16,7 @@ DragonsDenB1F_MapScriptHeader:
 	coord_event 19, 30, SCENE_DRAGONSDENB1F_CLAIR_GIVES_TM, DragonsDenB1FClairTrigger
 
 	def_bg_events
-	bg_event 18, 24, BGEVENT_JUMPTEXT, DragonsDenShrineSignText
+	bg_event 18, 24, BGEVENT_READ, DragonsDenShrineSignScript
 	bg_event 19, 20, BGEVENT_READ, DragonsDenB1FLakeScript
 	bg_event 33, 29, BGEVENT_ITEM + REVIVE, EVENT_DRAGONS_DEN_B1F_HIDDEN_REVIVE
 	bg_event 21, 17, BGEVENT_ITEM + MAX_POTION, EVENT_DRAGONS_DEN_B1F_HIDDEN_MAX_POTION
@@ -43,6 +43,12 @@ DragonsDenB1F_MapScriptHeader:
 
 DragonsDenB1FLakeScript:
 	farsjump DragonLakeFar
+
+DragonsDenShrineSignScript:
+; the scale-shaped stone the first rite left (data/events/echoes_scale.asm)
+	advatleast ADVC_ECHO_SCALE, 2
+	iffalse_jumptext DragonsDenShrineSignText
+	farsjump EchoScalePresentFar
 
 DragonsDenB1FRivalCallback:
 	checkevent EVENT_BEAT_RIVAL_IN_MT_MOON

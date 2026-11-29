@@ -2,7 +2,7 @@
 
 # Adventure: Echoes of the Forest
 
-33 text blocks, 547 words.
+47 text blocks, 886 words.
 
 ## `maps/IlexForestPast.asm`
 
@@ -208,9 +208,19 @@
 > take you home.
 > Go back?
 
+## `maps/DragonsDenPast.asm`
+
+**Celebi** · `maps/DragonsDenPast.asm:69`
+
+> Celebi chirps, a
+> small green sound
+> in the torchlight.
+>
+> Go home?
+
 ## `data/events/echoes.asm`
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:83`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:84`
 
 > The moss on the
 > shrine glows dimly
@@ -222,12 +232,12 @@
 > listening. Hold
 > still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:95`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:96`
 
 > Moss on a bark-
 > worn trunk.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:100`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:101`
 
 > A bronze bell is
 > hung low on the
@@ -241,25 +251,25 @@
 > no one has untied
 > it.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:114`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:115`
 
 > The bell, silent
 > in its old cloth.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:119`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:120`
 
 > The air here won't
 > hold a memory.
 > You can't save now.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:169`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:170`
 
 > Black water. A
 > drip falls, and
 > the dark answers
 > late.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:176`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:177`
 
 > The water holds
 > the echo, and the
@@ -270,25 +280,25 @@
 > listening. Hold
 > still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:187`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:188`
 
 > The stone lip of
 > the water is worn
 > smooth, as if by
 > many hands.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:194`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:195`
 
 > The worn stone
 > lip, smooth as a
 > bowl.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:247`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:248`
 
 > Scorched stone,
 > cold and black.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:252`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:253`
 
 > The scorched wall
 > is warm, and the
@@ -299,7 +309,7 @@
 > remembers a fire.
 > Hold still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:263`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:264`
 
 > A scorched beam in
 > the wall. The burn
@@ -307,8 +317,174 @@
 > then bends toward
 > the beam.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:271`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:272`
 
 > The scorched beam.
 > The burn bends
 > toward it.
+
+## `data/events/echoes_scale.asm`
+
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:94`
+
+> The water rises
+> and falls, slow,
+> as it always has.
+> The feather in
+> your pocket warms.
+>
+> Something here
+> remembers the
+> first time. Hold
+> still?
+
+**Elder** · `data/events/echoes_scale.asm:106`
+
+> Elder: Tonight the
+> youngest of us
+> answers the water,
+> as every Master
+> has, since the
+> first.
+>
+> She has failed
+> twice. I will not
+> help her. If she
+> cannot answer it,
+> she cannot lead.
+>
+> …You may talk to
+> her. A stranger is
+> not help. A
+> stranger is only
+> company.
+
+**Elder** · `data/events/echoes_scale.asm:125`
+
+> Elder: The water
+> answered. I did
+> not help, and
+> neither, strictly,
+> did you.
+>
+> Let her think so.
+> Let the clan
+> remember a scale
+> was given tonight.
+
+**Rin** · `data/events/echoes_scale.asm:137`
+
+> Rin: Who are you?
+> Don't answer. I'm
+> busy.
+>
+> Go and talk to the
+> Elder if you want
+> to be useful.
+
+**Rin** · `data/events/echoes_scale.asm:146`
+
+> Rin: Fine. You may
+> watch. You may NOT
+> laugh.
+>
+> The water gives
+> four beats. I
+> answer them. That's
+> all. Listen.
+
+**Rin** · `data/events/echoes_scale.asm:156`
+
+> Rin: …Too early.
+> Again too early!
+> The water's beat is
+> slower than I
+> think it is.
+>
+> It's always slower
+> than I think it
+> is.
+
+**Rin** · `data/events/echoes_scale.asm:167`
+
+> Rin: Could you
+> count with me? Not
+> help. Count.
+>
+> Don't tell the
+> Elder.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:175`
+
+> The water stays
+> still. Rin glares
+> at it, not at you.
+>
+> Rin: Again.
+> Please?
+
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:183`
+
+> The water answers
+> back, once, twice,
+> and again, and a
+> thin blue shape
+> rises out of the
+> lake and looks at
+> Rin.
+>
+> Rin: …It's a
+> Dratini. It's
+> looking at me. Why
+> is it looking at
+> me?
+>
+> Rin: I did it. We
+> did it. Don't tell
+> anyone. I mean it.
+> …Thank you.
+
+**Rin** · `data/events/echoes_scale.asm:202`
+
+> Rin: I'm going to
+> name it something
+> dignified. Don't
+> ask what.
+>
+> And if anyone
+> asks, I answered
+> the water by
+> myself.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:213`
+
+> The little Dratini
+> peeks at you from
+> the water, then
+> flicks its tail
+> and ducks back
+> down.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:222`
+
+> A stone shaped
+> like a scale is
+> set into the
+> shrine's wall. It's
+> old and smooth,
+> and one edge is
+> worn the way a
+> thumb would wear
+> it.
+>
+> You know who gave
+> it, and who
+> pretended she
+> hadn't.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:238`
+
+> The scale-shaped
+> stone, worn at one
+> edge by an old
+> thumb.

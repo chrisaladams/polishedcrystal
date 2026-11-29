@@ -44,6 +44,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_ECHO2_BOY, FieldNoteEcho2Boy, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO2_TRAINER, FieldNoteEcho2Trainer, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO2_NOW, FieldNoteEcho2Now, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO4_RITE, FieldNoteEcho4Rite, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO4_NOW, FieldNoteEcho4Now, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_KURT_OVEN, FieldNoteKurtOven, ADVALBUM_KURT
 	field_note ADVF_NOTE_KURT_AIR, FieldNoteKurtAir, ADVALBUM_KURT
 	field_note ADVF_NOTE_KURT_FIXED, FieldNoteKurtFixed, ADVALBUM_KURT
@@ -996,6 +998,36 @@ FieldNoteCoveDrink:
 	cont "lunch theory needs"
 	cont "a footnote: bring"
 	cont "a drink."
+	done
+
+FieldNoteEcho4Rite:
+	text "The Dragon's Den,"
+	line "long ago."
+	para "A young master"
+	line "couldn't answer the"
+	cont "water, and the"
+	cont "Elder wouldn't help"
+	cont "her. So I counted"
+	cont "the beats with"
+	cont "her. She said not"
+	cont "to tell anyone."
+	cont "When the water"
+	cont "answered, a"
+	cont "Dratini rose."
+	done
+
+FieldNoteEcho4Now:
+	text "The Dragon's Den,"
+	line "now."
+	para "There's a"
+	line "scale-shaped stone"
+	cont "set into the"
+	cont "shrine's wall that"
+	cont "wasn't there"
+	cont "before. Or it was"
+	cont "always there, and"
+	cont "I never looked. I"
+	cont "know whose it is."
 	done
 
 FieldNoteStationFound:

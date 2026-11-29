@@ -136,7 +136,7 @@ def slice2_slip_registry_and_save_lock(ctx):
     """The slip registry names only the past maps; the save menu writes nothing there and saves everywhere else."""
     from qa.gb import saves
     g = new_game(ctx)
-    PAST_MAPS = ['ILEX_FOREST_PAST', 'SLOWPOKE_WELL_PAST', 'BURNED_TOWER_PAST']      # every episode adds its map here
+    PAST_MAPS = ['ILEX_FOREST_PAST', 'SLOWPOKE_WELL_PAST', 'BURNED_TOWER_PAST', 'DRAGONS_DEN_PAST']      # every episode adds its map here
     ctx.expect(slip_maps(g) == [map_ids(m) for m in PAST_MAPS], 'the slip registry should hold exactly the past maps (%s)' % slip_maps(g))
     before = saves.dump_sram(g)
     F.teleport(g, *map_ids('ILEX_FOREST_PAST'), 10, 26, settle=60)

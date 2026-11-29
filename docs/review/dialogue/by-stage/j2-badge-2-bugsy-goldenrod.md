@@ -5955,7 +5955,7 @@
 > trust you as a
 > trainer.
 
-**Gramps** · `maps/DayCare.asm:347`
+**Granny** · `maps/DayCare.asm:347`
 
 > You have no room
 > for this, even in

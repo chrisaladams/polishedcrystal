@@ -67,6 +67,7 @@ DEF ADVC_TRAIL_ENTEI   EQU 13 ; Entei's trail: how many different maps its track
 DEF ADVC_STATION       EQU 14 ; The Rocket Research Station: 1 found (behind the Lake of Rage, in a storm), 2 power restored, 3 the records decided
 DEF ADVC_QUIET         EQU 11 ; The Quiet Water (Suicune): 1 the water has cleared for the player
 DEF ADVC_KURT          EQU 17 ; Azalea, Kurt's season: 1 saw the oven fail, 2 learned what a kiln needs, 3 the oven burns
+DEF ADVC_ECHO_SCALE    EQU 15 ; Echoes of the Forest 4, The First Scale: 1 slipped to the Dragon Clan's first rite, 2 helped the young master answer the water, 3 saw the present's answer
 
 ; flags 0 to 255: story discoveries
 DEF ADVF_DAWN_SEEN        EQU 0 ; the dawn sighting on Route 29 has played
@@ -193,6 +194,11 @@ DEF ADVF_STORM_SEEN       EQU 115 ; the hollow has been seen from the way in
 ; Suicune's cove (data/events/suicune_cove.asm)
 DEF ADVF_COVE_SEEN        EQU 116 ; the cove has been seen from the way in
 DEF ADVF_COVE_DONE        EQU 117 ; Suicune has been given something clean to drink
+; Echoes of the Forest 4, The First Scale (maps/DragonsDenPast.asm, data/events/echoes_scale.asm)
+DEF ADVF_ECHO4_ENTERED    EQU 118
+DEF ADVF_ECHO4_ELDER      EQU 119 ; the Elder has been listened to
+DEF ADVF_ECHO4_DONE       EQU 120 ; the young master answered the water
+DEF ADVF_ECHO4_PRESENT    EQU 121 ; the present's scale-stone has been seen
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -264,6 +270,8 @@ DEF ADVF_COVE_DONE        EQU 117 ; Suicune has been given something clean to dr
 	const ADVF_NOTE_STORM_RAIKOU    ; following the lightning, and Raikou
 	const ADVF_NOTE_COVE            ; the hidden cove behind the clear water
 	const ADVF_NOTE_COVE_DRINK      ; Suicune drinks
+	const ADVF_NOTE_ECHO4_RITE      ; the first rite at the Dragon's Den lake
+	const ADVF_NOTE_ECHO4_NOW       ; the scale-shaped stone in the Den shrine
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

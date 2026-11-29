@@ -541,7 +541,7 @@
 > Now your #mon
 > knows Counter.
 
-**Snes** · `maps/CeladonDeptStore3F.asm:75`
+**Wii** · `maps/CeladonDeptStore3F.asm:75`
 
 > Clerk: You can't
 > afford it!
@@ -598,7 +598,7 @@
 > Try them out for
 > yourself!
 
-**Snes** · `maps/CeladonDeptStore3F.asm:203`
+**Wii** · `maps/CeladonDeptStore3F.asm:203`
 
 > Clerk: Well, if
 > you say so.
@@ -1572,7 +1572,7 @@
 
 ## CeladonHomeDecorStore4F _(landmark CELADON_CITY)_
 
-**Big Lapras** · `maps/CeladonHomeDecorStore4F.asm:33`
+**Big Snorlax** · `maps/CeladonHomeDecorStore4F.asm:33`
 
 > Clerk: You can't
 > afford it!
@@ -2931,7 +2931,7 @@
 
 > I choked!
 
-**Spark** · `maps/RocketHideoutB4F.asm:576`
+**Blanche** · `maps/RocketHideoutB4F.asm:576`
 
 > Candela: You're
 > stronger than I
