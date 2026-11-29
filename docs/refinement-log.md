@@ -134,3 +134,5 @@ First pass: a line each, in the leader's own voice. **Not done in this batch:** 
 ## Batch 31 limits (R4-3, the Orange Crew)
 
 First pass: text only, in the leaders' own manner; no mechanics changed, nothing new staged. **Not done:** the black title cards of the introductions are still the black cards (the staged introductions are R5, per C7); Drake is separate and untouched; the losers' lines, the rematch prompt (`OrangeLeagueRematchText`) and the closed-season line are shared across the Crew and were not given individual voices. The test reads the source, not the screen: how the lines read in play is not measured.
+
+Batch 31 results: full regression 115 pass, 0 fail (run before the Crew edit was built); general 108 pass, 0 fail (on the ROM with the Crew text); `test_crew` and `test_recognition` pass on the rebuilt ROM. No existing test plays the Orange League bouts: the Crew's mechanics are unchanged and were not replayed in this batch.
