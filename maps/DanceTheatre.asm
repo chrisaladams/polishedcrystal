@@ -25,6 +25,7 @@ DanceTheatre_MapScriptHeader:
 	object_event  3,  6, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, DanceTheatreGrannyText, -1
 	object_event  1, 10, SPRITE_LADY, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_GREEN, OBJECTTYPE_COMMAND, jumptextfaceplayer, DanceTheatreLadyText, -1
 	object_event  4, 12, SPRITE_GRANNY, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, PAL_NPC_PURPLE, OBJECTTYPE_SCRIPT, 0, DanceTheatreKimonoCupScript, -1
+	object_event  9,  9, SPRITE_MORTY, SPRITEMOVEDATA_STANDING_LEFT, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, DanceTheatreMortyScript, -1
 
 GenericTrainerKimono_girlNaoko:
 	assert !DEF(TRAINERPAL_NAOKO) ; the default TRAINERPAL_KIMONO_GIRL is hers
@@ -519,3 +520,7 @@ DanceTheatreKimonoCupScript:
 	text "That's the end of"
 	line "the dance for now."
 	done
+
+DanceTheatreMortyScript:
+; Morty watches the sisters rehearse (data/events/theatre.asm)
+	farsjump TheatreMortyInviteFar

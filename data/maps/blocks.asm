@@ -1910,6 +1910,10 @@ SECTION "WhirlIslandTideRun_BlockData", ROMX
 WhirlIslandTideRun_BlockData:
 	INCBIN "maps/WhirlIslandTideRun.ablk.lzp"
 
+SECTION "DanceStage_BlockData", ROMX
+DanceStage_BlockData:
+	INCBIN "maps/DanceStage.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

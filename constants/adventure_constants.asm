@@ -240,6 +240,13 @@ DEF ADVF_RUN_S2           EQU 158
 DEF ADVF_RUN_S3           EQU 159
 DEF ADVF_RUN_PARTED       EQU 160 ; the sea parted for Lugia's song (the currents are gone for good)
 DEF ADVF_RUN_DONE         EQU 161 ; Lugia has risen beneath the player
+; The Ecruteak dance theatre (maps/DanceStage.asm, data/events/theatre.asm)
+DEF ADVF_THEATRE_ASKED    EQU 162 ; Morty has invited the player to the rehearsal
+DEF ADVF_THEATRE_DONE     EQU 163 ; the five sisters have been put where each is happy: the first performance has been given
+DEF ADVF_THEATRE_T_FIRE   EQU 164 ; figures already shown in a performance (so a new one is welcomed as new)
+DEF ADVF_THEATRE_T_BEASTS EQU 165
+DEF ADVF_THEATRE_T_HOOH   EQU 166
+DEF ADVF_THEATRE_T_LUGIA  EQU 167
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -335,6 +342,8 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_TIDE_RUN        ; the Tide Run: the sluice wheels and the currents
 	const ADVF_NOTE_STUDENTS        ; Chuck's students
 	const ADVF_NOTE_LUGIA_PASSES    ; Lugia rises beneath the boat
+	const ADVF_NOTE_THEATRE         ; the rehearsal at the dance theatre
+	const ADVF_NOTE_THEATRE_SHOW    ; the dance remembers what I have seen
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -368,6 +377,7 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const ADVALBUM_SEA
 	const ADVALBUM_DRAGON
 	const ADVALBUM_STATION
+	const ADVALBUM_THEATRE
 DEF NUM_ADVALBUM_PAGES EQU const_value
 
 ; reward points: places where an adventure ends and a reward could be attached (data/events/rewards.asm). Every point is a no-op until the
@@ -388,4 +398,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_ARCHIVE          ; the Archive answers
 	const REWARD_SIGNAL           ; the Station's signal shut down
 	const REWARD_WHIRL_LUGIA      ; Lugia rises beneath the player (a sighting: not a capture)
+	const REWARD_THEATRE          ; the first performance at the dance theatre
 DEF NUM_REWARD_POINTS EQU const_value

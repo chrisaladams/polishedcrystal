@@ -94,6 +94,8 @@ FieldNotesTable:
 	field_note ADVF_NOTE_STATION_RECORDS, FieldNoteStationRecords, ADVALBUM_STATION
 	field_note ADVF_NOTE_TOWER, FieldNoteTower, ADVALBUM_STATION
 	field_note ADVF_NOTE_SIGNAL, FieldNoteSignal, ADVALBUM_STATION
+	field_note ADVF_NOTE_THEATRE, FieldNoteTheatre, ADVALBUM_THEATRE
+	field_note ADVF_NOTE_THEATRE_SHOW, FieldNoteTheatreShow, ADVALBUM_THEATRE
 	dw -1
 
 FieldNoteFirstLight:
@@ -792,6 +794,35 @@ FieldNoteLugiaPasses:
 	cont "it."
 	done
 
+FieldNoteTheatre:
+	text "Five sisters, five"
+	line "needs, one stage."
+	cont "Naoko leads from"
+	cont "an edge, Sayo"
+	cont "keeps her beat,"
+	cont "Zuki shows her"
+	cont "hairpin, Kuni"
+	cont "copies Zuki and"
+	cont "Miki must stay"
+	cont "awake. They all"
+	cont "stood still at"
+	cont "once, and Naoko"
+	cont "checked for rain."
+	done
+
+FieldNoteTheatreShow:
+	text "Each time I watch,"
+	line "the dance has a"
+	cont "figure more. It"
+	cont "dances what I have"
+	cont "seen: the fire,"
+	cont "the three roads,"
+	cont "the dawn, the"
+	cont "deep. Morty says"
+	cont "it has always"
+	cont "grown."
+	done
+
 FieldNoteVigil:
 	text "The Tin Tower, at"
 	line "dawn."
@@ -1290,6 +1321,7 @@ AdvAlbumPages:
 	adv_album_page ADVF_NOTE_LUGIA_PASSES, AlbumHeaderSea, AlbumHeaderSeaDone
 	adv_album_page ADVF_NOTE_LEGACY_DONE, AlbumHeaderDragonOpen, AlbumHeaderDragonDone
 	adv_album_page ADVF_NOTE_SIGNAL, AlbumHeaderStationOpen, AlbumHeaderStationDone
+	adv_album_page ADVF_NOTE_THEATRE_SHOW, AlbumHeaderTheatreOpen, AlbumHeaderTheatreDone
 
 AlbumHeaderFeather:
 	text "The Rainbow"
@@ -1476,5 +1508,29 @@ AlbumHeaderStationDone:
 	cont "is quiet, and the"
 	cont "people who ran it"
 	cont "have gone."
+	done
+
+AlbumHeaderTheatreOpen:
+	text "Ecruteak's Dance"
+	line "Theatre"
+	para "The sisters are"
+	line "rehearsing an old"
+	cont "dance and cannot"
+	cont "agree where anyone"
+	cont "stands. Morty is"
+	cont "watching, with a"
+	cont "Gastly."
+	done
+
+AlbumHeaderTheatreDone:
+	text "Ecruteak's Dance"
+	line "Theatre"
+	para "The dance has"
+	line "grown to hold what"
+	cont "I have seen. The"
+	cont "sisters will"
+	cont "perform it"
+	cont "whenever someone"
+	cont "watches."
 	done
 

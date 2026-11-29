@@ -11,7 +11,7 @@ Status: **hooks prepared and wired; no reward is given; nothing here is final.**
 
 ## What exists (STATIC)
 
-`reward_point REWARD_*` (macro in `macros/scripts/cinematic.asm`, ids in `constants/adventure_constants.asm`) is called at the end of fourteen adventures. It calls `RewardPointFar` (`data/events/rewards.asm`), which today does nothing (`end`).
+`reward_point REWARD_*` (macro in `macros/scripts/cinematic.asm`, ids in `constants/adventure_constants.asm`) is called at the end of fifteen adventures. It calls `RewardPointFar` (`data/events/rewards.asm`), which today does nothing (`end`).
 
 | Point | Where it is called | The moment |
 |---|---|---|
@@ -26,6 +26,7 @@ Status: **hooks prepared and wired; no reward is given; nothing here is final.**
 | `REWARD_VIGIL` | `data/events/vigil.asm` | the Tin Tower dawn |
 | `REWARD_EUSINE_COVE`, `REWARD_LEGACY_DONE` | `eusine_cove.asm`, `legacy.asm` | Eusine's morning; the Dragon Legacy's festival |
 | `REWARD_ARCHIVE`, `REWARD_SIGNAL` | `archive.asm`, `tower.asm` | the Archive answers; the Station's signal is shut down |
+| `REWARD_THEATRE` | `data/events/theatre.asm` | the first performance at the dance theatre |
 | `REWARD_WHIRL_LUGIA` | `data/events/tide_run.asm` | Lugia rises beneath the player (**a sighting, not a capture**: the Tide Run never starts a battle, gives a Pokémon or sets a caught flag; the chamber's Lugia and its uniqueness are untouched) |
 
 Adventures with no point yet (to add when they are built or finished): Secrets of Alph (parts 1 to 3), the Rocket Research Station and Conspiracy, Beneath the Whirl Islands (sealed hall), the Rite of Scales, Goldenrod's lost and found (it already gives a Silk Scarf), Kurt's season (it already gives a Charcoal), the Sprout Tower bells.

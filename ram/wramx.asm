@@ -2016,3 +2016,4 @@ wPowerSeq:: db        ; the Rocket Station's switches: how many of the right one
 wBeastLastRead:: ds 4 ; the map (group, number) Raikou's and Entei's tracks were last read on (the chain that follows them across maps)
 wBeastTrail:: ds 6   ; the map (group, number) each beast was on before its last move (Raikou, Entei, Suicune), $ff if none: the tracks it left
 wMirrorLit:: db        ; what the last turned mirror did: 0 plain, 1 it caught the light, 2 all three do
+wTheatreSlots:: ds 5   ; the Ecruteak dance stage: the slot (0 to 4, left to right) each of the five sisters stands in (reset when the stage loads)
