@@ -4,7 +4,9 @@
 In the emulator (PyBoy), from a save:
 - every map with wild Pokemon (in the grass, and on the water while surfing):
   the ones there when you arrive are from that map's table, inside the map,
-  on their kind of tile (grass; floor in caves; water), with an object struct;
+  on their kind of tile (grass or open ground, floor in caves; water, and from
+  the shore too: the density rework, docs/wild-density.md), with an object
+  struct;
 - Route 29: their walking sprite's frames are in VRAM exactly as in
   gfx/followers/<name>.2bpp and they're drawn in the table's colours, on
   arrival, after the start menu, and in shiny colours for a shiny one;
@@ -324,13 +326,17 @@ def main():
                 for x in found:
                     checked += 1
                     where = f'{mp} ({kind}): {x["name"]}'
-                    if (x['name'] not in table[mp] and x['battletype'] != K['BATTLETYPE_ROAMING']
+                    # (water Pokemon in sight of the shore are met from the water table)
+                    own = table[mp] | (water.get(mp, set()) if x['habitat'] == K['HABITAT_WATER'] else set())
+                    if (x['name'] not in own and x['battletype'] != K['BATTLETYPE_ROAMING']
                             and sightings.get(mp) != x['name']):
                         fails.append((where, 'not in its table'))
                     if not (4 <= x['x'] < 4 + 2 * w and 4 <= x['y'] < 4 + 2 * h):
                         fails.append((where, f'outside the map at {x["x"]},{x["y"]}'))
-                    if (kind == 'water') != (x['habitat'] == K['HABITAT_WATER']):
+                    if kind == 'water' and x['habitat'] != K['HABITAT_WATER']:
                         fails.append((where, f'habitat {x["habitat"]}'))
+                    if kind == 'grass' and x['habitat'] == K['HABITAT_WATER'] and mp not in water:
+                        fails.append((where, 'a water Pokemon on a map with none'))
                     b = struct_of(x['slot'])
                     # (no object struct: it wandered out of range since it
                     # appeared, and goes at the player's next step)

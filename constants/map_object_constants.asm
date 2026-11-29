@@ -112,6 +112,34 @@ DEF FIRST_WILD_OBJECT EQU NUM_OBJECTS
 ; the window around you that ComputeWildMonReach looks at (you're at
 ; WILD_REACH_LEFT, WILD_REACH_UP in it); new wild Pokemon go only where you
 ; can walk to within it
+; How many wild Pokemon the room around you supports: 1, and one more for each
+; WILD_CAP_STEP tiles you can walk to in that window (so a corridor holds two
+; and an open field the most, NUM_WILD_MONS); and how much sooner they come
+; back than the map's own chance would bring them (a shift: x2), since
+; they're only there to be seen
+DEF WILD_CAP_STEP     EQU 24
+DEF WILD_SPAWN_SHIFT  EQU 1
+; the most objects (you, a follower, people, wild Pokemon) near one row
+; of the screen, which the Game Boy draws 10 sprites wide (2 for each)
+DEF WILD_ROW_LIMIT    EQU 3
+DEF WILD_APART        EQU 3 ; wild Pokemon stand at least this far from each other
+DEF WILD_OPEN_NEIGHBORS EQU 5 ; open tiles (of 8) around a new one on plain ground
+; the kinds of place a wild Pokemon lives in (wWildSpawnClass)
+	const_def
+	const WILDCLASS_LAND   ; grass and open ground
+	const WILDCLASS_FLYING ; Flying types: near trees, or in a clearing
+	const WILDCLASS_SHORE  ; Water types met on land: by the water
+	const WILDCLASS_ROCKY  ; Rock and Ground types in a cave: by the rock
+	const WILDCLASS_AQUA   ; in the water
+; wWildSpawnKind: the water in sight, when you stand on land
+DEF WILD_KIND_WATER   EQU 1
+; water in the window to bother with it: tiles of the 56 looked at
+DEF WILD_WATER_MIN    EQU 6
+; tries, of WILD_MON_SPOT_TRIES, that still hold out for the kind's own place
+DEF WILD_STRICT_TRIES EQU 11
+; steps to wait after working out where one can go, and after finding nowhere
+DEF WILD_WAIT_AFTER_REACH EQU 1
+DEF WILD_WAIT_NO_PLACE    EQU 4
 DEF WILD_REACH_LEFT   EQU 7
 DEF WILD_REACH_UP     EQU 6
 DEF WILD_REACH_WIDTH  EQU WILD_REACH_LEFT * 2 + 1

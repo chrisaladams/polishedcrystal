@@ -213,10 +213,19 @@ TryWildSpawn:
 	ret
 
 .BaseRate:
-; b = the map's chance, after the music and a Cleanse Tag (as .EncounterRate)
+; b = the map's chance, after the music and a Cleanse Tag (as .EncounterRate),
+; and WILD_SPAWN_SHIFT times as soon: they come back to be seen, not to be
+; fought, so a place's relative chance stays and its crowd doesn't need steps
 	call GetMapEncounterRate
 	call ApplyMusicEffectOnEncounterRate
-	jmp ApplyCleanseTagEffectOnEncounterRate
+	call ApplyCleanseTagEffectOnEncounterRate
+	rept WILD_SPAWN_SHIFT
+		sla b
+		jr nc, .no_overflow\@
+		ld b, $ff
+.no_overflow\@
+	endr
+	ret
 
 TryRoamerSpawn:
 ; Link Edition: when every wild Pokemon you can see is already out, a roaming
@@ -235,6 +244,11 @@ TryRoamerSpawn:
 	ld [wBattleType], a
 	inc a
 	ret
+
+MapHasWildWater::
+; Link Edition: carry if this map has wild Pokemon in the water (the ones seen
+; from the shore).
+	jmp _WaterWildmonLookup
 
 MapHasWildMons:
 ; Link Edition: carry if this map has wild Pokemon in the grass or water.
@@ -1236,8 +1250,18 @@ RandomPhoneMon:
 	ret
 
 CheckOnWater:
+; z if the wild Pokemon being chosen are the water's: the tile you stand on
+; says so, unless one is being brought out for the water in sight (from the
+; shore: wWildSpawnKind, set only while it's chosen).
+	ld a, [wWildSpawnKind]
+	and a
+	jr nz, .water_in_sight
 	call GetPlayerStandingTile
 	dec a ; cp WATER_TILE
+	ret
+
+.water_in_sight
+	xor a
 	ret
 
 GetTimeOfDayNotEve:

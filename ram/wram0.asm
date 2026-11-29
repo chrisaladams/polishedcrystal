@@ -1617,6 +1617,18 @@ wWildMonSpawnSlot:: db
 wWildMonSpawnHabitat:: db
 ; Set when one was due but there was nowhere to put it (it comes next step).
 wWildMonSpawnPending:: db
+; How many wild Pokemon the room around you supports (UpdateWildMonCap), and
+; whether ComputeWildMonReach was just done for this spawn.
+wWildMonCap:: db
+wWildReachFresh:: db
+; What the one being brought out is (WILDCLASS_*), whether it lives in the water
+; in sight though you're ashore (WILD_KIND_WATER), and whether this try still
+; holds out for the kind's own place.
+wWildSpawnClass:: db
+wWildSpawnKind:: db
+wWildSpawnStrict:: db
+; Steps to wait before the next spawn is tried (it costs frames: WILD_WAIT_*).
+wWildSpawnWait:: db
 ; Copied for ComputeWildMonReach, which runs in another WRAM bank.
 wWildReachPlayerX:: db
 wWildReachPlayerY:: db
