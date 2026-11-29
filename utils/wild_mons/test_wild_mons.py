@@ -491,6 +491,7 @@ def main():
         for k, v in ((0, sp), (1, 40), (2, K['GROUP_ROUTE_29']), (3, K['MAP_ROUTE_29'])):
             g.wr('wRoamMon1', v, i * roam_len + k)
     roamer = None
+    seen_counts = []
     # (wild Pokemon also leave, freeing a slot: watch the way in for when all
     # are out, where one makes room)
     made_room = []
@@ -501,7 +502,9 @@ def main():
             b = g.addr('wObjectStructs') + j * K['OBJECT_LENGTH']
             if 1 <= g.m[1, b + K['OBJECT_MAP_OBJECT_INDEX']] < K['NUM_OBJECTS'] - 1:
                 g.m[1, b + K['OBJECT_FLAGS1']] |= 1
-        full = len(wild()) == K['NUM_WILD_MONS']
+        # (full: every slot out, or as many as the room supports: wWildMonCap)
+        full = len(wild()) >= (g.rd('wWildMonCap') or K['NUM_WILD_MONS'])
+        seen_counts.append(len(wild()))
         g.wr('wGrassEncounterRate', 255)
         g.press(['up', 'up', 'down', 'down'][i % 4], 6, 16)
         out = wild()
@@ -515,7 +518,7 @@ def main():
         made_room.clear()
     g.pb.hook_deregister(rb, ra)
     if roamer is None:
-        fails.append(('roaming legendaries', 'none came while every slot was full'))
+        fails.append(('roaming legendaries', 'none came while every slot was full (most out at once: %d, cap %d)' % (max(seen_counts or [0]), g.rd('wWildMonCap'))))
     else:
         put_next_to_player(roamer['slot'], 0, -1)
         g.press('up', 2, 8)
