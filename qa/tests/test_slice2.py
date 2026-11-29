@@ -143,7 +143,7 @@ def slice2_slip_registry_and_save_lock(ctx):
     """The slip registry names only the past maps; the save menu writes nothing there and saves everywhere else."""
     from qa.gb import saves
     g = new_game(ctx)
-    PAST_MAPS = ['ILEX_FOREST_PAST', 'SLOWPOKE_WELL_PAST', 'BURNED_TOWER_PAST', 'DRAGONS_DEN_PAST', 'ILEX_CLEARING_PAST']      # every episode adds its map here
+    PAST_MAPS = ['ILEX_FOREST_PAST', 'SLOWPOKE_WELL_PAST', 'BURNED_TOWER_PAST', 'DRAGONS_DEN_PAST', 'ILEX_CLEARING_PAST', 'WELL_HILL_PAST']      # every episode adds its map here
     ctx.expect(slip_maps(g) == [map_ids(m) for m in PAST_MAPS], 'the slip registry should hold exactly the past maps (%s)' % slip_maps(g))
     before = saves.dump_sram(g)
     F.teleport(g, *map_ids('ILEX_FOREST_PAST'), 10, 26, settle=60)
@@ -187,30 +187,43 @@ def slice5_well_before_the_well(ctx):
     set_facing(g, 'left')
     g.press('a', 4, 30)
     mash(g, 300, until=lambda g: flag(g, E_ENT), button='a')
-    mash(g, 400, until=lambda g: g.rd('wMapNumber') == map_ids('SLOWPOKE_WELL_PAST')[1], button='b')
+    mash(g, 400, until=lambda g: g.rd('wMapNumber') == map_ids('WELL_HILL_PAST')[1], button='b')
     g.tick(120)
-    ctx.expect((g.rd('wMapGroup'), g.rd('wMapNumber')) == map_ids('SLOWPOKE_WELL_PAST'), 'accepting did not slip to the digging days')
+    ctx.expect((g.rd('wMapGroup'), g.rd('wMapNumber')) == map_ids('WELL_HILL_PAST'), 'accepting did not slip to the digging days')
     ctx.expect(counter(g, ADVC) == 1 and in_slip(g) and g.rd('wCinematicFlags') == 0, 'the entry state is wrong')
-    for fl, pos, d in ((E_KEEP, (4, 2), 'left'), (E_DIG, (6, 4), 'right'), (E_CHILD, (5, 4), 'up')):
-        F.teleport(g, *map_ids('SLOWPOKE_WELL_PAST'), *pos, settle=60)
+    # the redesigned episode: a puzzle of four stones (a stone and its neighbours change places), then water, a Slowpoke and the pebble
+    G = [124, 125, 126, 127]
+    WATER = 128
+
+    def act(pos, d, until, frames=900):
+        F.teleport(g, *map_ids('WELL_HILL_PAST'), *pos, settle=60)
         g.tick(60)
         set_facing(g, d)
         g.press('a', 4, 30)
-        mash(g, 700, until=lambda g, fl=fl: flag(g, fl), button='b')
-        g.tick(30)
-        ctx.expect(flag(g, fl), 'talking at %s did not record the account' % (pos,))
-    ctx.expect(counter(g, ADVC) == 1, 'the accounts alone should not finish the episode')
-    F.teleport(g, *map_ids('SLOWPOKE_WELL_PAST'), 4, 4, settle=60)
-    g.tick(60)
-    set_facing(g, 'left')
-    g.press('a', 4, 30)
-    mash(g, 900, until=lambda g: flag(g, E_SHAFT), button='a')
-    g.tick(60)
+        mash(g, frames, until=lambda g: until(g) and g.rd('wScriptRunning') == 0, button='a')
+        g.tick(60)
+
+    act((4, 4), 'right', lambda g: flag(g, E_KEEP))                      # the Keeper
+    act((11, 9), 'left', lambda g: flag(g, E_DIG))                       # the digger: the hint
+    act((4, 12), 'right', lambda g: flag(g, E_CHILD))                    # the child
+    act((7, 17), 'up', lambda g: g.rd('wScriptRunning') == 0)            # the shaft before the water: dry
+    ctx.expect(not flag(g, E_SHAFT) and counter(g, ADVC) == 1, 'the dry shaft should answer nothing')
+    # one stone: it and its neighbour move; pushing the same stone again puts them back
+    act((5, 7), 'right', lambda g: flag(g, G[0]) and flag(g, G[1]) and flag(g, G[2]))      # the second stone moves 1, 2 and 3
+    ctx.expect([flag(g, n) for n in G] == [True, True, True, False], 'pushing the second stone should move stones 1 to 3 (%r)' % ([flag(g, n) for n in G],))
+    act((5, 7), 'right', lambda g: not flag(g, G[1]))
+    ctx.expect(not any(flag(g, n) for n in G), 'pushing it again should put them back')
+    act((5, 4), 'right', lambda g: flag(g, G[0]))                        # stone 1: moves 1 and 2
+    ctx.expect(flag(g, G[0]) and flag(g, G[1]) and not flag(g, WATER), 'stone 1 should move stones 1 and 2 only')
+    act((5, 13), 'right', lambda g: flag(g, G[3]), frames=2400)          # stone 4: moves 3 and 4, and that frees all four
+    ctx.expect(all(flag(g, n) for n in G) and flag(g, WATER), 'freeing the ends should free all four stones and let the water run')
+    ctx.expect(g.rd('wCinematicFlags') == 0, 'the flooding scene left a scene on')
+    act((7, 17), 'up', lambda g: flag(g, E_SHAFT), frames=1200)           # the pebble down the shaft
     ctx.expect(flag(g, E_SHAFT) and counter(g, ADVC) == 2, 'the pebble did not complete the episode (%d)' % counter(g, ADVC))
-    ctx.expect(g.rd('wCinematicFlags') == 0, 'the shaft scene left a scene on')
-    F.teleport(g, *map_ids('SLOWPOKE_WELL_PAST'), 7, 6, settle=60)
+    # Celebi brings the player home
+    F.teleport(g, *map_ids('WELL_HILL_PAST'), 6, 16, settle=60)
     g.tick(60)
-    set_facing(g, 'left')
+    set_facing(g, 'down')
     g.press('a', 4, 30)
     mash(g, 400, until=lambda g: g.rd('wMapNumber') == map_ids('SLOWPOKE_WELL_B2F')[1], button='a')
     g.tick(150)

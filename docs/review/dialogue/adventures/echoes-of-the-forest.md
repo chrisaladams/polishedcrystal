@@ -2,7 +2,7 @@
 
 # Adventure: Echoes of the Forest
 
-72 text blocks, 1295 words.
+88 text blocks, 1607 words.
 
 ## `maps/IlexForestPast.asm`
 
@@ -228,9 +228,19 @@
 >
 > Go home?
 
+## `maps/WellHillPast.asm`
+
+**Celebi** · `maps/WellHillPast.asm:98`
+
+> A small green
+> shape watches you,
+> ready to go.
+>
+> Go home?
+
 ## `data/events/echoes.asm`
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:85`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:86`
 
 > The moss on the
 > shrine glows dimly
@@ -242,12 +252,12 @@
 > listening. Hold
 > still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:97`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:98`
 
 > Moss on a bark-
 > worn trunk.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:102`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:103`
 
 > A bronze bell is
 > hung low on the
@@ -261,25 +271,25 @@
 > no one has untied
 > it.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:116`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:117`
 
 > The bell, silent
 > in its old cloth.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:121`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:122`
 
 > The air here won't
 > hold a memory.
 > You can't save now.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:171`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:172`
 
 > Black water. A
 > drip falls, and
 > the dark answers
 > late.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:178`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:179`
 
 > The water holds
 > the echo, and the
@@ -290,25 +300,25 @@
 > listening. Hold
 > still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:189`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:190`
 
 > The stone lip of
 > the water is worn
 > smooth, as if by
 > many hands.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:196`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:197`
 
 > The worn stone
 > lip, smooth as a
 > bowl.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:249`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:250`
 
 > Scorched stone,
 > cold and black.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:254`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:255`
 
 > The scorched wall
 > is warm, and the
@@ -319,7 +329,7 @@
 > remembers a fire.
 > Hold still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:265`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:266`
 
 > A scorched beam in
 > the wall. The burn
@@ -327,7 +337,7 @@
 > then bends toward
 > the beam.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:273`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:274`
 
 > The scorched beam.
 > The burn bends
@@ -711,3 +721,158 @@
 
 > The bell hangs
 > wrapped and quiet.
+
+## `data/events/echoes_well.asm`
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:195`
+
+> A heavy stone lies
+> across the trench.
+> Push it aside?
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:201`
+
+> The ground
+> grumbles. The
+> stones next to it
+> shift too.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:208`
+
+> A sound like a
+> long breath, and
+> then water! It
+> comes down the
+> trench in a
+> bright, bubbling
+> line and fills it
+> to the brim.
+>
+> The Keeper's face
+> crumples into a
+> grin.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:222`
+
+> …A Slowpoke has
+> wandered up to the
+> water. It stares
+> at it for a very
+> long time.
+>
+> Then, slowly, it
+> looks pleased. You
+> can tell.
+> Probably.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:234`
+
+> The Slowpoke is
+> still looking
+> pleased. It's been
+> a while. It doesn't
+> mind.
+
+**Keeper** · `data/events/echoes_well.asm:242`
+
+> Keeper: The spring
+> failed three dry
+> summers running.
+> We wouldn't leave
+> the glen, so we
+> dug a trench for
+> the water to run
+> in, if it ever
+> comes back.
+>
+> The digger built
+> the stones. Ask
+> him how they work.
+> Don't ask him
+> twice.
+
+**Keeper** · `data/events/echoes_well.asm:259`
+
+> Keeper: Water! In
+> the glen again! I'm
+> not crying. It's
+> the dust.
+
+**Digger** · `data/events/echoes_well.asm:266`
+
+> Digger: I built
+> those four stones
+> myself, and every
+> one of them has
+> opinions.
+>
+> Shift one and its
+> neighbors go with
+> it. So free the
+> ends, and the
+> middle comes
+> along. That's not
+> luck. That's
+> engineering.
+
+**Digger** · `data/events/echoes_well.asm:282`
+
+> Digger: Told you.
+> Engineering. Don't
+> tell the stones I
+> said they had
+> opinions.
+
+**Kid** · `data/events/echoes_well.asm:290`
+
+> Kid: Will the
+> water really come
+> back? I saved a
+> pebble for the
+> shaft. If it's deep
+> enough, it'll come
+> back late.
+>
+> Ask me after the
+> stones are gone.
+
+**Kid** · `data/events/echoes_well.asm:302`
+
+> Kid: The pebble!
+> Drop it down the
+> shaft, at the
+> bottom of the
+> trench! Listen for
+> it to come back!
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:311`
+
+> The shaft is dry
+> and dark. No water
+> yet to answer
+> anything.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:318`
+
+> You drop the
+> child's pebble down
+> the shaft. It
+> falls, and falls…
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:325`
+
+> …and comes back
+> late, from far
+> below, in a ring
+> of water.
+>
+> That's what the
+> diggers built it
+> for: so they'd know
+> the water was
+> still there.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:337`
+
+> The shaft answers,
+> late and bright.

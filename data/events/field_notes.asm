@@ -38,6 +38,7 @@ FieldNotesTable:
 	field_note ADVF_NOTE_ECHO1_CLUES, FieldNoteEcho1Clues, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO1_WORK, FieldNoteEcho1Work, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO1_NOW, FieldNoteEcho1Now, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO3_DIG, FieldNoteEcho3Dig, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO3_PEOPLE, FieldNoteEcho3People, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO3_SHAFT, FieldNoteEcho3Shaft, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO3_NOW, FieldNoteEcho3Now, ADVALBUM_ECHOES
@@ -1045,6 +1046,22 @@ FieldNoteEcho1Work:
 	cont "forest. The"
 	cont "Farfetch'd wanted a"
 	cont "cut."
+	done
+
+FieldNoteEcho3Dig:
+	text "The Well, long"
+	line "ago."
+	para "The diggers' four"
+	line "stones each moved"
+	cont "their neighbors"
+	cont "too. The trick was"
+	cont "to free the ends."
+	cont "When the water"
+	cont "came back, a"
+	cont "Slowpoke took ages"
+	cont "to notice, and"
+	cont "ages more to look"
+	cont "pleased."
 	done
 
 FieldNoteStationFound:

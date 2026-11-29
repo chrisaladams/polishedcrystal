@@ -3138,7 +3138,7 @@
 >  looks
 > delighted!
 
-**Pokemaniac** · `maps/GoldenrodUnderground.asm:816`
+**Granny** · `maps/GoldenrodUnderground.asm:816`
 
 > We're not open
 > today.

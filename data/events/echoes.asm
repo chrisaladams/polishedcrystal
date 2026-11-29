@@ -31,6 +31,7 @@ SlipMaps:
 	map_id BURNED_TOWER_PAST
 	map_id DRAGONS_DEN_PAST
 	map_id ILEX_CLEARING_PAST
+	map_id WELL_HILL_PAST
 	db -1
 
 EchoesShrineCheck:
@@ -159,7 +160,7 @@ WellPastEntryFar:
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
 	scene_end
-	warp SLOWPOKE_WELL_PAST, 5, 5
+	warp WELL_HILL_PAST, 8, 17
 	end
 .Declined:
 	closetext

@@ -611,6 +611,7 @@ ViridianSchoolHouse,kanto,K Kanto (after the Johto League),VIRIDIAN_CITY,6,3,0,2
 WarmBeach,orange-islands,O Orange Islands,WARM_BEACH,8,4,0,3,24,275,Orange League,3
 WarmBeachHouse,orange-islands,O Orange Islands,WARM_BEACH,3,0,0,2,4,115,Orange League,0
 WarmBeachShack,orange-islands,O Orange Islands,WARM_BEACH,2,0,0,2,8,84,Orange League,0
+WellHillPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,AZALEA_TOWN,13,1,0,0,1,11,Celebi: Voice of the Forest,4
 WhirlIslandB1F,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,6,3,0,9,0,0,,0
 WhirlIslandB2F,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,3,1,0,4,0,0,,0
 WhirlIslandCave,johto,J4 Badge 4 (Morty): the western sea,WHIRL_ISLANDS,0,0,0,2,0,0,,0

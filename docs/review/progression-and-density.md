@@ -7,7 +7,7 @@ Evidence: **STATIC** (counts from the Field Book goal table, the maps and the ad
 | Stage | Maps | Field Book goals | Trainer fights | Scene triggers (text presses) | Awakening adventures that start here (built) | Awakening unbuilt |
 |---|---:|---:|---:|---:|---:|---:|
 | J0 Start to Violet (0 badges) | 35 | 8 | 17 | 24 (72) | 2 | 0 |
-| J1 Badge 1 (Falkner): Alph to Azalea | 41 | 7 | 51 | 11 (101) | 4 | 0 |
+| J1 Badge 1 (Falkner): Alph to Azalea | 42 | 7 | 51 | 11 (101) | 4 | 0 |
 | J2 Badge 2 (Bugsy): Goldenrod | 54 | 10 | 86 | 12 (81) | 1 | 0 |
 | J3 Badge 3 (Whitney): Ecruteak | 36 | 5 | 22 | 9 (29) | 2 | 0 |
 | J4 Badge 4 (Morty): the western sea | 64 | 9 | 71 | 81 (100) | 1 | 1 |

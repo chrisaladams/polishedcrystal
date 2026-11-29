@@ -1012,6 +1012,7 @@ INCLUDE "maps/StormHollow.asm"
 INCLUDE "maps/SuicuneCove.asm"
 INCLUDE "maps/DragonsDenPast.asm"
 INCLUDE "maps/IlexClearingPast.asm"
+INCLUDE "maps/WellHillPast.asm"
 INCLUDE "maps/Route23North.asm"
 INCLUDE "maps/Route23South.asm"
 

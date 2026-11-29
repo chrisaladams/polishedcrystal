@@ -1882,6 +1882,10 @@ SECTION "IlexClearingPast_BlockData", ROMX
 IlexClearingPast_BlockData:
 	INCBIN "maps/IlexClearingPast.ablk.lzp"
 
+SECTION "WellHillPast_BlockData", ROMX
+WellHillPast_BlockData:
+	INCBIN "maps/WellHillPast.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

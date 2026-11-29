@@ -540,6 +540,7 @@ ENDM
 	map_attributes SuicuneCove, SUICUNE_COVE, $0
 	map_attributes DragonsDenPast, DRAGONS_DEN_PAST, $0
 	map_attributes IlexClearingPast, ILEX_CLEARING_PAST, $0
+	map_attributes WellHillPast, WELL_HILL_PAST, $0
 	map_attributes UnionCave1F, UNION_CAVE_1F, $9
 	map_attributes UnionCaveB1FNorth, UNION_CAVE_B1F_NORTH, $9
 	map_attributes UnionCaveB1FSouth, UNION_CAVE_B1F_SOUTH, $9

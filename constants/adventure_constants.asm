@@ -202,6 +202,12 @@ DEF ADVF_ECHO4_PRESENT    EQU 121 ; the present's scale-stone has been seen
 ; Echoes 1 redesigned: a day in the charcoal burners' camp (maps/IlexClearingPast.asm, data/events/echoes_ilex.asm)
 DEF ADVF_ECHO1_WOOD       EQU 122 ; the player is carrying wood to the kiln
 DEF ADVF_ECHO1_CLOTH      EQU 123 ; the player is carrying cloth for the bell
+; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
+DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
+DEF ADVF_ECHO3_G2         EQU 125
+DEF ADVF_ECHO3_G3         EQU 126
+DEF ADVF_ECHO3_G4         EQU 127
+DEF ADVF_ECHO3_WATER      EQU 128 ; the water runs in the trench
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -276,6 +282,7 @@ DEF ADVF_ECHO1_CLOTH      EQU 123 ; the player is carrying cloth for the bell
 	const ADVF_NOTE_ECHO4_RITE      ; the first rite at the Dragon's Den lake
 	const ADVF_NOTE_ECHO4_NOW       ; the scale-shaped stone in the Den shrine
 	const ADVF_NOTE_ECHO1_WORK      ; a day in the charcoal burners' camp
+	const ADVF_NOTE_ECHO3_DIG       ; the stones, the water and the Slowpoke
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
