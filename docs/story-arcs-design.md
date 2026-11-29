@@ -77,7 +77,7 @@ The Champion as a *person who came to see something*: he is **present, not narra
 1. Clair and the Dragon Legacy (with Lance and Silver as supporting beats): it is the lull in late Johto (D17) and carries the most characters.
 2. ~~Secrets of Alph part 3 (decoding and the glyph-reading consequence)~~ **built as a first pass (batch 18)**; Molly's *Spell of the Unown* acknowledgement (C9) remains for R4.
 3. ~~The Rocket Conspiracy and Silver's Station beat~~ **built as a first pass (batch 19)**; the optional stealth route and the deleted-record consequence remain (R4/R5).
-4. ~~The Whirl Islands' remaining parts~~ **built as a first pass (batch 20)**: currents and sluices, Chuck's storm, Lugia beneath the player, answering the hall choice. Next: the owner's per-adventure evaluation of the remaining approved local adventures (D27) before R4.
+4. ~~The Whirl Islands' remaining parts~~ **built as a first pass (batch 20)**: currents and sluices, Chuck's storm, Lugia beneath the player, answering the hall choice. Next: the per-adventure evaluation of the remaining approved local adventures (D27), written in [`local-adventures-evaluation.md`](local-adventures-evaluation.md), for your decision before R4.
 5. Eusine's remaining beats; recognition and consequences throughout; then whole-game narrative integration (R4).
 
 Each is built in a vertical slice with its test, frames, analyzer figures, Album page, conclusion, a reward hook (no reward) and an honest "first pass" label.
