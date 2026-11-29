@@ -14,7 +14,8 @@ LEADERS = {
 
 
 def text_of(src, label):
-    m = re.search(r'^%s:\n((?:\t.*\n|\n)*?\t(?:done|prompt))\n' % re.escape(label), src, re.M)
+    ms = list(re.finditer(r'^%s:\n((?:\t.*\n|\n)*?\t(?:done|prompt))\n' % re.escape(label), src, re.M))
+    m = ms[-1] if ms else None  # the Crew script is last in each file; earlier same-named local labels belong to other trainers
     return re.sub(r'\s+', ' ', ' '.join(re.findall(r'"([^"]*)"', m.group(1)))) if m else ''
 
 
