@@ -26,6 +26,13 @@ EusinesHouseEusineCallback:
 CeladonEusine:
 	special UpdateEusineVisibility
 	ifnotequal EUSINE_RESEARCHING, .Gone
+	; the Awakening: once Suicune has drunk at its cove, Eusine hears of it (data/events/eusine_cove.asm)
+	advflagcheck ADVF_COVE_DONE
+	iffalsefwd .Normal
+	advflagcheck ADVF_EUSINE_COVE
+	iftruefwd .Normal
+	farsjump EusineCoveAskFar
+.Normal:
 	faceplayer
 	opentext
 	writetext CeladonEusineText1

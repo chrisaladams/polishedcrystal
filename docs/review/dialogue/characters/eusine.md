@@ -2,7 +2,7 @@
 
 # Character: Eusine
 
-16 text blocks, 477 words, in 5 places. Order: by progression stage, then map.
+21 text blocks, 621 words, in 6 places. Order: by progression stage, then map.
 
 **Eusine** · BurnedTower1F · `maps/BurnedTower1F.asm:261`
 
@@ -223,7 +223,7 @@
 >
 > See you around!
 
-**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:91`
+**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:98`
 
 > If you catch even
 > one, I hope that
@@ -232,7 +232,7 @@
 > I'm counting on
 > you, <PLAYER>!
 
-**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:181`
+**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:188`
 
 > Eusine: Hi!
 >
@@ -242,7 +242,7 @@
 > It's been quite a
 > while.
 
-**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:191`
+**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:198`
 
 > <PLAYER>, have you
 > heard?
@@ -263,7 +263,7 @@
 > I'll be seeing
 > you, <PLAYER>!
 
-**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:212`
+**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:219`
 
 > Oh, by the way,
 > <PLAYER>.
@@ -279,15 +279,83 @@
 > Let me give you
 > my research notes.
 
-**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:228`
+**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:235`
 
 > This is Raikou:
 
-**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:232`
+**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:239`
 
 > This is Entei:
 
-**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:236`
+**Eusine** · EusinesHouse · `maps/EusinesHouse.asm:243`
 
 > This, of course,
 > is Suicune:
+
+**Eusine** · (expansion script) · `data/events/eusine_cove.asm:42`
+
+> Eusine: <PLAYER>!
+> Is it true? Elm
+> says Suicune came
+> to you at the Lake
+> of Rage because
+> you stood STILL?
+>
+> …And there's a
+> cove? And it
+> drinks? Ten years
+> I chased it, and I
+> never once brought
+> a drink!
+>
+> I'm going there. At
+> dawn. I'll hide
+> behind the trees
+> and I won't make a
+> sound. Don't tell
+> it I'm coming!
+
+**Eusine** · (expansion script) · `data/events/eusine_cove.asm:63`
+
+> Eusine: Dawn. The
+> cove. Behind the
+> trees. I'll be
+> quiet. …Probably.
+
+**Eusine** · (expansion script) · `data/events/eusine_cove.asm:70`
+
+> Eusine: Shh! Over
+> here! Don't startle
+> it!
+>
+> I've been here
+> since before dawn.
+> My legs fell
+> asleep. That's the
+> price of science.
+
+**Eusine** · (expansion script) · `data/events/eusine_cove.asm:92`
+
+> Eusine: Ten years
+> of mornings, and
+> it was never about
+> running faster.
+>
+> Thank you,
+> <PLAYER>. I mean
+> it. Here, take my
+> notebook. The last
+> page is blank. You
+> write it.
+>
+> …I'm staying a bit
+> longer. Go on. I'm
+> not crying. It's
+> pollen.
+
+**Eusine** · (expansion script) · `data/events/eusine_cove.asm:109`
+
+> Eusine: Shh! It's
+> drinking. I'm not
+> crying. It's
+> pollen.

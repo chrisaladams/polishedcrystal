@@ -202,6 +202,9 @@ DEF ADVF_ECHO4_PRESENT    EQU 121 ; the present's scale-stone has been seen
 ; Echoes 1 redesigned: a day in the charcoal burners' camp (maps/IlexClearingPast.asm, data/events/echoes_ilex.asm)
 DEF ADVF_ECHO1_WOOD       EQU 122 ; the player is carrying wood to the kiln
 DEF ADVF_ECHO1_CLOTH      EQU 123 ; the player is carrying cloth for the bell
+; Eusine's morning at Suicune's cove (data/events/eusine_cove.asm)
+DEF ADVF_EUSINE_ASKED     EQU 130 ; Eusine has heard about the cove and will wait there at dawn
+DEF ADVF_EUSINE_COVE      EQU 131 ; Eusine has seen Suicune at the cove
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -287,6 +290,7 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_ECHO1_WORK      ; a day in the charcoal burners' camp
 	const ADVF_NOTE_ECHO3_DIG       ; the stones, the water and the Slowpoke
 	const ADVF_NOTE_ECHO2_RESCUE    ; the rescue on the fire night
+	const ADVF_NOTE_EUSINE_COVE     ; Eusine's morning at the cove
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -335,4 +339,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_ECHO3_WATER      ; the water runs in the trench (the pebble answers)
 	const REWARD_ECHO4_SCALE      ; the first scale
 	const REWARD_VIGIL            ; the Tin Tower dawn
+	const REWARD_EUSINE_COVE      ; Eusine's morning at the cove
 DEF NUM_REWARD_POINTS EQU const_value

@@ -66,6 +66,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Presence layer / the Three Beasts | EmberHollow npc (7, 4) | `EmberSourceFar` | flag ADVF_EMBER_DONE; flag ADVF_EMBER_SPARK |  |  |
 | Presence layer / the Three Beasts | EmberHollow npc (8, 6) | `EmberEnteiFar` | (none) |  |  |
 | Presence layer / the Three Beasts | EmberHollow step (6, 4) | `EmberSeeFar` | flag ADVF_EMBER_SEEN |  |  |
+| Presence layer / the Three Beasts | EusinesHouse npc (2, 3) | `EusineCoveAskFar` | flag ADVF_EUSINE_ASKED |  |  |
 | Presence layer / the Three Beasts | LakeOfRage bg (24, 26) | `QuietWaterFar` | flag ADVF_QUIET_DONE; flag ADVF_EUSINE_PAGE; ENGINE_PLAYER_CAUGHT_SUICUNE; time of day: MORN | needs Eusine's page (after a Suicune sighting) and dawn at a wall tile on the lake | obscure |
 | Presence layer / the Three Beasts | StormHollow bg (11, 3) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
 | Presence layer / the Three Beasts | StormHollow bg (12, 8) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
@@ -77,6 +78,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Presence layer / the Three Beasts | StormHollow npc (5, 4) | `StormMarkFar` | flag ADVF_STORM_DONE |  |  |
 | Presence layer / the Three Beasts | StormHollow step (11, 4) | `StormPad4Far` | flag ADVF_STORM_4; flag ADVF_STORM_DONE |  |  |
 | Presence layer / the Three Beasts | StormHollow step (7, 12) | `StormSeeFar` | flag ADVF_STORM_SEEN |  |  |
+| Presence layer / the Three Beasts | SuicuneCove npc (5, 11) | `EusineCoveFar` | flag ADVF_EUSINE_COVE |  |  |
 | Presence layer / the Three Beasts | SuicuneCove npc (7, 9) | `CoveSuicuneFar` | flag ADVF_COVE_DONE |  |  |
 | Presence layer / the Three Beasts | SuicuneCove step (7, 12) | `CoveSeeFar` | flag ADVF_COVE_SEEN |  |  |
 | Rocket Research Station | LakeOfRage bg (18, 28) | `StationEntryFar` | flag ADVF_STATION_FOUND; weather: thunderstorm | a rock face on the lake shore; only a storm opens it | obscure |
@@ -113,7 +115,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Sprout Tower bells | SproutTower3F npc (11, 3) | `SproutSageRenScriptFar` | ADVC_SPROUT_BELLS ≥ 3 | sages in the tower | signposted |
 | Tin Tower dawn | TinTowerRoof step (6, 8) | `TinTowerDawnVigilFar` | flag ADVF_VIGIL_DONE; flag ADVF_FEATHER_RAIN; flag ADVF_NOTE_LYRA_SAW; ADVC_FEATHER ≥ 1; ADVC_SPROUT_BELLS ≥ 3; ADVC_ECHO_FIRE ≥ 2; ADVC_ECHOES ≥ 2; ADVC_ALPH_RECORDS ≥ 1; ADVC_BEASTS ≥ 1; ADVC_ELM_RESEARCH ≥ 1; EVENT_FOUGHT_HO_OH; key item RAINBOW_WING; time of day: MORN | feather in the rain, then dawn on the roof: no hint | obscure |
 
-**Ratings across 102 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 69.
+**Ratings across 104 entry points:** hidden 9, hinted 11, obscure 8, signposted 5, unrated 71.
 
 ## Dependencies between adventures
 
@@ -197,7 +199,7 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_BEACON_ANSWER` | sea.asm | sea.asm | once-only guard (read only where set) |
 | `ADVF_BEACON_LIT` | sea.asm | sea.asm | once-only guard (read only where set) |
 | `ADVF_BREATH_DONE` | rite.asm | rite.asm | once-only guard (read only where set) |
-| `ADVF_COVE_DONE` | suicune_cove.asm | suicune_cove.asm | once-only guard (read only where set) |
+| `ADVF_COVE_DONE` | suicune_cove.asm | EusinesHouse.asm, suicune_cove.asm | read by other content |
 | `ADVF_COVE_SEEN` | suicune_cove.asm | suicune_cove.asm | once-only guard (read only where set) |
 | `ADVF_DAWN_SEEN` | Route29.asm | Route29.asm, elm_research.asm | read by other content |
 | `ADVF_ECHO1_ASH` | IlexForestPast.asm | IlexForestPast.asm | once-only guard (read only where set) |
@@ -251,6 +253,8 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_EMBER_SEEN` | ember_hollow.asm | ember_hollow.asm | once-only guard (read only where set) |
 | `ADVF_EMBER_SPARK` | ember_hollow.asm | ember_hollow.asm | once-only guard (read only where set) |
 | `ADVF_ENTEI_END` | beast_ends.asm | beast_ends.asm | once-only guard (read only where set) |
+| `ADVF_EUSINE_ASKED` | eusine_cove.asm | SuicuneCove.asm, eusine_cove.asm | read by other content |
+| `ADVF_EUSINE_COVE` | eusine_cove.asm | EusinesHouse.asm, eusine_cove.asm | read by other content |
 | `ADVF_EUSINE_PAGE` | presence.asm | quiet_water.asm | read by other content |
 | `ADVF_EXEC_ARCHER` | station.asm | station.asm | once-only guard (read only where set) |
 | `ADVF_EXEC_ARIANA` | station.asm | station.asm | once-only guard (read only where set) |
@@ -301,5 +305,5 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVF_WALL_SHOWN` | elm_research.asm | ElmsLab.asm | read by other content |
 | `ADVF_WELL_ECHO` | kurt.asm | alph_records.asm, echoes.asm, kurt.asm | read by other content |
 
-**20 of 123 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO2_SHAPES`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
+**20 of 125 adventure flags and counters are read by nothing.** `ADVC_ALPH`, `ADVC_DAWN`, `ADVC_KURT`, `ADVC_QUIET`, `ADVC_RITE`, `ADVC_STATION`, `ADVF_ECHO1_ENTERED`, `ADVF_ECHO2_ENTERED`, `ADVF_ECHO2_SHAPES`, `ADVF_ECHO3_ENTERED`, `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_PRESENT`, `ADVF_FEATHER_LIGHT`, `ADVF_INTERP_MEMORY`, `ADVF_SAW_ENTEI`, `ADVF_SAW_RAIKOU`, `ADVF_SAW_SUICUNE`, `ADVF_TRACKS_ENTEI`, `ADVF_TRACKS_RAIKOU`, `ADVF_TRACKS_SUICUNE`
 

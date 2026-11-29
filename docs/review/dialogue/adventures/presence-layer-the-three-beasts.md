@@ -2,7 +2,7 @@
 
 # Adventure: Presence layer / the Three Beasts
 
-58 text blocks, 1060 words.
+64 text blocks, 1227 words.
 
 ## `data/events/presence.asm`
 
@@ -581,3 +581,85 @@
 > water around its
 > paws still
 > shimmers.
+
+## `data/events/eusine_cove.asm`
+
+**Eusine** · `data/events/eusine_cove.asm:42`
+
+> Eusine: <PLAYER>!
+> Is it true? Elm
+> says Suicune came
+> to you at the Lake
+> of Rage because
+> you stood STILL?
+>
+> …And there's a
+> cove? And it
+> drinks? Ten years
+> I chased it, and I
+> never once brought
+> a drink!
+>
+> I'm going there. At
+> dawn. I'll hide
+> behind the trees
+> and I won't make a
+> sound. Don't tell
+> it I'm coming!
+
+**Eusine** · `data/events/eusine_cove.asm:63`
+
+> Eusine: Dawn. The
+> cove. Behind the
+> trees. I'll be
+> quiet. …Probably.
+
+**Eusine** · `data/events/eusine_cove.asm:70`
+
+> Eusine: Shh! Over
+> here! Don't startle
+> it!
+>
+> I've been here
+> since before dawn.
+> My legs fell
+> asleep. That's the
+> price of science.
+
+**Scene / narration** _(scene)_ · `data/events/eusine_cove.asm:81`
+
+> Eusine looks at
+> Suicune for a very
+> long time, and
+> doesn't say
+> anything at all.
+>
+> For Eusine, that
+> is a very long
+> time.
+
+**Eusine** · `data/events/eusine_cove.asm:92`
+
+> Eusine: Ten years
+> of mornings, and
+> it was never about
+> running faster.
+>
+> Thank you,
+> <PLAYER>. I mean
+> it. Here, take my
+> notebook. The last
+> page is blank. You
+> write it.
+>
+> …I'm staying a bit
+> longer. Go on. I'm
+> not crying. It's
+> pollen.
+
+**Eusine** · `data/events/eusine_cove.asm:109`
+
+> Eusine: Shh! It's
+> drinking. I'm not
+> crying. It's
+> pollen.

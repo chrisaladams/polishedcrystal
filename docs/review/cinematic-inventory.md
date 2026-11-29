@@ -15,7 +15,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
 | expansion | colour, flash and sound over a static screen | 38 | 59 | 11.9 |
-| expansion | staged: camera, picture, silhouette or title | 11 | 180 | 20.1 |
+| expansion | staged: camera, picture, silhouette or title | 12 | 176 | 20.6 |
 | expansion | staged: characters move | 1 | 144 | 19.0 |
 | expansion | staging by text and walking only | 3 | 0 | 0.0 |
 
@@ -23,11 +23,11 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 
 | Technique | Base game | Expansion |
 |---|---:|---:|
-| Pokemon picture | 9 | 8 |
+| Pokemon picture | 9 | 9 |
 | camera | 5 | 2 |
 | character movement | 60 | 3 |
-| colour | 18 | 50 |
-| emote/particles | 56 | 20 |
+| colour | 18 | 51 |
+| emote/particles | 56 | 21 |
 | flash | 10 | 23 |
 | shake | 29 | 14 |
 | silhouette | 7 | 1 |
@@ -54,6 +54,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `echoes_well.asm` | `EchoWellShaftFar` | colour | 61 | 14 | colour, flash and sound over a static screen |
 | `ember_hollow.asm` | `EmberCheckAllLit` | Pokemon picture, colour, flash | 112 | 16 | staged: camera, picture, silhouette or title |
 | `ember_hollow.asm` | `EmberSourceFar` | colour, flash | 67 | 23 | colour, flash and sound over a static screen |
+| `eusine_cove.asm` | `EusineCoveFar` | Pokemon picture, colour, emote/particles | 124 | 26 | staged: camera, picture, silhouette or title |
 | `field_notes.asm` | `FieldBookFeather` | colour, flash | 188 | 25 | colour, flash and sound over a static screen |
 | `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 35 | colour, flash and sound over a static screen |
 | `kurt.asm` | `WellEchoFar` | colour | 64 | 3 | colour, flash and sound over a static screen |
@@ -158,5 +159,5 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | CeruleanCape | `CeruleanCapeDateInterruptedTrigger3` | character movement, emote/particles | 306 | 13 | staged: characters move |  |
 | TinTower1F | `TinTower1FNPCsCallback` |  | 0 | 1 | staging by text and walking only |  |
 
-Total: 152 scripted scenes found (99 base game, 53 expansion).
+Total: 153 scripted scenes found (99 base game, 54 expansion).
 

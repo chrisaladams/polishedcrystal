@@ -68,6 +68,7 @@ FieldNotesTable:
 	field_note ADVF_NOTE_STORM_RAIKOU, FieldNoteStormRaikou, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_COVE, FieldNoteCove, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_COVE_DRINK, FieldNoteCoveDrink, ADVALBUM_BEASTS
+	field_note ADVF_NOTE_EUSINE_COVE, FieldNoteEusineCove, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EUSINE_PAGE, FieldNoteEusinePage, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_QUIET_WATER, FieldNoteQuietWater, ADVALBUM_BEASTS
 	field_note ADVF_NOTE_EUSINE_MORNING, FieldNoteEusineMorning, ADVALBUM_BEASTS
@@ -1080,6 +1081,22 @@ FieldNoteEcho2Rescue:
 	cont "into the storm. I"
 	cont "think I know who"
 	cont "they became."
+	done
+
+FieldNoteEusineCove:
+	text "Eusine's morning."
+	para "He waited behind"
+	line "the trees at the"
+	cont "cove since before"
+	cont "dawn, and his legs"
+	cont "fell asleep. When"
+	cont "Suicune came he"
+	cont "didn't say a single"
+	cont "word. For Eusine,"
+	cont "that's a record. He"
+	cont "gave me his"
+	cont "notebook. The last"
+	cont "page is blank."
 	done
 
 FieldNoteStationFound:

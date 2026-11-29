@@ -13,10 +13,10 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Elm | 44 | 718 | 1 | johto | J0 | J0 | 0 | 36 | 55 |
 | Lance | 35 | 880 | 7 | johto, kanto | J5 | K  | 0 | 0 | 60 |
 | Oak | 25 | 566 | 2 | johto, kanto | J0 | K  | 0 | 0 | 57 |
+| Eusine | 21 | 621 | 6 | johto, kanto | J3 | K  | 5 | 0 | 75 |
 | Kurt | 20 | 392 | 4 | johto | J1 | J1 | 0 | 0 | 81 |
 | Buena | 20 | 314 | 1 | johto | J2 | J2 | 0 | 26 | 54 |
-| Jasmine | 17 | 250 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
-| Eusine | 16 | 477 | 5 | johto, kanto | J3 | K  | 0 | 0 | 75 |
+| Jasmine | 16 | 247 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
 | Molly | 16 | 298 | 2 | johto | J1 | J1 | 5 | 0 | 47 |
 | Sabrina | 16 | 233 | 3 | johto, kanto | J3 | K  | 0 | 0 | 53 |
 | Falkner | 15 | 303 | 3 | johto, kanto | J0 | K  | 0 | 0 | 52 |
@@ -80,7 +80,7 @@ A row is a stage; the number is how many text blocks the character speaks there.
 | Misty |  |  |  |  |  |  |  | 8 |  |  |  |
 | Morty |  |  |  | 6 |  |  |  | 2 |  |  |  |
 | Clair |  |  |  |  |  |  | 12 | 2 |  |  |  |
-| Jasmine |  |  |  |  | 15 |  |  | 2 |  |  |  |
+| Jasmine |  |  |  |  | 14 |  |  | 2 |  |  |  |
 | Falkner | 6 |  |  |  |  |  | 7 | 2 |  |  |  |
 | Bugsy |  | 5 |  |  |  |  |  | 2 |  |  |  |
 | Whitney |  |  | 9 |  |  |  |  | 2 |  |  |  |
@@ -107,7 +107,7 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 
 **Elm** (44 blocks, 1 places): ElmsLab ×44 [J0]
 
-**Eusine** (16 blocks, 5 places): BurnedTower1F ×2 [J3] → BurnedTowerB1F [J3] → TinTower1F ×2 [J3] → CianwoodCity ×4 [J4] → EusinesHouse ×7 [K ]
+**Eusine** (21 blocks, 6 places): BurnedTower1F ×2 [J3] → BurnedTowerB1F [J3] → TinTower1F ×2 [J3] → CianwoodCity ×4 [J4] → EusinesHouse ×7 [K ] → (expansion script) ×5
 
 **Lance** (35 blocks, 7 places): LakeOfRage ×5 [J5] → MahoganyMart1F ×4 [J5] → TeamRocketBaseB2F ×10 [J5] → TeamRocketBaseB3F [J5] → DragonShrine [J6] → HallOfFame ×3 [K ] → LancesRoom ×11 [K ]
 
@@ -136,9 +136,9 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Fisher | 109 | 1220 | 11.2 |
 | Pokefan F | 107 | 1355 | 12.7 |
 | Fat Guy | 104 | 1431 | 13.8 |
+| Gramps | 103 | 1848 | 17.9 |
 | Gentleman | 101 | 1394 | 13.8 |
 | Swimmer Guy | 100 | 927 | 9.3 |
-| Gramps | 100 | 1797 | 18.0 |
 | Cute Girl | 97 | 1473 | 15.2 |
 | Rocket | 92 | 1056 | 11.5 |
 | Swimmer Girl | 91 | 809 | 8.9 |
@@ -150,13 +150,13 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Black Belt | 74 | 992 | 13.4 |
 | Picnicker | 73 | 699 | 9.6 |
 | Camper | 70 | 763 | 10.9 |
-| Granny | 69 | 867 | 12.6 |
+| Granny | 70 | 877 | 12.5 |
 | Psychic | 66 | 653 | 9.9 |
 | Youngster | 66 | 722 | 10.9 |
 | Cool Dude | 66 | 856 | 13.0 |
+| Mon Icon | 58 | 426 | 7.3 |
 | Clerk | 58 | 442 | 7.6 |
 | Beauty | 57 | 624 | 10.9 |
-| Mon Icon | 57 | 423 | 7.4 |
 | Gym Guy | 53 | 1128 | 21.3 |
 | Twin | 52 | 403 | 7.8 |
 | Receptionist | 52 | 689 | 13.2 |

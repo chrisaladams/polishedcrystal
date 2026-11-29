@@ -20,7 +20,7 @@ EXPANSION_EVENT_FILES = {
     'data/events/vigil.asm': 'Tin Tower dawn', 'data/events/lost_found.asm': "Goldenrod lost and found", 'data/events/sea.asm': 'Beneath the Whirl Islands',
     'data/events/whirl.asm': 'Beneath the Whirl Islands', 'data/events/rite.asm': 'Dragon Legacy', 'data/events/quiet_water.asm': 'Presence layer / the Three Beasts',
     'data/events/beast_ends.asm': 'Presence layer / the Three Beasts', 'data/events/station.asm': 'Rocket Research Station',
-    'data/events/ember_hollow.asm': 'Presence layer / the Three Beasts', 'data/events/storm_hollow.asm': 'Presence layer / the Three Beasts', 'data/events/suicune_cove.asm': 'Presence layer / the Three Beasts', 'data/events/echoes_scale.asm': 'Echoes of the Forest', 'data/events/echoes_ilex.asm': 'Echoes of the Forest', 'data/events/echoes_well.asm': 'Echoes of the Forest', 'data/events/echoes_fire.asm': 'Echoes of the Forest',
+    'data/events/ember_hollow.asm': 'Presence layer / the Three Beasts', 'data/events/storm_hollow.asm': 'Presence layer / the Three Beasts', 'data/events/suicune_cove.asm': 'Presence layer / the Three Beasts', 'data/events/eusine_cove.asm': 'Presence layer / the Three Beasts', 'data/events/echoes_scale.asm': 'Echoes of the Forest', 'data/events/echoes_ilex.asm': 'Echoes of the Forest', 'data/events/echoes_well.asm': 'Echoes of the Forest', 'data/events/echoes_fire.asm': 'Echoes of the Forest',
 }
 EXPANSION_MAPS = {
     'IlexForestPast': 'Echoes of the Forest', 'SlowpokeWellPast': 'Echoes of the Forest', 'BurnedTowerPast': 'Echoes of the Forest',

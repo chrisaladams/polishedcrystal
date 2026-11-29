@@ -541,7 +541,7 @@
 > Now your #mon
 > knows Counter.
 
-**N64** · `maps/CeladonDeptStore3F.asm:75`
+**Snes** · `maps/CeladonDeptStore3F.asm:75`
 
 > Clerk: You can't
 > afford it!
@@ -598,7 +598,7 @@
 > Try them out for
 > yourself!
 
-**N64** · `maps/CeladonDeptStore3F.asm:203`
+**Snes** · `maps/CeladonDeptStore3F.asm:203`
 
 > Clerk: Well, if
 > you say so.
@@ -2353,7 +2353,7 @@
 
 ## EusinesHouse _(landmark CELADON_CITY)_
 
-**Eusine** · `maps/EusinesHouse.asm:91`
+**Eusine** · `maps/EusinesHouse.asm:98`
 
 > If you catch even
 > one, I hope that
@@ -2362,7 +2362,7 @@
 > I'm counting on
 > you, <PLAYER>!
 
-**Gramps** · `maps/EusinesHouse.asm:122`
+**Gramps** · `maps/EusinesHouse.asm:129`
 
 > My grandson Eusine
 > is on another
@@ -2372,13 +2372,13 @@
 > Bell Tower in
 > Ecruteak City.
 
-**Gramps** · `maps/EusinesHouse.asm:134`
+**Gramps** · `maps/EusinesHouse.asm:141`
 
 > My grandson came
 > home!
 > I'm overjoyed!
 
-**Gramps** · `maps/EusinesHouse.asm:142`
+**Gramps** · `maps/EusinesHouse.asm:149`
 
 > My grandson Eusine
 > is in Johto,
@@ -2390,17 +2390,17 @@
 > about the legend-
 > ary #mon!
 
-**Gramps** · `maps/EusinesHouse.asm:171`
+**Gramps** · `maps/EusinesHouse.asm:178`
 
 > <PLAYER> received
 > Abra Doll.
 
-**Gramps** · `maps/EusinesHouse.asm:176`
+**Gramps** · `maps/EusinesHouse.asm:183`
 
 > Abra Doll
 > was sent home.
 
-**Eusine** · `maps/EusinesHouse.asm:181`
+**Eusine** · `maps/EusinesHouse.asm:188`
 
 > Eusine: Hi!
 >
@@ -2410,7 +2410,7 @@
 > It's been quite a
 > while.
 
-**Eusine** · `maps/EusinesHouse.asm:191`
+**Eusine** · `maps/EusinesHouse.asm:198`
 
 > <PLAYER>, have you
 > heard?
@@ -2431,7 +2431,7 @@
 > I'll be seeing
 > you, <PLAYER>!
 
-**Eusine** · `maps/EusinesHouse.asm:212`
+**Eusine** · `maps/EusinesHouse.asm:219`
 
 > Oh, by the way,
 > <PLAYER>.
@@ -2447,20 +2447,20 @@
 > Let me give you
 > my research notes.
 
-**Eusine** · `maps/EusinesHouse.asm:228`
+**Eusine** · `maps/EusinesHouse.asm:235`
 
 > This is Raikou:
 
-**Eusine** · `maps/EusinesHouse.asm:232`
+**Eusine** · `maps/EusinesHouse.asm:239`
 
 > This is Entei:
 
-**Eusine** · `maps/EusinesHouse.asm:236`
+**Eusine** · `maps/EusinesHouse.asm:243`
 
 > This, of course,
 > is Suicune:
 
-**Gramps** · `maps/EusinesHouse.asm:241`
+**Gramps** · `maps/EusinesHouse.asm:248`
 
 > My grandson Eusine
 > called.
@@ -2476,7 +2476,7 @@
 > to show my
 > appreciation.
 
-**Gramps** · `maps/EusinesHouse.asm:257`
+**Gramps** · `maps/EusinesHouse.asm:264`
 
 > Eusine is out
 > traveling the
@@ -2931,7 +2931,7 @@
 
 > I choked!
 
-**Candela** · `maps/RocketHideoutB4F.asm:576`
+**Spark** · `maps/RocketHideoutB4F.asm:576`
 
 > Candela: You're
 > stronger than I
