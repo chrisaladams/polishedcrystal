@@ -45,6 +45,7 @@ DEF WILD_HONEY_DURATION EQU 12 ; completed player steps
 ; TrySpawnWildMon modes
 DEF SPAWN_NO_CHANCE EQU 1 ; without the encounter chance
 DEF SPAWN_ANYWHERE  EQU 2 ; anywhere near you, not just past the edge of the screen
+DEF SPAWN_KEEP_REACH EQU 4 ; keep the reachable-tile window for the next try (on arrival: nothing moves between them)
 
 SpawnWildMons::
 ; Map setup command: the wild Pokemon you can see when you arrive.
@@ -52,10 +53,10 @@ SpawnWildMons::
 	call CheckVisibleWildMons
 	ret nc
 	call UpdateWildMonRepelLevel
-	ld c, WILD_MON_PREFILL * 6 ; tries
+	ld c, WILD_MON_PREFILL * 4 ; tries
 .loop
 	push bc
-	ld a, SPAWN_ANYWHERE | SPAWN_NO_CHANCE ; already here when you arrive
+	ld a, SPAWN_ANYWHERE | SPAWN_NO_CHANCE | SPAWN_KEEP_REACH ; already here when you arrive
 	call TrySpawnWildMon
 	call CountWildMons
 	ld d, a
@@ -69,10 +70,13 @@ SpawnWildMons::
 	ld a, WILD_MON_PREFILL
 .got_target
 	cp d
-	ret z
-	ret c
+	jr z, .done
+	jr c, .done
 	dec c
 	jr nz, .loop
+.done
+	xor a
+	ld [wWildReachFresh], a
 	ret
 
 WildMonStep::
@@ -355,8 +359,13 @@ TrySpawnWildMon:
 .finish
 	; what was chosen is kept with it: leave no battle set up (as
 	; TryWildEncounter does when there's no battle)
-	xor a ; BATTLETYPE_NORMAL
+	ld a, [wWildMonSpawnMode]
+	and SPAWN_KEEP_REACH
+	jr nz, .keep_reach
+	xor a
 	ld [wWildReachFresh], a
+.keep_reach
+	xor a ; BATTLETYPE_NORMAL
 	ld [wWildSpawnKind], a
 	ld [wBattleType], a
 	ld [wTempWildMonSpecies], a
@@ -497,8 +506,11 @@ TrySpawnWildMon:
 	ld a, HABITAT_FLOOR ; (grass, or open ground, outdoors as in caves)
 .got_habitat
 	ld [wWildMonSpawnHabitat], a
-	; what the room here supports (the reach is worked out once, for the spot too)
-	call ComputeWildMonReach
+	; what the room here supports (the reach is worked out once, for the spot too,
+	; and kept for the next try on arrival)
+	ld a, [wWildReachFresh]
+	and a
+	call z, ComputeWildMonReach
 	ld a, TRUE
 	ld [wWildReachFresh], a
 	ld a, WILD_WAIT_AFTER_REACH
