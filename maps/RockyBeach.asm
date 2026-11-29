@@ -262,28 +262,38 @@ OrangeCrewDannyScript:
 	db "ORANGE CREW: DANNY@"
 
 .IntroText:
-	text "You made it all"
-	line "the way up!"
+	text "Danny: You made it"
+	line "all the way up!"
+	cont "...Well, around."
+	cont "Mostly up."
 	para "Now let's see how"
 	line "you handle a team."
 	done
 
 .PeakText:
-	text "I'm Danny. See the"
-	line "ridge up north?"
-	para "Follow the path up"
-	line "to the cave."
+	text "Danny: I'm Danny."
+	line "See the ridge up"
+	cont "north? Follow the"
+	cont "path up to the"
+	cont "cave."
 	para "Let the ice carry"
-	line "you. Use the rocks"
-	cont "to stop and turn."
+	line "you, and use the"
+	cont "rocks to stop and"
+	cont "turn. They're the"
+	cont "brakes. Trust me,"
+	cont "I tested them with"
+	cont "my face."
 	para "Find the dry shelf"
 	line "at the top, then"
 	cont "come back to me."
 	done
 
 .BeatenText:
-	text "You're tougher"
+	text "Danny: Tougher"
 	line "than the rocks!"
+	cont "And the rocks have"
+	cont "never once let me"
+	cont "win."
 	done
 
 .BadgeText:

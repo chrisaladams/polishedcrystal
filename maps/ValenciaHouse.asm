@@ -92,40 +92,56 @@ OrangeCrewLuanaScript:
 	db "ORANGE CREW: LUANA@"
 
 .IntroText:
-	text "I'm Luana of the"
-	line "Orange Crew."
-	para "My son learned to"
-	line "battle with just"
-	cont "two partners."
-	para "Let's each pick"
+	text "Luana: I'm Luana of"
+	line "the Orange Crew."
+	cont "My son learned to"
+	cont "battle with just"
+	cont "two partners, and"
+	cont "he says it made"
+	cont "him braver."
+	para "Each of us picks"
 	line "two for singles,"
-	cont "at Lv.50. Ready?"
+	cont "at level 50."
+	cont "Ready?"
 	done
 
 .PairText:
 	text "Pick your lead,"
 	line "then one partner."
+	cont "Trust them to"
+	cont "cover for each"
+	cont "other."
 	done
 
 .InvalidPairText:
 	text "Please pick two"
 	line "different #mon."
 	para "Eggs sit this out."
+	line "Mine would have,"
+	cont "too, if they'd been"
+	cont "allowed."
 	done
 
 .BeatenText:
-	text "You and your"
-	line "#mon move as"
-	cont "one!"
+	text "Luana: You and"
+	line "your #mon move"
+	cont "as one! My son"
+	cont "would like you."
 	done
 
 .LossText:
 	text "My pair held on!"
+	line "They are very"
+	cont "stubborn. They get"
+	cont "it from the"
+	cont "family."
 	done
 
 .ReturnText:
-	text "Come back anytime."
-	line "Try a new pair!"
+	text "Come back any"
+	line "time, and try a"
+	cont "new pair. I'll put"
+	cont "the kettle on."
 	done
 
 .BadgeText:

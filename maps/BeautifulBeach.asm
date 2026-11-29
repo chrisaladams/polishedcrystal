@@ -273,52 +273,71 @@ OrangeCrewRudyScript:
 	db "ORANGE CREW: RUDY@"
 
 .IntroText:
-	text "I'm Rudy of the"
-	line "Orange Crew."
-	para "I teach dancing"
-	line "here by the docks."
-	para "Three solo rounds."
-	line "Grass, Fire, Water"
-	cont "Each at level 50."
-	para "Pick one of the"
-	line "right type each"
-	cont "round."
-	para "Win all three."
+	text "Rudy: I'm Rudy of"
+	line "the Orange Crew. I"
+	cont "teach dancing here"
+	cont "by the docks, and"
+	cont "I battle the same"
+	cont "way: with rhythm."
+	para "Three solo rounds:"
+	line "Grass, Fire,"
+	cont "Water. Each at"
+	cont "level 50. Pick one"
+	cont "#mon of the"
+	cont "right type each"
+	cont "round. Win all"
+	cont "three."
 	para "Shall we dance?"
 	done
 
 .GrassText:
-	text "Round one. Pick a"
-	line "Grass #mon."
+	text "Round one: the"
+	line "Grass step. Pick a"
+	cont "Grass #mon."
 	done
 .FireText:
-	text "Round two. Pick a"
-	line "Fire-type #mon."
+	text "Round two: the"
+	line "Fire step, hot and"
+	cont "quick. Pick a"
+	cont "Fire-type #mon."
 	done
 .WaterText:
-	text "Final. Pick a"
-	line "Water #mon."
+	text "Final round: the"
+	line "Water step, slow"
+	cont "and long. Pick a"
+	cont "Water #mon."
 	done
 .WrongTypeText:
-	text "Pick a #mon of"
-	line "the round's type."
-	para "Eggs sit this out."
+	text "Wrong partner for"
+	line "this step! Pick a"
+	cont "#mon of the"
+	cont "round's type."
+	para "Eggs sit this one"
+	line "out. They're still"
+	cont "learning to dance."
 	done
 .BeatenText:
-	text "What graceful"
-	line "footwork!"
+	text "Rudy: What"
+	line "graceful footwork!"
+	cont "I would applaud,"
+	cont "but I'm still out"
+	cont "of breath."
 	done
 .LossText:
 	text "I take this round!"
+	line "Rhythm wins, dear."
 	done
 .RetryText:
 	text "Take a breather."
-	para "We'll start from"
-	line "round one anytime."
+	para "We start again"
+	line "from round one,"
+	cont "any time."
 	done
 .RematchWinText:
-	text "Three clean rounds"
-	line "You kept the beat!"
+	text "Three clean"
+	line "rounds! You kept"
+	cont "the beat, every"
+	cont "beat."
 	done
 
 .BadgeText:

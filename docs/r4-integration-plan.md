@@ -29,7 +29,8 @@ Each batch: a short design note in this file's register, the change, a test that
 | C4/C9 Hale, Molly and the *Spell of the Unown* | R4-2 | **C9 resolved** (Molly names the reading); C4's Hale-rescue acknowledgement remains |
 | L59 the Saffron Dojo and the Falls | R4-2 | **resolved** (batch 30) |
 | Jasmine, Chuck, Clair, Morty | R4-2 | **first pass, tested** (batch 30); Lance, Silver, Lyra, Elm's phone, the Well's keeper remain |
-| C7, C8 the Orange Crew | R4-3 | planned |
+| C7 the Orange Crew's voices | R4-3 | **first pass, text** (batch 31); staged introductions remain (R5) |
+| C8 Rudy's rules text | R4-3 | **resolved** (batch 31) |
 | C5 Celebi and the movie campaigns | R4-4 | planned |
 | D17 distribution and pacing | R4-5 | planned (analysis first) |
 | The endgame's closure and the character endings | R4-6 | planned |

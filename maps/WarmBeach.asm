@@ -256,32 +256,44 @@ OrangeCrewCissyScript:
 	db "ORANGE CREW: CISSY@"
 
 .IntroText:
-	text "Smooth sailing!"
-	para "You read the sea."
-	line "Now read my team!"
+	text "Cissy: Smooth"
+	line "sailing! You read"
+	cont "the sea like you"
+	cont "were born in it."
+	para "Now read my team."
+	line "It's trickier than"
+	cont "tide tables, and"
+	cont "it bites."
 	done
 
 .CourseText:
-	text "I'm Cissy. I teach"
-	line "the island's kids"
-	cont "to read the waves."
+	text "Cissy: I'm Cissy. I"
+	line "teach the island's"
+	cont "kids to read"
+	cont "waves, and to"
+	cont "laugh when they"
+	cont "fall in."
 	para "Surf at the west"
-	line "end of this beach."
-	cont "Start in the deep"
-	cont "corner."
-	para "Go south of the"
-	line "first buoy line,"
-	cont "then north of the"
+	line "end of this beach"
+	cont "and start in the"
+	cont "deep corner. Go"
+	cont "south of the first"
+	cont "buoy line, then"
+	cont "north of the"
 	cont "second."
-	para "Stay in the water."
-	line "Finish at the east"
-	line "end. I'll wait on"
-	cont "shore."
+	para "Stay in the water,"
+	line "and finish at the"
+	cont "east end. I'll be"
+	cont "on shore, with"
+	cont "towels."
 	done
 
 .BeatenText:
-	text "You rode those"
-	line "waves perfectly!"
+	text "Cissy: Ha! You"
+	line "rode every wave."
+	cont "My students will"
+	cont "be unbearable"
+	cont "about this."
 	done
 
 .BadgeText:
