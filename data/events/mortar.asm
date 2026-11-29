@@ -132,7 +132,7 @@ MACRO spar_round
 	ifequalfwd \3, .Right\@
 	closetext
 	showtext MortarSparWrongText
-	sjumpfwd .Try\@ ; (a wrong answer is a comic tumble and the round is repeated)
+	sjump .Try\@ ; (a wrong answer is a comic tumble and the round is repeated)
 .Right\@
 	closetext
 	showtext \4

@@ -861,4 +861,8 @@ INCLUDE "data/events/theatre.asm"
 INCLUDE "data/events/bottles.asm"
 INCLUDE "data/events/park.asm"
 INCLUDE "data/events/wreck.asm"
+
+
+SECTION "Adventure Content 4", ROMX
+
 INCLUDE "data/events/mortar.asm"

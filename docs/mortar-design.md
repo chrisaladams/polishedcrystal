@@ -1,6 +1,6 @@
 # Mt. Mortar: the waterfall training (decision D28, local adventure 10: redesigned)
 
-Status: **design.** To be built as batch 25 if it fits (it does, see section 4). Evidence kinds: STATIC (source), JUDGEMENT (the designer's reasoning). Nothing is built.
+Status: **design approved (D29); built as a first pass in batch 25** (`refinement-log.md`, `mortar-screens/`). Evidence kinds: STATIC (source), JUDGEMENT (the designer's reasoning). Nothing is built.
 
 ## 1. What the owner asked
 

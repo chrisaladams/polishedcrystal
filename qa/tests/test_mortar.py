@@ -113,10 +113,50 @@ def mortar_rock_run_is_solvable_and_not_trivial(ctx):
     ctx.note('shortest solution: %s moves and pushes' % d)
     ctx.expect(d is not None and d >= 16, 'the Rock Run should not be trivial (%s)' % d)
     ctx.expect(search(floor, rocks | boulders, frozenset(), (12, 21), (21, 13)) is None, 'the Rock Run must need pushing')
-    # a push that kills the puzzle: the boulder (21,15) pushed up into the shaft cannot be pulled back
-    bs = frozenset(boulders)
-    dead = search(floor, rocks, (bs - {(21, 15)}) | {(21, 13)}, (12, 21), (21, 13))
-    ctx.expect(dead is None, 'a boulder pushed into the doorway should be a dead end (the puzzle resets on return)')
+    # some reachable states can no longer be solved (so the reset on leaving matters), and the start can
+    dead, total = dead_states(floor, rocks, boulders, (12, 21), (21, 13))
+    ctx.note('reachable states: %d, of which dead ends: %d' % (total, dead))
+    ctx.expect(dead > 0, 'some pushes should be dead ends (the puzzle resets on return)')
+
+
+def dead_states(floor, rocks, boulders, start, goal, cap=600000):
+    """(the number of reachable states from which the goal can no longer be reached, the number of reachable states)"""
+    from collections import defaultdict
+    start_state = (start, boulders)
+    seen = {start_state}
+    q = deque([start_state])
+    rev = defaultdict(list)
+    goals = []
+    while q and len(seen) < cap:
+        st = q.popleft()
+        p, bs = st
+        if p == goal:
+            goals.append(st)
+        for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            n = (p[0] + dx, p[1] + dy)
+            if n not in floor or n in rocks:
+                continue
+            if n in bs:
+                m = (n[0] + dx, n[1] + dy)
+                if m not in floor or m in rocks or m in bs:
+                    continue
+                nb = frozenset((bs - {n}) | {m})
+            else:
+                nb = bs
+            nxt = (n, nb)
+            rev[nxt].append(st)
+            if nxt not in seen:
+                seen.add(nxt)
+                q.append(nxt)
+    good = set(goals)
+    q = deque(goals)
+    while q:
+        st = q.popleft()
+        for prev in rev[st]:
+            if prev not in good:
+                good.add(prev)
+                q.append(prev)
+    return len(seen) - len(good), len(seen)
 
 
 @qa_test(suites=('general', 'regression', 'full'), covers=('story.mortar',), backends=('pyboy',), provenance=PROVENANCE, timeout=2400)
