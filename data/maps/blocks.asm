@@ -1878,6 +1878,10 @@ SECTION "DragonsDenPast_BlockData", ROMX
 DragonsDenPast_BlockData:
 	INCBIN "maps/DragonsDenPast.ablk.lzp"
 
+SECTION "IlexClearingPast_BlockData", ROMX
+IlexClearingPast_BlockData:
+	INCBIN "maps/IlexClearingPast.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

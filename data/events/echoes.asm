@@ -30,6 +30,7 @@ SlipMaps:
 	map_id SLOWPOKE_WELL_PAST
 	map_id BURNED_TOWER_PAST
 	map_id DRAGONS_DEN_PAST
+	map_id ILEX_CLEARING_PAST
 	db -1
 
 EchoesShrineCheck:
@@ -58,7 +59,7 @@ EchoesShrineCheck:
 	special Special_FadeBlackQuickly
 	special Special_ReloadSpritesNoPalettes
 	scene_end
-	warp ILEX_FOREST_PAST, 10, 26
+	warp ILEX_CLEARING_PAST, 9, 15
 	setval TRUE
 	end
 .Declined:

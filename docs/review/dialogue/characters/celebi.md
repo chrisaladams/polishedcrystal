@@ -2,7 +2,7 @@
 
 # Character: Celebi
 
-7 text blocks, 72 words, in 6 places. Order: by progression stage, then map.
+8 text blocks, 83 words, in 7 places. Order: by progression stage, then map.
 
 **Celebi** · AzaleaTown · `maps/AzaleaTown.asm:210`
 
@@ -15,6 +15,14 @@
 
 > <PLAYER>, here's
 > your GS Ball back!
+
+**Celebi** · IlexClearingPast · `maps/IlexClearingPast.asm:70`
+
+> Celebi chirps, a
+> small green sound
+> in the dusk.
+>
+> Go home?
 
 **Celebi** · IlexForestPast · `maps/IlexForestPast.asm:175`
 

@@ -199,6 +199,9 @@ DEF ADVF_ECHO4_ENTERED    EQU 118
 DEF ADVF_ECHO4_ELDER      EQU 119 ; the Elder has been listened to
 DEF ADVF_ECHO4_DONE       EQU 120 ; the young master answered the water
 DEF ADVF_ECHO4_PRESENT    EQU 121 ; the present's scale-stone has been seen
+; Echoes 1 redesigned: a day in the charcoal burners' camp (maps/IlexClearingPast.asm, data/events/echoes_ilex.asm)
+DEF ADVF_ECHO1_WOOD       EQU 122 ; the player is carrying wood to the kiln
+DEF ADVF_ECHO1_CLOTH      EQU 123 ; the player is carrying cloth for the bell
 
 ; flags 256 to 511: Field Notes (data/events/field_notes.asm lists them in order)
 	const_def 256
@@ -272,6 +275,7 @@ DEF ADVF_ECHO4_PRESENT    EQU 121 ; the present's scale-stone has been seen
 	const ADVF_NOTE_COVE_DRINK      ; Suicune drinks
 	const ADVF_NOTE_ECHO4_RITE      ; the first rite at the Dragon's Den lake
 	const ADVF_NOTE_ECHO4_NOW       ; the scale-shaped stone in the Den shrine
+	const ADVF_NOTE_ECHO1_WORK      ; a day in the charcoal burners' camp
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)

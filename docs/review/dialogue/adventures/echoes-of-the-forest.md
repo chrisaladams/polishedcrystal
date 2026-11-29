@@ -2,7 +2,7 @@
 
 # Adventure: Echoes of the Forest
 
-47 text blocks, 886 words.
+72 text blocks, 1295 words.
 
 ## `maps/IlexForestPast.asm`
 
@@ -218,9 +218,19 @@
 >
 > Go home?
 
+## `maps/IlexClearingPast.asm`
+
+**Celebi** · `maps/IlexClearingPast.asm:70`
+
+> Celebi chirps, a
+> small green sound
+> in the dusk.
+>
+> Go home?
+
 ## `data/events/echoes.asm`
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:84`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:85`
 
 > The moss on the
 > shrine glows dimly
@@ -232,12 +242,12 @@
 > listening. Hold
 > still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:96`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:97`
 
 > Moss on a bark-
 > worn trunk.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:101`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:102`
 
 > A bronze bell is
 > hung low on the
@@ -251,25 +261,25 @@
 > no one has untied
 > it.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:115`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:116`
 
 > The bell, silent
 > in its old cloth.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:120`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:121`
 
 > The air here won't
 > hold a memory.
 > You can't save now.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:170`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:171`
 
 > Black water. A
 > drip falls, and
 > the dark answers
 > late.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:177`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:178`
 
 > The water holds
 > the echo, and the
@@ -280,25 +290,25 @@
 > listening. Hold
 > still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:188`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:189`
 
 > The stone lip of
 > the water is worn
 > smooth, as if by
 > many hands.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:195`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:196`
 
 > The worn stone
 > lip, smooth as a
 > bowl.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:248`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:249`
 
 > Scorched stone,
 > cold and black.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:253`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:254`
 
 > The scorched wall
 > is warm, and the
@@ -309,7 +319,7 @@
 > remembers a fire.
 > Hold still?
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:264`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:265`
 
 > A scorched beam in
 > the wall. The burn
@@ -317,7 +327,7 @@
 > then bends toward
 > the beam.
 
-**Scene / narration** _(scene)_ · `data/events/echoes.asm:272`
+**Scene / narration** _(scene)_ · `data/events/echoes.asm:273`
 
 > The scorched beam.
 > The burn bends
@@ -488,3 +498,216 @@
 > stone, worn at one
 > edge by an old
 > thumb.
+
+## `data/events/echoes_ilex.asm`
+
+**Keeper** · `data/events/echoes_ilex.asm:93`
+
+> Keeper: A new pair
+> of hands? Good.
+> The light is
+> going, and the
+> kiln is hungry.
+>
+> Wood from the pile
+> to the kiln. Then
+> cloth from the
+> line, for the
+> bell. In that
+> order. Don't
+> dawdle, and don't
+> drop anything.
+
+**Keeper** · `data/events/echoes_ilex.asm:109`
+
+> Keeper: Still
+> here? The kiln,
+> then the cloth,
+> then the bell. In
+> that order.
+
+**Keeper** · `data/events/echoes_ilex.asm:117`
+
+> Keeper: Quiet.
+> Good. The forest
+> sleeps easy when
+> the bell does.
+>
+> Whoever you are,
+> you're welcome back
+> any harvest.
+
+**Kid** · `data/events/echoes_ilex.asm:127`
+
+> Kid: Are you from
+> far away? What's
+> that Pokémon? Does
+> it bite?
+>
+> The bell's the loud
+> one. If it rings
+> at night,
+> everything wakes
+> up cross. Even the
+> Oddish. Especially
+> the Oddish.
+
+**Kid** · `data/events/echoes_ilex.asm:141`
+
+> Kid: Shh! Listen
+> how quiet that is.
+> We did it.
+
+**Burner** · `data/events/echoes_ilex.asm:147`
+
+> Burner: Don't look
+> at me like that.
+> The kiln smokes
+> when the weather's
+> rude. That's all.
+>
+> …Fine. It's me. I
+> keep forgetting to
+> prop the door.
+
+**Burner** · `data/events/echoes_ilex.asm:158`
+
+> Burner: A fire
+> needs air. My
+> teacher said so,
+> and I'll never
+> forget it again.
+> Probably.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:167`
+
+> The Farfetch'd
+> waves its leek at
+> a tree and looks
+> at you as if you
+> owe it a share of
+> the charcoal.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:176`
+
+> A pile of split
+> logs. Maybe ask
+> someone before you
+> take any.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:183`
+
+> You pick up an
+> armful of split
+> wood. It's heavier
+> than it looks. To
+> the kiln!
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:191`
+
+> You've already got
+> wood. The kiln is
+> waiting!
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:197`
+
+> A smaller pile
+> now. Enough for
+> tonight.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:203`
+
+> The kiln glows low
+> and sulky. It
+> wants wood, and
+> some air.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:210`
+
+> You stack the wood
+> in the kiln. The
+> burner shoves the
+> door open with a
+> stick and shouts,
+> “Wider! No,
+> wider!”
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:220`
+
+> The flame turns
+> gold and roars!
+>
+> Burner: A fire
+> needs air, kid. My
+> teacher said so. I
+> only forgot for… a
+> few years.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:230`
+
+> The kiln roars,
+> gold and steady.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:235`
+
+> Cloth drying on a
+> line. The kiln
+> comes first.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:241`
+
+> You take a length
+> of soft wool from
+> the line. The
+> child said it was
+> for the bell.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:249`
+
+> You've got the
+> cloth. The bell's
+> waiting.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:255`
+
+> A line of drying
+> cloth.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:260`
+
+> A bronze bell
+> hangs low on the
+> trunk. Touch it,
+> and it'd ring loud
+> enough for the
+> whole forest to
+> hear. Not yet.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:270`
+
+> The child holds
+> the bell still
+> while you wind the
+> cloth around its
+> clapper: once,
+> twice, three
+> times.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:280`
+
+> The bell gives a
+> sound like a held
+> breath. Somewhere
+> in the trees, an
+> Oddish sighs and
+> goes back to
+> sleep.
+>
+> The whole forest
+> settles. So that's
+> why.
+
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:293`
+
+> The bell hangs
+> wrapped and quiet.

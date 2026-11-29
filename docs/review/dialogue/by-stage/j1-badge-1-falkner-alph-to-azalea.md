@@ -2,7 +2,7 @@
 
 # J1 Badge 1 (Falkner): Alph to Azalea
 
-422 text blocks, 6132 words.
+423 text blocks, 6143 words.
 
 ## AzaleaGym _(landmark AZALEA_TOWN)_
 
@@ -931,6 +931,16 @@
 > It's a statue of
 > the forest's pro-
 > tector.
+
+## IlexClearingPast _(landmark ILEX_FOREST)_
+
+**Celebi** · `maps/IlexClearingPast.asm:70`
+
+> Celebi chirps, a
+> small green sound
+> in the dusk.
+>
+> Go home?
 
 ## IlexForest _(landmark ILEX_FOREST)_
 

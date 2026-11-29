@@ -15,8 +15,8 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Oak | 25 | 566 | 2 | johto, kanto | J0 | K  | 0 | 0 | 57 |
 | Kurt | 20 | 392 | 4 | johto | J1 | J1 | 0 | 0 | 81 |
 | Buena | 20 | 314 | 1 | johto | J2 | J2 | 0 | 26 | 54 |
-| Jasmine | 17 | 250 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
 | Eusine | 16 | 477 | 5 | johto, kanto | J3 | K  | 0 | 0 | 75 |
+| Jasmine | 16 | 247 | 3 | johto, kanto | J4 | K  | 0 | 0 | 51 |
 | Molly | 16 | 298 | 2 | johto | J1 | J1 | 5 | 0 | 47 |
 | Sabrina | 16 | 233 | 3 | johto, kanto | J3 | K  | 0 | 0 | 53 |
 | Falkner | 15 | 303 | 3 | johto, kanto | J0 | K  | 0 | 0 | 52 |
@@ -34,6 +34,7 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Morty | 8 | 231 | 3 | johto, kanto | J3 | K  | 0 | 0 | 83 |
 | Misty | 8 | 189 | 3 | kanto | K  | K  | 0 | 0 | 66 |
 | Drake | 8 | 77 | 1 | orange-islands | O  | O  | 0 | 0 | 18 |
+| Celebi | 8 | 83 | 7 | johto, kanto | J1 | K  | 5 | 0 | 15 |
 | Bugsy | 7 | 149 | 2 | johto, kanto | J1 | K  | 0 | 0 | 45 |
 | Pryce | 7 | 163 | 2 | johto, kanto | J5 | K  | 0 | 0 | 57 |
 | Luana | 7 | 64 | 1 | orange-islands | O  | O  | 0 | 0 | 25 |
@@ -42,7 +43,6 @@ STATIC: from the dialogue model (`utils/review/model.py`). Speakers are attribut
 | Erika | 7 | 158 | 2 | kanto | K  | K  | 0 | 0 | 55 |
 | Surge | 7 | 144 | 2 | kanto | K  | K  | 0 | 0 | 51 |
 | Brock | 7 | 160 | 2 | kanto | K  | K  | 0 | 0 | 44 |
-| Celebi | 7 | 72 | 6 | johto, kanto | J1 | K  | 4 | 0 | 15 |
 | Cissy | 6 | 88 | 1 | orange-islands | O  | O  | 0 | 0 | 49 |
 | Will | 5 | 119 | 1 | kanto | K  | K  | 0 | 0 | 48 |
 | Koga | 5 | 124 | 1 | kanto | K  | K  | 0 | 0 | 48 |
@@ -80,7 +80,7 @@ A row is a stage; the number is how many text blocks the character speaks there.
 | Misty |  |  |  |  |  |  |  | 8 |  |  |  |
 | Morty |  |  |  | 6 |  |  |  | 2 |  |  |  |
 | Clair |  |  |  |  |  |  | 12 | 2 |  |  |  |
-| Jasmine |  |  |  |  | 15 |  |  | 2 |  |  |  |
+| Jasmine |  |  |  |  | 14 |  |  | 2 |  |  |  |
 | Falkner | 6 |  |  |  |  |  | 7 | 2 |  |  |  |
 | Bugsy |  | 5 |  |  |  |  |  | 2 |  |  |  |
 | Whitney |  |  | 9 |  |  |  |  | 2 |  |  |  |
@@ -129,16 +129,16 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Ace Trainer M | 138 | 1794 | 13.0 |
 | Scientist | 125 | 2019 | 16.2 |
 | Schoolboy | 124 | 1477 | 11.9 |
-| Pokemaniac | 122 | 1500 | 12.3 |
+| Pokemaniac | 123 | 1504 | 12.2 |
 | Ace Trainer F | 115 | 1298 | 11.3 |
 | Pokefan M | 113 | 1429 | 12.6 |
 | Battle Girl | 113 | 1404 | 12.4 |
 | Fisher | 109 | 1220 | 11.2 |
 | Pokefan F | 107 | 1355 | 12.7 |
 | Fat Guy | 104 | 1431 | 13.8 |
+| Gramps | 103 | 1848 | 17.9 |
 | Gentleman | 101 | 1394 | 13.8 |
 | Swimmer Guy | 100 | 927 | 9.3 |
-| Gramps | 99 | 1787 | 18.1 |
 | Cute Girl | 97 | 1473 | 15.2 |
 | Rocket | 92 | 1056 | 11.5 |
 | Swimmer Girl | 91 | 809 | 8.9 |
@@ -149,14 +149,14 @@ Stage codes: J0 = J0 Start to Violet (0 badges); J1 = J1 Badge 1 (Falkner): Alph
 | Super Nerd | 76 | 838 | 11.0 |
 | Black Belt | 74 | 992 | 13.4 |
 | Picnicker | 73 | 699 | 9.6 |
-| Granny | 71 | 881 | 12.4 |
 | Camper | 70 | 763 | 10.9 |
+| Granny | 70 | 877 | 12.5 |
 | Psychic | 66 | 653 | 9.9 |
 | Youngster | 66 | 722 | 10.9 |
 | Cool Dude | 66 | 856 | 13.0 |
 | Clerk | 58 | 442 | 7.6 |
 | Beauty | 57 | 624 | 10.9 |
-| Mon Icon | 56 | 421 | 7.5 |
+| Mon Icon | 57 | 424 | 7.4 |
 | Gym Guy | 53 | 1128 | 21.3 |
 | Twin | 52 | 403 | 7.8 |
 | Receptionist | 52 | 689 | 13.2 |
@@ -172,7 +172,7 @@ A strand is a set of maps (patterns in `model.py`). Blocks and words are the str
 
 | Strand | Maps | Blocks | Words | Characters (most lines) |
 |---|---:|---:|---:|---|
-| Celebi: Voice of the Forest | 8 | 138 | 2521 | Oak (23), Lyra (10), Red (10), Rival (5) |
+| Celebi: Voice of the Forest | 9 | 139 | 2532 | Oak (23), Lyra (10), Red (10), Rival (5) |
 | Cups and tournaments | 9 | 131 | 1630 |  |
 | Mewtwo Strikes Back | 9 | 56 | 721 | Giovanni (5), Mewtwo (1), Celebi (1) |
 | Mt. Silver / Red | 6 | 18 | 232 | Red (2) |

@@ -2,7 +2,7 @@
 
 # Strand: Celebi: Voice of the Forest
 
-138 text blocks.
+139 text blocks.
 
 ## IlexForest
 
@@ -1538,5 +1538,15 @@
 > Celebi chirps, a
 > small green sound
 > in the torchlight.
+>
+> Go home?
+
+## IlexClearingPast
+
+**Celebi** · `maps/IlexClearingPast.asm:70`
+
+> Celebi chirps, a
+> small green sound
+> in the dusk.
 >
 > Go home?

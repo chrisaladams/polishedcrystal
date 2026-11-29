@@ -216,6 +216,7 @@ IcePathB1F,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,7,1,0,8,7,28,,1
 IcePathB2FBlackthornSide,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,1,1,0,2,0,0,,0
 IcePathB2FMahoganySide,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,6,1,0,6,1,5,,0
 IcePathB3F,johto,J5 Badges 5-6: Mahogany and the Lake,ICE_PATH,3,1,0,2,14,213,,0
+IlexClearingPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,7,2,0,0,1,11,Celebi: Voice of the Forest,4
 IlexForest,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,20,15,1,4,46,885,Celebi: Voice of the Forest,74
 IlexForestAzaleaGate,johto,J2 Badge 2 (Bugsy): Goldenrod,ROUTE_34,3,0,0,4,7,115,,0
 IlexForestPast,johto,J1 Badge 1 (Falkner): Alph to Azalea,ILEX_FOREST,4,3,0,0,7,139,Celebi: Voice of the Forest,4

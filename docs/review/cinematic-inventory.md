@@ -14,7 +14,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | base | staged: camera, picture, silhouette or title | 23 | 86 | 16.4 |
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
-| expansion | colour, flash and sound over a static screen | 32 | 64 | 12.0 |
+| expansion | colour, flash and sound over a static screen | 35 | 62 | 12.1 |
 | expansion | staged: camera, picture, silhouette or title | 10 | 168 | 19.4 |
 | expansion | staging by text and walking only | 2 | 0 | 0.0 |
 
@@ -25,9 +25,9 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | Pokemon picture | 9 | 8 |
 | camera | 5 | 2 |
 | character movement | 60 | 1 |
-| colour | 18 | 42 |
-| emote/particles | 56 | 16 |
-| flash | 10 | 20 |
+| colour | 18 | 45 |
+| emote/particles | 56 | 17 |
+| flash | 10 | 21 |
 | shake | 29 | 13 |
 | silhouette | 7 | 0 |
 | staging | 7 | 0 |
@@ -45,6 +45,8 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `echoes.asm` | `EchoesShrineCheck` | colour, emote/particles | 16 | 6 | colour, flash and sound over a static screen |
 | `echoes.asm` | `FirePastEntryFar` | colour, emote/particles | 16 | 12 | colour, flash and sound over a static screen |
 | `echoes.asm` | `WellPastEntryFar` | colour, emote/particles | 16 | 13 | colour, flash and sound over a static screen |
+| `echoes_ilex.asm` | `EchoIlexBellFar` | colour | 64 | 21 | colour, flash and sound over a static screen |
+| `echoes_ilex.asm` | `EchoIlexKilnFar` | colour, flash | 62 | 15 | colour, flash and sound over a static screen |
 | `echoes_scale.asm` | `EchoScaleRinFar` | Pokemon picture, colour, emote/particles, flash | 148 | 40 | staged: camera, picture, silhouette or title |
 | `ember_hollow.asm` | `EmberCheckAllLit` | Pokemon picture, colour, flash | 112 | 16 | staged: camera, picture, silhouette or title |
 | `ember_hollow.asm` | `EmberSourceFar` | colour, flash | 67 | 23 | colour, flash and sound over a static screen |
@@ -78,6 +80,7 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `BurnedTowerPast.asm` | `FirePastTrainerScript` | colour | 64 | 7 | colour, flash and sound over a static screen |
 | `DragonsDenPast.asm` | `DragonsDenPastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `EmberHollow.asm` | `EmberHollowObjects` |  | 0 | 0 | staging by text and walking only |
+| `IlexClearingPast.asm` | `IlexClearingCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `IlexForestPast.asm` | `IlexPastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `SlowpokeWellPast.asm` | `WellPastCelebiScript` | colour, emote/particles | 8 | 3 | colour, flash and sound over a static screen |
 | `SlowpokeWellPast.asm` | `WellPastShaftScript` | colour | 61 | 9 | colour, flash and sound over a static screen |
@@ -148,5 +151,5 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | CeruleanCape | `CeruleanCapeDateInterruptedTrigger3` | character movement, emote/particles | 306 | 13 | staged: characters move |  |
 | TinTower1F | `TinTower1FNPCsCallback` |  | 0 | 1 | staging by text and walking only |  |
 
-Total: 143 scripted scenes found (99 base game, 44 expansion).
+Total: 146 scripted scenes found (99 base game, 47 expansion).
 

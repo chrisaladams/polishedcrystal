@@ -70,37 +70,44 @@ def slice2_echoes_enter_gather_and_return(ctx):
     mash(g, 240, watch, until=lambda g: flag(g, F_ENTERED), button='a')
     mash(g, 400, watch, until=lambda g: g.rd('wMapNumber') == map_ids('ILEX_FOREST_PAST')[1], button='b')
     g.tick(120)
-    ctx.expect((g.rd('wMapGroup'), g.rd('wMapNumber')) == map_ids('ILEX_FOREST_PAST'), 'accepting did not carry the player to the charcoal days')
+    ctx.expect((g.rd('wMapGroup'), g.rd('wMapNumber')) == map_ids('ILEX_CLEARING_PAST'), 'accepting did not carry the player to the charcoal days')
     ctx.expect(flag(g, F_ENTERED) and counter(g, ECHOES) == 1, 'entering did not set the episode state')
     ctx.expect(g.rd('wCinematicFlags') == 0, 'the entry scene left a scene on')
     ctx.expect(in_slip(g), 'the past map is not registered as a slip (saving would be allowed)')
     ctx.expect(len(objects_of(g, 'SPRITE_ELDER')) == 1 and len(objects_of(g, 'SPRITE_CELEBI')) == 1, 'the past has its people and Celebi')
-    # the three accounts and the three clues
-    # talk through the engine's own interaction: stand beside each, facing them
-    talks = ((F_KEEPER, (10, 25), 'right'), (F_CHILD, (9, 25), 'left'), (F_BURNER, (5, 26), 'left'))
-    for fl, pos, d in talks:
-        F.teleport(g, *map_ids('ILEX_FOREST_PAST'), *pos, settle=60)
+    # a day in the camp (redesigned): the tasks in order. Each is played through the engine's own interaction.
+    F_WOOD, F_CLOTH = 122, 123
+
+    def work(pos, d, until, frames=900):
+        F.teleport(g, *map_ids('ILEX_CLEARING_PAST'), *pos, settle=60)
         g.tick(60)
         set_facing(g, d)
         g.press('a', 4, 30)
-        mash(g, 900, until=lambda g, fl=fl: flag(g, fl), button='b')
-        g.tick(30)
-        ctx.expect(flag(g, fl), 'talking to the person at %s did not record their account' % (pos,))
-    ctx.expect(counter(g, ECHOES) == 1, 'only the accounts should not finish the episode')
-    # saving refused
+        mash(g, frames, until=lambda g: until(g) and g.rd('wScriptRunning') == 0, button='a')
+        g.tick(60)
+
+    work((4, 8), 'up', lambda g: g.rd('wScriptRunning') == 0)
+    ctx.expect(not flag(g, F_WOOD), 'the woodpile should not give wood before the Keeper has been heard')
+    work((11, 13), 'right', lambda g: flag(g, F_KEEPER))
+    ctx.expect(flag(g, F_KEEPER), 'the Keeper should give the work')
+    work((15, 8), 'up', lambda g: g.rd('wScriptRunning') == 0)
+    ctx.expect(not flag(g, F_KILN), 'the kiln should not burn without wood')
+    work((4, 12), 'up', lambda g: g.rd('wScriptRunning') == 0)
+    ctx.expect(not flag(g, F_WOOD) and not flag(g, F_CLOTH), 'the cloth comes after the kiln')
+    work((4, 8), 'up', lambda g: flag(g, F_WOOD))
+    ctx.expect(flag(g, F_WOOD), 'the woodpile should give wood once the work is given')
+    work((15, 8), 'up', lambda g: flag(g, F_KILN))
+    ctx.expect(flag(g, F_KILN) and not flag(g, F_WOOD), 'the wood should light the kiln and be used up')
+    work((10, 4), 'up', lambda g: g.rd('wScriptRunning') == 0)
+    ctx.expect(not flag(g, F_BELL), 'the bell should not be wrapped without cloth')
+    work((4, 13), 'up', lambda g: flag(g, F_CLOTH))
+    ctx.expect(flag(g, F_CLOTH), 'the line should give cloth once the kiln burns')
+    work((10, 4), 'up', lambda g: flag(g, F_BELL), frames=1500)
+    ctx.expect(flag(g, F_BELL) and not flag(g, F_CLOTH), 'the cloth should wrap the bell')
+    ctx.expect(counter(g, ECHOES) == 2, 'wrapping the bell should finish the day (%d)' % counter(g, ECHOES))
     ctx.expect(in_slip(g), 'still a slip')
-    # the three things in the glade: the bell, the kiln, the ash
-    for fl, pos, d in ((F_BELL, (9, 25), 'up'), (F_KILN, (3, 24), 'down'), (F_ASH, (7, 25), 'down')):
-        F.teleport(g, *map_ids('ILEX_FOREST_PAST'), *pos, settle=60)
-        g.tick(60)
-        set_facing(g, d)
-        g.press('a', 4, 30)
-        mash(g, 600, until=lambda g, fl=fl: flag(g, fl), button='b')
-        g.tick(30)
-    ctx.expect(flag(g, F_BELL) and flag(g, F_KILN) and flag(g, F_ASH), 'the three clues were not all found (%s %s %s)' % (flag(g, F_BELL), flag(g, F_KILN), flag(g, F_ASH)))
-    ctx.expect(counter(g, ECHOES) == 2, 'the accounts and clues together should raise the episode to 2 (%d)' % counter(g, ECHOES))
     # Celebi takes the player home
-    F.teleport(g, *map_ids('ILEX_FOREST_PAST'), 10, 27, settle=60)
+    F.teleport(g, *map_ids('ILEX_CLEARING_PAST'), 9, 16, settle=60)
     g.tick(60)
     set_facing(g, 'down')
     g.press('a', 4, 30)
@@ -136,7 +143,7 @@ def slice2_slip_registry_and_save_lock(ctx):
     """The slip registry names only the past maps; the save menu writes nothing there and saves everywhere else."""
     from qa.gb import saves
     g = new_game(ctx)
-    PAST_MAPS = ['ILEX_FOREST_PAST', 'SLOWPOKE_WELL_PAST', 'BURNED_TOWER_PAST', 'DRAGONS_DEN_PAST']      # every episode adds its map here
+    PAST_MAPS = ['ILEX_FOREST_PAST', 'SLOWPOKE_WELL_PAST', 'BURNED_TOWER_PAST', 'DRAGONS_DEN_PAST', 'ILEX_CLEARING_PAST']      # every episode adds its map here
     ctx.expect(slip_maps(g) == [map_ids(m) for m in PAST_MAPS], 'the slip registry should hold exactly the past maps (%s)' % slip_maps(g))
     before = saves.dump_sram(g)
     F.teleport(g, *map_ids('ILEX_FOREST_PAST'), 10, 26, settle=60)

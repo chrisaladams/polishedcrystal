@@ -8,7 +8,7 @@ Organized four ways: by **region and progression stage** (`by-stage/`), by **sto
 ## By region and progression stage
 
 - [J0 Start to Violet (0 badges)](by-stage/j0-start-to-violet-0-badges.md): 430 blocks, 6306 words
-- [J1 Badge 1 (Falkner): Alph to Azalea](by-stage/j1-badge-1-falkner-alph-to-azalea.md): 422 blocks, 6132 words
+- [J1 Badge 1 (Falkner): Alph to Azalea](by-stage/j1-badge-1-falkner-alph-to-azalea.md): 423 blocks, 6143 words
 - [J2 Badge 2 (Bugsy): Goldenrod](by-stage/j2-badge-2-bugsy-goldenrod.md): 876 blocks, 10909 words
 - [J3 Badge 3 (Whitney): Ecruteak](by-stage/j3-badge-3-whitney-ecruteak.md): 318 blocks, 4802 words
 - [J4 Badge 4 (Morty): the western sea](by-stage/j4-badge-4-morty-the-western-sea.md): 649 blocks, 8431 words
@@ -23,7 +23,7 @@ Organized four ways: by **region and progression stage** (`by-stage/`), by **sto
 
 A strand is the set of maps a story uses; a map can belong to several (the map patterns are in `utils/review/model.py`).
 
-- [Celebi: Voice of the Forest](strands/celebi-voice-of-the-forest.md): 138 blocks
+- [Celebi: Voice of the Forest](strands/celebi-voice-of-the-forest.md): 139 blocks
 - [Cups and tournaments](strands/cups-and-tournaments.md): 131 blocks
 - [Mewtwo Strikes Back](strands/mewtwo-strikes-back.md): 56 blocks
 - [Mt. Silver / Red](strands/mt-silver-red.md): 18 blocks
@@ -36,9 +36,9 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 
 - [Beneath the Whirl Islands](adventures/beneath-the-whirl-islands.md): 30 blocks, 334 words
 - [Dragon Legacy](adventures/dragon-legacy.md): 5 blocks, 78 words
-- [Echoes of the Forest](adventures/echoes-of-the-forest.md): 47 blocks, 886 words
+- [Echoes of the Forest](adventures/echoes-of-the-forest.md): 72 blocks, 1295 words
 - [Elm research](adventures/elm-research.md): 23 blocks, 672 words
-- [Field Notes](adventures/field-notes.md): 95 blocks, 2153 words
+- [Field Notes](adventures/field-notes.md): 96 blocks, 2193 words
 - [Goldenrod lost and found](adventures/goldenrod-lost-and-found.md): 9 blocks, 161 words
 - [Kurt's season](adventures/kurt-s-season.md): 8 blocks, 144 words
 - [Presence layer / the Three Beasts](adventures/presence-layer-the-three-beasts.md): 55 blocks, 1013 words
@@ -52,7 +52,7 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 Origin is found by comparing each text block with the repository at its first commit (Polished Crystal upstream, `2085c5f`) and at the last commit before the Awakening of Johto began (`ffb01cb`): *base* = already there at the start; *link* = added by the Link Edition 2.0 work (movie campaigns, Orange League presentation, cups, Field Book, cameos...); *awakening* = added since. A block edited slightly counts as new.
 
 - [Link Edition 2.0 additions](by-origin/link.md): 271 blocks, 3287 words
-- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 370 blocks, 7104 words
+- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 396 blocks, 7553 words
 
 - [Phone calls](phone.md): 768 blocks
 
@@ -67,7 +67,7 @@ Origin is found by comparing each text block with the repository at its first co
 - [Oak](characters/oak.md): 25 blocks
 - [Bill](characters/bill.md): 23 blocks
 - [Kurt](characters/kurt.md): 20 blocks
-- [Jasmine](characters/jasmine.md): 17 blocks
+- [Jasmine](characters/jasmine.md): 16 blocks
 - [Eusine](characters/eusine.md): 16 blocks
 - [Sabrina](characters/sabrina.md): 16 blocks
 - [Molly](characters/molly.md): 16 blocks
@@ -82,11 +82,11 @@ Origin is found by comparing each text block with the repository at its first co
 - [Rudy](characters/rudy.md): 10 blocks
 - [Chuck](characters/chuck.md): 9 blocks
 - [Morty](characters/morty.md): 8 blocks
+- [Celebi](characters/celebi.md): 8 blocks
 - [Misty](characters/misty.md): 8 blocks
 - [Drake](characters/drake.md): 8 blocks
 - [Pryce](characters/pryce.md): 7 blocks
 - [Blaine](characters/blaine.md): 7 blocks
-- [Celebi](characters/celebi.md): 7 blocks
 - [Bugsy](characters/bugsy.md): 7 blocks
 - [Surge](characters/surge.md): 7 blocks
 - [Brock](characters/brock.md): 7 blocks

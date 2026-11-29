@@ -36,6 +36,7 @@ FieldNotesTable:
 	field_note ADVF_NOTE_WELL_ECHO, FieldNoteWellEcho, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO1_WITNESSES, FieldNoteEcho1Witnesses, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO1_CLUES, FieldNoteEcho1Clues, ADVALBUM_ECHOES
+	field_note ADVF_NOTE_ECHO1_WORK, FieldNoteEcho1Work, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO1_NOW, FieldNoteEcho1Now, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO3_PEOPLE, FieldNoteEcho3People, ADVALBUM_ECHOES
 	field_note ADVF_NOTE_ECHO3_SHAFT, FieldNoteEcho3Shaft, ADVALBUM_ECHOES
@@ -1028,6 +1029,22 @@ FieldNoteEcho4Now:
 	cont "always there, and"
 	cont "I never looked. I"
 	cont "know whose it is."
+	done
+
+FieldNoteEcho1Work:
+	text "Ilex, long ago."
+	para "I spent a day with"
+	line "the charcoal"
+	cont "burners. Wood to"
+	cont "the kiln, a stick"
+	cont "to prop its door,"
+	cont "and cloth around"
+	cont "the bell's clapper"
+	cont "at dusk so it"
+	cont "wouldn't wake the"
+	cont "forest. The"
+	cont "Farfetch'd wanted a"
+	cont "cut."
 	done
 
 FieldNoteStationFound:
