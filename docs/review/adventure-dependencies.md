@@ -58,7 +58,7 @@ This is the expansion only; the base game's ordered goals are in `interruptions-
 | Goldenrod lost and found | GoldenrodMagnetTrainStation bg (8, 8) | `LostStationFar` | flag ADVF_LOST_SOLVED; flag ADVF_LOST_PAID; flag ADVF_LOST_STATION; ADVC_GOLDENROD ≥ 3 | a trolley at the station | hidden |
 | Goldenrod lost and found | GoldenrodUnderground bg (10, 8) | `LostUnderFar` | flag ADVF_LOST_UNDER | a heap in the Underground | hidden |
 | Kurt's season | IlexForest bg (8, 30) | `IlexPitFar` | flag ADVF_KURT_PIT | a wall tile in Ilex Forest with no visible object | hidden |
-| Kurt's season | KurtsHouse bg (14, 2) | `KurtOvenFar` | flag ADVF_KURT_FIXED; flag ADVF_KURT_PAID; flag ADVF_KURT_OVEN; flag ADVF_KURT_PIT | a bg event in Kurt's workshop | hinted |
+| Kurt's season | KurtsHouse bg (14, 2) | `KurtOvenFar` | flag ADVF_KURT_FIXED; flag ADVF_KURT_PAID; flag ADVF_KURT_OVEN; flag ADVF_KURT_PIT; ADVC_ECHOES ≥ 2 | a bg event in Kurt's workshop | hinted |
 | Kurt's season | SlowpokeWellB2F step (7, 11) | `WellEchoFar` | flag ADVF_WELL_ECHO | a tile in the Well's lowest chamber: stepping triggers it | hinted |
 | Presence layer / the Three Beasts | BurnedTower1F bg (4, 0) | `EnteiEndFar` | flag ADVF_ENTEI_END | needs a four-map chain of tracks; the end is a wall tile in the Burned Tower | obscure |
 | Presence layer / the Three Beasts | BurnedTowerB1F bg (8, 2) | `RaikouEndFar` | flag ADVF_RAIKOU_END | needs a four-map chain of tracks in storms; the end is a wall tile | obscure |
@@ -126,20 +126,22 @@ graph LR
   n2["Dragon Legacy"] -->|ADVF_NOTE_BREATH| n1["Elm research"]
   n3["Echoes of the Forest"] -->|ADVC_ECHO_SCALE| n2["Dragon Legacy"]
   n3["Echoes of the Forest"] -->|ADVC_ECHOES| n1["Elm research"]
-  n3["Echoes of the Forest"] -->|ADVC_ECHOES, ADVC_ECHO_FIRE| n4["Tin Tower dawn"]
-  n1["Elm research"] -->|ADVC_ELM_RESEARCH| n4["Tin Tower dawn"]
-  n5["Goldenrod lost and found"] -->|ADVF_NOTE_LOST_CLUES, ADVF_NOTE_LOST_SOLVED| n1["Elm research"]
-  n6["Kurt's season"] -->|ADVF_WELL_ECHO| n3["Echoes of the Forest"]
-  n6["Kurt's season"] -->|ADVF_NOTE_KURT_FIXED| n1["Elm research"]
-  n6["Kurt's season"] -->|ADVF_WELL_ECHO| n7["Secrets of Alph"]
-  n8["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n3["Echoes of the Forest"]
-  n8["Presence layer / the Three Beasts"] -->|ADVF_NOTE_QUIET_WATER| n1["Elm research"]
-  n8["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n4["Tin Tower dawn"]
+  n3["Echoes of the Forest"] -->|ADVC_ECHOES| n4["Kurt's season"]
+  n3["Echoes of the Forest"] -->|ADVC_ECHO_FIRE| n5["Presence layer / the Three Beasts"]
+  n3["Echoes of the Forest"] -->|ADVC_ECHOES, ADVC_ECHO_FIRE| n6["Tin Tower dawn"]
+  n1["Elm research"] -->|ADVC_ELM_RESEARCH| n6["Tin Tower dawn"]
+  n7["Goldenrod lost and found"] -->|ADVF_NOTE_LOST_CLUES, ADVF_NOTE_LOST_SOLVED| n1["Elm research"]
+  n4["Kurt's season"] -->|ADVF_WELL_ECHO| n3["Echoes of the Forest"]
+  n4["Kurt's season"] -->|ADVF_NOTE_KURT_FIXED| n1["Elm research"]
+  n4["Kurt's season"] -->|ADVF_WELL_ECHO| n8["Secrets of Alph"]
+  n5["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n3["Echoes of the Forest"]
+  n5["Presence layer / the Three Beasts"] -->|ADVF_NOTE_QUIET_WATER| n1["Elm research"]
+  n5["Presence layer / the Three Beasts"] -->|ADVC_BEASTS| n6["Tin Tower dawn"]
   n9["Rocket Research Station"] -->|ADVF_NOTE_STATION_FOUND, ADVF_RECORDS_GIVEN| n1["Elm research"]
-  n7["Secrets of Alph"] -->|ADVF_HALE_MET, ADVF_NOTE_ALPH_READING| n1["Elm research"]
+  n8["Secrets of Alph"] -->|ADVF_HALE_MET, ADVF_NOTE_ALPH_READING| n1["Elm research"]
   n10["Sprout Tower bells"] -->|ADVF_NOTE_BELLS_RESTORED| n1["Elm research"]
-  n10["Sprout Tower bells"] -->|ADVC_SPROUT_BELLS| n4["Tin Tower dawn"]
-  n4["Tin Tower dawn"] -->|ADVF_NOTE_VIGIL| n1["Elm research"]
+  n10["Sprout Tower bells"] -->|ADVC_SPROUT_BELLS| n6["Tin Tower dawn"]
+  n6["Tin Tower dawn"] -->|ADVF_NOTE_VIGIL| n1["Elm research"]
 ```
 
 | From | To | Through |
@@ -149,6 +151,8 @@ graph LR
 | Dragon Legacy | Elm research | ADVF_NOTE_BREATH |
 | Echoes of the Forest | Dragon Legacy | ADVC_ECHO_SCALE |
 | Echoes of the Forest | Elm research | ADVC_ECHOES |
+| Echoes of the Forest | Kurt's season | ADVC_ECHOES |
+| Echoes of the Forest | Presence layer / the Three Beasts | ADVC_ECHO_FIRE |
 | Echoes of the Forest | Tin Tower dawn | ADVC_ECHOES, ADVC_ECHO_FIRE |
 | Elm research | Tin Tower dawn | ADVC_ELM_RESEARCH |
 | Goldenrod lost and found | Elm research | ADVF_NOTE_LOST_CLUES, ADVF_NOTE_LOST_SOLVED |
@@ -176,8 +180,8 @@ STATIC. Every adventure flag and counter the expansion sets, and where it is rea
 | `ADVC_ALPH` | alph.asm, alph_records.asm | - | NOTHING READS IT |
 | `ADVC_BEASTS` | presence.asm | echoes.asm, vigil.asm | read by other content |
 | `ADVC_DAWN` | vigil.asm | - | NOTHING READS IT |
-| `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm, echoes_ilex.asm | echoes.asm, elm_research.asm, vigil.asm | read by other content |
-| `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm, echoes_fire.asm | echoes.asm, vigil.asm | read by other content |
+| `ADVC_ECHOES` | IlexForestPast.asm, echoes.asm, echoes_ilex.asm | echoes.asm, elm_research.asm, kurt.asm, vigil.asm | read by other content |
+| `ADVC_ECHO_FIRE` | BurnedTowerPast.asm, echoes.asm, echoes_fire.asm | echoes.asm, presence.asm, vigil.asm | read by other content |
 | `ADVC_ECHO_SCALE` | echoes_scale.asm, rite.asm | DragonsDenB1F.asm, echoes_scale.asm, rite.asm | read by other content |
 | `ADVC_ECHO_WELL` | SlowpokeWellPast.asm, echoes.asm, echoes_well.asm | echoes.asm | once-only guard (read only where set) |
 | `ADVC_ELM_RESEARCH` | Route30.asm, Route31.asm, elm_research.asm | elm_research.asm, vigil.asm | read by other content |

@@ -189,6 +189,7 @@ EchoWellShaftFar:
 	advflagset ADVF_ECHO3_SHAFT
 	advflagset ADVF_NOTE_ECHO3_DIG
 	advraise ADVC_ECHO_WELL, 2
+	reward_point REWARD_ECHO3_WATER
 	end
 
 EchoWellStoneText:

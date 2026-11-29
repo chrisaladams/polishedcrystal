@@ -14,8 +14,8 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | base | staged: camera, picture, silhouette or title | 23 | 86 | 16.4 |
 | base | staged: characters move | 55 | 356 | 17.2 |
 | base | staging by text and walking only | 4 | 0 | 0.2 |
-| expansion | colour, flash and sound over a static screen | 38 | 59 | 11.6 |
-| expansion | staged: camera, picture, silhouette or title | 11 | 180 | 18.9 |
+| expansion | colour, flash and sound over a static screen | 38 | 59 | 11.9 |
+| expansion | staged: camera, picture, silhouette or title | 11 | 180 | 20.1 |
 | expansion | staged: characters move | 1 | 144 | 19.0 |
 | expansion | staging by text and walking only | 3 | 0 | 0.0 |
 
@@ -55,12 +55,12 @@ Presentation categories: *staging by text and walking only* (movement and dialog
 | `ember_hollow.asm` | `EmberCheckAllLit` | Pokemon picture, colour, flash | 112 | 16 | staged: camera, picture, silhouette or title |
 | `ember_hollow.asm` | `EmberSourceFar` | colour, flash | 67 | 23 | colour, flash and sound over a static screen |
 | `field_notes.asm` | `FieldBookFeather` | colour, flash | 188 | 25 | colour, flash and sound over a static screen |
-| `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 26 | colour, flash and sound over a static screen |
+| `kurt.asm` | `KurtOvenFar` | colour, emote/particles, flash | 52 | 35 | colour, flash and sound over a static screen |
 | `kurt.asm` | `WellEchoFar` | colour | 64 | 3 | colour, flash and sound over a static screen |
 | `lost_found.asm` | `LostFind` | colour, emote/particles | 36 | 9 | colour, flash and sound over a static screen |
-| `presence.asm` | `EnteiSightingScript` | Pokemon picture, colour, shake | 94 | 7 | staged: camera, picture, silhouette or title |
-| `presence.asm` | `RaikouSightingScript` | Pokemon picture, colour, flash, shake | 103 | 6 | staged: camera, picture, silhouette or title |
-| `presence.asm` | `SuicuneSightingScript` | Pokemon picture, colour, emote/particles | 64 | 6 | staged: camera, picture, silhouette or title |
+| `presence.asm` | `EnteiSightingScript` | Pokemon picture, colour, shake | 94 | 11 | staged: camera, picture, silhouette or title |
+| `presence.asm` | `RaikouSightingScript` | Pokemon picture, colour, flash, shake | 103 | 11 | staged: camera, picture, silhouette or title |
+| `presence.asm` | `SuicuneSightingScript` | Pokemon picture, colour, emote/particles | 64 | 10 | staged: camera, picture, silhouette or title |
 | `quiet_water.asm` | `QuietWaterFar` | Pokemon picture, colour, emote/particles | 140 | 38 | staged: camera, picture, silhouette or title |
 | `rite.asm` | `DragonLakeFar` | colour, emote/particles | 116 | 18 | colour, flash and sound over a static screen |
 | `sea.asm` | `LighthouseWindowFar` | colour, flash | 112 | 13 | colour, flash and sound over a static screen |

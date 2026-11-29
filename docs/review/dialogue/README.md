@@ -40,8 +40,8 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 - [Elm research](adventures/elm-research.md): 23 blocks, 672 words
 - [Field Notes](adventures/field-notes.md): 98 blocks, 2280 words
 - [Goldenrod lost and found](adventures/goldenrod-lost-and-found.md): 9 blocks, 161 words
-- [Kurt's season](adventures/kurt-s-season.md): 8 blocks, 144 words
-- [Presence layer / the Three Beasts](adventures/presence-layer-the-three-beasts.md): 55 blocks, 1013 words
+- [Kurt's season](adventures/kurt-s-season.md): 9 blocks, 172 words
+- [Presence layer / the Three Beasts](adventures/presence-layer-the-three-beasts.md): 58 blocks, 1060 words
 - [Rocket Research Station](adventures/rocket-research-station.md): 25 blocks, 304 words
 - [Secrets of Alph](adventures/secrets-of-alph.md): 33 blocks, 773 words
 - [Sprout Tower bells](adventures/sprout-tower-bells.md): 11 blocks, 182 words
@@ -52,7 +52,7 @@ A strand is the set of maps a story uses; a map can belong to several (the map p
 Origin is found by comparing each text block with the repository at its first commit (Polished Crystal upstream, `2085c5f`) and at the last commit before the Awakening of Johto began (`ffb01cb`): *base* = already there at the start; *link* = added by the Link Edition 2.0 work (movie campaigns, Orange League presentation, cups, Field Book, cameos...); *awakening* = added since. A block edited slightly counts as new.
 
 - [Link Edition 2.0 additions](by-origin/link.md): 271 blocks, 3287 words
-- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 425 blocks, 8206 words
+- [Awakening of Johto v2 (all new text)](by-origin/awakening.md): 429 blocks, 8281 words
 
 - [Phone calls](phone.md): 768 blocks
 
@@ -67,7 +67,7 @@ Origin is found by comparing each text block with the repository at its first co
 - [Oak](characters/oak.md): 25 blocks
 - [Bill](characters/bill.md): 23 blocks
 - [Kurt](characters/kurt.md): 20 blocks
-- [Jasmine](characters/jasmine.md): 16 blocks
+- [Jasmine](characters/jasmine.md): 17 blocks
 - [Eusine](characters/eusine.md): 16 blocks
 - [Sabrina](characters/sabrina.md): 16 blocks
 - [Molly](characters/molly.md): 16 blocks

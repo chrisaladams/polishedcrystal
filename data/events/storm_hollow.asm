@@ -98,6 +98,7 @@ StormPad4Far:
 	advflagset ADVF_STORM_DONE
 	advflagset ADVF_NOTE_STORM_RAIKOU
 	callasm StormClearSky
+	reward_point REWARD_STORM_RAIKOU
 .Done:
 	end
 

@@ -117,6 +117,7 @@ FireRescueCheckAllOut:
 	advflagset ADVF_ECHO2_SHAPES
 	advflagset ADVF_NOTE_ECHO2_RESCUE
 	advraise ADVC_ECHO_FIRE, 2
+	reward_point REWARD_ECHO2_SHAPES
 .Done:
 	end
 

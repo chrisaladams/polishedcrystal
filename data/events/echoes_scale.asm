@@ -73,6 +73,7 @@ EchoScaleRinFar:
 	advflagset ADVF_ECHO4_DONE
 	advflagset ADVF_NOTE_ECHO4_RITE
 	advraise ADVC_ECHO_SCALE, 2
+	reward_point REWARD_ECHO4_SCALE
 	end
 .After:
 	jumptextfaceplayer EchoScaleRinAfterText

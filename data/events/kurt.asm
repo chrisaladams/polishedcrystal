@@ -42,6 +42,11 @@ KurtOvenFar:
 	verbosegiveitem CHARCOAL, iffalse_endtext
 	advflagset ADVF_KURT_PAID
 	closetext
+	; the player was in the burners' camp (Echoes 1): the lesson is one they remember being shouted
+	advatleast ADVC_ECHOES, 2
+	iffalsefwd .NoCamp
+	showtext KurtOvenCampText
+.NoCamp:
 	end
 
 IlexPitFar:
@@ -141,4 +146,18 @@ WellEchoText:
 	para "The sound comes"
 	line "back late, after"
 	cont "it has stopped."
+	done
+
+KurtOvenCampText:
+	text "You think of the"
+	line "burner in the"
+	cont "camp, shouting"
+	cont "“Wider! No,"
+	cont "wider!” at his"
+	cont "kiln."
+	para "Kurt's teachers"
+	line "must have shouted"
+	cont "the same thing."
+	cont "It's a very old"
+	cont "lesson."
 	done

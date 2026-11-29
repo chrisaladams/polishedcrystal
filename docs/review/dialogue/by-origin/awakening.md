@@ -2,7 +2,7 @@
 
 # Awakening of Johto v2 (all new text)
 
-425 text blocks, 8206 words.
+429 text blocks, 8281 words.
 
 ## (expansion script)
 
@@ -561,14 +561,14 @@
 > The burn bends
 > toward it.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:145`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:146`
 
 > The hall is a
 > little emptier,
 > and a little
 > hotter.
 
-**Boy** · `data/events/echoes_fire.asm:152`
+**Boy** · `data/events/echoes_fire.asm:153`
 
 > Boy: The stairs! I
 > can see them, but
@@ -579,7 +579,7 @@
 > with me. I know
 > the way.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:162`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:163`
 
 > The boy bolts for
 > the stairs, and
@@ -590,7 +590,7 @@
 > Boy: Thank you!
 > I'll tell everyone!
 
-**Sage** · `data/events/echoes_fire.asm:172`
+**Sage** · `data/events/echoes_fire.asm:173`
 
 > Sage: I won't leave
 > the bells! I rang
@@ -604,7 +604,7 @@
 > burn. I can't. Lead
 > the way.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:185`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:186`
 
 > The sage hurries
 > for the stairs,
@@ -617,7 +617,7 @@
 > Sage: May the rain
 > come soon.
 
-**Trainer** · `data/events/echoes_fire.asm:197`
+**Trainer** · `data/events/echoes_fire.asm:198`
 
 > Trainer: My
 > Pokémon are still
@@ -629,7 +629,7 @@
 > Good! Then I can
 > stop shouting.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:208`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:209`
 
 > The trainer
 > sprints for the
@@ -643,7 +643,7 @@
 > coming! Don't you
 > dare go back in!
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:221`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:222`
 
 > CRACK! A beam
 > gives way and a
@@ -652,7 +652,7 @@
 > hall is smaller
 > than it was.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:230`
+**Scene / narration** _(scene)_ · `data/events/echoes_fire.asm:231`
 
 > The rain comes,
 > hissing on the
@@ -674,7 +674,7 @@
 > seen them
 > somewhere before.
 
-**Keeper** · `data/events/echoes_ilex.asm:93`
+**Keeper** · `data/events/echoes_ilex.asm:94`
 
 > Keeper: A new pair
 > of hands? Good.
@@ -691,7 +691,7 @@
 > dawdle, and don't
 > drop anything.
 
-**Keeper** · `data/events/echoes_ilex.asm:109`
+**Keeper** · `data/events/echoes_ilex.asm:110`
 
 > Keeper: Still
 > here? The kiln,
@@ -699,7 +699,7 @@
 > then the bell. In
 > that order.
 
-**Keeper** · `data/events/echoes_ilex.asm:117`
+**Keeper** · `data/events/echoes_ilex.asm:118`
 
 > Keeper: Quiet.
 > Good. The forest
@@ -710,7 +710,7 @@
 > you're welcome back
 > any harvest.
 
-**Kid** · `data/events/echoes_ilex.asm:127`
+**Kid** · `data/events/echoes_ilex.asm:128`
 
 > Kid: Are you from
 > far away? What's
@@ -725,13 +725,13 @@
 > Oddish. Especially
 > the Oddish.
 
-**Kid** · `data/events/echoes_ilex.asm:141`
+**Kid** · `data/events/echoes_ilex.asm:142`
 
 > Kid: Shh! Listen
 > how quiet that is.
 > We did it.
 
-**Burner** · `data/events/echoes_ilex.asm:147`
+**Burner** · `data/events/echoes_ilex.asm:148`
 
 > Burner: Don't look
 > at me like that.
@@ -743,7 +743,7 @@
 > keep forgetting to
 > prop the door.
 
-**Burner** · `data/events/echoes_ilex.asm:158`
+**Burner** · `data/events/echoes_ilex.asm:159`
 
 > Burner: A fire
 > needs air. My
@@ -752,7 +752,7 @@
 > forget it again.
 > Probably.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:167`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:168`
 
 > The Farfetch'd
 > waves its leek at
@@ -761,14 +761,14 @@
 > owe it a share of
 > the charcoal.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:176`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:177`
 
 > A pile of split
 > logs. Maybe ask
 > someone before you
 > take any.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:183`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:184`
 
 > You pick up an
 > armful of split
@@ -776,26 +776,26 @@
 > than it looks. To
 > the kiln!
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:191`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:192`
 
 > You've already got
 > wood. The kiln is
 > waiting!
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:197`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:198`
 
 > A smaller pile
 > now. Enough for
 > tonight.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:203`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:204`
 
 > The kiln glows low
 > and sulky. It
 > wants wood, and
 > some air.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:210`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:211`
 
 > You stack the wood
 > in the kiln. The
@@ -805,7 +805,7 @@
 > “Wider! No,
 > wider!”
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:220`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:221`
 
 > The flame turns
 > gold and roars!
@@ -816,18 +816,18 @@
 > only forgot for… a
 > few years.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:230`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:231`
 
 > The kiln roars,
 > gold and steady.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:235`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:236`
 
 > Cloth drying on a
 > line. The kiln
 > comes first.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:241`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:242`
 
 > You take a length
 > of soft wool from
@@ -835,18 +835,18 @@
 > child said it was
 > for the bell.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:249`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:250`
 
 > You've got the
 > cloth. The bell's
 > waiting.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:255`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:256`
 
 > A line of drying
 > cloth.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:260`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:261`
 
 > A bronze bell
 > hangs low on the
@@ -856,7 +856,7 @@
 > whole forest to
 > hear. Not yet.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:270`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:271`
 
 > The child holds
 > the bell still
@@ -866,7 +866,7 @@
 > twice, three
 > times.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:280`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:281`
 
 > The bell gives a
 > sound like a held
@@ -880,12 +880,12 @@
 > settles. So that's
 > why.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:293`
+**Scene / narration** _(scene)_ · `data/events/echoes_ilex.asm:294`
 
 > The bell hangs
 > wrapped and quiet.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:94`
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:95`
 
 > The water rises
 > and falls, slow,
@@ -898,7 +898,7 @@
 > first time. Hold
 > still?
 
-**Elder** · `data/events/echoes_scale.asm:106`
+**Elder** · `data/events/echoes_scale.asm:107`
 
 > Elder: Tonight the
 > youngest of us
@@ -919,7 +919,7 @@
 > stranger is only
 > company.
 
-**Elder** · `data/events/echoes_scale.asm:125`
+**Elder** · `data/events/echoes_scale.asm:126`
 
 > Elder: The water
 > answered. I did
@@ -932,7 +932,7 @@
 > remember a scale
 > was given tonight.
 
-**Rin** · `data/events/echoes_scale.asm:137`
+**Rin** · `data/events/echoes_scale.asm:138`
 
 > Rin: Who are you?
 > Don't answer. I'm
@@ -942,7 +942,7 @@
 > Elder if you want
 > to be useful.
 
-**Rin** · `data/events/echoes_scale.asm:146`
+**Rin** · `data/events/echoes_scale.asm:147`
 
 > Rin: Fine. You may
 > watch. You may NOT
@@ -953,7 +953,7 @@
 > answer them. That's
 > all. Listen.
 
-**Rin** · `data/events/echoes_scale.asm:156`
+**Rin** · `data/events/echoes_scale.asm:157`
 
 > Rin: …Too early.
 > Again too early!
@@ -965,7 +965,7 @@
 > than I think it
 > is.
 
-**Rin** · `data/events/echoes_scale.asm:167`
+**Rin** · `data/events/echoes_scale.asm:168`
 
 > Rin: Could you
 > count with me? Not
@@ -974,7 +974,7 @@
 > Don't tell the
 > Elder.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:175`
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:176`
 
 > The water stays
 > still. Rin glares
@@ -983,7 +983,7 @@
 > Rin: Again.
 > Please?
 
-**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:183`
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:184`
 
 > The water answers
 > back, once, twice,
@@ -1004,7 +1004,7 @@
 > anyone. I mean it.
 > …Thank you.
 
-**Rin** · `data/events/echoes_scale.asm:202`
+**Rin** · `data/events/echoes_scale.asm:203`
 
 > Rin: I'm going to
 > name it something
@@ -1016,7 +1016,7 @@
 > the water by
 > myself.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:213`
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:214`
 
 > The little Dratini
 > peeks at you from
@@ -1025,7 +1025,7 @@
 > and ducks back
 > down.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:222`
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:223`
 
 > A stone shaped
 > like a scale is
@@ -1042,27 +1042,27 @@
 > pretended she
 > hadn't.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:238`
+**Scene / narration** _(scene)_ · `data/events/echoes_scale.asm:239`
 
 > The scale-shaped
 > stone, worn at one
 > edge by an old
 > thumb.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:195`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:196`
 
 > A heavy stone lies
 > across the trench.
 > Push it aside?
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:201`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:202`
 
 > The ground
 > grumbles. The
 > stones next to it
 > shift too.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:208`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:209`
 
 > A sound like a
 > long breath, and
@@ -1077,7 +1077,7 @@
 > crumples into a
 > grin.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:222`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:223`
 
 > …A Slowpoke has
 > wandered up to the
@@ -1090,7 +1090,7 @@
 > can tell.
 > Probably.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:234`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:235`
 
 > The Slowpoke is
 > still looking
@@ -1098,7 +1098,7 @@
 > a while. It doesn't
 > mind.
 
-**Keeper** · `data/events/echoes_well.asm:242`
+**Keeper** · `data/events/echoes_well.asm:243`
 
 > Keeper: The spring
 > failed three dry
@@ -1116,14 +1116,14 @@
 > Don't ask him
 > twice.
 
-**Keeper** · `data/events/echoes_well.asm:259`
+**Keeper** · `data/events/echoes_well.asm:260`
 
 > Keeper: Water! In
 > the glen again! I'm
 > not crying. It's
 > the dust.
 
-**Digger** · `data/events/echoes_well.asm:266`
+**Digger** · `data/events/echoes_well.asm:267`
 
 > Digger: I built
 > those four stones
@@ -1140,7 +1140,7 @@
 > luck. That's
 > engineering.
 
-**Digger** · `data/events/echoes_well.asm:282`
+**Digger** · `data/events/echoes_well.asm:283`
 
 > Digger: Told you.
 > Engineering. Don't
@@ -1148,7 +1148,7 @@
 > said they had
 > opinions.
 
-**Kid** · `data/events/echoes_well.asm:290`
+**Kid** · `data/events/echoes_well.asm:291`
 
 > Kid: Will the
 > water really come
@@ -1161,7 +1161,7 @@
 > Ask me after the
 > stones are gone.
 
-**Kid** · `data/events/echoes_well.asm:302`
+**Kid** · `data/events/echoes_well.asm:303`
 
 > Kid: The pebble!
 > Drop it down the
@@ -1170,21 +1170,21 @@
 > trench! Listen for
 > it to come back!
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:311`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:312`
 
 > The shaft is dry
 > and dark. No water
 > yet to answer
 > anything.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:318`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:319`
 
 > You drop the
 > child's pebble down
 > the shaft. It
 > falls, and falls…
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:325`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:326`
 
 > …and comes back
 > late, from far
@@ -1197,7 +1197,7 @@
 > the water was
 > still there.
 
-**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:337`
+**Scene / narration** _(scene)_ · `data/events/echoes_well.asm:338`
 
 > The shaft answers,
 > late and bright.
@@ -1534,7 +1534,7 @@
 > somewhere. Be
 > careful out there.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:91`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:92`
 
 > Warm rock, red
 > light, and the
@@ -1548,13 +1548,13 @@
 > fire burns bright
 > and alone.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:104`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:105`
 
 > The cave is warm,
 > the way a kitchen
 > is warm.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:110`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:111`
 
 > A fire burns here,
 > steady and bright,
@@ -1564,7 +1564,7 @@
 > Take a spark from
 > it?
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:119`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:120`
 
 > You cup a spark in
 > your hands. It
@@ -1572,7 +1572,7 @@
 > warm. Quick, to a
 > cold hearth!
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:127`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:128`
 
 > You're already
 > carrying a spark.
@@ -1580,13 +1580,13 @@
 > waiting for a
 > hearth.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:135`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:136`
 
 > The fire by the
 > steps burns warm
 > and content.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:141`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:142`
 
 > A cold stone
 > hearth, black with
@@ -1594,7 +1594,7 @@
 > from the steps
 > might wake it up.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:149`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:150`
 
 > The spark catches,
 > and the hearth
@@ -1604,12 +1604,12 @@
 > gets a little
 > warmer.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:158`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:159`
 
 > The hearth glows,
 > warm and orange.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:163`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:164`
 
 > Something big
 > moves in the red
@@ -1631,7 +1631,7 @@
 > bring the warmth
 > back.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:184`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:185`
 
 > Entei's warm breath
 > fogs the cold air.
@@ -2831,7 +2831,7 @@
 > did with them is
 > on me.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:75`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:80`
 
 > Kurt's oven. The
 > flame burns pale
@@ -2843,7 +2843,7 @@
 > turned shut and
 > stuck.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:86`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:91`
 
 > The flue wheel is
 > stuck shut, and
@@ -2854,7 +2854,7 @@
 > something. But
 > what?
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:96`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:101`
 
 > The flue wheel is
 > stuck, but a stick
@@ -2865,7 +2865,7 @@
 >
 > Prop it open?
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:106`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:111`
 
 > The flame turns
 > gold and roars!
@@ -2881,12 +2881,12 @@
 > It came out of the
 > first batch.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:120`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:125`
 
 > The oven roars,
 > gold and steady.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:125`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:130`
 
 > A charcoal pit.
 > Its door is held
@@ -2896,12 +2896,12 @@
 > inside is black
 > and fine.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:134`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:139`
 
 > The pit's door,
 > propped open.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:139`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:144`
 
 > A drip falls into
 > the dark water.
@@ -2909,6 +2909,21 @@
 > The sound comes
 > back late, after
 > it has stopped.
+
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:152`
+
+> You think of the
+> burner in the
+> camp, shouting
+> “Wider! No,
+> wider!” at his
+> kiln.
+>
+> Kurt's teachers
+> must have shouted
+> the same thing.
+> It's a very old
+> lesson.
 
 **Scene / narration** _(scene)_ · `data/events/lost_found.asm:72`
 
@@ -2998,7 +3013,7 @@
 > pleased with
 > itself.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:96`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:108`
 
 > A flash, and in it
 > a long body of
@@ -3012,7 +3027,7 @@
 > The thunder comes
 > after it is gone.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:110`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:122`
 
 > At the field's
 > edge, a vast shape
@@ -3025,7 +3040,7 @@
 > is gone, and the
 > grass is warm.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:123`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:135`
 
 > In the dawn light
 > the nearest water
@@ -3038,13 +3053,13 @@
 >
 > The day begins.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:136`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:148`
 
 > Nothing unusual
 > has gone through
 > lately.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:142`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:154`
 
 > They say a yellow
 > thing, all static,
@@ -3053,7 +3068,7 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:151`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:163`
 
 > They say something
 > big and warm like
@@ -3063,7 +3078,7 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:161`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:173`
 
 > They say clear
 > water follows
@@ -3073,14 +3088,14 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:208`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:220`
 
 > You look at the
 > ground. Nothing
 > unusual has passed
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:215`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:227`
 
 > Grass is combed
 > flat in long
@@ -3092,7 +3107,7 @@
 > Something fast and
 > yellow is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:227`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:239`
 
 > Deep paw prints,
 > scorched at the
@@ -3102,7 +3117,7 @@
 > Something heavy
 > and warm is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:237`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:249`
 
 > A line of clear
 > wet prints on dry
@@ -3112,7 +3127,7 @@
 > Something pale and
 > cool is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:247`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:259`
 
 > Streaks in the
 > grass and a split
@@ -3121,7 +3136,7 @@
 > clings: it was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:256`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:268`
 
 > Deep paw prints,
 > the scorch gone
@@ -3129,25 +3144,50 @@
 > cooling: it was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:264`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:276`
 
 > Wet prints, fading
 > at last. It was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:110`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:282`
+
+> For a breath
+> Raikou's eyes find
+> yours, and
+> something in them
+> says it remembers
+> the rain.
+
+**Scene / narration** _(scene)_ · `data/events/presence.asm:291`
+
+> Entei's ears turn
+> toward you. It
+> knows the smell of
+> that night, and of
+> you.
+
+**Scene / narration** _(scene)_ · `data/events/presence.asm:299`
+
+> Suicune stops at
+> the water's edge
+> and looks back. It
+> remembers who
+> stood in the hall.
+
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:111`
 
 > The lake's far
 > shore, cold and
 > grey.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:116`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:117`
 
 > The water lies
 > clear to the
 > bottom, and quiet.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:122`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:123`
 
 > The water is dark
 > and busy with the
@@ -3155,7 +3195,7 @@
 > the hour to wait
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:130`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:131`
 
 > Dawn. The lake is
 > perfectly still.
@@ -3167,7 +3207,7 @@
 > still and touch
 > nothing. Wait?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:141`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:142`
 
 > You moved! The
 > water ripples and
@@ -3175,7 +3215,7 @@
 >
 > Try again?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:148`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:149`
 
 > The water goes
 > clear to the
@@ -3186,13 +3226,13 @@
 > gone in a splash
 > of light!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:159`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:160`
 
 > You can't wait to
 > tell Eusine. He'd
 > go wild over this!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:165`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:166`
 
 > The Suicune you
 > carry stirs. It
@@ -3204,7 +3244,7 @@
 > Eusine would ask
 > it.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:176`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:177`
 
 > The water lies
 > clear to the
@@ -3678,7 +3718,7 @@
 > The records wait,
 > untouched.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:125`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:126`
 
 > Wind, rain and
 > thunder! A bare
@@ -3691,12 +3731,12 @@
 > there, something
 > fast is running.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:137`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:138`
 
 > The storm rolls on
 > over the hill.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:142`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:143`
 
 > CRACK! A bolt hits
 > the hill to the
@@ -3706,7 +3746,7 @@
 > showing you the
 > way!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:152`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:153`
 
 > CRACK! Another
 > bolt, far to the
@@ -3715,7 +3755,7 @@
 > It wants you to
 > keep coming!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:161`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:162`
 
 > CRACK! This one
 > hits a long way to
@@ -3726,7 +3766,7 @@
 > hair is standing
 > on end.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:172`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:173`
 
 > CRACK! The last
 > bolt hits to the
@@ -3737,21 +3777,21 @@
 > Something is
 > waiting there.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:183`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:184`
 
 > A burning scar in
 > the grass. The
 > lightning has more
 > to say.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:190`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:191`
 
 > The fire has
 > burned down to
 > glowing glass. It's
 > still warm.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:197`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:198`
 
 > A yellow streak
 > crosses the hill,
@@ -3768,7 +3808,7 @@
 > grass steams in
 > the quiet.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:43`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:44`
 
 > A hidden cove,
 > bright with early
@@ -3780,12 +3820,12 @@
 > blue is standing
 > on it.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:54`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:55`
 
 > The cove is still
 > and bright.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:59`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:60`
 
 > Suicune watches
 > you across the
@@ -3800,14 +3840,14 @@
 > maybe? You can
 > always come back.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:73`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:74`
 
 > Suicune looks at
 > your Fresh Water.
 >
 > Offer it?
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:79`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:80`
 
 > You set the Fresh
 > Water down at the
@@ -3831,7 +3871,7 @@
 > water, calm and
 > content.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:101`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:102`
 
 > Suicune is quiet
 > and content. The
@@ -3839,7 +3879,7 @@
 > paws still
 > shimmers.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:94`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:95`
 
 > Dawn, after rain.
 > The feather in
@@ -3849,54 +3889,54 @@
 > You wait at the
 > top of the tower.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:104`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:105`
 
 > The feather shim-
 > mers in the light.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:109`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:110`
 
 > Far below, the
 > Sprout Tower bells
 > ring together.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:115`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:116`
 
 > You remember the
 > fire night, and
 > three tellings.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:121`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:122`
 
 > A leaf drifts up
 > from Ilex, green
 > in the gold.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:127`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:128`
 
 > Letters from the
 > records float in
 > the light, then
 > fade.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:134`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:135`
 
 > Three shapes cross
 > the far roads,
 > small as sparks.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:140`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:141`
 
 > You think of Lyra,
 > who saw it too.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:145`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:146`
 
 > Elm's note comes
 > to mind: keep
 > looking.
 
-**Scene / narration** _(scene)_ · `data/events/vigil.asm:151`
+**Scene / narration** _(scene)_ · `data/events/vigil.asm:152`
 
 > A vast shape
 > crosses the rising

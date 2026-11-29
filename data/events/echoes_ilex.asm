@@ -87,6 +87,7 @@ EchoIlexBellFar:
 	advflagset ADVF_ECHO1_BELL
 	advflagset ADVF_NOTE_ECHO1_WORK
 	advraise ADVC_ECHOES, 2
+	reward_point REWARD_ECHO1_BELL
 	end
 
 EchoIlexKeeperText:

@@ -2,11 +2,11 @@
 
 # Adventure: Kurt's season
 
-8 text blocks, 144 words.
+9 text blocks, 172 words.
 
 ## `data/events/kurt.asm`
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:75`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:80`
 
 > Kurt's oven. The
 > flame burns pale
@@ -18,7 +18,7 @@
 > turned shut and
 > stuck.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:86`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:91`
 
 > The flue wheel is
 > stuck shut, and
@@ -29,7 +29,7 @@
 > something. But
 > what?
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:96`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:101`
 
 > The flue wheel is
 > stuck, but a stick
@@ -40,7 +40,7 @@
 >
 > Prop it open?
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:106`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:111`
 
 > The flame turns
 > gold and roars!
@@ -56,12 +56,12 @@
 > It came out of the
 > first batch.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:120`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:125`
 
 > The oven roars,
 > gold and steady.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:125`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:130`
 
 > A charcoal pit.
 > Its door is held
@@ -71,12 +71,12 @@
 > inside is black
 > and fine.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:134`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:139`
 
 > The pit's door,
 > propped open.
 
-**Scene / narration** _(scene)_ · `data/events/kurt.asm:139`
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:144`
 
 > A drip falls into
 > the dark water.
@@ -84,3 +84,18 @@
 > The sound comes
 > back late, after
 > it has stopped.
+
+**Scene / narration** _(scene)_ · `data/events/kurt.asm:152`
+
+> You think of the
+> burner in the
+> camp, shouting
+> “Wider! No,
+> wider!” at his
+> kiln.
+>
+> Kurt's teachers
+> must have shouted
+> the same thing.
+> It's a very old
+> lesson.

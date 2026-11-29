@@ -19,7 +19,7 @@ Shared machinery that works and stays: the **slip rules** (`SlipMaps`: a separat
 
 ## 3. The through-line (C5): one Celebi, the nights things began
 
-**Proposal (a creative departure to confirm; building proceeds on it unless you object).** The Celebi that carries the player is **the same Celebi as the Ilex shrine's and the *Voice of the Forest* campaign's**: after it was hurt and healed (the movie strand), it is trusting and curious about the player. It never speaks. Each slip is **a night on which something began that Johto still carries**, and each leaves **one object in the present** that the player can see:
+**Approved by the owner, 2026-11-29 (decision D21):** The Celebi that carries the player is **the same Celebi as the Ilex shrine's and the *Voice of the Forest* campaign's**: after it was hurt and healed (the movie strand), it is trusting and curious about the player. It never speaks. Each slip is **a night on which something began that Johto still carries**, and each leaves **one object in the present** that the player can see:
 
 | Episode | What began | What the present shows afterwards |
 |---|---|---|
@@ -84,6 +84,16 @@ Migration: the three existing episodes' flags and counters (`ADVC_ECHOES`, `ADVC
 
 ## 6. What needs the owner
 
-1. **The through-line** in §3 (one Celebi; each episode leaves an object in the present). A creative departure from the first-pass slips' deliberately unexplained tone.
+1. ~~The through-line in §3~~ **approved (D21):** one Celebi throughout, its relationship with the player developed, continuity with the movie campaign kept, each episode leaving a consequence or object in the present.
 2. **Gifts** (a Slowpoke, items) are balance decisions, raised when built.
-3. **Retiring the old slip maps** when each is replaced (D7 says "preserve and complete"; the *content* is preserved in spirit, the rooms are replaced).
+3. ~~Retiring the old slip maps~~ **approved (D21)** provided meaningful content, save compatibility and adventure-state continuity are preserved; retirement is scheduled for R6 (ledger L52), so no save can be stranded.
+
+## 7. Present-day consequences and the relationship with Celebi (status, decision D21)
+
+| Episode | Object or consequence in the present | State |
+|---|---|---|
+| 1 The Charcoal Seasons | the wrapped bell at the Ilex shrine (it answers); **new:** when Kurt's oven roars the player remembers the burner shouting "Wider!" (`kurt.asm`, `KurtOvenCampText`) | first pass |
+| 2 The Fire Night | the scorched beam in the Burned Tower (it answers); **new:** after the night each beast's sighting has a beat where it recognises the player (`presence.asm`, `*KnowsYouText`; `test_consequences.py`) | first pass |
+| 3 The Well Before the Well | the worn stone lip (it answers) | **to add:** a present-day Slowpoke callback (a reward question: `rewards-hooks.md`) |
+| 4 The First Scale | the scale-shaped stone in the Den shrine | **to add:** Clair's recognition of the rite, in her arc (D6) |
+| Celebi's relationship with the player | one Celebi throughout (the slips share its appearance and exit) | **to develop:** small beats across the episodes (it learns the player's name by the fourth), and continuity with the *Voice of the Forest* campaign (Sammy's and Oak's lines acknowledge a player who has followed Celebi through the past): R4 |

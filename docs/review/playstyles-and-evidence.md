@@ -29,8 +29,8 @@ MODEL. Which adventures a player of each style *meets*, by the entry rating of e
 | Playstyle | Adventures met | Text blocks | Words | Button presses | Reading time (model) |
 |---|---:|---:|---:|---:|---:|
 | Casual: follows the Field Book, talks to who is in the way | 3 of 12 | 154 | 3725 | 1042 | 27 min |
-| Explorer: also follows hints and tries visible things | 9 of 12 | 272 | 5637 | 1539 | 41 min |
-| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 406 | 7909 | 2118 | 57 min |
+| Explorer: also follows hints and tries visible things | 9 of 12 | 276 | 5712 | 1561 | 42 min |
+| Completionist: finds everything, including hidden and obscure entries | 12 of 12 | 410 | 7984 | 2140 | 58 min |
 
 By adventure:
 
@@ -42,8 +42,8 @@ By adventure:
 | Elm research | signposted | 23 | 672 | 190 | 4.9 min |
 | Field Notes | signposted | 98 | 2280 | 649 | 16.8 min |
 | Goldenrod lost and found | hidden | 9 | 161 | 44 | 1.2 min |
-| Kurt's season | hinted | 8 | 144 | 34 | 1.0 min |
-| Presence layer / the Three Beasts | hinted | 55 | 1013 | 273 | 7.3 min |
+| Kurt's season | hinted | 9 | 172 | 43 | 1.2 min |
+| Presence layer / the Three Beasts | hinted | 58 | 1060 | 286 | 7.7 min |
 | Rocket Research Station | obscure | 25 | 304 | 79 | 2.2 min |
 | Secrets of Alph | signposted | 33 | 773 | 203 | 5.6 min |
 | Sprout Tower bells | hinted | 11 | 182 | 48 | 1.3 min |
@@ -57,4 +57,4 @@ Whether a player reads an ordinary NPC is their choice, so the base game gets a 
 |---|---:|---:|---:|
 | Lower: scripted scene triggers only | 3220 | 691 | 22 min |
 | Upper: every base-game text block | 81532 | 17156 | 551 min |
-| The expansion, all of it | 7909 | 2118 | 57 min |
+| The expansion, all of it | 7984 | 2140 | 58 min |

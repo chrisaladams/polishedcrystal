@@ -63,6 +63,23 @@ MACRO scene_unshadow
 	callasm CinematicUnshadow
 ENDM
 
+MACRO scene_move
+; Object \1 takes the movement data \2 (as applymovement) only if it can: it has an object struct and is inside the window where the engine updates
+; objects. Otherwise the movement is skipped and the script goes on, instead of waiting for it forever (docs/offscreen-movement.md). Put a
+; scene's cast near the player (scene_place) and this never skips.
+	setval \1
+	callasm CinematicObjectOnScreen
+	iffalsefwd .skip\@
+	applymovement \1, \2
+.skip\@
+ENDM
+
+MACRO reward_point
+; An adventure's end, where a reward could be attached (data/events/rewards.asm). A no-op until the Rewards review.
+	setval \1
+	farscall RewardPointFar
+ENDM
+
 MACRO scene_enter
 ; Object \1 comes on from past the screen's edge toward \2 (DOWN, UP, LEFT,
 ; RIGHT), in line with the player, and walks up beside them (appear, too).

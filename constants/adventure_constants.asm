@@ -321,3 +321,18 @@ DEF NUM_FIELD_NOTES EQU const_value - 256
 	const ADVALBUM_DRAGON
 	const ADVALBUM_STATION
 DEF NUM_ADVALBUM_PAGES EQU const_value
+
+; reward points: places where an adventure ends and a reward could be attached (data/events/rewards.asm). Every point is a no-op until the
+; Rewards, Progression and Pacing Review (docs/rewards-hooks.md); nothing here gives anything.
+	const_def
+	const REWARD_NONE
+	const REWARD_EMBER_ENTEI      ; Entei comes to the fire
+	const REWARD_STORM_RAIKOU     ; Raikou crosses the hill
+	const REWARD_COVE_SUICUNE     ; Suicune drinks
+	const REWARD_QUIET_WATER      ; the water clears
+	const REWARD_ECHO1_BELL       ; the bell is wrapped
+	const REWARD_ECHO2_SHAPES     ; the three shapes rise
+	const REWARD_ECHO3_WATER      ; the water runs in the trench (the pebble answers)
+	const REWARD_ECHO4_SCALE      ; the first scale
+	const REWARD_VIGIL            ; the Tin Tower dawn
+DEF NUM_REWARD_POINTS EQU const_value

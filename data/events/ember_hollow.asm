@@ -80,6 +80,7 @@ EmberCheckAllLit:
 	showtext EmberEnteiText
 	advflagset ADVF_EMBER_DONE
 	advflagset ADVF_NOTE_EMBER_ENTEI
+	reward_point REWARD_EMBER_ENTEI
 .Done:
 	end
 

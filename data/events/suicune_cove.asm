@@ -37,6 +37,7 @@ CoveSuicuneFar:
 	showtext CoveDrinkText
 	advflagset ADVF_COVE_DONE
 	advflagset ADVF_NOTE_COVE_DRINK
+	reward_point REWARD_COVE_SUICUNE
 	end
 
 CoveSeeText:

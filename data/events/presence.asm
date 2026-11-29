@@ -16,6 +16,10 @@ RaikouSightingScript:
 	scene_flash 1
 	scene_end
 	showtext RaikouSightingText
+	advatleast ADVC_ECHO_FIRE, 2
+	iffalsefwd .NoKnow
+	showtext RaikouKnowsYouText
+.NoKnow:
 	advflagset ADVF_SAW_RAIKOU
 	advflagset ADVF_NOTE_SAW_RAIKOU
 	advraise ADVC_BEASTS, 1
@@ -36,6 +40,10 @@ EnteiSightingScript:
 	closepokepic
 	scene_end
 	showtext EnteiSightingText
+	advatleast ADVC_ECHO_FIRE, 2
+	iffalsefwd .NoKnow
+	showtext EnteiKnowsYouText
+.NoKnow:
 	advflagset ADVF_SAW_ENTEI
 	advflagset ADVF_NOTE_SAW_ENTEI
 	advraise ADVC_BEASTS, 1
@@ -56,6 +64,10 @@ SuicuneSightingScript:
 	closepokepic
 	scene_end
 	showtext SuicuneSightingText
+	advatleast ADVC_ECHO_FIRE, 2
+	iffalsefwd .NoKnow
+	showtext SuicuneKnowsYouText
+.NoKnow:
 	advflagset ADVF_SAW_SUICUNE
 	advflagset ADVF_NOTE_SAW_SUICUNE
 	advflagset ADVF_EUSINE_PAGE
@@ -265,3 +277,29 @@ TracksSuicuneOldText:
 	line "at last. It was"
 	cont "here, and went on."
 	done
+
+RaikouKnowsYouText:
+	text "For a breath"
+	line "Raikou's eyes find"
+	cont "yours, and"
+	cont "something in them"
+	cont "says it remembers"
+	cont "the rain."
+	done
+
+EnteiKnowsYouText:
+	text "Entei's ears turn"
+	line "toward you. It"
+	cont "knows the smell of"
+	cont "that night, and of"
+	cont "you."
+	done
+
+SuicuneKnowsYouText:
+	text "Suicune stops at"
+	line "the water's edge"
+	cont "and looks back. It"
+	cont "remembers who"
+	cont "stood in the hall."
+	done
+

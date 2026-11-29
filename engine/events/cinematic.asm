@@ -4,6 +4,23 @@
 ; pause do the rest. Nothing here uses a random number, so scenes can't
 ; change battle or link results.
 
+CinematicObjectOnScreen::
+; hScriptVar = a map object. Returns hScriptVar = TRUE if it can take a scripted step: it has an object struct AND lies inside the
+; window where the engine updates objects (IsObjectOnScreen, about 5 squares around the player). A scripted movement given to an object
+; outside that window never advances, and the script waits for it forever (ledger L50, docs/offscreen-movement.md).
+	ldh a, [hScriptVar]
+	call CheckObjectVisibility ; carry: no object struct (bc = the struct otherwise)
+	jr c, .no
+	farcall IsObjectOnScreen ; carry: outside the update window
+	jr c, .no
+	ld a, TRUE
+	ldh [hScriptVar], a
+	ret
+.no
+	xor a
+	ldh [hScriptVar], a
+	ret
+
 CinematicBegin::
 ; Keep the palettes to come back to. While a scene is on, weather lightning
 ; doesn't strike (Lightning checks wCinematicFlags). A scene_begin inside a

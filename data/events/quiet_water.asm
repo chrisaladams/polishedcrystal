@@ -99,6 +99,7 @@ QuietWaterFar:
 	showtext QuietWaterOwnedText
 .Done:
 	advflagset ADVF_QUIET_DONE
+	reward_point REWARD_QUIET_WATER
 	advflagset ADVF_NOTE_QUIET_WATER
 	advflagset ADVF_NOTE_EUSINE_MORNING
 	advraise ADVC_QUIET, 1

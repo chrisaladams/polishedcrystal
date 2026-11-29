@@ -2931,7 +2931,7 @@
 
 > I choked!
 
-**Spark** · `maps/RocketHideoutB4F.asm:576`
+**Candela** · `maps/RocketHideoutB4F.asm:576`
 
 > Candela: You're
 > stronger than I
@@ -3362,7 +3362,7 @@
 > Take this as a
 > memento!
 
-**Ace Trainer M** · `maps/CeladonUniversityCafeteria.asm:147`
+**Schoolboy** · `maps/CeladonUniversityCafeteria.asm:147`
 
 > You can't carry it.
 

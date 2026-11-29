@@ -99,3 +99,32 @@ def elm_points_the_way_one_hint_at_a_time(ctx):
     talk()
     ctx.expect(flag(g, C['ADVF_ELM_L_KURT']), 'then Kurt\'s oven')
     ctx.expect(not flag(g, C['ADVF_ELM_L_LOST']), 'Goldenrod\'s lead needs the Plain Badge')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.consequences',), backends=('pyboy',), provenance=PROVENANCE, timeout=900)
+def beasts_recognise_the_player_after_the_fire_night(ctx):
+    """After the Fire Night (ADVC_ECHO_FIRE 2) each beast's sighting has one more beat (its eyes find the player): the same sighting takes
+    longer to play than without the fire night. Measured as the frames the sighting script runs with nothing read (B pressed)."""
+    from qa.tests import test_slice4 as S4
+
+    def duration(fire):
+        g = new_game(ctx)
+        if fire:
+            raise_counter(g, C['ADVC_ECHO_FIRE'], 2)
+        S4.arrive(g, 'ROUTE_36', 22)
+        S4.place(g, S4.ENTEI, *map_ids('ROUTE_36'))
+        g.tick(60)
+        f0 = None
+        for i in range(2000 // 4):
+            g.tick(4)
+            if g.rd('wScriptRunning') and f0 is None:
+                f0 = g.frame
+            g.press('b', 3, 3) if i % 3 == 0 else None
+            if f0 is not None and not g.rd('wScriptRunning') and flag(g, C['ADVF_SAW_ENTEI']):
+                return g.frame - f0
+        return None
+
+    plain, known = duration(False), duration(True)
+    ctx.note('Entei sighting, frames the script runs: without the fire night %s, with it %s' % (plain, known))
+    ctx.expect(plain is not None and known is not None, 'the sighting should finish both ways (%r, %r)' % (plain, known))
+    ctx.expect(known > plain + 30, 'the recognising beat should add time to the sighting (%r vs %r)' % (known, plain))

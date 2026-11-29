@@ -79,6 +79,7 @@ TinTowerDawnVigilFar:
 	advflagset ADVF_VIGIL_DONE
 	advflagset ADVF_NOTE_VIGIL
 	advraise ADVC_DAWN, 1
+	reward_point REWARD_VIGIL
 	; give the figure back to the map as it decided (Ho-Oh waits on the roof with the Rainbow Wing, until fought)
 	checkevent EVENT_FOUGHT_HO_OH
 	iftruefwd .Done

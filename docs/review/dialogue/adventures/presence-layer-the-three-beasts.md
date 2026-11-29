@@ -2,11 +2,11 @@
 
 # Adventure: Presence layer / the Three Beasts
 
-55 text blocks, 1013 words.
+58 text blocks, 1060 words.
 
 ## `data/events/presence.asm`
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:96`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:108`
 
 > A flash, and in it
 > a long body of
@@ -20,7 +20,7 @@
 > The thunder comes
 > after it is gone.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:110`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:122`
 
 > At the field's
 > edge, a vast shape
@@ -33,7 +33,7 @@
 > is gone, and the
 > grass is warm.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:123`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:135`
 
 > In the dawn light
 > the nearest water
@@ -46,13 +46,13 @@
 >
 > The day begins.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:136`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:148`
 
 > Nothing unusual
 > has gone through
 > lately.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:142`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:154`
 
 > They say a yellow
 > thing, all static,
@@ -61,7 +61,7 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:151`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:163`
 
 > They say something
 > big and warm like
@@ -71,7 +71,7 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:161`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:173`
 
 > They say clear
 > water follows
@@ -81,14 +81,14 @@
 > <value>
 > .
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:208`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:220`
 
 > You look at the
 > ground. Nothing
 > unusual has passed
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:215`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:227`
 
 > Grass is combed
 > flat in long
@@ -100,7 +100,7 @@
 > Something fast and
 > yellow is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:227`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:239`
 
 > Deep paw prints,
 > scorched at the
@@ -110,7 +110,7 @@
 > Something heavy
 > and warm is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:237`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:249`
 
 > A line of clear
 > wet prints on dry
@@ -120,7 +120,7 @@
 > Something pale and
 > cool is close.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:247`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:259`
 
 > Streaks in the
 > grass and a split
@@ -129,7 +129,7 @@
 > clings: it was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:256`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:268`
 
 > Deep paw prints,
 > the scorch gone
@@ -137,27 +137,52 @@
 > cooling: it was
 > here, and went on.
 
-**Scene / narration** _(scene)_ · `data/events/presence.asm:264`
+**Scene / narration** _(scene)_ · `data/events/presence.asm:276`
 
 > Wet prints, fading
 > at last. It was
 > here, and went on.
 
+**Scene / narration** _(scene)_ · `data/events/presence.asm:282`
+
+> For a breath
+> Raikou's eyes find
+> yours, and
+> something in them
+> says it remembers
+> the rain.
+
+**Scene / narration** _(scene)_ · `data/events/presence.asm:291`
+
+> Entei's ears turn
+> toward you. It
+> knows the smell of
+> that night, and of
+> you.
+
+**Scene / narration** _(scene)_ · `data/events/presence.asm:299`
+
+> Suicune stops at
+> the water's edge
+> and looks back. It
+> remembers who
+> stood in the hall.
+
 ## `data/events/quiet_water.asm`
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:110`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:111`
 
 > The lake's far
 > shore, cold and
 > grey.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:116`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:117`
 
 > The water lies
 > clear to the
 > bottom, and quiet.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:122`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:123`
 
 > The water is dark
 > and busy with the
@@ -165,7 +190,7 @@
 > the hour to wait
 > here.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:130`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:131`
 
 > Dawn. The lake is
 > perfectly still.
@@ -177,7 +202,7 @@
 > still and touch
 > nothing. Wait?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:141`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:142`
 
 > You moved! The
 > water ripples and
@@ -185,7 +210,7 @@
 >
 > Try again?
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:148`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:149`
 
 > The water goes
 > clear to the
@@ -196,13 +221,13 @@
 > gone in a splash
 > of light!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:159`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:160`
 
 > You can't wait to
 > tell Eusine. He'd
 > go wild over this!
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:165`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:166`
 
 > The Suicune you
 > carry stirs. It
@@ -214,7 +239,7 @@
 > Eusine would ask
 > it.
 
-**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:176`
+**Scene / narration** _(scene)_ · `data/events/quiet_water.asm:177`
 
 > The water lies
 > clear to the
@@ -288,7 +313,7 @@
 
 ## `data/events/ember_hollow.asm`
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:91`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:92`
 
 > Warm rock, red
 > light, and the
@@ -302,13 +327,13 @@
 > fire burns bright
 > and alone.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:104`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:105`
 
 > The cave is warm,
 > the way a kitchen
 > is warm.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:110`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:111`
 
 > A fire burns here,
 > steady and bright,
@@ -318,7 +343,7 @@
 > Take a spark from
 > it?
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:119`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:120`
 
 > You cup a spark in
 > your hands. It
@@ -326,7 +351,7 @@
 > warm. Quick, to a
 > cold hearth!
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:127`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:128`
 
 > You're already
 > carrying a spark.
@@ -334,13 +359,13 @@
 > waiting for a
 > hearth.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:135`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:136`
 
 > The fire by the
 > steps burns warm
 > and content.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:141`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:142`
 
 > A cold stone
 > hearth, black with
@@ -348,7 +373,7 @@
 > from the steps
 > might wake it up.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:149`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:150`
 
 > The spark catches,
 > and the hearth
@@ -358,12 +383,12 @@
 > gets a little
 > warmer.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:158`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:159`
 
 > The hearth glows,
 > warm and orange.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:163`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:164`
 
 > Something big
 > moves in the red
@@ -385,7 +410,7 @@
 > bring the warmth
 > back.
 
-**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:184`
+**Scene / narration** _(scene)_ · `data/events/ember_hollow.asm:185`
 
 > Entei's warm breath
 > fogs the cold air.
@@ -394,7 +419,7 @@
 
 ## `data/events/storm_hollow.asm`
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:125`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:126`
 
 > Wind, rain and
 > thunder! A bare
@@ -407,12 +432,12 @@
 > there, something
 > fast is running.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:137`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:138`
 
 > The storm rolls on
 > over the hill.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:142`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:143`
 
 > CRACK! A bolt hits
 > the hill to the
@@ -422,7 +447,7 @@
 > showing you the
 > way!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:152`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:153`
 
 > CRACK! Another
 > bolt, far to the
@@ -431,7 +456,7 @@
 > It wants you to
 > keep coming!
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:161`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:162`
 
 > CRACK! This one
 > hits a long way to
@@ -442,7 +467,7 @@
 > hair is standing
 > on end.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:172`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:173`
 
 > CRACK! The last
 > bolt hits to the
@@ -453,21 +478,21 @@
 > Something is
 > waiting there.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:183`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:184`
 
 > A burning scar in
 > the grass. The
 > lightning has more
 > to say.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:190`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:191`
 
 > The fire has
 > burned down to
 > glowing glass. It's
 > still warm.
 
-**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:197`
+**Scene / narration** _(scene)_ · `data/events/storm_hollow.asm:198`
 
 > A yellow streak
 > crosses the hill,
@@ -486,7 +511,7 @@
 
 ## `data/events/suicune_cove.asm`
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:43`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:44`
 
 > A hidden cove,
 > bright with early
@@ -498,12 +523,12 @@
 > blue is standing
 > on it.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:54`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:55`
 
 > The cove is still
 > and bright.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:59`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:60`
 
 > Suicune watches
 > you across the
@@ -518,14 +543,14 @@
 > maybe? You can
 > always come back.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:73`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:74`
 
 > Suicune looks at
 > your Fresh Water.
 >
 > Offer it?
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:79`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:80`
 
 > You set the Fresh
 > Water down at the
@@ -549,7 +574,7 @@
 > water, calm and
 > content.
 
-**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:101`
+**Scene / narration** _(scene)_ · `data/events/suicune_cove.asm:102`
 
 > Suicune is quiet
 > and content. The

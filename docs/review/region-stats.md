@@ -20,7 +20,7 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | O Orange Islands | 45 | 299 | 3663 | 794 | 25 min | 36 | 81 | 26 | 2 | 101 | 0 (0) |
 | X Other and special | 18 | 204 | 2293 | 479 | 15 min | 30 | 29 | 0 | 6 | 32 | 0 (0) |
 | **Total (maps)** | 628 | 6303 | 81532 | 17156 | 551 min | 681 | 1634 | 572 | 281 | 1359 | 25 (422) |
-| Expansion scripts (no map) | | 381 | 7487 | 2016 | 54 min | | | | | | |
+| Expansion scripts (no map) | | 385 | 7562 | 2038 | 55 min | | | | | | |
 
 ## By region
 
@@ -37,7 +37,7 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | npc | 3371 | 53445 | 15.9 | 3.3 |
 | trainer | 2022 | 18622 | 9.2 | 1.9 |
 | sign | 752 | 8335 | 11.1 | 2.7 |
-| scene | 466 | 6759 | 14.5 | 3.4 |
+| scene | 470 | 6834 | 14.5 | 3.4 |
 | phone | 768 | 12303 | 16.0 | 3.7 |
 | note | 98 | 2280 | 23.3 | 6.6 |
 
@@ -46,8 +46,8 @@ Stages follow the base game's gym order (see `utils/review/model.py`). The expan
 | | Blocks | Words | Words per block | Presses per block |
 |---|---:|---:|---:|---:|
 | Base game (maps) | 6303 | 81532 | 12.9 | 2.7 |
-| Expansion, all | 406 | 7909 | 19.5 | 5.2 |
-| Expansion without Field Notes | 308 | 5629 | 18.3 | 4.8 |
+| Expansion, all | 410 | 7984 | 19.5 | 5.2 |
+| Expansion without Field Notes | 312 | 5704 | 18.3 | 4.8 |
 | Expansion Field Notes only | 98 | 2280 | 23.3 | 6.6 |
 
 ## The 25 most text-heavy maps (base game)
