@@ -866,3 +866,5 @@ INCLUDE "data/events/wreck.asm"
 SECTION "Adventure Content 4", ROMX
 
 INCLUDE "data/events/mortar.asm"
+INCLUDE "data/events/route.asm"
+INCLUDE "data/events/rescue.asm"

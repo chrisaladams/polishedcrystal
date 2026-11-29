@@ -654,6 +654,8 @@ ENDM
 	map_const CHERRYGROVE_COVE,                            8,  8 ; 39
 	map_const OLIVINE_WRECK,                              12, 13 ; 40
 	map_const TRAINING_FALLS,                             12, 12 ; 41
+	map_const SMUGGLERS_ROUTE,                             8, 14 ; 42
+	map_const LAKE_OF_RAGE_OUTLET,                         8,  8 ; 43
 
 	newgroup                                                     ; 31
 	map_const SHAMOUTI_ISLAND,                            18, 15 ;  1

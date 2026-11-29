@@ -94,6 +94,10 @@ FieldNotesTable:
 	field_note ADVF_NOTE_STATION_RECORDS, FieldNoteStationRecords, ADVALBUM_STATION
 	field_note ADVF_NOTE_TOWER, FieldNoteTower, ADVALBUM_STATION
 	field_note ADVF_NOTE_SIGNAL, FieldNoteSignal, ADVALBUM_STATION
+	field_note ADVF_NOTE_ROUTE, FieldNoteRoute, ADVALBUM_STATION
+	field_note ADVF_NOTE_ROUTE_LOG, FieldNoteRouteLog, ADVALBUM_STATION
+	field_note ADVF_NOTE_RESCUE, FieldNoteRescue, ADVALBUM_STATION
+	field_note ADVF_NOTE_OUTLET, FieldNoteOutlet, ADVALBUM_STATION
 	field_note ADVF_NOTE_THEATRE, FieldNoteTheatre, ADVALBUM_THEATRE
 	field_note ADVF_NOTE_THEATRE_SHOW, FieldNoteTheatreShow, ADVALBUM_THEATRE
 	field_note ADVF_NOTE_BOTTLES, FieldNoteBottles, ADVALBUM_BOTTLES
@@ -916,6 +920,61 @@ FieldNoteMortarDone:
 	cont "once, and he will"
 	cont "not let a trainer"
 	cont "do it as well."
+	done
+
+FieldNoteRoute:
+	text "A freight hatch in"
+	line "the cliff south of"
+	cont "Lake of Rage opens"
+	cont "into a tunnel to"
+	cont "the Station. Four"
+	cont "guards, two lamp"
+	cont "breakers, and"
+	cont "sight lines with"
+	cont "gaps in them. I"
+	cont "could fight, or I"
+	cont "could sneak."
+	done
+
+FieldNoteRouteLog:
+	text "The route's"
+	line "logbook: tank"
+	cont "water, feed, a"
+	cont "crate marked TANKS"
+	cont "for a man called"
+	cont "Archer. What the"
+	cont "logbook says about"
+	cont "the records"
+	cont "depends on what I"
+	cont "did with them."
+	done
+
+FieldNoteRescue:
+	text "Each tank needed"
+	line "something"
+	cont "different: a"
+	cont "soothing word, a"
+	cont "cable cut or a"
+	cont "valve turned, a"
+	cont "Magikarp carried"
+	cont "square by square."
+	cont "Not one of them"
+	cont "was angry. They"
+	cont "were all"
+	cont "frightened."
+	done
+
+FieldNoteOutlet:
+	text "The drain runs out"
+	line "to the lake."
+	cont "Magikarp flip at"
+	cont "the surface and a"
+	cont "Gyarados rests in"
+	cont "the shallows. A"
+	cont "fisherman says the"
+	cont "run hasn't come in"
+	cont "years. Maybe it"
+	cont "will."
 	done
 
 FieldNoteVigil:

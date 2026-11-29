@@ -1,6 +1,6 @@
 # The Rocket Conspiracy: gameplay refinement (decisions D27, D28)
 
-Status: **design (batches 26 and 27).** Evidence kinds: STATIC (source), JUDGEMENT (the designer's reasoning). The narrative foundation (the Station, the tower, the executives, Silver, Lance, the records) is approved; this is the gameplay you reserved: **executive battles, infiltration, interactive Pokémon rescues and the visible environmental aftermath**, with the Mahogany smugglers' route and the Lake of Rage fishing season folded in (D28 items 5 and 6). The Rocket story is to **contrast with the quiet historical adventures through active play and danger**.
+Status: **design; built as first passes in batches 26 (the route, the executive battles) and 27 (the rescues, the outlet).** See `refinement-log.md` for what was built and what is still open (richer stealth, the Station's changed interior, a recurring season). Evidence kinds: STATIC (source), JUDGEMENT (the designer's reasoning). The narrative foundation (the Station, the tower, the executives, Silver, Lance, the records) is approved; this is the gameplay you reserved: **executive battles, infiltration, interactive Pokémon rescues and the visible environmental aftermath**, with the Mahogany smugglers' route and the Lake of Rage fishing season folded in (D28 items 5 and 6). The Rocket story is to **contrast with the quiet historical adventures through active play and danger**.
 
 ## What exists (STATIC)
 

@@ -20,13 +20,38 @@ def clean(g):
     return g.rd('wCinematicFlags') == 0 and g.rd('wScriptRunning') == 0 and g.rd('wStateFlags') & 0x80 == 0
 
 
-def act(g, mapname, stand, d, until=lambda g: True, frames=2400):
+def act(g, mapname, stand, d, until=lambda g: True, frames=2400, answers=None):
+    """Talk at `stand` facing d. The executives' battles are started, not fought (the battle engine has its own tests): the loop stops when a battle begins
+    (g._battle['n'] counts them); yes/no and other menus take `answers` (1 = the first option) or are pressed through with A."""
+    if not hasattr(g, '_battle'):
+        g._battle = {'n': 0, 'm': False}
+        g.hook('StartBattle', lambda *a: g._battle.__setitem__('n', g._battle['n'] + 1))
+        g.hook('VerticalMenu', lambda *a: g._battle.__setitem__('m', True))
+    before = g._battle['n']
+    queue = list(answers or [])
     F.teleport(g, *map_ids(mapname), *stand, settle=120)
     set_facing(g, d)
+    g._battle['m'] = False
     g.press('a', 4, 30)
     g.tick(40)
-    mash(g, frames, until=lambda g: until(g) and g.rd('wScriptRunning') == 0)
+    for i in range(frames // 4):
+        g.tick(4)
+        if g._battle['n'] > before:
+            break
+        running = g.rd('wScriptRunning') != 0
+        if g._battle['m']:
+            g._battle['m'] = False
+            g.tick(20)
+            a = queue.pop(0) if queue else 1
+            for _ in range(a - 1):
+                g.press('down', 4, 10)
+            g.press('a', 4, 30)
+        elif running and i % 3 == 0:
+            g.press('a', 3, 3)
+        elif not running and i > 20 and until(g):
+            break
     g.tick(60)
+    return g._battle['n'] > before
 
 
 def visible(g, sprite_const):
@@ -64,12 +89,16 @@ def tower_ladder_executives_and_lever(ctx):
     # the lever is guarded until Archer has been faced
     act(g, 'ROCKET_STATION_TOWER', (14, 8), 'up', frames=600)
     ctx.expect(not flag(g, C['ADVF_SIGNAL_OFF']), 'the lever should be guarded before Archer has been faced')
+    # each of the first three begins a battle (a fresh game each: a battle left half-started cannot be teleported out of)
     for name, stand, d, fl in (('Petrel', (7, 14), 'left', 'ADVF_TOWER_PETREL'), ('Proton', (21, 14), 'right', 'ADVF_TOWER_PROTON'),
                                ('Ariana', (14, 13), 'up', 'ADVF_TOWER_ARIANA')):
-        act(g, 'ROCKET_STATION_TOWER', stand, d, until=lambda g, fl=fl: flag(g, C[fl]))
-        ctx.expect(flag(g, C[fl]) and clean(g), '%s should be met and leave a clean state' % name)
-    act(g, 'ROCKET_STATION_TOWER', (12, 10), 'up', until=lambda g: flag(g, C['ADVF_TOWER_ARCHER']))
-    ctx.expect(flag(g, C['ADVF_TOWER_ARCHER']) and flag(g, C['ADVF_NOTE_TOWER']) and clean(g), 'Archer should be faced, completing the note')
+        g1 = station(ctx, 'ADVF_RECORDS_GIVEN')
+        fought = act(g1, 'ROCKET_STATION_TOWER', stand, d)
+        ctx.expect(fought and not flag(g1, C[fl]), '%s should begin a battle and be met only once it is won' % name)
+        setflag(g, C[fl])                                            # INJECTED: the battle won
+    # Archer, the records given: the fight is a choice; saying no spares him and finishes the scene
+    fought = act(g, 'ROCKET_STATION_TOWER', (12, 10), 'up', until=lambda g: flag(g, C['ADVF_TOWER_ARCHER']), answers=[2])
+    ctx.expect(not fought and flag(g, C['ADVF_TOWER_ARCHER']) and flag(g, C['ADVF_NOTE_TOWER']) and clean(g), 'with the records given Archer\'s fight should be optional and refusing should finish the scene')
     ctx.expect(not flag(g, C['ADVF_SILVER_STATION']), 'Silver is only here when the records were left')
     F.teleport(g, *map_ids('ROCKET_STATION_2F'), 9, 10, settle=60)
     F.teleport(g, *map_ids('ROCKET_STATION_TOWER'), 14, 12, settle=120)
@@ -95,10 +124,10 @@ def tower_archer_reacts_to_the_records(ctx):
         g = station(ctx, records)
         F.teleport(g, *map_ids('ROCKET_STATION_TOWER'), 14, 12, settle=120)
         silver_there = len(visible(g, 'SPRITE_RIVAL')) == 1
-        act(g, 'ROCKET_STATION_TOWER', (12, 10), 'up', until=lambda g: flag(g, C['ADVF_TOWER_ARCHER']))
-        results[records] = (silver_there, flag(g, C['ADVF_SILVER_STATION']))
-        ctx.expect(flag(g, C['ADVF_TOWER_ARCHER']) and clean(g), '%s: Archer should be faced with a clean end state' % records)
-    ctx.note('records -> (Silver in the tower, Silver beat done): %r' % (results,))
-    ctx.expect(results['ADVF_RECORDS_GIVEN'] == (False, False), 'given to Elm: no Silver')
-    ctx.expect(results['ADVF_RECORDS_DELETED'] == (False, False), 'deleted: no Silver')
-    ctx.expect(results['ADVF_RECORDS_LEFT'] == (True, True), 'left: Silver is there and has his beat')
+        fought = act(g, 'ROCKET_STATION_TOWER', (12, 10), 'up', until=lambda g: flag(g, C['ADVF_TOWER_ARCHER']), answers=[2])
+        results[records] = (silver_there, flag(g, C['ADVF_SILVER_STATION']), fought)
+        ctx.expect(fought == (records != 'ADVF_RECORDS_GIVEN'), '%s: Archer\'s battle is a choice only when the records were given (fought %s)' % (records, fought))
+    ctx.note('records -> (Silver in the tower, Silver beat done, battle): %r' % (results,))
+    ctx.expect(results['ADVF_RECORDS_GIVEN'] == (False, False, False), 'given to Elm: no Silver, and the fight is a choice')
+    ctx.expect(results['ADVF_RECORDS_DELETED'] == (False, False, True), 'deleted: no Silver, the fight comes')
+    ctx.expect(results['ADVF_RECORDS_LEFT'] == (True, True, True), 'left: Silver is there and has his beat, then the fight')

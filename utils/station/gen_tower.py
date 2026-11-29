@@ -66,8 +66,11 @@ TowerPetrelFar:
 	showtext TowerPetrelText1
 	showemote EMOTE_SHOCK, LAST_TALKED, 15
 	showtext TowerPetrelText2
+	winlosstext TowerPetrelWinText, 0
+	loadtrainer PETREL, PETREL2
+	startbattle
+	reloadmapafterbattle
 	advflagset ADVF_TOWER_PETREL
-	disappear 1
 	sjump TowerMetCheck
 
 TowerProtonFar:
@@ -75,8 +78,11 @@ TowerProtonFar:
 	showtext TowerProtonText1
 	showemote EMOTE_SHOCK, LAST_TALKED, 15
 	showtext TowerProtonText2
+	winlosstext TowerProtonWinText, 0
+	loadtrainer PROTON, PROTON2
+	startbattle
+	reloadmapafterbattle
 	advflagset ADVF_TOWER_PROTON
-	disappear 2
 	sjump TowerMetCheck
 
 TowerArianaFar:
@@ -84,8 +90,11 @@ TowerArianaFar:
 	showtext TowerArianaText1
 	showemote EMOTE_SHOCK, LAST_TALKED, 15
 	showtext TowerArianaText2
+	winlosstext TowerArianaWinText, 0
+	loadtrainer ARIANA, ARIANA2
+	startbattle
+	reloadmapafterbattle
 	advflagset ADVF_TOWER_ARIANA
-	disappear 3
 	sjump TowerMetCheck
 
 TowerArcherFar:
@@ -103,17 +112,30 @@ TowerArcherFar:
 	showtext TowerArcherLeftText3
 	advflagset ADVF_SILVER_STATION
 	disappear 5
-	sjumpfwd .Done
+	sjumpfwd .Fight
 .Given:
 	showtext TowerArcherGivenText1
 	showtext TowerArcherGivenText2
-	sjumpfwd .Done
+	; the records are already with Elm: the fight is the player's choice
+	opentext
+	writetext TowerArcherFightAskText
+	yesorno
+	iffalsefwd .Spared
+	closetext
+	sjumpfwd .Fight
 .Deleted:
 	showtext TowerArcherDeletedText1
 	showtext TowerArcherDeletedText2
+.Fight:
+	winlosstext TowerArcherWinText, 0
+	loadtrainer ARCHER, ARCHER2
+	startbattle
+	reloadmapafterbattle
+	sjumpfwd .Done
+.Spared:
+	closetext
 .Done:
 	advflagset ADVF_TOWER_ARCHER
-	disappear 4
 	sjump TowerMetCheck
 
 TowerSilverFar:
@@ -145,7 +167,8 @@ TowerLeverFar:
 	end
 
 TowerLanceObjectsFar:
-; (a map callback on the Station's second floor) Lance is here once the signal is off
+; (a map callback on the Station's second floor) Lance is here once the signal is off; the Magikarp is only there while it is carried
+	disappear 2
 	advflagcheck ADVF_SIGNAL_OFF
 	iftruefwd .Here
 	disappear 1
@@ -208,6 +231,11 @@ t('TowerSilverText1', "Silver: I found them.")
 t('TowerArcherLeftText2', "Archer: Then you know who signed them. A man in a long coat. He would be proud of you, you know. Of the way you read.")
 t('TowerSilverText2', "Silver: No.")
 t('TowerArcherLeftText3', "Archer: ...No. I suppose not. The lever is yours, then. Both of you. I have a desk to tidy.")
+t('TowerPetrelWinText', "Petrel: Hm. You fight better than you clean. I'll put that in the report. Under a different name.")
+t('TowerProtonWinText', "Proton: Number one in evolution, number two in losing to you! I'll be at my meeting!")
+t('TowerArianaWinText', "Ariana: Noted. Three-seventeen: intruder defeats Ariana. I'll update the schedule.")
+t('TowerArcherFightAskText', "Archer: I will not stop you. But if you want to know what you are dealing with, we can settle it the old way. A battle?")
+t('TowerArcherWinText', "Archer: ...A clean desk. A clean defeat. He would have called this a mistake.")
 t('TowerSilverWaitText', "Silver: Talk to him first.")
 t('TowerLeverGuardedText', "A heavy lever. Archer stands beside it, watching you. You should talk to him first.")
 t('TowerLeverDoneText', "The lever is down. The signal is off. The tower hums with nothing at all.")

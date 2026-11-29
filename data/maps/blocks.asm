@@ -1926,6 +1926,14 @@ SECTION "TrainingFalls_BlockData", ROMX
 TrainingFalls_BlockData:
 	INCBIN "maps/TrainingFalls.ablk.lzp"
 
+SECTION "SmugglersRoute_BlockData", ROMX
+SmugglersRoute_BlockData:
+	INCBIN "maps/SmugglersRoute.ablk.lzp"
+
+SECTION "LakeOfRageOutlet_BlockData", ROMX
+LakeOfRageOutlet_BlockData:
+	INCBIN "maps/LakeOfRageOutlet.ablk.lzp"
+
 SECTION "Route23North_BlockData", ROMX
 Route23North_BlockData:
 	INCBIN "maps/Route23North.ablk.lzp"

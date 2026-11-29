@@ -59,8 +59,11 @@ TowerPetrelFar:
 	showtext TowerPetrelText1
 	showemote EMOTE_SHOCK, LAST_TALKED, 15
 	showtext TowerPetrelText2
+	winlosstext TowerPetrelWinText, 0
+	loadtrainer PETREL, PETREL2
+	startbattle
+	reloadmapafterbattle
 	advflagset ADVF_TOWER_PETREL
-	disappear 1
 	sjump TowerMetCheck
 
 TowerProtonFar:
@@ -68,8 +71,11 @@ TowerProtonFar:
 	showtext TowerProtonText1
 	showemote EMOTE_SHOCK, LAST_TALKED, 15
 	showtext TowerProtonText2
+	winlosstext TowerProtonWinText, 0
+	loadtrainer PROTON, PROTON2
+	startbattle
+	reloadmapafterbattle
 	advflagset ADVF_TOWER_PROTON
-	disappear 2
 	sjump TowerMetCheck
 
 TowerArianaFar:
@@ -77,8 +83,11 @@ TowerArianaFar:
 	showtext TowerArianaText1
 	showemote EMOTE_SHOCK, LAST_TALKED, 15
 	showtext TowerArianaText2
+	winlosstext TowerArianaWinText, 0
+	loadtrainer ARIANA, ARIANA2
+	startbattle
+	reloadmapafterbattle
 	advflagset ADVF_TOWER_ARIANA
-	disappear 3
 	sjump TowerMetCheck
 
 TowerArcherFar:
@@ -96,17 +105,30 @@ TowerArcherFar:
 	showtext TowerArcherLeftText3
 	advflagset ADVF_SILVER_STATION
 	disappear 5
-	sjumpfwd .Done
+	sjumpfwd .Fight
 .Given:
 	showtext TowerArcherGivenText1
 	showtext TowerArcherGivenText2
-	sjumpfwd .Done
+	; the records are already with Elm: the fight is the player's choice
+	opentext
+	writetext TowerArcherFightAskText
+	yesorno
+	iffalsefwd .Spared
+	closetext
+	sjumpfwd .Fight
 .Deleted:
 	showtext TowerArcherDeletedText1
 	showtext TowerArcherDeletedText2
+.Fight:
+	winlosstext TowerArcherWinText, 0
+	loadtrainer ARCHER, ARCHER2
+	startbattle
+	reloadmapafterbattle
+	sjumpfwd .Done
+.Spared:
+	closetext
 .Done:
 	advflagset ADVF_TOWER_ARCHER
-	disappear 4
 	sjump TowerMetCheck
 
 TowerSilverFar:
@@ -138,7 +160,8 @@ TowerLeverFar:
 	end
 
 TowerLanceObjectsFar:
-; (a map callback on the Station's second floor) Lance is here once the signal is off
+; (a map callback on the Station's second floor) Lance is here once the signal is off; the Magikarp is only there while it is carried
+	disappear 2
 	advflagcheck ADVF_SIGNAL_OFF
 	iftruefwd .Here
 	disappear 1
@@ -361,6 +384,49 @@ TowerArcherLeftText3:
 	cont "then. Both of you."
 	cont "I have a desk to"
 	cont "tidy."
+	done
+
+TowerPetrelWinText:
+	text "Petrel: Hm. You"
+	line "fight better than"
+	cont "you clean. I'll put"
+	cont "that in the"
+	cont "report. Under a"
+	cont "different name."
+	done
+
+TowerProtonWinText:
+	text "Proton: Number one"
+	line "in evolution,"
+	cont "number two in"
+	cont "losing to you! I'll"
+	cont "be at my meeting!"
+	done
+
+TowerArianaWinText:
+	text "Ariana: Noted."
+	line "Three-seventeen:"
+	cont "intruder defeats"
+	cont "Ariana. I'll update"
+	cont "the schedule."
+	done
+
+TowerArcherFightAskText:
+	text "Archer: I will not"
+	line "stop you. But if"
+	cont "you want to know"
+	cont "what you are"
+	cont "dealing with, we"
+	cont "can settle it the"
+	cont "old way. A battle?"
+	done
+
+TowerArcherWinText:
+	text "Archer: ...A clean"
+	line "desk. A clean"
+	cont "defeat. He would"
+	cont "have called this a"
+	cont "mistake."
 	done
 
 TowerSilverWaitText:

@@ -21,18 +21,20 @@ RocketStation2F_MapScriptHeader:
 	bg_event 23, 13, BGEVENT_READ, RocketStation2FRecordsScript
 	bg_event  0, 14, BGEVENT_READ, RocketStation2FUpScript
 	bg_event 27,  0, BGEVENT_READ, RocketStation2FLadderScript
+	bg_event 22, 12, BGEVENT_READ, RocketStation2FGratingScript
 
 	def_object_events
 	object_event  9, 11, SPRITE_LANCE, SPRITEMOVEDATA_STANDING_DOWN, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, RocketStation2FLanceScript, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	object_event 11, 11, SPRITE_MON_ICON, SPRITEMOVEDATA_STILL, 0, MAGIKARP, -1, PAL_MON_RED, OBJECTTYPE_COMMAND, end, NULL, EVENT_TEMPORARY_UNTIL_MAP_RELOAD_2
 
 RocketStation2FTank1Script:
-	farsjump StationTank1Far
+	farsjump RescueTank1Far
 
 RocketStation2FTank2Script:
-	farsjump StationTank2Far
+	farsjump RescueTank2Far
 
 RocketStation2FTank3Script:
-	farsjump StationTank3Far
+	farsjump RescueTank3Far
 
 RocketStation2FArcherScript:
 	farsjump StationArcherFar
@@ -52,11 +54,14 @@ RocketStation2FRecordsScript:
 RocketStation2FUpScript:
 	farsjump StationUpFar
 
-RocketStation2FObjects:
-	farsjump TowerLanceObjectsFar
-
 RocketStation2FLadderScript:
 	farsjump StationTowerUpFar
 
 RocketStation2FLanceScript:
 	farsjump TowerLanceFar
+
+RocketStation2FGratingScript:
+	farsjump RescueGratingFar
+
+RocketStation2FObjects:
+	farsjump TowerLanceObjectsFar

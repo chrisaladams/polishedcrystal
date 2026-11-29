@@ -274,6 +274,15 @@ DEF ADVF_MORTAR_S2        EQU 187
 DEF ADVF_MORTAR_S3        EQU 188
 DEF ADVF_MORTAR_SPAR      EQU 189 ; the player has read Machop's three strikes
 DEF ADVF_MORTAR_DONE      EQU 190 ; the training is complete (the bout fought, Tyrogue given as ever)
+; The smugglers' route (maps/SmugglersRoute.asm, data/events/route.asm)
+DEF ADVF_ROUTE_G1         EQU 191 ; the four guards met in battle (contiguous)
+DEF ADVF_ROUTE_G2         EQU 192
+DEF ADVF_ROUTE_G3         EQU 193
+DEF ADVF_ROUTE_G4         EQU 194
+DEF ADVF_ROUTE_L1         EQU 195 ; the lamps of each stretch switched off
+DEF ADVF_ROUTE_L2         EQU 196
+; The tank rescues and the lake's outlet (data/events/rescue.asm, maps/LakeOfRageOutlet.asm)
+DEF ADVF_OUTLET_SEEN      EQU 197 ; the released #mon have been seen swimming out at the lake's outlet
 ; Echoes 3 redesigned: the digging of the Well (maps/WellHillPast.asm, data/events/echoes_well.asm)
 DEF ADVF_ECHO3_G1         EQU 124 ; the four stones in the trench: set = pushed aside (contiguous)
 DEF ADVF_ECHO3_G2         EQU 125
@@ -378,6 +387,10 @@ DEF ADVF_ECHO2_SHAPES     EQU 129 ; the three shapes have risen from the ashes
 	const ADVF_NOTE_WRECK_DONE      ; the stranded #mon, and Amphy's light
 	const ADVF_NOTE_MORTAR          ; the training under the falls
 	const ADVF_NOTE_MORTAR_DONE     ; the bout with Kiyo
+	const ADVF_NOTE_ROUTE           ; the freight route to the Station
+	const ADVF_NOTE_ROUTE_LOG       ; the route's logbook
+	const ADVF_NOTE_RESCUE          ; the tank rescues
+	const ADVF_NOTE_OUTLET          ; the lake's outlet, and what swims there
 DEF NUM_FIELD_NOTES EQU const_value - 256
 
 ; what the Rainbow Feather shows (engine/events/field_notes.asm, hScriptVar)
@@ -441,4 +454,5 @@ DEF NUM_ADVALBUM_PAGES EQU const_value
 	const REWARD_PARK             ; the cartographer's map corrected
 	const REWARD_WRECK            ; the wreck emptied
 	const REWARD_MORTAR           ; the training completed (Tyrogue stays Kiyo's existing gift until R5b)
+	const REWARD_OUTLET           ; the released #mon seen swimming out at the lake
 DEF NUM_REWARD_POINTS EQU const_value

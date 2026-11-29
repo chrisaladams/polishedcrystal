@@ -551,6 +551,8 @@ ENDM
 	map_attributes CherrygroveCove, CHERRYGROVE_COVE, $0
 	map_attributes OlivineWreck, OLIVINE_WRECK, $0
 	map_attributes TrainingFalls, TRAINING_FALLS, $0
+	map_attributes SmugglersRoute, SMUGGLERS_ROUTE, $0
+	map_attributes LakeOfRageOutlet, LAKE_OF_RAGE_OUTLET, $0
 	map_attributes UnionCave1F, UNION_CAVE_1F, $9
 	map_attributes UnionCaveB1FNorth, UNION_CAVE_B1F_NORTH, $9
 	map_attributes UnionCaveB1FSouth, UNION_CAVE_B1F_SOUTH, $9
