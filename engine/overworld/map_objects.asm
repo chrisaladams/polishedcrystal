@@ -3130,11 +3130,18 @@ InitSprites:
 	ld a, [wPlayerBGMapOffsetY]
 	add h
 	ldh [hCurSpriteYPixel], a
-	; Wild residents may own graphics outside the viewport. Do not consume
-	; OAM entries until the rendered 16x16 sprite reaches the screen.
-	ld a, [bc]
-	cp SPRITE_WILD_MON
-	jr nz, .draw
+	ld hl, OBJECT_FACING
+	add hl, bc
+	ld a, [hl]
+	cp NUM_FACINGS
+	jr nc, .culled
+	; Walking facings use the same 16x16 extent for every object, including
+	; wild residents. A whole facing outside the camera needs no OAM. Leave
+	; effects and large or offset facings on their original path.
+	assert FACING_STEP_RIGHT_3 + 1 == FACING_FISH_DOWN
+	cp FACING_FISH_DOWN
+	jr nc, .draw
+	ld e, a
 	ldh a, [hCurSpriteXPixel]
 	add 16 - OAM_X_OFS - 1
 	cp SCREEN_WIDTH_PX + 16 - 1
@@ -3142,16 +3149,21 @@ InitSprites:
 	ldh a, [hCurSpriteYPixel]
 	add 16 - OAM_Y_OFS - 1
 	cp SCREEN_HEIGHT_PX + 16 - 1
+	ld a, e
 	jr c, .draw
 .culled
-	xor a
+	; The player's slot is also used by Fly to hide its body. Clear the
+	; tentative slot when no body was written.
+	ld a, b
+	cp HIGH(wPlayerStruct)
+	ret nz
+	ld a, c
+	cp LOW(wPlayerStruct)
+	ret nz
+	ld a, OAM_COUNT * OBJ_SIZE
+	ld [wPlayerCurrentOAMSlot], a
 	ret
 .draw
-	ld hl, OBJECT_FACING
-	add hl, bc
-	ld a, [hl]
-	cp NUM_FACINGS
-	jr nc, .culled
 	ld l, a
 	ld h, 0
 	add hl, hl
@@ -3175,16 +3187,23 @@ InitSprites:
 	jr c, .full
 	cp OAM_COUNT * OBJ_SIZE + 1
 	jr nc, .full
-	; Preserve room for the player's largest facing (body plus fishing line)
-	; while an earlier priority pass is filling OAM.
+	; Keep room for the player until their priority pass. Ordinary walking
+	; needs four body tiles. Retain the five-entry margin for other facings.
 	cp (OAM_COUNT - 5) * OBJ_SIZE + 1
 	jr c, .have_room
 	ld a, [wObjectPriorities]
-	and a
-	jr z, .have_room ; player intentionally absent
+	and $f
+	jr nz, .have_room ; the first listed object isn't the player
 	ld a, [wPlayerCurrentOAMSlot]
 	cp OAM_COUNT * OBJ_SIZE
-	jr z, .full
+	jr nz, .have_room
+	ld a, [wPlayerStruct + OBJECT_FACING]
+	cp FACING_FISH_DOWN
+	jr nc, .full
+	ldh a, [hUsedOAMIndex]
+	add e
+	cp (OAM_COUNT - 4) * OBJ_SIZE + 1
+	jr nc, .full
 .have_room
 	ldh a, [hUsedOAMIndex]
 	; a = (OAM_COUNT - 1) * OBJ_SIZE - a

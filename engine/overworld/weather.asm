@@ -31,17 +31,17 @@ DoOverworldWeather:
 	ld [wOverworldWeatherCooldown], a
 .no_cooldown
 
-	; if hUsedWeatherSpriteIndex >= the first object OAM index,
-	; then we need to set hUsedWeatherSpriteIndex the OAM index before the first object OAM index.
+	; Weather owns only the prefix before the object facings.
 	ldh a, [hUsedOAMIndex]
-	; a = OAM_SIZE - a
+	cp OAM_SIZE
+	jr nc, .no_weather_slots
+	; a = last weather slot = OAM_SIZE - OBJ_SIZE - a
 	cpl
-	add OAM_SIZE + 1
+	add OAM_SIZE - OBJ_SIZE + 1
 	ld hl, hUsedWeatherSpriteIndex
 	cp [hl]
 	jr nc, .ok
-	add -OBJ_SIZE
-	ldh [hUsedWeatherSpriteIndex], a
+	ld [hl], a
 .ok
 	; if cooldown is not 0, we don't want to spawn new weather sprites
 	; instead we want to slowly finishing dropping the current sprites.
@@ -52,6 +52,10 @@ DoOverworldWeather:
 	ld a, [wCurWeather]
 	ld hl, .DoOverworldWeather_Jumptable
 	call JumpTable
+	jr .done
+.no_weather_slots
+	xor a
+	ldh [hUsedWeatherSpriteIndex], a
 .done
 	; we are done, increment the weather delay rolling counter (0->255->0)
 	ld hl, wOverworldWeatherTimer
@@ -360,6 +364,7 @@ ScanForEmptyOAM:
 	; a = OAM_SIZE - a
 	cpl
 	add OAM_SIZE + 1
+	jr z, .full
 	; a = a / 4
 	rrca
 	rrca
@@ -376,7 +381,7 @@ ScanForEmptyOAM:
 	ld e, l
 	dec b
 	jr nz, .loop
-	; no empty slots
+.full
 	scf
 	ret
 

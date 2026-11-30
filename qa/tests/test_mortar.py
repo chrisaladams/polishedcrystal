@@ -7,7 +7,7 @@ import re
 from collections import deque
 
 from qa.framework import qa_test
-from qa.gb import fixtures as F, saves
+from qa.gb import collision, fixtures as F, saves
 from qa.gb.consts import C, map_ids
 from qa.gb.nav import Navigator
 from qa.gb.sweep import set_facing
@@ -16,6 +16,8 @@ from qa.tests.test_slice0 import flag, setflag, raise_counter, new_game, mash, m
 PROVENANCE = ('New Game by button input; the map, position and earlier flags placed directly (injected); the invitation, the stones, the sparring and the '
               'bout are played by input; the Rock Run is checked by exhaustive search of the map and objects as built')
 FALLS, B1F = 'TRAINING_FALLS', 'MOUNT_MORTAR_B1F'
+ROCKS = frozenset(((14, 20), (15, 20), (16, 15), (16, 19), (17, 20),
+                   (18, 19), (19, 16), (20, 15)))
 
 
 def here(g):
@@ -43,6 +45,73 @@ def mortar_rock_run_preserves_player_sprite(ctx):
         entries = [(g.read(base + i), g.read(base + i + 2)) for i in range(0, 16, 4)]
         ctx.expect(all(0 < y < 160 and tile <= t < tile + 12 for y, t in entries),
                    f'expected the four player tiles in hardware OAM, got {entries}')
+
+
+@qa_test(suites=('regression', 'full'), covers=('story.mortar', 'hw.oam_lines'),
+         backends=('pyboy', 'sameboy'), models=('CGB-0', 'CGB-E'),
+         provenance='party and starting position injected; bend approach, collision and rock inspection exercised by input')
+def mortar_rock_run_obstacles_remain_visible(ctx):
+    g = new_game(ctx)
+    F.teleport(g, *map_ids(FALLS), 19, 18, settle=90)
+    ctx.expect(Navigator(g).step('up') == 'moved' and F.where(g)[2:] == (19, 17),
+               'did not reach the east bend')
+    g.tick(90)
+    picture = g.frame_rgb()
+    # At this camera position (16,19) is drawn in the old build and (18,19)
+    # is omitted. The two rock images have the same flat Cave floor behind them.
+    reference = picture[92:108, 16:32]
+    obstacle = picture[92:108, 48:64]
+    ctx.screenshot(g, 'rock_run_bend')
+    ctx.expect(len({tuple(pixel) for row in reference for pixel in row}) >= 3,
+               'the reference rock must have its visible shades')
+    ctx.expect((reference == obstacle).all(), 'rock at (18,19) is missing or incomplete')
+    for x, y in sorted(ROCKS):
+        ctx.expect(collision.tile_collision(g, x, y) == C['COLL_WALL'],
+                   f'rock at ({x},{y}) should block its original tile')
+    F.teleport(g, *map_ids(FALLS), 19, 19, settle=90)
+    ctx.expect(Navigator(g).step('left') == 'blocked' and F.where(g)[2:] == (19, 19),
+               'the player walked through the rock')
+    set_facing(g, 'left')
+    g.press('a', 4, 60)
+    ctx.expect(g.rd('wScriptRunning') != 0, 'the blocked rock should still open its inspection text')
+    g.press('b', 4, 60)
+
+
+@qa_test(suites=('regression', 'full'), covers=('story.mortar', 'save.migration'),
+         backends=('pyboy',), provenance='legacy object slots staged, native save and Continue')
+def mortar_rock_run_continues_older_save(ctx):
+    from pathlib import Path
+
+    from qa.av.vram import objects
+
+    g = new_game(ctx)
+    F.teleport(g, *map_ids(FALLS), 19, 17, settle=90)
+    before = F.where(g)
+    stride = C['MAPOBJECT_LENGTH']
+    for slot, x, y in ((6, 18, 19), (13, 20, 15)):
+        for field, value in (('OBJECT_STRUCT_ID', 0xff), ('SPRITE', C['SPRITE_BOULDER_ROCK']),
+                             ('X_COORD', x + 4), ('Y_COORD', y + 4), ('TIMEOFDAY', 0xff),
+                             ('MOVEMENT', C['SPRITEMOVEDATA_STILL'])):
+            g.wr('wMapObjects', value, slot * stride + C['MAPOBJECT_' + field])
+    g.call('_CopyObjectStruct', a=6)
+    ctx.expect(any(o['sprite'] == C['SPRITE_BOULDER_ROCK'] for o in objects(g)),
+               'the fixture must save a legacy rock sprite')
+    # The movable boulder in slot 3 has already been pushed south.
+    obj = g.rd('wMapObjects', 3 * stride + C['MAPOBJECT_OBJECT_STRUCT_ID'])
+    ctx.expect(obj < C['NUM_OBJECT_STRUCTS'], 'the movable boulder must be loaded')
+    for field in ('OBJECT_MAP_Y', 'OBJECT_LAST_MAP_Y'):
+        g.wr('wObjectStructs', 16 + 4, obj * C['OBJECT_LENGTH'] + C[field])
+    g.wr('wMapObjects', 16 + 4, 3 * stride + C['MAPOBJECT_Y_COORD'])
+    path = Path(ctx.out) / 'legacy_rock_run.sav'
+    path.write_bytes(saves.save_game(g))
+    loaded = ctx.game(sav=str(path))
+    saves.boot_continue(loaded, before)
+    ctx.expect(all(loaded.rd('wMapObjects', n * stride + C['MAPOBJECT_SPRITE']) == 0 for n in (6, 13)),
+               'Continue should retire both active and dormant legacy rocks')
+    ctx.expect(not any(o['sprite'] == C['SPRITE_BOULDER_ROCK'] for o in objects(loaded)),
+               'Continue should retire the obsolete rock metasprites')
+    ctx.expect(loaded.rd('wMapObjects', 3 * stride + C['MAPOBJECT_Y_COORD']) == 16 + 4,
+               'Continue should keep the movable boulder at its saved position')
 
 
 def clean(g):
@@ -88,16 +157,18 @@ def menu_session(g, answers, stand, d, mapname=FALLS, frames=4000, until=lambda 
 
 
 def rock_run_model():
-    """The Rock Run as built: floor squares from the blocks, the rocks and the three boulders from the map's own source."""
+    """The Rock Run as built: collision from the tileset, boulders from the map script."""
     src = open('maps/TrainingFalls.asm').read()
-    rocks = {(int(x), int(y)) for x, y in re.findall(r'object_event\s+(\d+),\s+(\d+), SPRITE_BOULDER_ROCK', src)}
+    rocks = {(int(x), int(y)) for x, y in re.findall(r'bg_event\s+(\d+),\s+(\d+), BGEVENT_JUMPTEXT, TrainingFallsRockText', src)}
     boulders = frozenset((int(x), int(y)) for x, y in re.findall(r'strengthboulder_event\s+(\d+),\s+(\d+)', src))
     blocks = open('maps/TrainingFalls.ablk', 'rb').read()
+    cells = re.findall(r'^\s*tilecoll (\w+), (\w+), (\w+), (\w+)', open('data/tilesets/cave_collision.asm').read(), re.M)
     floor = set()
     for by in range(12):
         for bx in range(12):
-            if blocks[by * 12 + bx] == 0x09:
-                floor |= {(bx * 2 + dx, by * 2 + dy) for dx in (0, 1) for dy in (0, 1)}
+            for i, coll in enumerate(cells[blocks[by * 12 + bx]]):
+                if coll == 'FLOOR':
+                    floor.add((bx * 2 + i % 2, by * 2 + i // 2))
     return floor, rocks, boulders
 
 
@@ -131,7 +202,8 @@ def mortar_rock_run_is_solvable_and_not_trivial(ctx):
     """STATIC: from the entrance to the shaft below the falls the corridor can be solved by pushing; it cannot be walked without pushing; the boulders can
     be pushed into dead positions (so leaving and returning, which resets them, is the way back)."""
     floor, rocks, boulders = rock_run_model()
-    ctx.expect(len(boulders) == 3 and len(rocks) == 8, 'the Rock Run should have 3 boulders and 8 rocks (%d, %d)' % (len(boulders), len(rocks)))
+    ctx.expect(len(boulders) == 3 and rocks == ROCKS and not rocks & floor,
+               f'the Rock Run should keep three boulders and the same eight blocked rocks ({boulders}, {rocks})')
     d = search(floor, rocks, boulders, (12, 21), (21, 13))
     ctx.expect(d is not None, 'the Rock Run must be solvable')
     ctx.note('shortest solution: %s moves and pushes' % d)

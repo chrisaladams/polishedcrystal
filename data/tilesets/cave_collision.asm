@@ -228,3 +228,10 @@
 	tilecoll WALL, WALL, WALL, WALL ; e3
 	tilecoll WALL, WALL, WALL, WALL ; e4
 	tilecoll WALL, WALL, WALL, WALL ; e5
+
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; e6, Training Falls rocks
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; e7, Training Falls rocks
+	tilecoll FLOOR, WALL, FLOOR, FLOOR ; e8, Training Falls rocks
+	tilecoll FLOOR, FLOOR, FLOOR, FLOOR ; e9, Training Falls rocks
+	tilecoll FLOOR, FLOOR, WALL, FLOOR ; ea, Training Falls rocks
+	tilecoll WALL, WALL, FLOOR, FLOOR ; eb, Training Falls rocks

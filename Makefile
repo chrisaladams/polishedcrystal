@@ -148,6 +148,7 @@ test:
 	python3 utils/check_palette_tables.py
 	python3 test/test_ai_scoring.py
 	python3 test/test_link_setup_verdict.py
+	python3 test/test_overworld_oam.py
 
 # QA framework (qa/README.md): automated emulator tests of the built ROM. Each target builds the
 # ROM first. Options go in QA_ARGS, e.g. `make qa-map QA_ARGS="--seed 7 --jobs 2"`.
