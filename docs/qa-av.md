@@ -30,6 +30,12 @@ console can settle.
 
 The monitors also attach to the autonomous explorer: `python3 -m qa.gb.campaign --av --audio ...`.
 
+### Sprite allocation and Training Falls
+
+The field allocator uses the scrolling pixel origin and 16×16 walking-facing bounds to skip completely off-screen bodies. It reserves four OAM entries for the normal player facing and five for fishing or other special facings. Other large or offset actors keep their existing composition. A facing must fit before any of its entries are written. The existing LOW, NORMAL and HIGH draw order and the ten-per-line limit still apply. Weather uses the prefix before the object entries and skips allocation when that prefix is empty.
+
+Rock Run's eight fixed blockers use Cave background tiles because their visible facings cannot all fit in OAM at the bend. For movable and scripted actors that still use OBJ, ten sprites on a scanline remains a hard limit. Future cases of real overcrowding should be reproduced with hardware OAM and per-object evidence, then corrected at the affected scene or map where possible. See [Phase 3 evidence and replay commands](v1-release-readiness.md#qa-phase-3--hardware-playtest-candidate).
+
 ## 2. Reviewing without watching a whole session
 
 Every test that sees something suspicious writes a record (kind, where, frame, signature, artifacts).

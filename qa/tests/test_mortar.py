@@ -93,8 +93,13 @@ def mortar_rock_run_continues_older_save(ctx):
                              ('X_COORD', x + 4), ('Y_COORD', y + 4), ('TIMEOFDAY', 0xff),
                              ('MOVEMENT', C['SPRITEMOVEDATA_STILL'])):
             g.wr('wMapObjects', value, slot * stride + C['MAPOBJECT_' + field])
+    def has_legacy_sprite(game):
+        return any(o['sprite'] == C['SPRITE_BOULDER_ROCK'] and 6 <= game.rd(
+            'wObjectStructs', o['index'] * C['OBJECT_LENGTH'] + C['OBJECT_MAP_OBJECT_INDEX']) <= 13
+                   for o in objects(game))
+
     g.call('_CopyObjectStruct', a=6)
-    ctx.expect(any(o['sprite'] == C['SPRITE_BOULDER_ROCK'] for o in objects(g)),
+    ctx.expect(has_legacy_sprite(g),
                'the fixture must save a legacy rock sprite')
     # The movable boulder in slot 3 has already been pushed south.
     obj = g.rd('wMapObjects', 3 * stride + C['MAPOBJECT_OBJECT_STRUCT_ID'])
@@ -108,7 +113,7 @@ def mortar_rock_run_continues_older_save(ctx):
     saves.boot_continue(loaded, before)
     ctx.expect(all(loaded.rd('wMapObjects', n * stride + C['MAPOBJECT_SPRITE']) == 0 for n in (6, 13)),
                'Continue should retire both active and dormant legacy rocks')
-    ctx.expect(not any(o['sprite'] == C['SPRITE_BOULDER_ROCK'] for o in objects(loaded)),
+    ctx.expect(not has_legacy_sprite(loaded),
                'Continue should retire the obsolete rock metasprites')
     ctx.expect(loaded.rd('wMapObjects', 3 * stride + C['MAPOBJECT_Y_COORD']) == 16 + 4,
                'Continue should keep the movable boulder at its saved position')
