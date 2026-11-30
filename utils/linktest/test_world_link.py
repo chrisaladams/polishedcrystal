@@ -350,7 +350,10 @@ def main():
     check(record(a)['status'] == FINAL and record(b)['status'] == FINAL, 'both', 'not both qualified')
     finalists = (a, b)
     ra_, rb_, a, b = link(a, b, step('both_final'))
-    check(ra_.startswith('battle over') and rb_.startswith('battle over'), 'both', f'final: {ra_} / {rb_}')
+    if not (ra_.startswith('battle over') and rb_.startswith('battle over')):
+        # Prize and reconnect checks require a completed final from both sides.
+        check(False, 'both', f'final: {ra_} / {rb_}')
+        return report()
     sa, sb = record(a)['status'], record(b)['status']
     check({sa, sb} == {CHAMPION, RUNNER_UP}, 'both', f'after the final: {sa} {sb}')
     check(record(a)['partner_status'] == sb and record(b)['partner_status'] == sa, 'both',

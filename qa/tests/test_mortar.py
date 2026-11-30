@@ -9,6 +9,7 @@ from collections import deque
 from qa.framework import qa_test
 from qa.gb import fixtures as F, saves
 from qa.gb.consts import C, map_ids
+from qa.gb.nav import Navigator
 from qa.gb.sweep import set_facing
 from qa.tests.test_slice0 import flag, setflag, raise_counter, new_game, mash, map_block
 
@@ -19,6 +20,29 @@ FALLS, B1F = 'TRAINING_FALLS', 'MOUNT_MORTAR_B1F'
 
 def here(g):
     return (g.rd('wMapGroup'), g.rd('wMapNumber'))
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.mortar', 'hw.oam_lines', 'sprites.player'),
+         backends=('pyboy', 'sameboy'),
+         provenance='party and placement a tile south of the crowded Rock Run bend injected; approach by controller input')
+def mortar_rock_run_preserves_player_sprite(ctx):
+    g = new_game(ctx)
+    F.teleport(g, *map_ids(FALLS), 19, 18, settle=90)
+    nav = Navigator(g)
+    ctx.expect(nav.step('up') == 'moved', 'the east bend should be walkable')
+    ctx.expect(F.where(g) == (*map_ids(FALLS), 19, 17), 'the walk should reach the crowded bend')
+    g.tick(90)
+    size = g.sym['wShadowOAMEnd'][1] - g.sym['wShadowOAM'][1]
+    used = g.rd('hUsedOAMIndex')
+    player = g.rd('wPlayerCurrentOAMSlot')
+    ctx.expect(used <= size, f'overworld OAM allocation used {used} bytes of {size}')
+    ctx.expect(player <= size - 16, f'player metasprite outside the shadow OAM at offset {player}')
+    if player <= size - 16:
+        tile = g.rd('wPlayerStruct', C['OBJECT_SPRITE_TILE']) & 0x7f
+        base = 0xfe00 + player
+        entries = [(g.read(base + i), g.read(base + i + 2)) for i in range(0, 16, 4)]
+        ctx.expect(all(0 < y < 160 and tile <= t < tile + 12 for y, t in entries),
+                   f'expected the four player tiles in hardware OAM, got {entries}')
 
 
 def clean(g):

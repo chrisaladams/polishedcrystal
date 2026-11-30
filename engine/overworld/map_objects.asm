@@ -2872,6 +2872,8 @@ _UpdateSprites::
 	ret z
 	xor a
 	ldh [hUsedOAMIndex], a
+	ld a, OAM_COUNT * OBJ_SIZE
+	ld [wPlayerCurrentOAMSlot], a
 	ldh a, [hOAMUpdate]
 	push af
 	ld a, 1
@@ -3148,10 +3150,8 @@ InitSprites:
 	ld hl, OBJECT_FACING
 	add hl, bc
 	ld a, [hl]
-	cp STANDING
-	jr z, .done
 	cp NUM_FACINGS
-	jr nc, .done
+	jr nc, .culled
 	ld l, a
 	ld h, 0
 	add hl, hl
@@ -3160,17 +3160,38 @@ InitSprites:
 	ld a, [hli]
 	ld h, [hl]
 	ld l, a
+	ld a, [hli]
+	and a
+	ret z
+	ldh [hUsedSpriteTile], a
+	; Reserve the entire facing before writing any OAM bytes. The shadow
+	; starts at a page boundary and indexes run backwards within that page.
+	add a
+	add a
+	assert OBJ_SIZE == 4
+	ld e, a
+	ldh a, [hUsedOAMIndex]
+	add e
+	jr c, .full
+	cp OAM_COUNT * OBJ_SIZE + 1
+	jr nc, .full
+	; Preserve room for the player's largest facing (body plus fishing line)
+	; while an earlier priority pass is filling OAM.
+	cp (OAM_COUNT - 5) * OBJ_SIZE + 1
+	jr c, .have_room
+	ld a, [wObjectPriorities]
+	and a
+	jr z, .have_room ; player intentionally absent
+	ld a, [wPlayerCurrentOAMSlot]
+	cp OAM_COUNT * OBJ_SIZE
+	jr z, .full
+.have_room
 	ldh a, [hUsedOAMIndex]
 	; a = (OAM_COUNT - 1) * OBJ_SIZE - a
 	cpl
 	add OBJ_SIZE * (OAM_COUNT - 1) + 1
 	ld c, a
 	ld b, HIGH(wShadowOAM)
-	ld a, [hli]
-	ldh [hUsedSpriteTile], a
-	sub c
-	cp LOW(wShadowOAM)
-	jr c, .full
 .addsprite
 	ldh a, [hCurSpriteYPixel]
 	add [hl]

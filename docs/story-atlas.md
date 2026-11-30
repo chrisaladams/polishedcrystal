@@ -82,4 +82,4 @@ The Atlas and existing Quest Map play-throughs passed in PyBoy. The focused QA s
 
 ## Remaining scope
 
-Completed pins use a common check. Local stories and cups share a category icon, while the four movies have distinct symbols. The World Championship pin tracks the local tournament. Linked-bracket leads remain available in the Quest Map. Adventure Album navigation is a later checkpoint. Original GBC display and color validation and the full milestone regression run remain open.
+Completed pins use a common check. Local stories and cups share a category icon, while the four movies have distinct symbols. The World Championship pin tracks the local tournament. Linked-bracket leads remain available in the Quest Map. Phase 3 completes the v1.0 Atlas scope. The [release QA report](v1-release-readiness.md) tracks emulator coverage and original GBC validation.

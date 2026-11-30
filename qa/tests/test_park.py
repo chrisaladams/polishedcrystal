@@ -58,7 +58,7 @@ def park_cartographer_three_places_and_the_redrawn_map(ctx):
 
 
 @qa_test(suites=('general', 'regression', 'full'), covers=('story.park',), backends=('pyboy',),
-         provenance=PROVENANCE + '; earlier map completion and Master Ball injected', timeout=1800)
+         provenance=PROVENANCE + '; earlier map completion, Master Ball and Smoke Ball injected', timeout=1800)
 def park_north_meadow_has_one_heracross(ctx):
     g = new_game(ctx)
     caught = C['ADVF_PARK_HERACROSS_CAUGHT']
@@ -70,6 +70,9 @@ def park_north_meadow_has_one_heracross(ctx):
     setflag(g, C['ADVF_PARK_DONE'])
     F.teleport(g, *map_ids(PARK), *stand, settle=90)
     set_facing(g, direction)
+    # Exercise the visit reset after a successful escape without depending on
+    # a low-level lead winning the ordinary run-away roll on the first try.
+    g.wr('wPartyMon1Item', C['SMOKE_BALL'])
     g.wr('wCurItem', C['MASTER_BALL'])
     g.wr('wItemQuantityChangeBuffer', 1)
     g.call('ReceiveItem', hl=g.sym['wNumItems'][1])

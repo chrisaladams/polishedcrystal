@@ -35,8 +35,10 @@ HideSpritesInRange::
 
 HidePlayerSprite::
 ; Set player sprite to 160 to hide it offscreen
-	ld h, HIGH(wShadowOAM)
 	ld a, [wPlayerCurrentOAMSlot]
+	cp (OAM_COUNT - 4) * OBJ_SIZE + 1
+	ret nc
+	ld h, HIGH(wShadowOAM)
 	ld l, a
 	ld de, OBJ_SIZE
 	ld b, 4
