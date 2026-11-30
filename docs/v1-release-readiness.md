@@ -4,7 +4,7 @@
 
 QA Phase 1 starts from `09ad50a03d371ef21bbcee1b2cc8cf1aaaff60f1` (Story Atlas Phase 3). The v1.0 scope is frozen. Existing Adventure Album and cinematics are covered by defect tests. Album integration, dedicated visual and cinematic passes, additional adventures and rewards, and all 2.1 work are deferred.
 
-The release verdict is **hold** pending original GBC checks, including physical link cable testing, and the remaining QA gates below. Phase 1 corrected the sprite allocation overflow. Phase 2 corrected the battle setup stall in emulator reproduction.
+The [Phase 3 hardware playtest candidate](#qa-phase-3--hardware-playtest-candidate) is ready for cartridge testing. Public v1.0 release remains on hold pending the physical and natural-play checks below.
 
 ## Build and memory
 
@@ -58,7 +58,7 @@ World scenario placements, follower species, starting save and optional event pr
 | Severity | Finding | Status and reproduction |
 |---|---|---|
 | P1 | **Training Falls player disappears and the shadow OAM allocator overruns WRAM (L65).** | Frozen world scenario `--seed 1 --start 23 --count 1` reports the missing player. In the Rock Run, follow the east side from (12,21) to (19,17). The regression approaches the last tile by input from (19,18). The frozen build reports 192 OAM bytes used against 160 and a player offset of 224 on PyBoy and SameBoy. |
-| P2 | **Rock Run can still drop rock graphics at saturation (L66).** | Replay the same crowded bend with the fix. The player and allocation guards pass. The analyzer still sees an omitted rock at (18,19), a collision-carrying object. This is distinct from the resolved overflow. |
+| P2 | **Rock Run drops fixed obstacle graphics at saturation (L66).** | Reproduced after the Phase 1 overflow fix. The Phase 3 build draws those rocks as Cave terrain, preserving collision and inspection. |
 | P2 | **National Park cycling misses about one in three VBlanks (L67).** | Reproduced in the regular Park across morning, day and night. The timing is materially worse than walking or biking the control maps. Profiler results show missed frames even on steps with no spawn attempt or placement. |
 | P2 | **A wild Pokémon can spawn in Fuchsia’s isolated pond (L68).** | On the QA fix ROM, Continue from the postgame fixture and use the audit’s land placement at Fuchsia City (10,20). A water resident was allocated at (6,17). A permissive collision scan confirms that the pond has no land, border or direct warp access. The audit also flagged Beautiful Beach, Olivine Port and Vermilion Port on both ROMs. Those coastal findings remain candidates until Surf and adjoining-map access are tested in play. |
 | P1 | **One console retries battle setup while the other enters the battle (L69).** | Phase 1 reproduced this in Standard and World. Phase 2 traced the split to the verdict parser after a successful party exchange. The corrected reader accepts the observed framing and both consoles complete the battle in emulator tests. Physical cable verification remains open. |
@@ -135,10 +135,50 @@ The PyBoy cable build imports a `SerialSharedMemory` object of 144 bytes where s
 
 Linked desk, trade and battle inputs run against the actual UI. The test saves use injected teams and progression gates. Friend Battle and offline Championship tests stage teams or battle outcomes. Direct packet and power-loss tests stage data at the affected boundaries. The harness now releases its lockstep wait if a worker fails. With a missing save on A, B exited and the runner reported the error. Mid-battle waiting is the existing design after a sustained cable disconnection. The native action exchange resumes when the line returns and has no automatic exit. See [link harness commands and the physical cable procedure](../utils/linktest/README.md).
 
+## QA Phase 3 — hardware playtest candidate
+
+Build from `6dd68b9314824ad087ed519e0dffc7a21a29cc1b` or the documentation and test checkpoint that follows it. With RGBDS 1.0.4, run `make tidy && make -j8 crystal`. Flash the resulting release file, `polishedcrystal-3.2.3.gbc`.
+
+| Cartridge check | Verified value |
+|---|---|
+| SHA-256 | `2bc9723ca3f836385e57b05304a6f80366e7e7bc341ee1de247878462900ae1c` |
+| SHA-1 | `76e97c1dcfd71a2c52d3d9fb07f27e6da827b597` |
+| ROM and SRAM | 4,194,304 bytes, 256 ROM banks, 32 KiB battery-backed SRAM in four banks |
+| Header | `PKPCRYSTAL`, CGB flag `$80`, MBC5+RAM+BATTERY `$1B`, ROM size `$07`, SRAM size `$03` |
+| Integrity | Nintendo logo matches, header checksum `$3D`, global checksum `$F695`; both recomputed from the file |
+| RTC | Software clock. The cartridge needs no RTC. Save in-game to retain the time. |
+
+Use a cartridge or flash-cart configuration that supports the full 4 MiB MBC5 image and 32 KiB persistent SRAM. The ROM's physical banking and saving remain to be verified on the actual cartridge. Phase 3 uses 157 extra bytes of banked ROM against Phase 2, with 6,500 bytes free in the occupied ROMX banks and 143 free in ROM0. RAM and save allocations match Phase 2. Six existing Cave BG tile slots hold the rock art.
+
+### Sprite findings and regression evidence
+
+| Check | Phase 2 baseline | Phase 3 result |
+|---|---|---|
+| Training Falls at (19,17) | At the east bend, shadow allocation rejected three rock facings. A fully off-screen facing cost four entries. The visible facings still needed 44 entries. Hardware OAM held 32 visible entries with six sprites on the busiest line. | The fixed rocks use background terrain. OAM fell from 144 to 64 allocated bytes, with 16 visible DMA entries and four per scanline. The eight blocked tiles and their inspection text remain. The three Strength boulders still move and retain their saved positions. |
+| Original Rock Run overflow (L65) | Phase 2 already guards the writer and Fly's hide range. | Player visibility passed in PyBoy, SameBoy CGB-0 and CGB-E. A SameBoy write watch on the sprite writer found zero writes beyond `$C1A0` during Continue and movement on an earlier Training Falls save. |
+| Full OAM during weather | The direct empty-slot scan could return `$C1A0` when all 40 entries were assigned. | The scan rejects a full table and confines weather allocation to its own slots. Direct tests also check the last free weather slot, full walking and fishing facings, and Fly. |
+| Targeted world analyzer | 33 clean of 35 scenarios over 17 maps. Both failures were Training Falls, at night with Totodile and at morning with Abra. | 35 clean, zero skips. The comparison includes crowded town and indoor scenes, forests, caves, shorelines, Orange Islands, menus and map transitions. Placement, follower and some progression states were staged. |
+| Existing scenes | Staged Raikou storm peaked at 39 DMA entries and eight per line. | 40 entries and eight per line, with the same 2.2% missed VBlanks. The staged legendary and adventure probes finished 10 of 11 on each build. The Echoes timing driver stopped short on both. The separate campaign test passed native Ilex time-travel entry. Cinematic lifecycle, movie events and Orange League checks passed. |
+
+The [before](qa-screens/rock-run-before.png) and [after](qa-screens/rock-run-after.png) captures show the same PyBoy bend with Totodile and default progression. Reproduce the placement with `python3 -m qa.gb.world_scenarios --seed 1 --start 23 --count 1 --jobs 1 --rom ROM --out DIR`. The input regression starts at (19,18) and steps north. The [sprite checks](qa-av.md#sprite-allocation-and-training-falls) cover general OAM behavior as well.
+
+Two-seed field walks recorded 0 visible spawns and 0 removals on both builds. Retried residents restored exactly in 45/45 baseline and 51/51 Phase 3 returns. Average active wild occupancy was 2.07 → 2.01 and visible density was 1.35 → 1.09 across the wild maps, with differing RNG draws and route interruptions. A separate matched-RNG renderer control over 576 walking samples in Ilex Forest, Union Cave, and Route 32 matched both builds at 1.70 active and 1.23 visible. Missed VBlanks in that control matched at 3.29%. The two-seed aggregate moved from 4.79% to 4.71%, and DMA peaked at 34 entries and ten per scanline in both. Surf samples also showed zero visible spawn or removal events. These are emulator samples of the existing six-slot system.
+
+The rebuilt release passed all 11 supported Mortar regressions, the direct OAM and nine link-verdict cases, and the Story Atlas input test with an existing save. The input-only smoke reached starter selection, three battles and eight maps. A Start-menu save from that run survived an emulator power reset and loaded the same starter, level and location. The Standard virtual cable smoke reached two paired actions. Lake of Rage, Rising Star, menu and door restoration, and wild presence checks passed during Phase 3. The SRAM audit checked 1,513 labels with zero moved or removed.
+
+### Tonight's physical cartridge checklist
+
+1. Back up the cart's existing save. Select 4 MiB MBC5 with 32 KiB persistent save RAM in the flasher. If it supports ROM readback, compare that file's SHA-256 with the value above.
+2. Boot on the GBC, start a disposable New Game and choose a starter. Walk to another map, finish a battle, and open and close Start. Save, power off, then Continue. Verify the starter, map, and saved time.
+3. On a disposable copy of an existing save, Continue, open the Town Map and toggle Story Atlas. Check that progress, party and map return correctly. If the save is in Training Falls, approach (19,17), inspect the rock at (18,19), test a blocked step and push one Strength boulder. Save and Continue again.
+4. Walk through a crowded map and an active weather area. Check the player and follower while moving, then recheck after closing a menu. With two cartridges on the same build, follow the [physical cable procedure](../utils/linktest/README.md#physical-gbc-cable-sign-off).
+
+National Park cycling (L67), aquatic placement (L68), the natural campaign playthrough, and original hardware checks are still open. They do not prevent an ordinary supervised playtest. Stop and preserve the save copy if physical testing finds corruption or a repeatable crash.
+
 ## Remaining release work
 
 1. Run the physical GBC cable procedure. L69 is fixed in the emulator cases and remains a physical release validation gate. Confirm two-sided exit and reconnect after a sustained cable interruption and validate save and prize behavior on the target cartridge.
-2. Repeat the Training Falls approach, Lake of Rage and Rising Star on original GBC hardware. Check the remaining Rock Run graphics saturation and inspect OAM priority under real scanline limits.
+2. Repeat the Training Falls approach, Lake of Rage and Rising Star on original GBC hardware. Verify the Phase 3 sprite and weather corrections at physical scanline limits.
 3. Profile National Park cycling on hardware. Reproduce the Fuchsia pond from a normal approach and check the three coastal candidates by Surf across connections, preserving the six graphical wild slots.
 4. Play through New Bark, Johto, Kanto, the four movies, the Orange Islands and Pallet on a normal save. Include repeat captures and release/trade cases for the legendary ledger, an older-save upgrade, reward pickup with full inventory and an actual linked tournament prize save. Confirm cart save/reset, backup recovery, clock, sprites, and scene handoff on the target cartridge.
 
