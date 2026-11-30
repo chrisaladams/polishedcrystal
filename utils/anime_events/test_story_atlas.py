@@ -25,12 +25,14 @@ def main():
         EVENT_TUNED_FIRE_BEACON EVENT_TUNED_ICE_BEACON EVENT_TUNED_LIGHTNING_BEACON
         EVENT_RESTORED_SHAMOUTI_BEACONS EVENT_BEAT_MOLLY
         EVENT_RESCUED_PROF_HALE EVENT_MOLLY_PATCH_PENDING EVENT_BEAT_IRON_MASK_MARAUDER
+        EVENT_MARAUDER_REWARD_PENDING
         EVENT_READ_CINNABAR_CLONE_REPORT EVENT_BEAT_MEWTWO_CLONES ENGINE_PLAYER_CAUGHT_MEWTWO
         EVENT_USED_THE_CARD_KEY_IN_THE_RADIO_TOWER EVENT_CLEARED_RADIO_TOWER
         ADVF_NOTE_PARK ADVF_PARK_1 ADVF_PARK_DONE ADVF_PARK_HERACROSS_CAUGHT
         ADVF_HALE_MET ADVF_ARCHIVE_DONE ADVF_ARCHIVE_FOSSIL_CLAIMED
         ADVF_NOTE_BOTTLES ADVF_BOTTLE_LYRA ADVF_RUN_DONE ADVF_TIDE_CACHE_CLAIMED
         ADVF_STATION_FOUND ADVF_STATION_POWER ADVF_LEGACY_TALKED ADVF_ECHO2_ENTERED
+        ADVF_WRECK_ASKED ADVF_WRECK_P1 ADVF_WRECK_P2 ADVF_WRECK_DONE
         ADVF_EMBER_SEEN ADVF_NOTE_AWAKENING ADVF_VIGIL_DONE
         SPAWN_SHAMOUTI SPAWN_CINNABAR SPAWN_GOLDENROD SPAWN_VIOLET SPAWN_NEW_BARK
         GROUP_VIOLET_POKECENTER_1F MAP_VIOLET_POKECENTER_1F GROUP_VIOLET_CITY MAP_VIOLET_CITY
@@ -39,8 +41,9 @@ def main():
         ENGINE_STORMBADGE ENGINE_BADGES FLY EVENT_GOT_HM02_FLY
         NATIONAL_PARK RUINS_OF_ALPH PALLET_TOWN CERULEAN_CAVE CINNABAR_ISLAND GOLDENROD_CITY
         FIRE_ISLAND ICE_ISLAND LIGHTNING_ISLAND SHRINE_RUINS VALENCIA_ISLAND
+        SHAMOUTI_ISLAND ILEX_FOREST
         TIN_TOWER BURNED_TOWER WHIRL_ISLANDS LAKE_OF_RAGE DRAGONS_DEN
-        NEW_BARK_TOWN VIOLET_CITY
+        NEW_BARK_TOWN VIOLET_CITY OLIVINE_CITY
     '''.split(), None)
     g = Game(args.save.read_bytes())
 
@@ -117,6 +120,13 @@ def main():
             shot(screenshot)
         g.press('a', 55)
 
+    def read_story(title, chapters):
+        g.press('select', 55)
+        screen_text(title, 0)
+        screen_text('Story log', 1)
+        assert g.rd('wStoryAtlasJournalCount') == chapters
+        assert g.rd('wAttrmap') == 0, 'journal must preserve the first attribute'
+
     def pin(name, icon=None, state='available', stacked=False):
         offset, vram_offset = cell(name)
         attr = g.rd('wAttrmap', offset)
@@ -189,6 +199,23 @@ def main():
             pin('NATIONAL_PARK', 'alert', status)
             g.press('b', 80)
             g.press('b', 80)
+        for flag in ('WRECK_P1', 'WRECK_P2', 'WRECK_DONE'):
+            adv(flag, False)
+        for flag, status, hint in [('WRECK_ASKED', 'available', 'Meet Jasmine at the'),
+                                   ('WRECK_P1', 'active', 'Check the second'),
+                                   ('WRECK_P2', 'active', 'Release the trapped'),
+                                   ('WRECK_DONE', 'reward', 'Return to Jasmine in')]:
+            adv(flag)
+            open_map()
+            open_atlas()
+            select_pin('OLIVINE_CITY')
+            pin('OLIVINE_CITY', 'alert', status)
+            g.press('a', 55)
+            read_story('Olivine Wreck', 1)
+            screen_text(hint, 13)
+            g.press('start', 95)
+            assert g.rd('wInPokegear')
+            g.press('b', 80)
         for flag in ('HALE_MET', 'ARCHIVE_DONE', 'NOTE_BOTTLES', 'BOTTLE_LYRA', 'RUN_DONE',
                      'STATION_FOUND', 'STATION_POWER', 'LEGACY_TALKED', 'ECHO2_ENTERED', 'EMBER_SEEN',
                      'NOTE_AWAKENING', 'VIGIL_DONE'):
@@ -219,10 +246,19 @@ def main():
         g.press('right', 60)
         pin('CINNABAR_ISLAND', 'psychic')
         pin('CERULEAN_CAVE')
+        select_pin('CINNABAR_ISLAND')
+        g.press('a', 55)
+        read_story('Mewtwo Strikes Back', 1)
+        screen_text('The flight log', 3, 3)
+        screen_text('Read the clone', 13)
+        assert g.rd('wTilemap', 4 * 20 + 3) == 0x7f
+        g.press('b', 55)
+        g.press('b', 55)
         g.press('b', 80)
         g.press('b', 80)
 
         event('READ_CINNABAR_CLONE_REPORT')
+        event('MARAUDER_REWARD_PENDING')
         open_map()
         open_atlas()
         pin('RUINS_OF_ALPH', 'rune', 'reward', stacked=True)
@@ -254,6 +290,14 @@ def main():
         screen_text('Completed', 6, 4)
         screen_text('Spell of the Unown', 7)
         shot('pin-stories')
+        read_story('Secrets of Alph', 1)
+        screen_text('Reward waiting', 10)
+        screen_text('Open the drawer in', 13)
+        screen_text('Center exhibit', 15)
+        shot('alph-journal')
+        g.press('b', 55)
+        screen_text('Stories at this pin', 0)
+        assert g.rd('wStoryAtlasMenuCursor') == 0
         g.press('down', 35)
         g.press('a', 55)
         screen_text('Spell of the Unown', 0)
@@ -278,10 +322,41 @@ def main():
         pin('PALLET_TOWN', 'voice', 'active')
         pin('CERULEAN_CAVE', 'psychic', 'active')
         shot('kanto')
+        select_pin('CERULEAN_CAVE')
+        g.press('a', 55)
+        read_story('Mewtwo Strikes Back', 2)
+        screen_text('Cerulean Cave', 11)
+        screen_text('Follow the report', 13)
+        g.press('up', 40)
+        screen_text('Completed', 10)
+        assert g.rd('wStoryAtlasJournalLandmark') == constants['CINNABAR_ISLAND']
+        g.press('a', 55)
+        screen_text('Story log', 1)
+        g.press('b', 55)
+        g.press('b', 55)
+        select_pin('PALLET_TOWN')
+        g.press('a', 55)
+        read_story('Voice of the Forest', 2)
+        screen_text('Pallet Town', 11)
+        g.press('up', 40)
+        screen_text('Ilex Forest', 11)
+        g.press('a', 55)
+        assert g.rd('wQuestMapRegion') == 0
+        assert selected_pin() == g.addr('wTilemap', cell('ILEX_FOREST')[0])
+        pin('ILEX_FOREST', 'voice', 'active')
+        g.press('b', 55)  # clear the story focus
+        g.press('right', 55)
         g.press('right', 55)
         assert g.rd('wQuestMapRegion') == 2
         pin('FIRE_ISLAND')
         pin('VALENCIA_ISLAND')
+        select_pin('SHAMOUTI_ISLAND')
+        g.press('a', 55)
+        read_story('The Power of One', 1)
+        screen_text('Meet the keeper', 3, 3)
+        assert g.rd('wTilemap', 4 * 20 + 3) == 0x7f
+        g.press('b', 55)
+        g.press('b', 55)
         g.press('left', 55)
         assert g.rd('wQuestMapRegion') == 1
         g.press('start', 100)
@@ -303,10 +378,28 @@ def main():
         select_pin('ICE_ISLAND')
         g.press('a', 55)
         screen_text('The Power of One', 5)
+        read_story('The Power of One', 4)
+        assert g.rd('wStoryAtlasJournalCursor') == 2
+        screen_text('Meet the keeper', 3, 3)
+        screen_text('Fire beacon', 4, 3)
+        screen_text('Ice beacon', 5, 3)
+        screen_text('Lightning beacon', 6, 3)
+        screen_text('Ice Island', 11)
+        screen_text('Climb to the roof', 13)
+        shot('beacon-journal')
+        g.press('up', 40)
+        screen_text('Completed', 10)
+        screen_text('Fire Island', 11)
+        g.press('a', 55)
+        screen_text('Story log', 1)
+        g.press('down', 40)
+        g.press('down', 40)
+        screen_text('Lightning Island', 11)
         g.press('a', 55)
         screen_text('The Power of One', 0)
         pin('ICE_ISLAND', 'beacon', 'active')
         pin('LIGHTNING_ISLAND', 'beacon', 'active')
+        assert selected_pin() == g.addr('wTilemap', cell('LIGHTNING_ISLAND')[0])
         pin('VALENCIA_ISLAND')
         shot('power-of-one')
         g.press('b', 60)
@@ -319,6 +412,13 @@ def main():
         open_atlas()
         g.press('left', 60)
         pin('SHRINE_RUINS', 'beacon', 'active')
+        select_pin('SHRINE_RUINS')
+        g.press('a', 55)
+        read_story('The Power of One', 5)
+        screen_text('Return to keeper', 7, 3)
+        screen_text('All three lights are', 13)
+        g.press('b', 55)
+        g.press('b', 55)
         g.press('b', 80)
         g.press('b', 80)
 
@@ -361,7 +461,7 @@ def main():
         assert (g.rd('wMapGroup'), g.rd('wMapNumber')) == (constants['GROUP_NEW_BARK_TOWN'], constants['MAP_NEW_BARK_TOWN'])
     finally:
         g.pb.stop(save=False)
-    print('Story Atlas filters, story focus, pin lists, states, regions, Fly and existing save passed')
+    print('Story Atlas journals, chapter gates, map jumps, filters, Fly and existing save passed')
 
 
 if __name__ == '__main__':

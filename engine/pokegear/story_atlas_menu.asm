@@ -280,6 +280,8 @@ BrowseStoryAtlasPin:
 	jp nz, ExitStoryAtlasFromMenu
 	bit B_PAD_B, a
 	jp nz, ReturnToStoryAtlas
+	bit B_PAD_SELECT, a
+	jr nz, .read
 	bit B_PAD_A, a
 	jr nz, .focus
 	and PAD_UP | PAD_DOWN
@@ -305,10 +307,20 @@ BrowseStoryAtlasPin:
 	and $3f
 	ld [wStoryAtlasFocus], a
 	jp ReturnToStoryAtlas
+.read
+	ld a, [wStoryAtlasMenuCursor]
+	call StoryAtlasPinListEntry
+	and $3f
+	call BrowseStoryAtlasJournal
+	ret c
+	and a
+	jp nz, ReturnToStoryAtlas
+	jr .draw
 
 MoveStoryAtlasMenuCursor:
 ; A = pressed direction and B = number of entries.
 	ld hl, wStoryAtlasMenuCursor
+MoveStoryAtlasListCursor:
 	bit B_PAD_UP, a
 	jr nz, .up
 	inc [hl]
@@ -373,19 +385,25 @@ DrawStoryAtlasPinList:
 	dec b
 	jr nz, .row
 .footer
+	hlcoord 0, 16
+	ld de, .Choose
+	rst PlaceString
 	hlcoord 0, 17
 	ld de, .Controls
 	rst PlaceString
 	jp UpdateStoryAtlas
 	atlas_caption .Title, "Stories at this pin"
-	atlas_caption .Controls, "▲▼ A:Focus B:Map"
+	atlas_caption .Choose, "▲▼ Choose a story"
+	atlas_caption .Controls, "A:Focus SEL:Read"
 
 DrawStoryAtlasPinName:
 	ld a, [wStoryAtlasPinLandmark]
+	hlcoord 0, 1
+PlaceStoryAtlasLandmarkName:
+; A = landmark, HL = beginning of a screen row.
 	ld e, a
 	farcall GetLandmarkName
 	ld de, wStringBuffer1
-	hlcoord 0, 1
 	ld b, SCREEN_WIDTH
 .char
 	ld a, [de]

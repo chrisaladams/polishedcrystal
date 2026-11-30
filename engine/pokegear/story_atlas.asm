@@ -5,6 +5,7 @@
 	const ATLAS_AVAILABLE
 	const ATLAS_ACTIVE
 	const ATLAS_REWARD
+	const ATLAS_HISTORY ; completed chapter without a current map pin
 
 	const_def
 	const ATLAS_FLAG
@@ -184,17 +185,27 @@ ChangeStoryAtlasRegion:
 	jr c, .candidate
 	xor a ; JOHTO_REGION
 .candidate
-	and a
-	jr z, .select
 	ld c, a
+	call IsStoryAtlasKnownRegion
+	ld a, c
+	jr nc, .next
+.select
+	ld [wQuestMapRegion], a
+	ret
+
+IsStoryAtlasKnownRegion:
+; A = region. Carry if the Atlas can show it.
+	and a
+	jr z, .known
+	push bc
+	push de
+	ld d, a
 	ld a, [wPokegearMapPlayerIconLandmark]
 	ld e, a
-	push bc
 	call QuestMapGetRegion
-	pop bc
-	cp c
-	jr z, .known
-	ld a, c
+	cp d
+	jr z, .restore_known
+	ld a, d
 	cp KANTO_REGION
 	jr z, .kanto
 	eventflagcheck EVENT_GOT_ORANGE_TICKET
@@ -202,13 +213,16 @@ ChangeStoryAtlasRegion:
 .kanto
 	eventflagcheck EVENT_FAST_SHIP_FIRST_TIME
 .learned
-	ld a, c
-	jr z, .next
-	jr .select
+	pop de
+	pop bc
+	jr nz, .known
+	and a
+	ret
+.restore_known
+	pop de
+	pop bc
 .known
-	ld a, c
-.select
-	ld [wQuestMapRegion], a
+	scf
 	ret
 
 DrawStoryAtlas:
@@ -315,23 +329,18 @@ DrawStoryAtlas:
 
 VisitStoryAtlasPins:
 ; Both map and pin list use this same set of spoiler-gated records.
-	call StoryAtlasMainLandmark
+	call StoryAtlasMainPin
 	jr nc, .stories
+	push af
 	call QuestMapGetRegion
 	ld hl, wQuestMapRegion
 	cp [hl]
-	jr nz, .stories
-	ld c, ATLAS_ID_JOHTO
-	and a
-	jr z, .main_state
-	ld c, ATLAS_ID_KANTO
-.main_state
-	eventflagcheck EVENT_GOT_A_POKEMON_FROM_ELM
-	ld a, ATLAS_AVAILABLE
-	jr z, .main
-	ld a, ATLAS_ACTIVE
-.main
+	jr nz, .other_main_region
+	pop af
 	call VisitStoryAtlasPin
+	jr .stories
+.other_main_region
+	pop af
 .stories
 	ld hl, StoryAtlasSites
 .site
@@ -343,6 +352,8 @@ VisitStoryAtlasPins:
 	ld e, a
 	ld a, [hli]
 	ld b, [hl]
+	inc hl
+	inc hl
 	inc hl
 	push af
 	call QuestMapGetRegion
@@ -361,6 +372,8 @@ VisitStoryAtlasPins:
 	pop de
 	and a
 	jr z, .next_site
+	cp ATLAS_HISTORY
+	jr nc, .next_site
 	call VisitStoryAtlasPin
 .next_site
 	pop hl
@@ -368,6 +381,30 @@ VisitStoryAtlasPins:
 .other_region
 	pop af
 	jr .site
+
+StoryAtlasMainPin:
+; Return carry with A = state, C = story, E = landmark and HL = current hint.
+	call StoryAtlasMainLandmark
+	ret nc
+	call QuestMapGetRegion
+	ld c, ATLAS_ID_JOHTO
+	and a
+	jr z, .state
+	ld c, ATLAS_ID_KANTO
+.state
+	push bc
+	push de
+	push hl
+	eventflagcheck EVENT_GOT_A_POKEMON_FROM_ELM
+	ld a, ATLAS_AVAILABLE
+	jr z, .found
+	ld a, ATLAS_ACTIVE
+.found
+	pop hl
+	pop de
+	pop bc
+	scf
+	ret
 
 VisitStoryAtlasPin:
 ; A = state, C = story, E = landmark.
@@ -632,7 +669,8 @@ ENDM
 	db -1
 PURGE atlas_key
 
-; A site uses the state of its first matching row. A zero terminator hides it.
+; Return the site's first matching state and DE at its hint, if provided.
+; A zero terminator hides it.
 ResolveStoryAtlasState:
 .state
 	ld a, [hli]
@@ -640,6 +678,9 @@ ResolveStoryAtlasState:
 	ret z
 	push af
 	ld b, [hl]
+	inc hl
+	push hl
+	inc hl
 	inc hl
 .condition
 	ld a, b
@@ -667,8 +708,13 @@ ResolveStoryAtlasState:
 	jr nz, .skip
 .reject
 	pop af
+	pop af
 	jr .state
 .matched
+	pop hl
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
 	pop af
 	ret
 
@@ -785,6 +831,7 @@ StoryAtlasGFXEnd:
 	assert StoryAtlasGFXEnd - StoryAtlasGFX <= vTiles5 - vTiles4
 
 INCLUDE "engine/pokegear/story_atlas_menu.asm"
+INCLUDE "engine/pokegear/story_atlas_journal.asm"
 INCLUDE "data/events/story_atlas.asm"
 PURGE atlas_caption
 	assert ATLAS_NUM_STORIES <= $40

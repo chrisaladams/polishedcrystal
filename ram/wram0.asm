@@ -758,6 +758,12 @@ wStoryAtlasMenuTop:: db
 wStoryAtlasPinCount:: db
 wStoryAtlasPinStories:: ds 40
 wStoryAtlasPinStoriesEnd::
+wStoryAtlasJournalStory:: db
+wStoryAtlasJournalCursor:: db
+wStoryAtlasJournalCount:: db
+wStoryAtlasJournalLandmark:: db
+wStoryAtlasJournalState:: db
+wStoryAtlasJournalHint:: dw
 	assert @ <= STARTOF("Misc 404") + 404
 
 
