@@ -55,14 +55,92 @@ Stable story identities follow the reward review's inventory. These additional p
 | A-24 Wreck | Relit beacon, `ADVF_WRECK_ASKED`, two plates and three rescues | `ADVF_WRECK_DONE`; `ADVF_WRECK_EGG_CLAIMED` | `OLIVINE_WRECK` at `OLIVINE_CITY` ($27) after the invitation. Return to Jasmine in the cabin with room. |
 | A-04/A-07/A-26 Charcoal, oven and kiln | `ADVC_ECHOES`, `ADVF_KURT_FIXED`, `ADVF_RING_SEEN` and `ADVF_RING_KURT` | Historical stage ≥ 3 and kiln reported, with the existing Apricorn Box. Repeatable service has no claim flag. | `KURTS_HOUSE` at `AZALEA_TOWN` ($0f). Kurt can make a Dive Ball at the oven from two Blu Apricorns. |
 
+## Checkpoint 4 — Johto rewards and services
+
+| Adventure | Exact reward and gate | Balance and retries |
+|---|---|---|
+| Secrets of Alph | Hale's public exhibit opens at the Research Center after all three Archive questions. Read the result, consult a guide to chambers whose walls have already opened, and claim one Helix Fossil from the drawer. | The existing puzzles still control access. Revival gives a Lv. 20 Omanyte through the existing lab service. The fossil remains claimable with a full Bag, and both labs now retain every supported fossil if revival fails for lack of room. |
+| Ecruteak Dance Theatre | Speak to any sister after the first performance for one free Encore lesson. The performance remains repeatable. | Legal inherited-move families drawn from this game's learnsets: Psyduck, Poliwag, Ledyba, Pichu and Hoppip. The lesson is consumed only on learning. |
+| Mt. Mortar | Return to Kiyo after completing the training and receiving the original Tyrogue. The first Mach Punch lesson is free, with further lessons costing one Silver Leaf each. | Eligibility covers the Machop, Tyrogue and Magby lines. A missed, canceled or already-known lesson spends neither the free claim nor a leaf. |
+| National Park | After the cartographer corrects his map, inspect the marked roots near the north meadow's Pidgey. A Lv. 12 Heracross can be caught once. | Uses regular battle, capture and shiny rolls. Players can try again on a later visit after a failed encounter. Uses existing scenery and leaves the contest and Park encounter tables intact. |
+| Rocket Research Station | Revisit Lance on 2F after shutting down the signal and speaking to him about the tanks. He offers a Lv. 15 Alolan Grimer with Haze from the filters. | Every records choice has the same reward. The original Lance and Silver outcomes remain. Decline or return with a free party slot. |
+| Lake of Rage outlet | After opening all three rescue tanks, use an ordinary rod at the outlet with the existing lake fishing pool. | Adds a permanent fishing location, including Goldeen and Seaking, with ordinary rod checks. The main Lake of Rage keeps its own encounters. |
+| Whirl Islands Tide Run | After Lugia's appearance, inspect the tide gauge by the north pool for one Damp Rock. | A rain team option available only after the full tide adventure. All decisions lead to the same stone. A full Bag leaves it in place, and Lugia's capture location and progression are unchanged. |
+| First Scale and Dragon Legacy | After seeing the scale-shaped stone in the present, passing the Trial of Breath and completing the festival, return to the Elder for one DragonBreath lesson. | Horsea and Charmander families have legal compatibility. Paralysis support complements the existing Dratini gift and Dragon Pulse tutor. Clan choices still shape the festival. |
+
+Previous completions unlock the same rewards. Claims use existing Adventure flags 549–555. Fishing access uses the existing rescue gates. The move tutor uses the existing party and move-replacement flow, with three move-specific species lists in ROM.
+
+The crystal ROM uses 2,159,833 bytes in used ROMX banks, up 1,762 from checkpoint 3. Those banks have 2,855 bytes free. ROM0 has 146 bytes free, WRAM0 has four, WRAMX has 3,028 and SRAM has 535. The Adventure record layout and RAM allocations are unchanged. The local ROM SHA-1 is `1123ee025dc30f98e2fe71ae7414525f53d29de0`.
+
+### Validation
+
+PyBoy and SameBoy passed all 148 regression runs, including the seamless field population tests. General QA passed 139 runs, with one optional Gearboy run skipped because its backend was unavailable. `make test` passed the debug build, far-call checks and static checks. All 20 direct ROM tests passed. The targeted reward tests exercise player-facing claims and lessons with injected prerequisites and include full Bag or party, cancellation, compatible and incompatible selections, repeat lessons, and the Park battle's flee, revisit and capture paths. The original Tin Tower and Awakening regression tests still pass. Original Game Boy Color and physical Cable Club testing remain pending.
+
+The standalone World Championship prize tests passed with both a first-save fixture created through the in-game Save menu and an established career fixture. They stage bracket records to exercise pending prizes, duplicate prevention, interrupted-save recovery and the backup. A separate run using the two working Cable Club fixtures completed registration and the linked final through game input. Full reconnect and prize checks continue in the next checkpoint.
+
+### Atlas handoff
+
+Expose the following predicates from the existing saved state. Discovery controls when the corresponding destination or hint first appears.
+
+| Story ID | Discovery and stages | Completion and claim | Destination and hint |
+|---|---|---|---|
+| A-15 Archive | `ADVF_NOTE_ARCHIVE`, `ADVF_ARCHIVE_ROAD`, `ADVF_ARCHIVE_HUM`, `ADVF_ARCHIVE_LETTER` | `ADVF_ARCHIVE_DONE`, `ADVF_ARCHIVE_FOSSIL_CLAIMED` | `RUINS_OF_ALPH_RESEARCH_CENTER` at `RUINS_OF_ALPH` ($0a). Check Hale's terminal. The chamber guide derives its entries from individual opened-wall flags. |
+| A-21 Dance Theatre | `ADVF_THEATRE_ASKED`, seating puzzle | `ADVF_THEATRE_DONE`, `ADVF_THEATRE_LESSON_CLAIMED` | `DANCE_STAGE` at `ECRUTEAK_CITY` ($1f). Ask a sister to perform or teach. |
+| A-25 Mortar | `ADVF_MORTAR_ASKED`, three stone flags, `ADVF_MORTAR_SPAR` | `ADVF_MORTAR_DONE`, `ADVF_MORTAR_LESSON_CLAIMED` | `TRAINING_FALLS` at `MT_MORTAR` ($35). Revisit Kiyo after graduating. |
+| A-23 Park | `ADVF_NOTE_PARK`, `ADVF_PARK_1` through `ADVF_PARK_3` | `ADVF_PARK_DONE`, `ADVF_PARK_HERACROSS_CAUGHT` | `NATIONAL_PARK` ($1c). Inspect the roots beside the Pidgey at the marked north meadow. |
+| A-14/A-18 Station | Records choice and signal stages, then `ADVF_LANCE_STATION` | `ADVF_SIGNAL_OFF`, `ADVF_STATION_GRIMER_CLAIMED` | `ROCKET_STATION_2F` at `LAKE_OF_RAGE` ($38). Speak to Lance with room in the party. |
+| A-19 Lake rescue | `ADVF_NOTE_STATION_TANKS`, `ADVF_TANK_1` through `ADVF_TANK_3` | Three tanks unlock the outlet. `ADVF_OUTLET_SEEN` credits seeing the release. Fishing has no claim flag. | `LAKE_OF_RAGE_OUTLET` at `LAKE_OF_RAGE` ($38). Bring a rod to the restored outlet. |
+| A-20 Tide Run | `ADVF_NOTE_TIDE_RUN`, tide and three rescue flags, `ADVF_RUN_PARTED` | `ADVF_RUN_DONE`, `ADVF_TIDE_CACHE_CLAIMED` | `WHIRL_ISLAND_TIDE_RUN` at `WHIRL_ISLANDS` ($2b). Inspect the north pool's gauge. |
+| A-13/A-16/A-17 Dragon Clan | Track Trial, First Scale and festival separately. `ADVF_ECHO4_ENTERED`, `ADVF_ECHO4_DONE`, `ADVF_LEGACY_TALKED`, `ADVF_LEGACY_PUZZLE`, `ADVF_LEGACY_DUEL` | `ADVF_BREATH_DONE`, `ADVF_ECHO4_PRESENT`, `ADVF_LEGACY_DONE`; then `ADVF_DRAGON_LESSON_CLAIMED` | `ELDERS_HALL` at `DRAGONS_DEN` ($3c). After the festival, see the scale-stone if needed and speak to the Elder. |
+
+## Checkpoint 5 — tournament trophies and winner orders
+
+Check the directory on Goldenrod Department Store 6F to open the trophy case. Each existing championship win unlocks a distinctive trophy and a one-time order at the item's ordinary price. Orange League and Pallet recognition use the same display. The existing Orange League Winner's Trophy and Pallet finale remain in their original scenes.
+
+| Trophy | Existing win used as the gate | Winner order and balance |
+|---|---|---|
+| Rising Star Trophy | `CUPWON_RISING_STAR_F` | Zoom Lens for ¥4,000. Accuracy support for a slower early team. |
+| Kimono Cup Fan | Any of the 18 recorded Kimono Cup types | White Herb for ¥4,000. One opportunity to experiment with stat drops and setup. |
+| Rental Cup Medal | `CUPWON_RENTAL_F` | Macho Brace for ¥3,000. A portable training option with a Speed tradeoff. |
+| Dragon Cup Crest | `CUPWON_DRAGON_F` | Power Herb for ¥4,000. Supports charge moves and keeps the original Dragon Scale prize distinct. |
+| Whirl Cup Shell | `EVENT_WON_WHIRL_CUP` | Eject Button for ¥4,000. A pivot tool for post-Red Water teams. |
+| World Cup Trophy | `CUPWON_WORLD_F` | Covert Cloak for ¥4,000. One order shared across solo and linked formats. |
+| Orange League and Pallet | `EVENT_BEAT_DRAKE` and `EVENT_WON_PALLET_INVITATIONAL` | Existing wins earn recognition in the case. The practical prizes stay with their events. |
+
+Past champions qualify as soon as they visit. Magic-checked Cup records determine eligibility, and each purchase flag is set after the item fits and the price is paid. A declined visit, full Bag or short funds leaves the order open. Standard merchants, existing first-win prizes, repeat payouts and bracket formats stay in place.
+
+The Indigo desk records a new solo or linked World win in the existing Adventure record. A saved Championship prize receipt also supports a linked plaque for an older save. An earlier shared World Cup win with no format evidence is identified as **Format unrecorded**. These claims use Adventure flags 556–563 and the existing save checksum. No link packet, receipt, save order or SRAM allocation changed.
+
+### Championship evidence
+
+`utils/linktest/make_championship_fixtures.py` creates three disposable careers by playing New Game, Save and Continue. It injects the six healthy team members, Pokédex access and progression gates before making the first save. No bracket or receipt is written by the fixture builder. The existing link suite drives both players through Cable Club registration, controls offline round outcomes with battle hooks, plays the linked final using input, and drives the Indigo prize and reconnect paths. The single-cart test stages records to exercise a full Bag, duplicate prevention, reset and corrupt-primary recovery. See the [harness instructions](../utils/linktest/README.md).
+
+## Checkpoint 6 — story completion and retry
+
+Oak now records Sammy's reveal before attempting the original Master Ball gift in Voice of the Forest. A full Ball Pocket keeps a separate pending claim. The Field Book directs the player back to Oak, and the next visit offers the gift without replaying the scene. Existing saves that received the gift stay complete. The targeted PyBoy run exercised a full pocket, Save and Continue, retry and duplicate prevention. No levels, teams, campaign gates or standard prices were changed.
+
+## Checkpoint 7 — postgame Atlas data
+
+The existing Field Book and Quest Map already supply hints and regional leads. Keep the inventory's movie IDs distinct. A completed capture should only affect an encounter reward. Use each movie's actual scene and progression evidence for story state. Show the next learned location on the appropriate landmark and retain the map group and number for that location.
+
+| Story ID | Availability and activity | Completion and separate reward | Learned destination |
+|---|---|---|---|
+| P-01 Spell of the Unown | `EVENT_GOT_MYSTICTICKET_FROM_RED` unlocks Molly's movie dialogue. `EVENT_BEAT_MOLLY` opens the search, with the inner chamber's existing statue puzzle. | `EVENT_RESCUED_PROF_HALE` completes the rescue. `EVENT_MOLLY_PATCH_PENDING` independently tracks her Ability Patch. | `RUINS_OF_ALPH_RESEARCH_CENTER` at `RUINS_OF_ALPH` ($0a). After Molly's clue, reveal `RUINS_OF_ALPH_INNER_CHAMBER` and the knocking. |
+| P-02 Celebi: Voice of the Forest | Red opens the movie after `EVENT_TIME_TRAVEL_FINISHED`. Use `EVENT_BEAT_IRON_MASK_MARAUDER` to advance from Ilex to the Sammy lead. | `EVENT_OAK_WAS_SAMMY` completes the reveal. `EVENT_MARAUDER_REWARD_PENDING` tracks the original Big Nugget and `ADVF_SAMMY_PRIZE_PENDING` tracks Oak's pending Master Ball. | `ILEX_FOREST` ($11), then `OAKS_LAB` in `PALLET_TOWN` ($44) after Sammy speaks. The Field Book's prize hint becomes available when Oak holds the gift. |
+| P-03 Mewtwo Strikes Back | Red's ticket opens the investigation. `EVENT_READ_CINNABAR_CLONE_REPORT` opens the clone challenge. | `EVENT_BEAT_MEWTWO_CLONES` closes the film. The canonical Mewtwo ledger separately controls its battle and capture. | `POKEMON_MANSION_B1F` at `POKEMON_MANSION` ($75), `CINNABAR_LAB` ($81), then `CERULEAN_CAVE_B1F` at `CERULEAN_CAVE` ($4e) after the report. |
+| P-04 The Power of One | Red's ticket and travel to Shamouti. `EVENT_HEARD_SHAMOUTI_BEACONS` records the keeper's briefing. The Fire, Ice and Lightning `EVENT_TUNED_*_BEACON` flags can fill in any order. | `EVENT_RESTORED_SHAMOUTI_BEACONS` records the finale. The existing Silver Wing check stays separate from Lugia's encounter and acquisition record. | `SHAMOUTI_SHRINE_RUINS` at `SHRINE_RUINS` ($86); after the briefing, `FIRE_ISLAND_ROOF` ($8a), `ICE_ISLAND_ROOF` ($8b), `LIGHTNING_ISLAND_ROOF` ($8c), then return to the keeper. |
+| P-05 Orange League | Use Red's permanent ticket flag and the four `EVENT_BEAT_ORANGE_CREW_*` flags. The four victories unlock Drake. | `EVENT_BEAT_DRAKE` records the title. Preserve the individual ceremony rewards. | Follow the existing Crew leads. Drake waits at `SHAMOUTI_HOUSE` in `SHAMOUTI_ISLAND` ($82). |
+| P-06 Whirl and Pallet | Maintain separate `EVENT_WON_WHIRL_CUP` and Pallet states. Pallet's battle invitation requires Red, Drake, rescued Hale, the defeated Marauder, completed Mewtwo clones and a Whirl Cup win. The beacon film has its own progression. | `EVENT_WON_PALLET_INVITATIONAL` records the finals. Tracey's sketch in Oak's Lab uses that flag. | `OLIVINE_PORT` at `OLIVINE_CITY` ($27); once Ash's invitation is available, `PALLET_TOWN` ($44). |
+| A-00/A-27 Awakening | The dawn sighting and Elm's research establish discovery. `ADVF_VIGIL_DONE` allows the Album presentation. Existing story flags select Elm's recognition and Ho-Oh's vigil dialogue. | `ADVF_NOTE_AWAKENING` records Elm's conclusion. Individual Johto rewards retain their own claims. | `ELMS_LAB` in `NEW_BARK_TOWN` ($01) after the vigil. |
+| Tournament record | Preserve each venue's existing eligibility and result predicates. A World bracket in progress and a World win are separate records. | Use the cup win gates above. Read the individual order flags for purchase state, and the existing pending event or receipt for the original prize. | `GOLDENROD_DEPT_STORE_6F` in `GOLDENROD_CITY` ($16) for earned trophies and orders. Keep the original desks as the lead to entering cups. |
+
 ## Remaining checkpoints
 
 | Order | Work remaining |
 |---|---|
 | 2 | E1 hardware and actual link-exchange verification, plus natural check of the Mewtwo echo, original beasts and Wing routes. The core ledger and recovery are implemented. |
-| 3–4 | Alph exhibit and discovery, dance lesson, Park catching area, Kiyo's martial arts training, Rocket rescue Pokémon, fishing benefit, Dragon Clan training tied to First Scale and the festival, and a Tide Run chamber or treasure. |
-| 5 | Distinct local and linked trophy records and permanent merchant unlocks using existing currencies and controlled stock. E2 requires real registration and a prize/save/reconnect sequence before any save protocol change. |
-| 6–7 | H5 narrative and progression fixes, E3 verified blockers, and Story Atlas data only. Complete existing scene and location recognition and document stable predicates. |
-| 8 | Full suites for the completed milestone, natural campaigns across regions, original GBC and physical cable validation. |
+| 5 | Verify the virtual first-exchange disconnect is repeatable across fixtures and physical hardware. Keep the original prize protocol unless normal play establishes a defect. |
+| 6 | Evaluate the region-to-region level curve and revised adventure rewards through natural play. Pay particular attention to Whitney, the Radio Tower, the League, Red and the Orange Islands. |
+| 8 | Original GBC and physical cable validation remain release blockers. Complete natural campaigns across regions and review any new evidence of progression defects before 1.0. |
 
 Carry aquatic spawn reachability, National Park cycling cost and natural encounter-frequency measurements into final stabilization. Keep the six graphical slots and sixteen dormant records. The [roadmap](roadmap-2.1.md) tracks Story Atlas separately and keeps roaming expansion, Shadow Lugia, manifestations, capacity growth, the audiovisual overhaul, clock changes and ecology in 2.1.

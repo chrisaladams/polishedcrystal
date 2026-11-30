@@ -178,7 +178,7 @@ TowerLanceObjectsFar:
 TowerLanceFar:
 	faceplayer
 	advflagcheck ADVF_LANCE_STATION
-	iftrue_jumptextfaceplayer TowerLanceAfterText
+	iftruefwd .After
 	showtext TowerLanceText1
 	showtext TowerLanceText2
 	advflagset ADVF_LANCE_STATION
@@ -201,6 +201,10 @@ TowerLanceFar:
 	scene_end
 	showtext TowerLanceOpenText
 	advflagset ADVF_NOTE_STATION_TANKS
+	end
+.After:
+	showtext TowerLanceAfterText
+	reward_point REWARD_SIGNAL
 	end
 
 StationTowerUpFar:

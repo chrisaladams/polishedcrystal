@@ -4,7 +4,7 @@
 ; reading the player gave Hale (message / place / memory): a message needs a sender, a carrier and a reader; a place needs a name, a road and
 ; an answer; a memory needs a remnant, a keeper and a return. Each card is one of the six records. Wrong orders cost nothing.
 ; Archive (under the annex): three questions answered by action (walk to the place, wait at the sound, carry the letter); then the
-; Archive answers, in the reading's own words. Hale and Molly remember it afterwards (Research Center). Reward: hook only.
+; Archive answers, in the reading's own words. Hale and Molly remember it afterwards (Research Center).
 ; Menu cards: 1 Quiet (Sprout), 2 Remnant (Burned Tower), 3 Echo (Slowpoke Well), 4 Road (Union Cave), 5 Names (Ilex), 6 Current (Whirl Islands).
 
 MACRO by_reading_jumptext
@@ -268,7 +268,6 @@ ArchiveAnswerFar:
 	scene_end
 	advflagset ADVF_ARCHIVE_DONE
 	advflagset ADVF_NOTE_ARCHIVE
-	reward_point REWARD_ARCHIVE
 	end
 
 ArchiveHaleFar:

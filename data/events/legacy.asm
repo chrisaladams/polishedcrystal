@@ -58,7 +58,7 @@ LegacyDemoRite:
 LegacyElderFar:
 	faceplayer
 	advflagcheck ADVF_LEGACY_DONE
-	iftrue_jumptextfaceplayer LegacyElderDoneText
+	iftruefwd .Done
 	advflagcheck ADVF_LEGACY_PUZZLE
 	iftrue_jumptextfaceplayer LegacyElderLitText
 	advflagcheck ADVF_LEGACY_TALKED
@@ -67,6 +67,10 @@ LegacyElderFar:
 	advflagset ADVF_LEGACY_TALKED
 	scall LegacyDemoRite
 	jumptext LegacyElderYourTurnText
+.Done:
+	showtext LegacyElderDoneText
+	reward_point REWARD_LEGACY_DONE
+	end
 .Again:
 	opentext
 	writetext LegacyElderAgainText
@@ -231,7 +235,6 @@ LegacyClairFar:
 	advflagset ADVF_NOTE_LEGACY_DONE
 	advraise ADVC_LEGACY, 4
 	appear LEGACY_SILVER
-	reward_point REWARD_LEGACY_DONE
 	jumptext LegacySilverAppearsText
 .Lost:
 	jumptextfaceplayer LegacyClairAgainText

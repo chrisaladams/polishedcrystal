@@ -137,3 +137,46 @@ def theatre_dance_remembers_what_the_player_has_seen(ctx):
     # everything shown once: a last dance changes nothing and ends cleanly
     seat(g, 0, 1, frames=12000)
     ctx.expect(clean(g), 'the full dance should end cleanly')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.theatre',), backends=('pyboy',),
+         provenance=PROVENANCE + '; earlier show completion and party injected', timeout=1800)
+def theatre_encore_lesson_retries_an_incompatible_choice(ctx):
+    g = stage(ctx)
+    setflag(g, C['ADVF_THEATRE_DONE'])
+    F.give_mon(g, C['POLIWAG'], 5)
+    F.teleport(g, *map_ids('DANCE_THEATRE'), 8, 9, settle=60)
+    F.teleport(g, *map_ids(STAGE), 4, 9, settle=120)
+    lesson = C['ADVF_THEATRE_LESSON_CLAIMED']
+    encore = C['ENCORE']
+
+    def offer():
+        set_facing(g, 'up')
+        g._menu['m'] = False
+        g.wr('wPutativeTMHMMove', 0)
+        g.press('a', 4, 30)
+        if not mash(g, 900, until=lambda g: g._menu['m']):
+            return False
+        g.tick(30)
+        g.press('down', 4, 12)
+        g.press('a', 4, 30)
+        return mash(g, 900, until=lambda g: g.rd('wPutativeTMHMMove') == encore)
+
+    ctx.expect(offer(), 'a sister should offer Encore after the performance')
+    g.tick(100)
+    g.press('a', 4, 30)
+    mash(g, 900, until=clean, button='b')
+    ctx.expect(not flag(g, lesson) and encore not in g.rd_bytes('wPartyMon1Moves', 4),
+               'an incompatible Pokémon should leave the lesson pending')
+    ctx.expect(offer(), 'the declined lesson should be available again')
+    g.tick(100)
+    g.press('down', 4, 12)
+    mash(g, 1200, until=lambda g: flag(g, lesson) and clean(g))
+    ctx.expect(flag(g, lesson) and encore in g.rd_bytes('wPartyMon2Moves', 4), 'Poliwag should learn Encore once')
+
+    # Once taught, talk directly to a sister to replay as before.
+    g.wr('wPutativeTMHMMove', 0)
+    set_facing(g, 'up')
+    g.press('a', 4, 30)
+    mash(g, 2400, until=clean)
+    ctx.expect(g.rd('wPutativeTMHMMove') == 0 and clean(g), 'the spent lesson should leave the normal replay prompt')

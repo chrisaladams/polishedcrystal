@@ -100,7 +100,8 @@ class Indigo:
     def __init__(self, sav):
         self.K = rgbasm_values(['GROUP_INDIGO_PLATEAU_POKECENTER_1F', 'MAP_INDIGO_PLATEAU_POKECENTER_1F',
                                 'EVENT_GOT_MYSTICTICKET_FROM_RED', 'PARTYMON_STRUCT_LENGTH', 'ABILITYPATCH',
-                                'EVENT_WORLD_CUP_PRIZE_PENDING', 'BOTTLE_CAP'], None)
+                                'EVENT_WORLD_CUP_PRIZE_PENDING', 'BOTTLE_CAP', 'ADVF_WORLD_LINK_WIN',
+                                'ADVF_WORLD_SOLO_WIN'], None)
         src = open(os.path.join(ROOT, 'engine', 'events', 'world_cup.asm')).read()
         table = src[src.index('WorldCupTrainers:'):src.index('assert_table_length', src.index('WorldCupTrainers:'))]
         names = re.findall(r'world_cup_trainer (\w+), (\w+),', table)
@@ -238,6 +239,10 @@ class Indigo:
                     return g.rd('w' + pocket, 2 * i + 1)
         return 0
 
+    def adventure_flag(self, name):
+        byte, bit = divmod(self.K[name], 8)
+        return bool(self.g.rd('wAdventureFlags', byte) & (1 << bit))
+
     def save(self, path):
         g = self.g
         ram = bytes(g.m[bank, 0xa000 + i] for bank in range(4) for i in range(0x2000))
@@ -356,6 +361,8 @@ def main():
     before = prizes(ind)
     ind.visit()
     check(prizes(ind) == before + 1, 'prize', 'no prize for the champion')
+    check(ind.adventure_flag('ADVF_WORLD_LINK_WIN') and not ind.adventure_flag('ADVF_WORLD_SOLO_WIN'),
+          'prize', 'the linked final did not award the linked trophy alone')
     ind.visit()
     check(prizes(ind) == before + 1, 'prize', 'a second prize before saving')
     rec = ind.record()
@@ -363,6 +370,7 @@ def main():
     keep(ind, 'prize_unsaved')  # (the cartridge as a power cut leaves it)
     ind = Indigo(os.path.join(args.out, 'prize_unsaved.sav'))
     before = prizes(ind)
+    check(not ind.adventure_flag('ADVF_WORLD_LINK_WIN'), 'prize', 'the unsaved trophy survived a reload')
     ind.visit()
     check(prizes(ind) == before + 1, 'prize', 'lost to a power cut before saving')
     # saved: closed, and no prize again
@@ -370,6 +378,7 @@ def main():
     check(record(champ) and record(champ)['closed'], 'prize', 'saving did not close the bracket')
     ind = Indigo(champ)
     before = prizes(ind)
+    check(ind.adventure_flag('ADVF_WORLD_LINK_WIN'), 'prize', 'Continue lost the linked trophy')
     ind.visit('b')
     check(prizes(ind) == before, 'prize', 'another prize after the saved claim')
     ind.save(os.path.join(args.out, 'prize_after.sav'))

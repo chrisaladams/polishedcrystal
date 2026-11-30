@@ -115,10 +115,7 @@ SproutSageUmeScriptFar:
 		done
 	yesorno
 	iffalse_endtext
-	setval PROTECT
-	writetext ClearText
-	special Special_MoveTutor
-	iftrue_endtext
+	try_adventure_lesson PROTECT
 	advflagset ADVF_SPROUT_LESSON_CLAIMED
 	endtext
 

@@ -140,3 +140,28 @@ def tide_run_students_and_lugia_by_the_hall_choice(ctx):
     ctx.note('ambient weather before Lugia, by choice (disturbed, left, listened): %r' % (ids,))
     ctx.expect(ids['ADVF_HALL_DISTURBED'] != ids['ADVF_HALL_LEFT'] and ids['ADVF_HALL_LEFT'] == ids['ADVF_HALL_LISTENED'] and ids['ADVF_HALL_LEFT'] != 0,
                'the storm should depend on the choice: thunder if disturbed, rain otherwise')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.tide_run',), backends=('pyboy',),
+         provenance=PROVENANCE + '; earlier Tide Run completion and Bag capacity injected', timeout=1800)
+def tide_run_gauge_treasure_is_retryable(ctx):
+    g = run_game(ctx, 'ADVF_HALL_LEFT')
+    claim = C['ADVF_TIDE_CACHE_CLAIMED']
+
+    def gauge():
+        surf_at(g, 8, 6)
+        g.press('a', 4, 30)
+        mash(g, 1100, until=clean)
+
+    gauge()
+    ctx.expect(not flag(g, claim), 'the gauge revealed treasure before the Tide Run')
+    setflag(g, C['ADVF_RUN_DONE'])
+    F.fill_item_pocket(g)
+    gauge()
+    ctx.expect(not flag(g, claim), 'the full Bag consumed the treasure claim')
+    F.fill_item_pocket(g, slots_available=1)
+    gauge()
+    gauge()
+    count = sum(g.rd('wItems', 2 * i + 1) for i in range(g.rd('wNumItems'))
+                if g.rd('wItems', 2 * i) == C['DAMP_ROCK'])
+    ctx.expect(flag(g, claim) and count == 1 and clean(g), 'the gauge should award one Damp Rock on retry')

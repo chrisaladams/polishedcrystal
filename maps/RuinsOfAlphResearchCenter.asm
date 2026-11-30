@@ -17,7 +17,7 @@ RuinsOfAlphResearchCenter_MapScriptHeader:
 	bg_event  5,  4, BGEVENT_READ, MapRuinsofAlphResearchCenterSignpost1Script
 	bg_event  9,  1, BGEVENT_JUMPTEXT, RuinsOfAlphResearchCenterPrinterText_DoesntWork
 	bg_event  7,  0, BGEVENT_JUMPTEXT, RuinsOfAlphResearchCenterProfSilktreePhotoText
-	bg_event  1,  3, BGEVENT_JUMPTEXT, RuinsOfAlphResearchCenterFossilComputerText
+	bg_event  1,  3, BGEVENT_READ, RuinsOfAlphResearchCenterFossilComputer
 
 	def_object_events
 	object_event  6,  5, SPRITE_SCIENTIST, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, PAL_NPC_BROWN, OBJECTTYPE_SCRIPT, 0, RuinsOfAlphResearchCenterScientist1Script, -1
@@ -533,6 +533,12 @@ RuinsOfAlphResearchCenterProfSilktreePhotoText:
 	para "Center's founder,"
 	line "Prof.Silktree."
 	done
+
+RuinsOfAlphResearchCenterFossilComputer:
+	showtext RuinsOfAlphResearchCenterFossilComputerText
+	advflagcheck ADVF_ARCHIVE_DONE
+	iffalse DoNothingScript
+	farsjump AlphArchiveExhibitFar
 
 RuinsOfAlphResearchCenterFossilComputerText:
 	text "“Resurrecting"

@@ -3,14 +3,14 @@
 ; A cartographer redraws the park from memory and gets it wrong in telling ways: he draws what he wishes were there. He asks the player to check three
 ; places; at each, a Pokemon doing something ordinary shows what is really there. Back at the easel he redraws his map. Short, and a different kind of
 ; play from the historical adventures: walking and looking. The three are map objects of maps/NationalPark.asm (a Slowpoke, a Snubbull and a Pidgey;
-; the map allows 21 objects). Reward: hook only.
+; the map allows 21 objects).
 
 
 ParkCartographerFar:
 	faceplayer
 	opentext
 	advflagcheck ADVF_PARK_DONE
-	iftrue_jumpopenedtext ParkCartographerDoneText
+	iftruefwd .Done
 	advflagcheck ADVF_NOTE_PARK
 	iftruefwd .Asked
 	writetext ParkCartographerIntroText
@@ -40,6 +40,12 @@ ParkCartographerFar:
 	end
 .NotYet:
 	jumpopenedtext ParkCartographerWaitText
+.Done:
+	writetext ParkCartographerDoneText
+	waitbutton
+	closetext
+	reward_point REWARD_PARK
+	end
 
 MACRO park_place
 ; \1 the place (1-4), \2 its text: what is really there (the map is only asked about once the cartographer has explained)
@@ -57,7 +63,35 @@ ParkPlace2Far:
 	park_place ADVF_PARK_2, ParkPlace2Text
 
 ParkPlace3Far:
+	advflagcheck ADVF_PARK_DONE
+	iftruefwd .CheckMeadow
 	park_place ADVF_PARK_3, ParkPlace3Text
+.CheckMeadow:
+	advflagcheck ADVF_PARK_HERACROSS_CAUGHT
+	iftrue_jumptext ParkPlace3Text
+	checkevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	iftrue_jumptext ParkPlace3Text
+	opentext
+	writethistext
+		text "Something rustles"
+		line "behind the Pidgey."
+		para "Check the roots"
+		line "on your new map?"
+		done
+	yesorno
+	iffalse_endtext
+	closetext
+	cry HERACROSS
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	loadwildmon HERACROSS, 12
+	loadvar VAR_BATTLETYPE, BATTLETYPE_NORMAL
+	startbattle
+	reloadmapafterbattle
+	setevent EVENT_TEMPORARY_UNTIL_MAP_RELOAD_1
+	special CheckBattleCaughtResult
+	iffalse DoNothingScript
+	advflagset ADVF_PARK_HERACROSS_CAUGHT
+	end
 
 
 ParkCartographerIntroText:

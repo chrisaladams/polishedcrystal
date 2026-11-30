@@ -55,6 +55,18 @@ and the full roster. The test uses an in-memory copy of the supplied save.
 
 ## Cutting the cable at the Championship desk
 
+Create three verified saves on the current build if prepared cartridges are unavailable.
+
+```sh
+python3 utils/linktest/make_championship_fixtures.py /tmp/championship-fixtures
+python3 utils/linktest/test_world_prize.py /tmp/championship-fixtures/A.sav
+PYTHONPATH=/tmp/pyboy_cable python3 utils/linktest/test_world_link.py \
+  /tmp/championship-fixtures/A.sav /tmp/championship-fixtures/B.sav \
+  /tmp/championship-fixtures/C.sav --out /tmp/championship-results
+```
+
+The builder injects teams and progression prerequisites. The game's New Game, manual Save and Continue create and verify the cartridges. The saves start with no bracket and distinct trainer IDs. The linked suite then registers at the Cable Club, plays the rounds and claims the prize at Indigo Plateau. The single-cartridge prize test stages bracket records for reset, full-Bag and checksum boundaries.
+
 Run `python3 utils/linktest/test_world_link.py A.sav B.sav --interruptions-only`
 with the same virtual cable setup and saves with no active bracket. The
 harness unplugs the cable at the start of each Championship desk exchange,

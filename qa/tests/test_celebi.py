@@ -39,6 +39,46 @@ def celebi_oak_knows_who_followed(ctx):
         ctx.expect(flag(g, C['ADVF_CELEBI_OAK']), 'Oak should know the player followed Celebi (%s begun)' % counter)
 
 
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.celebi',), backends=('pyboy',),
+         provenance=PROVENANCE + '; full Ball Pocket and native Save injected, Continue by input', timeout=1800)
+def celebi_oak_records_the_reveal_before_the_gift(ctx):
+    g = new_game(ctx)
+    saves.set_event(g, 'EVENT_BEAT_IRON_MASK_MARAUDER')
+    n = C['EVENT_OAK_WAS_SAMMY']
+    pending = C['ADVF_SAMMY_PRIZE_PENDING']
+
+    def revealed(g):
+        return bool(g.rd('wEventFlags', n // 8) & (1 << (n % 8)))
+
+    def gift_count(g):
+        return sum(g.rd('wBalls', 2 * i + 1) for i in range(g.rd('wNumBalls'))
+                   if g.rd('wBalls', 2 * i) == C['MASTER_BALL'])
+
+    slots = C['MAX_BALLS']
+    g.wr('wNumBalls', slots)
+    for i in range(slots):
+        g.wr('wBalls', C['POKE_BALL'], 2 * i)
+        g.wr('wBalls', C['MAX_ITEM_STACK'], 2 * i + 1)
+    g.wr('wBalls', 0xff, 2 * slots)
+    enter(g, 'OAKS_LAB')
+    talk_to(g, 'OAKS_LAB', 'SPRITE_OAK', frames=3600)
+    ctx.expect(revealed(g) and flag(g, pending) and not gift_count(g), 'a full pocket should keep the reveal and the pending gift')
+
+    where = F.where(g)
+    path = Path(ctx.out) / 'oak-prize-pending.sav'
+    path.write_bytes(saves.save_game(g))
+    g = ctx.game(sav=str(path))
+    saves.boot_continue(g, where)
+    ctx.expect(revealed(g) and flag(g, pending), 'Continue should retain both the completed reveal and the pending reward')
+
+    g.wr('wNumBalls', slots - 1)
+    g.wr('wBalls', 0xff, 2 * (slots - 1))
+    talk_to(g, 'OAKS_LAB', 'SPRITE_OAK', frames=2400)
+    ctx.expect(revealed(g) and not flag(g, pending) and gift_count(g) == 1, 'Oak should give the pending Master Ball once')
+    talk_to(g, 'OAKS_LAB', 'SPRITE_OAK', frames=1800)
+    ctx.expect(not flag(g, pending) and gift_count(g) == 1 and clean(g), 'a completed reward should stay claimed')
+
+
 @qa_test(suites=('general', 'regression', 'full'), covers=('story.celebi',), backends=('pyboy',), provenance='static: reads the source', timeout=120)
 def celebi_sammy_branch(ctx):
     """Static: Sammy's scene checks the same helper and has its own line; the helper looks at all four Echoes."""

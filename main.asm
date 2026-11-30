@@ -862,6 +862,7 @@ INCLUDE "data/events/celebi_shrine_recovery.asm"
 SECTION "Adventure Content 3", ROMX
 
 INCLUDE "data/events/archive.asm"
+INCLUDE "data/events/archive_exhibit.asm"
 INCLUDE "data/events/tower.asm"
 INCLUDE "data/events/tide_run.asm"
 INCLUDE "data/events/theatre.asm"
@@ -879,3 +880,8 @@ INCLUDE "data/events/ring.asm"
 INCLUDE "data/events/awakening.asm"
 INCLUDE "data/events/recognition.asm"
 INCLUDE "data/events/letters.asm"
+
+
+SECTION "Cup Trophy Case", ROMX
+
+INCLUDE "data/events/cup_trophy_case.asm"

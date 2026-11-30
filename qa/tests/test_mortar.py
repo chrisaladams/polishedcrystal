@@ -200,3 +200,48 @@ def mortar_sparring_and_the_bout(ctx):
     menu_session(g2, [], (11, 5), 'up', until=lambda g: flag(g, C['ADVF_MORTAR_DONE']), frames=6000)
     ctx.expect(flag(g2, C['ADVF_MORTAR_DONE']) and flag(g2, C['ADVF_NOTE_MORTAR_DONE']) and event(g2, 'EVENT_GOT_TYROGUE_FROM_KIYO'), 'after the bout Tyrogue should be given as ever and the training done')
     ctx.expect(clean(g2), 'the training left a scene or movement pending')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.mortar',), backends=('pyboy',),
+         provenance=PROVENANCE + '; earlier graduation, party and Silver Leaves injected', timeout=1800)
+def mortar_mach_punch_free_then_paid_on_success(ctx):
+    g = new_game(ctx)
+    setflag(g, C['ADVF_MORTAR_DONE'])
+    saves.set_event(g, 'EVENT_GOT_TYROGUE_FROM_KIYO')
+    F.give_mon(g, C['MACHOP'], 5)
+    F.give_mon(g, C['TYROGUE'], 5)
+    learned = C['ADVF_MORTAR_LESSON_CLAIMED']
+    move = C['MACH_PUNCH']
+    leaf = C['SILVER_LEAF']
+
+    def start_lesson():
+        F.teleport(g, *map_ids(FALLS), 11, 5, settle=90)
+        set_facing(g, 'up')
+        g.wr('wPutativeTMHMMove', 0)
+        g.wr('wPartyMenuCursor', 1)
+        g.press('a', 4, 30)
+        return mash(g, 1200, until=lambda g: g.rd('wPutativeTMHMMove') == move)
+
+    def leaves():
+        return sum(g.rd('wItems', 2 * i + 1) for i in range(g.rd('wNumItems'))
+                   if g.rd('wItems', 2 * i) == leaf)
+
+    ctx.expect(start_lesson(), 'a prior graduate should get a free lesson offer')
+    g.tick(100)
+    g.press('down', 4, 12)
+    mash(g, 1500, until=lambda g: flag(g, learned) and clean(g))
+    ctx.expect(flag(g, learned) and move in g.rd_bytes('wPartyMon2Moves', 4), 'Machop should learn Mach Punch for free')
+
+    g.wr('wCurItem', leaf)
+    g.wr('wItemQuantityChangeBuffer', 1)
+    g.call('ReceiveItem', hl=g.sym['wNumItems'][1])
+    ctx.expect(start_lesson(), 'a Silver Leaf should open the repeat lesson')
+    g.tick(100)
+    mash(g, 600, until=clean, button='b')
+    ctx.expect(leaves() == 1, 'cancelling a paid lesson consumed its Silver Leaf')
+    ctx.expect(start_lesson(), 'cancelled training should be offered again')
+    g.tick(100)
+    g.press('down', 4, 12)
+    g.press('down', 4, 12)
+    mash(g, 1500, until=lambda g: leaves() == 0 and clean(g))
+    ctx.expect(leaves() == 0 and move in g.rd_bytes('wPartyMon3Moves', 4), 'teaching Tyrogue should cost one Silver Leaf')

@@ -3,6 +3,7 @@
 are empty; there the released Pokemon swim and a fisherman has noticed. Played by input; the map and position are placed directly (INJECTED)."""
 from qa.framework import qa_test
 from qa.gb import fixtures as F
+from qa.gb import saves
 from qa.gb.consts import C, map_ids
 from qa.gb.sweep import set_facing
 from qa.tests.test_slice0 import flag, setflag, raise_counter, new_game
@@ -96,6 +97,9 @@ def rescue_grating_and_the_outlet(ctx):
             break
     g.tick(60)
     ctx.expect(flag(g, C['ADVF_OUTLET_SEEN']) and flag(g, C['ADVF_NOTE_OUTLET']) and clean(g), 'the first step should show the released Pokemon swimming')
+    ctx.expect(g.call('GetFishingGroup') == C['FISHGROUP_LAKE'], 'the reopened outlet should support normal lake fishing')
+    F.teleport(g, *map_ids('LAKE_OF_RAGE'), 11, 27, settle=90)
+    ctx.expect(g.call('GetFishingGroup') == C['FISHGROUP_GYARADOS'], 'the main Lake of Rage should keep its original catches')
     for signal in (False, True):
         g2 = new_game(ctx)
         raise_counter(g2, 0, 1)
@@ -103,3 +107,37 @@ def rescue_grating_and_the_outlet(ctx):
             setflag(g2, C['ADVF_SIGNAL_OFF'])
         session(g2, [], (5, 12), 'up', mapname=OUTLET)
         ctx.expect(clean(g2), 'the fisherman should talk cleanly (signal off: %s)' % signal)
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.rescue',), backends=('pyboy',),
+         provenance=PROVENANCE + '; records outcome, signal and party capacity injected', timeout=1800)
+def rescue_lance_grimer_is_equal_across_records_branches(ctx):
+    claimed = C['ADVF_STATION_GRIMER_CLAIMED']
+    for outcome in ('GIVEN', 'DELETED', 'LEFT'):
+        g = new_game(ctx)
+        setflag(g, C['ADVF_RECORDS_' + outcome])
+        setflag(g, C['ADVF_SIGNAL_OFF'])
+        session(g, [], (9, 12), 'up')
+        ctx.expect(flag(g, C['ADVF_LANCE_STATION']) and not flag(g, claimed),
+                   'first Lance conversation should keep its story conclusion')
+
+        if outcome == 'GIVEN':
+            for species in ('SENTRET', 'PIDGEY', 'HOOTHOOT', 'CATERPIE', 'WEEDLE'):
+                F.give_mon(g, C[species], 5)
+            session(g, [1], (9, 12), 'up')
+            ctx.expect(not flag(g, claimed) and g.rd('wPartyCount') == 6, 'full party consumed Grimer')
+            g.wr('wPartyCount', 5)
+        else:
+            session(g, [0], (9, 12), 'up')
+            ctx.expect(not flag(g, claimed), 'declining consumed Grimer')
+
+        slot = g.rd('wPartyCount') + 1
+        mon = f'wPartyMon{slot}'
+        session(g, [1], (9, 12), 'up', until=lambda g: flag(g, claimed))
+        ctx.expect(flag(g, claimed) and g.rd(mon + 'Species') == C['GRIMER']
+                   and g.rd(mon + 'Level') == 15 and g.rd(mon + 'Form') & C['FORM_MASK'] == C['ALOLAN_FORM']
+                   and C['HAZE'] in g.rd_bytes(mon + 'Moves', 4),
+                   outcome + ' should award the same Alolan Grimer with Haze')
+        g.wr('wPartyCount', slot - 1)
+        session(g, [], (9, 12), 'up')
+        ctx.expect(g.rd('wPartyCount') == slot - 1, 'Lance gave Grimer twice')

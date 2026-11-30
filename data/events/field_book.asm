@@ -330,6 +330,8 @@ FieldBookSideQuests:
 	iffalsefwd .NoSammy
 	checkevent EVENT_OAK_WAS_SAMMY
 	iffalse_jumpopenedtext FieldBookNotes.Sammy
+	advflagcheck ADVF_SAMMY_PRIZE_PENDING
+	iftrue_jumpopenedtext FieldBookNotes.SammyGift
 .NoSammy:
 	; Favor an errand the player has already accepted.
 	checkevent EVENT_GAVE_KENYA
@@ -393,6 +395,15 @@ FieldBookNotes:
 	cont "in Pallet. Ask"
 	cont "Prof. Oak about"
 	cont "him."
+	done
+
+.SammyGift:
+	text "Pallet Town"
+	para "Prof. Oak is"
+	line "holding Sammy's"
+	cont "thank-you gift."
+	para "Make room in the"
+	line "Ball Pocket."
 	done
 
 .Starter:

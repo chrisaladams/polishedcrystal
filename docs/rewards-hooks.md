@@ -1,8 +1,8 @@
 # Rewards, legendary captures and the hooks prepared for them (decision D22, ledger L53)
 
-Status: the owner approved implementation following the review at `c0a5cb4`. The [v1.0 implementation record](v1-rewards-implementation.md) supersedes this earlier design where they differ. The shared `claim_adventure_reward FLAG` helper expects an open textbox and a success value from the grant command. A failed grant closes the current script, leaving the claim available. The owner has deferred gifts, additional Pokémon rewards, capture conditions and reward balance to a dedicated whole-game **Rewards, Progression and Pacing Review** that follows the story, adventure and audiovisual refinement passes. This document records the owner's constraints, what exists, the recommendations to bring to that review, and how a reward is attached later without editing adventures.
+The owner approved implementation following the review at `c0a5cb4`. The [v1.0 implementation record](v1-rewards-implementation.md) tracks the shipped scripts and supersedes the original design below. The shared `claim_adventure_reward FLAG` helper expects an open textbox and a success value from the grant command. A failed grant closes the current script and leaves the claim available.
 
-The first active hooks are `REWARD_WRECK`, `REWARD_ECHO2_SHAPES`, `REWARD_ECHO3_WATER` and `REWARD_BOTTLES`. The two historical hooks can grant their rewards only after visiting the present-day conclusion. The Sprout Tower lesson uses the existing event tutor.
+In addition to `REWARD_WRECK`, `REWARD_ECHO2_SHAPES`, `REWARD_ECHO3_WATER` and `REWARD_BOTTLES`, `RewardPointFar` now handles the Archive fossil drawer, the Encore lesson, Kiyo's training, Lance's rescued Grimer, the Tide Run gauge, the cartographer's hint, and the Dragon Clan lesson. The two historical item or gift hooks require the present-day conclusion. The Sprout Tower lesson calls the tutor directly. Lake outlet fishing uses the map's normal fishing group. The legendary ledger migrates from exact event flags and exact owned forms. See the implementation record for its save behavior and the remaining limits.
 
 ## Original design notes (2026-11-29)
 
@@ -11,9 +11,9 @@ The first active hooks are `REWARD_WRECK`, `REWARD_ECHO2_SHAPES`, `REWARD_ECHO3_
 3. **Trading and multiplayer behaviour is preserved.**
 4. Do not finalize gifts, additional Pokémon, capture conditions or balance now. Prepare hooks; document recommendations.
 
-## What exists (STATIC)
+## Original hook inventory
 
-`reward_point REWARD_*` (macro in `macros/scripts/cinematic.asm`, ids in `constants/adventure_constants.asm`) is called at the end of twenty-one adventures. It calls `RewardPointFar` (`data/events/rewards.asm`), which today does nothing (`end`).
+`reward_point REWARD_*` in `macros/scripts/cinematic.asm` calls `RewardPointFar` in `data/events/rewards.asm`. The identifiers are in `constants/adventure_constants.asm`. The first pass added hooks at the moments below. Several reward hooks now also run from their later claim locations.
 
 | Point | Where it is called | The moment |
 |---|---|---|

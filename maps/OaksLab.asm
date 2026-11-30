@@ -47,7 +47,7 @@ Oak:
 	checkevent EVENT_BEAT_IRON_MASK_MARAUDER
 	iffalsefwd .NotSammy
 	checkevent EVENT_OAK_WAS_SAMMY
-	iftruefwd .NotSammy
+	iftruefwd .SammyResolved
 	writetext OakWasSammyText
 	waitbutton
 	closetext
@@ -64,12 +64,25 @@ Oak:
 	writetext OakFollowedCelebiText
 	promptbutton
 .NoFollow:
-	verbosegiveitem MASTER_BALL, iffalse_endtext
 	setevent EVENT_OAK_WAS_SAMMY
+	advflagset ADVF_SAMMY_PRIZE_PENDING
+.SammyGift:
+	verbosegiveitem MASTER_BALL, iffalse_endtext
+	advflagclear ADVF_SAMMY_PRIZE_PENDING
 	writetext OakWasSammyThanksText
 	waitbutton
 	closetext
 	end
+
+.SammyResolved:
+	advflagcheck ADVF_SAMMY_PRIZE_PENDING
+	iffalsefwd .NotSammy
+	writethistext
+		text "Oak: I still have"
+		line "Sammy's thank-you."
+		done
+	promptbutton
+	sjump .SammyGift
 
 .NotSammy:
 	checkevent EVENT_OPENED_MT_SILVER

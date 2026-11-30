@@ -290,11 +290,35 @@ TheatreMikiFar:
 
 TheatreOffer:
 ; (text open) shall they dance for the player?
+	advflagcheck ADVF_THEATRE_LESSON_CLAIMED
+	iftruefwd .Replay
+	loadmenu .Menu
+	verticalmenu
+	closewindow
+	ifequalfwd 2, .Lesson
+	ifequalfwd 1, .Watch
+	endtext
+.Replay:
 	writetext TheatreOfferText
 	yesorno
 	iffalse_endtext
+.Watch:
 	closetext
 	sjumpfwd TheatrePerformance
+.Lesson:
+	closetext
+	reward_point REWARD_THEATRE
+	end
+.Menu:
+	db MENU_BACKUP_TILES
+	menu_coords 0, 0, 13, 6
+	dw .Choices
+	db 1
+.Choices:
+	db STATICMENU_CURSOR
+	db 2
+	db "Performance@"
+	db "Encore lesson@"
 
 TheatreSolvedScene:
 ; all five are where they want to be: the first performance
@@ -432,7 +456,6 @@ TheatrePerformanceBody:
 	advflagcheck ADVF_THEATRE_DONE
 	iftruefwd .Over
 	advflagset ADVF_THEATRE_DONE
-	reward_point REWARD_THEATRE
 .Over:
 	end
 

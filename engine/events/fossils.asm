@@ -129,24 +129,24 @@ HelixDomeAmberMenuDataHeader:
 	db "Old Amber@"
 	db "Cancel@"
 
-ResurrectHelixFossil:
-	takeitem HELIX_FOSSIL
+MACRO resurrect_fossil
 	scall ResurrectAFossilScript
-	givepoke OMANYTE, 20
+	givepoke \2, 20
+	iffalse_jumpopenedtext NoRoomForFossilPokemonText
+	takeitem \1
 	sjumpfwd FinishResurrect
+ENDM
+
+ResurrectHelixFossil:
+	resurrect_fossil HELIX_FOSSIL, OMANYTE
 
 ResurrectDomeFossil:
-	takeitem DOME_FOSSIL
-	scall ResurrectAFossilScript
-	givepoke KABUTO, 20
-	sjumpfwd FinishResurrect
+	resurrect_fossil DOME_FOSSIL, KABUTO
 
 ResurrectOldAmber:
-	takeitem OLD_AMBER
-	scall ResurrectAFossilScript
-	givepoke AERODACTYL, 20
+	resurrect_fossil OLD_AMBER, AERODACTYL
+
 FinishResurrect:
-	iffalse_jumpopenedtext NoRoomForFossilPokemonText
 	jumpthisopenedtext
 
 	text "Take good care"

@@ -618,6 +618,7 @@ IndigoPlateauLinkedCup:
 	; the prize, and this game's receipt for it (engine/link/world_link.asm):
 	; saved together, so the prize is kept or lost with the receipt, and a
 	; game with the receipt never gets the prize again
+	advflagset ADVF_WORLD_LINK_WIN
 	loadmem wCupId, CUP_WORLD
 	callasm CupWin
 	iffalsefwd .RepeatPrize
@@ -780,6 +781,7 @@ IndigoPlateauWorldCup:
 	iftrue .NextRound
 	callasm WorldCupShowBracket
 	callasm CupEnd
+	advflagset ADVF_WORLD_SOLO_WIN
 	callasm CupWin
 	opentext
 	iffalsefwd .Again

@@ -11,7 +11,7 @@ GoldenrodDeptStore6F_MapScriptHeader:
 	def_coord_events
 
 	def_bg_events
-	bg_event 14,  0, BGEVENT_JUMPTEXT, GoldenrodDeptStore6FDirectoryText
+	bg_event 14,  0, BGEVENT_READ, GoldenrodDeptStore6FDirectory
 
 	def_object_events
 	object_event 10,  2, SPRITE_PICNICKER, SPRITEMOVEDATA_WALK_LEFT_RIGHT, 0, 1, -1, 0, OBJECTTYPE_COMMAND, jumptextfaceplayer, GoldenrodDeptStore6FLassText, -1
@@ -40,6 +40,10 @@ GoldenrodDeptStore6FSuperNerdText:
 	line "love them too."
 	done
 
+GoldenrodDeptStore6FDirectory:
+	showtext GoldenrodDeptStore6FDirectoryText
+	farsjump CupTrophyCaseFar
+
 GoldenrodDeptStore6FDirectoryText:
 	text "Take a Break from"
 	line "Shopping!"
@@ -48,6 +52,9 @@ GoldenrodDeptStore6FDirectoryText:
 
 	para "Rental Cup desk"
 	line "on this floor."
+
+	para "Trophy case and"
+	line "winner orders."
 	done
 
 GoldenrodRentalCup:

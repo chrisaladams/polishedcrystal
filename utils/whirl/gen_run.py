@@ -264,7 +264,6 @@ TideLugiaFar:
 	scene_end
 	advflagset ADVF_NOTE_LUGIA_PASSES
 	advraise ADVC_SEA, 5
-	reward_point REWARD_WHIRL_LUGIA
 	end
 
 ; ---- Chuck
@@ -281,6 +280,15 @@ TideChuckFar:
 	iftrue_jumpopenedtext TideChuckLeftText
 	jumpopenedtext TideChuckListenedText
 .Done:
+	advflagcheck ADVF_TIDE_CACHE_CLAIMED
+	iftruefwd .Reaction
+	writethistext
+		text "Chuck: Check the"
+		line "old gauge beside"
+		cont "the north wheel."
+		done
+	promptbutton
+.Reaction:
 	advflagcheck ADVF_HALL_DISTURBED
 	iftrue_jumpopenedtext TideChuckDoneDisturbedText
 	advflagcheck ADVF_HALL_LEFT

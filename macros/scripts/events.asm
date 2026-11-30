@@ -1522,6 +1522,14 @@ MACRO claim_adventure_reward
 	advflagset \1
 ENDM
 
+; The regular tutor returns zero only for a successful lesson.
+MACRO try_adventure_lesson
+	setval \1
+	writetext ClearText
+	special Special_MoveTutor
+	iftrue_endtext
+ENDM
+
 MACRO checklegendary
 	assert (\1) >= ENGINE_PLAYER_CAUGHT_HO_OH && (\1) <= ENGINE_PLAYER_CAUGHT_GALARIAN_MOLTRES
 	assert (\1) != ENGINE_PLAYER_CAUGHT_SUDOWOODO

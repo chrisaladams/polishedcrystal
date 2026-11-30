@@ -446,6 +446,35 @@ GetCupFirstWinFlags::
 	ld a, [wCupRecords]
 	ret
 
+CupHasWin::
+; hScriptVar = a cup ID on entry and a nonzero win mask on return.
+; Whirl and Orange League wins are event flags checked by their scripts.
+	call ValidCupRecords
+	jr nz, .none
+	ldh a, [hScriptVar]
+	cp CUP_KIMONO
+	jr z, .kimono
+	ld e, a
+	ld d, 0
+	ld hl, CupRecordMasks
+	add hl, de
+	ld a, [wCupRecords]
+	and [hl]
+	jr .done
+.kimono
+	ld hl, wCupRecords + 3
+	ld a, [hld]
+	and %11 ; 18 types across three bytes
+	or [hl]
+	dec hl
+	or [hl]
+	jr .done
+.none
+	xor a
+.done
+	ldh [hScriptVar], a
+	ret
+
 ValidCupRecords:
 	ld a, [wCupRecordsMagic]
 	cp CUP_RECORDS_MAGIC_1

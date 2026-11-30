@@ -48,6 +48,7 @@ K = rgbasm_values(['WORLD_LINK_ID', 'WORLD_LINK_SEED', 'WORLD_LINK_HALF', 'WORLD
                    'WORLDLINK_CHAMPION', 'WORLDLINK_RUNNER_UP', 'WORLDLINK_CLOSED_F', 'WORLDDESK_CHAMPION',
                    'WORLDDESK_CLAIMED', 'WORLDDESK_NONE', 'CUPWON_WORLD_F', 'MAX_ITEMS', 'MAX_ITEM_STACK',
                    'BIG_NUGGET', 'BOTTLE_CAP', 'ABILITYPATCH', 'EVENT_WORLD_CUP_PRIZE_PENDING',
+                   'ADVF_WORLD_LINK_WIN', 'ADVF_WORLD_SOLO_WIN',
                    'WORLDLINK_QUARTERFINAL', 'WORLDDESK_QUARTERFINAL', 'WORLD_LINK_NEW_GAME_MARK'], None)
 
 
@@ -115,9 +116,9 @@ class Desk(W.Indigo):
             g.wr('wItems', K['MAX_ITEM_STACK'], 2 * i + 1)
         g.wr('wItems', 0xff, 2 * n)
 
-    def event(self, name):
+    def event(self, name, table='wEventFlags'):
         n = K[name]
-        return bool(self.g.rd('wEventFlags', n // 8) & 1 << (n % 8))
+        return bool(self.g.rd(table, n // 8) & 1 << (n % 8))
 
 
 def main():
@@ -159,6 +160,8 @@ def main():
     d.visit('b')
     check(d.items('BOTTLE_CAP') == 1, 'room', f'{d.items("BOTTLE_CAP")} Bottle Caps, not 1')
     check(d.receipt()[1:] == (ID & 0xff, ID >> 8), 'room', 'no receipt once given')
+    check(d.event('ADVF_WORLD_LINK_WIN', 'wAdventureFlags') and not d.event('ADVF_WORLD_SOLO_WIN', 'wAdventureFlags'),
+          'room', 'the linked result should only earn the linked trophy')
     unsaved = d.save(os.path.join(out, 'claimed_unsaved.sav'))  # (SRAM as it is: the claim never saved)
 
     # power lost before saving: the game reloads with neither prize nor
@@ -166,6 +169,7 @@ def main():
     d = Desk(unsaved)
     caps = d.items('BOTTLE_CAP')
     check(d.receipt() == (0, 0, 0), 'power cut, unsaved', 'a receipt that was never saved')
+    check(not d.event('ADVF_WORLD_LINK_WIN', 'wAdventureFlags'), 'power cut, unsaved', 'an unsaved trophy survived')
     d.cup_won(True)
     d.bag_full(False)
     d.visit('b')
@@ -204,6 +208,7 @@ def main():
           'backup recovery', 'the backup did not restore the prize')
     check(d.closed() and d.receipt()[1:] == (ID & 0xff, ID >> 8),
           'backup recovery', 'the backup did not restore the receipt for the closed bracket')
+    check(d.event('ADVF_WORLD_LINK_WIN', 'wAdventureFlags'), 'backup recovery', 'the backup lost the linked trophy')
     d.visit('b')
     check(d.items('BOTTLE_CAP') == backup_caps, 'backup recovery', 'given again after loading the backup')
     d.g.pb.stop(save=False)
@@ -218,6 +223,7 @@ def main():
     check(d.items('ABILITYPATCH') == 0, 'first, full', 'an Ability Patch with a full Bag?')
     check(d.event('EVENT_WORLD_CUP_PRIZE_PENDING'), 'first, full', 'the prize not held at the desk')
     check(d.receipt()[1:] == (ID & 0xff, ID >> 8), 'first, full', 'no receipt for the held prize')
+    check(d.event('ADVF_WORLD_LINK_WIN', 'wAdventureFlags'), 'first, full', 'the pending award should earn a trophy')
     d.bag_full(False)
     d.visit('b')
     check(d.items('ABILITYPATCH') == 1, 'first, room', 'the held Ability Patch not given')

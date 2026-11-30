@@ -31,6 +31,39 @@ def torch(g, n):
     act(g, (x, 14), 'up')
 
 
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.legacy',), backends=('pyboy',),
+         provenance=PROVENANCE + '; earlier rite and festival completion and party injected', timeout=1800)
+def legacy_dragonbreath_needs_all_three_discoveries(ctx):
+    g = new_game(ctx)
+    F.give_mon(g, C['HORSEA'], 5)
+    learned = C['ADVF_DRAGON_LESSON_CLAIMED']
+    move = C['DRAGONBREATH']
+
+    def visit():
+        F.teleport(g, *map_ids('ELDERS_HALL'), 8, 4, settle=90)
+        set_facing(g, 'up')
+        g.wr('wPutativeTMHMMove', 0)
+        g.wr('wPartyMenuCursor', 1)
+        g.press('a', 4, 30)
+        if mash(g, 1200, until=lambda g: g.rd('wPutativeTMHMMove') == move):
+            return True
+        mash(g, 450, until=lambda g: not g.rd('wScriptRunning'), button='b')
+        return False
+
+    setflag(g, C['ADVF_LEGACY_DONE'])
+    ctx.expect(not visit(), 'the festival alone should not offer a lesson')
+    setflag(g, C['ADVF_BREATH_DONE'])
+    ctx.expect(not visit(), 'the Trial and festival still need the First Scale')
+    setflag(g, C['ADVF_ECHO4_PRESENT'])
+    ctx.expect(visit(), 'earlier completions of all three should unlock the lesson')
+    g.tick(100)
+    g.press('down', 4, 12)
+    mash(g, 1400, until=lambda g: flag(g, learned) and not g.rd('wScriptRunning'))
+    ctx.expect(flag(g, learned) and move in g.rd_bytes('wPartyMon2Moves', 4),
+               'Horsea should learn DragonBreath through the normal tutor')
+    ctx.expect(not visit(), 'the Elder should offer only one successful lesson')
+
+
 @qa_test(suites=('general', 'regression', 'full'), covers=('story.legacy',), backends=('pyboy',), provenance=PROVENANCE, timeout=1800)
 def legacy_entry_torches_lance_and_duel(ctx):
     """The shrine elder is only an elder until the trial and the badge; in the Hall the torches are cold until the Elder has shown the rite;

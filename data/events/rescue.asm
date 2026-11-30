@@ -181,8 +181,23 @@ OutletSeeFar:
 OutletFisherFar:
 	faceplayer
 	opentext
+	advflagcheck ADVF_OUTLET_SEEN
+	iftruefwd .Fishing
 	advflagcheck ADVF_SIGNAL_OFF
 	iffalse_jumpopenedtext OutletFisherAngryText
+	jumpopenedtext OutletFisherSeasonText
+.Fishing:
+	writethistext
+		text "Fisher: Try a rod"
+		line "along this bank."
+		para "There's Goldeen"
+		line "and Seaking now,"
+		cont "even this far"
+		cont "from the big lake."
+		done
+	promptbutton
+	advflagcheck ADVF_SIGNAL_OFF
+	iffalse_endtext
 	jumpopenedtext OutletFisherSeasonText
 
 

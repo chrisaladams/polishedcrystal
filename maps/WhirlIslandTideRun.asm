@@ -30,6 +30,7 @@ WhirlIslandTideRun_MapScriptHeader:
 	bg_event 15, 28, BGEVENT_READ, WhirlIslandTideRunWheelScript
 	bg_event 14, 15, BGEVENT_READ, WhirlIslandTideRunWheelScript
 	bg_event 10,  5, BGEVENT_READ, WhirlIslandTideRunWheelScript
+	bg_event  8,  5, BGEVENT_READ, WhirlIslandTideRunGaugeScript
 
 	def_object_events
 	object_event  9, 28, SPRITE_CHUCK, SPRITEMOVEDATA_STANDING_UP, 0, 0, -1, 0, OBJECTTYPE_SCRIPT, 0, WhirlIslandTideRunChuckScript, -1
@@ -56,6 +57,10 @@ WhirlIslandTideRunL2SouthScript:
 
 WhirlIslandTideRunWheelScript:
 	farsjump TideWheelFar
+
+WhirlIslandTideRunGaugeScript:
+	reward_point REWARD_WHIRL_LUGIA
+	end
 
 WhirlIslandTideRunChuckScript:
 	farsjump TideChuckFar

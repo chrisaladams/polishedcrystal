@@ -197,10 +197,13 @@ MortarKiyoMatFar:
 	closetext
 	advflagset ADVF_MORTAR_DONE
 	advflagset ADVF_NOTE_MORTAR_DONE
-	reward_point REWARD_MORTAR
 	end
 .Done:
-	jumpopenedtext MortarKiyoAfterText
+	writetext MortarKiyoAfterText
+	waitbutton
+	closetext
+	reward_point REWARD_MORTAR
+	end
 
 
 MortarKiyoInviteText:

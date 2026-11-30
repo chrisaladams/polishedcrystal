@@ -3,7 +3,7 @@ given; the six records are laid in an order that reads (the order depends on the
 waiting and carrying; the Archive answers; Hale and Molly remember it. Played by input; the map, position and earlier story flags are placed
 directly (INJECTED). Also guards the Elm research talk's forward jump (a build warning found while adding this)."""
 from qa.framework import qa_test
-from qa.gb import fixtures as F
+from qa.gb import fixtures as F, saves
 from qa.gb.consts import C, map_ids
 from qa.gb.sweep import set_facing
 from qa.tests.test_slice0 import flag, setflag, counter, raise_counter, new_game, mash
@@ -164,6 +164,101 @@ def archive_hale_invites_and_remembers(ctx):
     mash(g, 900, until=lambda g: g.rd('wScriptRunning') == 0)
     g.tick(60)
     ctx.expect(here(g) == map_ids('RUINS_OF_ALPH_RESEARCH_CENTER') and clean(g), 'after the Archive Hale should talk, not warp')
+
+
+def fossil_count(g):
+    return sum(g.rd('wItems', 2 * i + 1) for i in range(g.rd('wNumItems'))
+               if g.rd('wItems', 2 * i) == C['HELIX_FOSSIL'])
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.archive',), backends=('pyboy',),
+         provenance=PROVENANCE + '; earlier completion and Bag capacity injected', timeout=1800)
+def archive_exhibit_and_fossil_drawer(ctx):
+    g = after_reading(ctx, 'place')
+    center = 'RUINS_OF_ALPH_RESEARCH_CENTER'
+    collected = C['ADVF_ARCHIVE_FOSSIL_CLAIMED']
+    menu = {'opens': 0}
+
+    def opened(*args):
+        menu['opens'] += 1
+
+    g.hook('VerticalMenu', opened)
+
+    def exhibit():
+        F.teleport(g, *map_ids(center), 2, 3, settle=90)
+        set_facing(g, 'left')
+        menu['opens'] = 0
+        g.press('a', 4, 30)
+        return mash(g, 900, until=lambda g: menu['opens'] > 0)
+
+    def choose(option):
+        g.tick(30)
+        for _ in range(option - 1):
+            g.press('down', 4, 12)
+        g.press('a', 4, 30)
+
+    ctx.expect(not exhibit() and fossil_count(g) == 0, 'the fossil computer should keep its original paper before Archive completion')
+    mash(g, 400, until=clean, button='b')
+    setflag(g, C['ADVF_ARCHIVE_DONE'])
+    ctx.expect(exhibit(), 'an earlier completion should unlock the exhibit')
+    choose(2)
+    mash(g, 1000, until=lambda g: menu['opens'] == 2)
+    g.tick(30)
+    g.press('b', 4, 30)
+    mash(g, 500, until=clean, button='b')
+    n = C['EVENT_WALL_OPENED_IN_KABUTO_CHAMBER']
+    ctx.expect(here(g) == map_ids(center) and clean(g) and fossil_count(g) == 0
+               and not (g.rd('wEventFlags', n >> 3) & (1 << (n & 7))),
+               'the guide must leave the player, fossil and sealed wall as they were')
+
+    F.fill_item_pocket(g)
+    ctx.expect(exhibit(), 'the exhibit must remain available')
+    choose(3)
+    mash(g, 1200, until=clean)
+    ctx.expect(not flag(g, collected) and fossil_count(g) == 0, 'a full Bag consumed the fossil claim')
+    F.fill_item_pocket(g, slots_available=1)
+    ctx.expect(exhibit(), 'the exhibit should reopen after a full Bag')
+    choose(3)
+    mash(g, 1200, until=lambda g: flag(g, collected) and clean(g))
+    ctx.expect(flag(g, collected) and fossil_count(g) == 1, 'the drawer must grant one usable Helix Fossil on retry')
+    ctx.expect(exhibit(), 'taking the fossil should leave the exhibit open to visitors')
+    choose(3)
+    mash(g, 800, until=clean)
+    ctx.expect(fossil_count(g) == 1, 'the exhibit awarded the fossil twice')
+
+
+@qa_test(suites=('general', 'regression', 'full'), covers=('story.archive',), backends=('pyboy',),
+         provenance=PROVENANCE + '; full party and box directory injected', timeout=1800)
+def archive_fossil_revival_waits_for_space(ctx):
+    g = new_game(ctx)
+    saves.set_event(g, 'EVENT_RUINS_OF_ALPH_CLIMAX_DONE')
+    g.wr('wCurItem', C['HELIX_FOSSIL'])
+    g.wr('wItemQuantityChangeBuffer', 1)
+    g.call('ReceiveItem', hl=g.sym['wNumItems'][1])
+    for species in ('SENTRET', 'PIDGEY', 'HOOTHOOT', 'CATERPIE', 'WEEDLE'):
+        F.give_mon(g, C[species], 5)
+    for box in range(1, C['NUM_BOXES'] + 1):
+        bank, addr = g.sym[f'sNewBox{box}Entries']
+        for slot in range(C['MONS_PER_BOX']):
+            g.mem[bank, addr + slot] = 1
+
+    def scientist():
+        F.teleport(g, *map_ids('RUINS_OF_ALPH_RESEARCH_CENTER'), 1, 4, settle=90)
+        set_facing(g, 'left')
+        g.press('a', 4, 30)
+
+    scientist()
+    mash(g, 2300)
+    mash(g, 500, until=clean, button='b')
+    ctx.expect(clean(g) and g.rd('wPartyCount') == 6 and fossil_count(g) == 1,
+               'when the party and PC are full revival must leave the fossil usable')
+    g.wr('wPartyCount', 5)
+    scientist()
+    mash(g, 2200, until=lambda g: g.rd('wPartyCount') == 6)
+    mash(g, 800, until=clean, button='b')
+    ctx.expect(clean(g) and g.rd('wPartyMon6Species') == C['OMANYTE']
+               and g.rd('wPartyMon6Level') == 20 and fossil_count(g) == 0,
+               'revival should succeed and consume one fossil once the party has room')
 
 
 @qa_test(suites=('general', 'regression', 'full'), covers=('story.archive',), backends=('pyboy',), provenance=PROVENANCE, timeout=900)

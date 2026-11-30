@@ -2,7 +2,7 @@
 
 Review baseline: `d0f54a0`, November 29, 2026. Accepted as the technical foundation at `c0a5cb4`. The owner subsequently approved implementation with expanded rewards. See the [implementation record](v1-rewards-implementation.md) for current status. Effort ratings refer to implementation and verification on the existing engine. Source and emulator evidence are identified separately from playtest hypotheses. Adventure IDs follow the [existing inventory](review/adventure-inventory.md), which also indexes the underlying scripts and dialogue.
 
-> **Implementation status.** Reward claim retries and legendary acquisition history are implemented. The first Johto batch adds Protect, a Smoke Ball keepsake, Safeguard Slowpoke, Disable Horsea, the Agility Chinchou Egg and Kurt’s Dive Ball recipe. See the [implementation record](v1-rewards-implementation.md) for verified behavior and remaining work.
+> **Implementation status.** Reward claim retries, legendary acquisition history, Johto rewards, and Goldenrod's trophy case with six winner orders are implemented. Oak's Sammy reveal now completes independently of the original gift. The [implementation record](v1-rewards-implementation.md) has exact gates, stock, release validation and the Story Atlas data handoff. The review below preserves the original proposals.
 
 ## 1. Executive summary
 
@@ -263,7 +263,7 @@ Implement verified defects and migration infrastructure as reviewable increments
 
 ## 15. Remaining v1.0 release blockers
 
-1. Approve the reward and progression decisions and complete the approved v1 work. Confirm endings for existing content and every critical progress gate.
+1. Finish the remaining approved v1 work. Confirm endings for existing content and every critical progress gate.
 2. Verify and safely implement shared legendary acquisition history. Prove migration, recovery and old-save preservation before release.
 3. Normalize the Championship fixture and complete the ordinary gameplay and physical-cable prize/persistence tests. The synthetic first-save failure is confirmed, with no verified normal-path failure yet.
 4. Complete natural progression and encounter-frequency playtests, the complete applicable regression/general/direct-ROM suites and original GBC and physical-cable validation. Record exact target build and save versions.
