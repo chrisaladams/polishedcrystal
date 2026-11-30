@@ -1,0 +1,67 @@
+# Story Atlas Phase 1
+
+The Story Atlas is an optional view of the existing regional Town Map. It shows learned story locations and distinguishes available, active, completed and reward-pending stories from the same data the game already uses. The accepted rewards build at `3a63118` is the baseline.
+
+## Controls
+
+| Screen | Input | Action |
+|---|---|---|
+| Pokégear Map card or wall Town Map | Start | Open the Atlas in the current region. |
+| Ordinary map | Select | Open the existing Quest Map. |
+| Atlas | Left or Right | Cycle learned regions. Johto is always available. Kanto follows the first Fast Ship trip and the Orange Islands follow the Orange Ticket. The region the player is in is available. |
+| Atlas | Select | Open the icon and state key. |
+| Atlas key | B or Select | Return to the current Atlas region. |
+| Atlas | B or Start | Return to the ordinary map. Start also closes the Atlas directly from the key. |
+
+The map restores the previous cursor and player marker on exit. Ordinary Fly selection remains on the native map.
+
+## Story identities and predicates
+
+The banked [story and site table](../data/events/story_atlas.asm) defines 37 stable identities and 47 landmark entries. Additional sites may share an identity. The red pin also follows the current Johto or Kanto main destination from the existing Field Book lead. The first matching rule at each site determines its state. Representative gates are listed below, with all exact rule names in the table.
+
+| Icon and color | Identities | Progression and landmarks |
+|---|---|---|
+| Red flag | Johto, Kanto | The existing main lead points at its current destination. The first Elite Four win and Red's MysticTicket mark completion at Indigo Plateau and Mt. Silver. |
+| Gold feather | Awakening of Johto, Tin Tower vigil | Elm's notes and the feather and vigil flags govern New Bark and Tin Tower. |
+| Gold star | Entei, Raikou, Suicune, Tide Run | The beast story flags govern Burned Tower and Lake of Rage. Tide Run stages and the cache claim govern Whirl Islands. |
+| Green leaf | Charcoal Seasons, Fire Night, Well Before the Well, First Scale | Each echo begins with its own discovered or entered flag. Present-day resolution and the relevant claims govern Ilex, Burned Tower, Slowpoke Well and Dragon's Den. |
+| Amber rune | Secrets of Alph | Hale's introduction, the glyph, completed Archive and fossil claim govern the Ruins of Alph. |
+| Dark-purple R | Radio Tower, Rocket Research Station, Lake of Rage outlet | The Radio Tower Card Key and its clearance govern Goldenrod. The station and outlet discoveries and outcomes govern Lake of Rage. The rescued Grimer pin waits for Lance's debrief. |
+| Indigo dragon | Dragon Legacy | Trial of Breath opens the Dragon's Den pin. The festival closes the story and First Scale enables its unclaimed lesson. |
+| Blue exclamation | Sprout Tower bells, Kurt's kiln, Goldenrod lost and found, Dance Theatre, Cherrygrove bottles, National Park cartographer, Olivine wreck, Mt. Mortar training | Each local lead uses its own discovery and first milestone. Completion and any outstanding gift, encounter or lesson have separate conditions. |
+| Purple Unown eye | Spell of the Unown | Hale and the post-Red gate reveal Alph. Molly, Hale's rescue and the patch claim set the later states. |
+| Purple music note | Celebi: Voice of the Forest | Time travel and the post-Red gate reveal the Marauder at Ilex. Defeating him directs the pin to Pallet and Sammy's reveal and prize are tracked separately. |
+| Purple spiral | Mewtwo Strikes Back | Hale's rescue, the Marauder's defeat and a Cinnabar visit reveal the mansion. Reading the clone report reveals Cerulean Cave. The clone battle controls completion. |
+| Purple bolt | The Power of One | The Orange Ticket and Shamouti visit reveal the keeper. The briefing reveals the untuned beacons and the three tuned beacons reveal the shrine. Restoration closes the story there. |
+| Orange crown | Orange League | Shamouti opens the initial Crew leads. Valencia waits until the existing Ivy milestone. The Crew, Drake and the unclaimed prize govern Shamouti. |
+| Orange trophy | Rising Star, Rental, Kimono, Dragon Masters, Whirl Cup, local World Championship | Existing area visits and tournament gates control availability. Win records and pending prize flags control completion and reward markers. |
+| Orange crossed flags | Pallet Invitational | The existing Red, Orange League, movie and Whirl Cup prerequisites reveal Pallet. Its win event marks completion. |
+
+Undiscovered sites are hidden. A thin outline highlights an active marker, a muted gray check indicates completion, and a diamond and bottom line mark a waiting reward. The top-right corner means two or more discovered sites occupy the same tile. The tile shows the highest-priority state in this order: reward, active, available, complete. Art order breaks ties. Acquiring a legendary does not stand in for completing its story or collecting a reward.
+
+## Rendering and resource use
+
+The overlay draws over the original Town Map geometry and uses the original landmark coordinates. It recolors terrain with three background palettes and groups category inks into the other five. The 15 8×8 silhouettes and their state variants occupy 92 tiles, or 1,472 bytes, in the map's bank 1 tile space. Pins and the key do not use OAM. The modal reuses the Quest Map region byte, the existing tile and attribute buffers and the normal map palette restoration path.
+
+| Linked resource | Baseline `3a63118` | Atlas |
+|---|---:|---:|
+| ROMX | 2,161,030 B | 2,164,664 B (+3,634 B) |
+| ROM0 free | 146 B | 146 B |
+| WRAM0 free | 4 B | 4 B |
+| WRAMX free | 3,028 B | 3,028 B |
+| HRAM free | 5 B | 5 B |
+| SRAM free across four banks | 535 B | 535 B |
+
+The linked cartridge image remains 4 MiB MBC5. Used ROMX banks rose from 132 to 133. The overlay derives state on entry and region changes. It allocates no save bits.
+
+## Validation
+
+See the emulator scenes for [Johto](story-atlas/johto.png), [Kanto](story-atlas/kanto.png), [Orange Islands](story-atlas/orange.png) and the [icon key](story-atlas/key.png). These are captured from the running ROM at native resolution.
+
+The [focused emulator test](../utils/anime_events/test_story_atlas.py) opens the maps through button input after continuing an existing save. Story gates are staged in WRAM to exercise the relevant cases. It checks visibility, all four drawn states, pin priority, BG palette attributes and tile numbers, map and icon restoration, the wall map, ordinary Fly and an unchanged cartridge save.
+
+The Atlas and existing Quest Map play-throughs passed in PyBoy. The focused QA selections passed all three Adventure Album cases and the Field Book case. `make test` passed the debug and release builds, bank-call, SRAM layout, text width and palette checks, and direct ROM AI checks.
+
+## Remaining scope
+
+Shared markers identify a cluster without listing its stories. Completed pins use a common check. Local stories and cups share a category icon, while the four movies have distinct symbols. The World Championship pin tracks the local tournament. Linked-bracket leads remain available in the Quest Map. Filtering, story selection, chapter and hint views and Adventure Album navigation are later checkpoints. Original GBC display and color validation and the full milestone regression run remain open.

@@ -427,15 +427,27 @@ DrawLocalQuestMapPins:
 	ld [wQuestMapRegion], a
 	ld a, [wQuestMapMain]
 	call DrawQuestMapPins
-	hlcoord 3, 2
+	hlcoord 0, 2
 	ld de, .Hint
 	rst PlaceString
-	hlcoord 3, 2, wAttrmap
-	ld bc, 14
+	hlcoord 0, 2, wAttrmap
+	ld bc, SCREEN_WIDTH
 	xor a
 	rst ByteFill
 	ret
-.Hint: db "SELECT: Quests@"
+.Hint: db "SEL:Qst START:Atlas @"
+
+StoryAtlasMainLandmark:
+; e = the current main campaign destination, carry if there is one.
+	ld a, [wQuestMapMain]
+	cp QMAP_Alph ; movie entries use their own discovery and completion predicates
+	jr nc, .none
+	call QuestMapLocation
+	scf
+	ret
+.none
+	and a
+	ret
 
 ; Draw every open lead on this regional map, then its focus on top so two
 ; goals sharing a tile stay individually selectable without hiding the focus.

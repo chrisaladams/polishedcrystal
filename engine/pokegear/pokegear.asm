@@ -111,6 +111,7 @@ PokeGear:
 
 Pokegear_LoadGFX:
 	call ClearVBank1
+	farcall LoadStoryAtlasGFX
 	ld hl, TownMapGFX
 	ld de, vTiles2
 	ld a, BANK(TownMapGFX)
@@ -539,9 +540,15 @@ PokegearMap_OrangeMap:
 	call TownMap_GetOrangeLandmarkLimits
 PokegearMap_ContinueMap:
 	ldh a, [hJoyPressed]
-	and PAD_SELECT
-	jr z, .normal
+	bit B_PAD_SELECT, a
+	jr z, .start
 	farcall BrowseQuestMap
+	jr .restore_map
+.start
+	bit B_PAD_START, a
+	jr z, .normal
+	farcall BrowseStoryAtlas
+.restore_map
 	; Rebuild the original region, player and cursor before enabling Fly again.
 	ld a, [wJumptableIndex]
 	dec a
@@ -1268,10 +1275,17 @@ _TownMap:
 	and PAD_B
 	ret nz
 	ldh a, [hJoyPressed]
-	and PAD_SELECT
-	jr z, .move
+	bit B_PAD_SELECT, a
+	jr z, .start
 	push de
 	farcall BrowseQuestMap
+	jr .restore_map
+.start
+	bit B_PAD_START, a
+	jr z, .move
+	push de
+	farcall BrowseStoryAtlas
+.restore_map
 	call .InitTilemap
 	farcall DrawLocalQuestMapPins
 	call ApplyAttrAndTilemapInVBlank

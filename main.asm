@@ -425,6 +425,7 @@ INCLUDE "engine/pokegear/pokegear.asm"
 PUSHS
 SECTION "Quest Map", ROMX
 INCLUDE "engine/pokegear/quest_map.asm"
+INCLUDE "engine/pokegear/story_atlas.asm"
 POPS
 INCLUDE "engine/events/fish.asm"
 INCLUDE "engine/games/slot_machine.asm"
