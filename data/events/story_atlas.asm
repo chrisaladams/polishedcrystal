@@ -4,8 +4,9 @@
 MACRO atlas_story
 	const ATLAS_ID_\1
 	db \2
+	dw .\1
 ENDM
-StoryAtlasStoryIcons:
+StoryAtlasStories:
 	atlas_story JOHTO, ATLAS_FLAG
 	atlas_story KANTO, ATLAS_FLAG
 	atlas_story AWAKENING, ATLAS_FEATHER
@@ -44,8 +45,46 @@ StoryAtlasStoryIcons:
 	atlas_story PALLET_INVITATIONAL, ATLAS_FINALS
 	atlas_story RADIO_TOWER, ATLAS_ROCKET
 DEF ATLAS_NUM_STORIES EQU const_value
-	assert @ - StoryAtlasStoryIcons == ATLAS_NUM_STORIES
+	assert @ - StoryAtlasStories == 3 * ATLAS_NUM_STORIES
 PURGE atlas_story
+
+	atlas_caption .JOHTO, "Johto League"
+	atlas_caption .KANTO, "Kanto & Mt.Silver"
+	atlas_caption .AWAKENING, "Awakening of Johto"
+	atlas_caption .VIGIL, "Bell Tower Vigil"
+	atlas_caption .ENTEI, "Entei"
+	atlas_caption .RAIKOU, "Raikou"
+	atlas_caption .SUICUNE, "Suicune"
+	atlas_caption .CHARCOAL_SEASONS, "Charcoal Seasons"
+	atlas_caption .FIRE_NIGHT, "Fire Night"
+	atlas_caption .WELL_BEFORE_WELL, "Well Before the Well"
+	atlas_caption .FIRST_SCALE, "First Scale"
+	atlas_caption .ALPH, "Secrets of Alph"
+	atlas_caption .STATION, "Rocket Research Lab"
+	atlas_caption .OUTLET, "Lake of Rage Rescue"
+	atlas_caption .DRAGON_LEGACY, "Dragon Legacy"
+	atlas_caption .BELLS, "Sprout Tower Bells"
+	atlas_caption .KURT, "Kurt's Kiln"
+	atlas_caption .LOST_AND_FOUND, "Lost and Found"
+	atlas_caption .THEATRE, "Dance Theatre"
+	atlas_caption .BOTTLES, "Cherrygrove Bottles"
+	atlas_caption .PARK, "Park Cartographer"
+	atlas_caption .WRECK, "Olivine Wreck"
+	atlas_caption .MORTAR, "Mt.Mortar Training"
+	atlas_caption .TIDE_RUN, "Whirl Tide Run"
+	atlas_caption .SPELL_OF_THE_UNOWN, "Spell of the Unown"
+	atlas_caption .VOICE_OF_THE_FOREST, "Voice of the Forest"
+	atlas_caption .MEWTWO_STRIKES_BACK, "Mewtwo Strikes Back"
+	atlas_caption .POWER_OF_ONE, "The Power of One"
+	atlas_caption .ORANGE_LEAGUE, "Orange League"
+	atlas_caption .RISING_STAR, "Rising Star Cup"
+	atlas_caption .RENTAL, "Rental Cup"
+	atlas_caption .KIMONO, "Kimono Cup"
+	atlas_caption .DRAGON_CUP, "Dragon Masters Cup"
+	atlas_caption .WHIRL_CUP, "Whirl Cup"
+	atlas_caption .WORLD, "World Championship"
+	atlas_caption .PALLET_INVITATIONAL, "Pallet Invitational"
+	atlas_caption .RADIO_TOWER, "Radio Tower"
 
 MACRO atlas_site
 	assert \2 > SPECIAL_MAP && \2 < NUM_LANDMARKS

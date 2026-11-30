@@ -26,6 +26,30 @@ DEF ATLAS_NUM_ICONS EQU const_value
 DEF ATLAS_BANK1 EQU $08
 DEF ATLAS_ICON_STRIDE EQU ATLAS_NUM_ICONS * 2
 DEF ATLAS_KEY_STACK EQU $80
+DEF ATLAS_NO_FOCUS EQU $ff
+DEF ATLAS_STORY_ROWS EQU 6
+
+	const_def
+	const ATLAS_FILTER_ALL
+	const ATLAS_FILTER_MAIN
+	const ATLAS_FILTER_LEGENDS
+	const ATLAS_FILTER_ECHOES
+	const ATLAS_FILTER_RUINS
+	const ATLAS_FILTER_ROCKET
+	const ATLAS_FILTER_LOCAL
+	const ATLAS_FILTER_MOVIES
+	const ATLAS_FILTER_CUPS
+	const ATLAS_FILTER_KEY
+DEF ATLAS_FILTER_COUNT EQU const_value
+
+MACRO atlas_caption
+\1:	db \2, "@"
+	if _NARG == 3
+		assert @ - \1 <= \3 + 1
+	else
+		assert @ - \1 <= SCREEN_WIDTH + 1
+	endc
+ENDM
 
 LoadStoryAtlasGFX:
 ; Called by Pokegear_LoadGFX with LCD off.
@@ -35,12 +59,47 @@ LoadStoryAtlasGFX:
 	ld de, vTiles5
 	ld bc, StoryAtlasGFXEnd - StoryAtlasGFX
 	rst CopyBytes
+	ld hl, StoryAtlasGFX
+	ld de, vTiles4
+	ld b, (StoryAtlasGFXEnd - StoryAtlasGFX) / TILE_SIZE
+.focus_tile
+	; Ink the four unused corner pixels in a second copy of the pin art.
+	ld a, [hli]
+	or $81
+	ld [de], a
+	inc de
+	ld a, [hli]
+	or $81
+	ld [de], a
+	inc de
+	ld c, 12
+.middle
+	ld a, [hli]
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .middle
+	ld a, [hli]
+	or $81
+	ld [de], a
+	inc de
+	ld a, [hli]
+	or $81
+	ld [de], a
+	inc de
+	dec b
+	jr nz, .focus_tile
 	xor a
 	ldh [rVBK], a
 	ret
 
 BrowseStoryAtlas:
 	call ClearSprites
+	xor a
+	ld [wStoryAtlasFilter], a
+	dec a
+	ld [wStoryAtlasFocus], a
+	call ClearStoryAtlasSelection
 	ld a, [wPokegearMapPlayerIconLandmark]
 	ld e, a
 	call QuestMapGetRegion
@@ -58,11 +117,18 @@ BrowseStoryAtlas:
 	call DelayFrame
 	call GetJoypad
 	ldh a, [hJoyPressed]
-	and PAD_B | PAD_START
-	jr nz, .done
-	ldh a, [hJoyPressed]
+	bit B_PAD_START, a
+	jp nz, .done
+	bit B_PAD_B, a
+	jr nz, .back
 	bit B_PAD_SELECT, a
-	jr nz, .key
+	jr nz, .filters
+	bit B_PAD_A, a
+	jr nz, .stories
+	bit B_PAD_DOWN, a
+	jr nz, .next_pin
+	bit B_PAD_UP, a
+	jr nz, .previous_pin
 	ld b, 1
 	bit B_PAD_RIGHT, a
 	jr nz, .change
@@ -72,18 +138,34 @@ BrowseStoryAtlas:
 	jr z, .input
 .change
 	call ChangeStoryAtlasRegion
+	call ClearStoryAtlasSelection
 	jr .redraw
-
-.key
-	call DrawStoryAtlasKey
-.key_input
-	call DelayFrame
-	call GetJoypad
-	ldh a, [hJoyPressed]
-	bit B_PAD_START, a
-	jr nz, .done
-	and PAD_SELECT | PAD_B
-	jr z, .key_input
+.next_pin
+	ld b, 1
+	jr .move
+.previous_pin
+	ld b, -1
+.move
+	call MoveStoryAtlasPin
+	call UpdateStoryAtlas
+	jr .input
+.stories
+	ld a, [wStoryAtlasPinCount]
+	and a
+	jr z, .input
+	call BrowseStoryAtlasPin
+	jr c, .done
+	jr .redraw
+.filters
+	call BrowseStoryAtlasFilters
+	jr c, .done
+	jr .redraw
+.back
+	ld a, [wStoryAtlasFocus]
+	cp ATLAS_NO_FOCUS
+	jr z, .done
+	ld a, ATLAS_NO_FOCUS
+	ld [wStoryAtlasFocus], a
 	jr .redraw
 .done
 	ld a, CGB_POKEGEAR_PALS
@@ -181,30 +263,81 @@ DrawStoryAtlas:
 	ld bc, SCREEN_WIDTH
 	call ClearStoryAtlasRows
 	pop de
+	ld a, [wStoryAtlasFocus]
+	cp ATLAS_NO_FOCUS
+	jr nz, .story_title
+	ld a, [wStoryAtlasFilter]
+	and a
+	jr z, .title
+	call StoryAtlasFilterName
+	jr .title
+.story_title
+	call StoryAtlasStoryInfo
+.title
 	hlcoord 0, 0
 	rst PlaceString
 	hlcoord 0, 1
 	ld de, .Controls
 	rst PlaceString
+	xor a
+	ld [wStoryAtlasCollecting], a
+	call VisitStoryAtlasPins
+	call RestoreStoryAtlasPin
+	ld a, [wStoryAtlasPinCount]
+	and a
+	jr z, .empty
+	ld de, .Controls2
+	ld a, [wStoryAtlasFocus]
+	cp ATLAS_NO_FOCUS
+	jr z, .footer
+	ld de, .Focused
+	jr .footer
+.empty
+	ld de, .Empty
+	ld a, [wStoryAtlasFocus]
+	cp ATLAS_NO_FOCUS
+	jr z, .footer
+	ld de, .EmptyFocused
+.footer
 	hlcoord 0, 17
-	ld de, .Exit
 	rst PlaceString
+	jp UpdateStoryAtlas
 
+.TerrainPals: db 0, 0, 1, 2, 1, 2, 2, 2
+	atlas_caption .Johto, "Story Atlas / Johto"
+	atlas_caption .Kanto, "Story Atlas / Kanto"
+	atlas_caption .Orange, "Story Atlas / Orange"
+	atlas_caption .Controls, "◀▶ Region  SEL:Menu"
+	atlas_caption .Controls2, "▲▼ Pin A:Open B:Back"
+	atlas_caption .Focused, "▲▼ A:Open B:Clear"
+	atlas_caption .Empty, "No pins here. B:Back"
+	atlas_caption .EmptyFocused, "No pins here B:Clear"
+
+VisitStoryAtlasPins:
+; Both map and pin list use this same set of spoiler-gated records.
 	call StoryAtlasMainLandmark
 	jr nc, .stories
-	ld c, ATLAS_FLAG
+	call QuestMapGetRegion
+	ld hl, wQuestMapRegion
+	cp [hl]
+	jr nz, .stories
+	ld c, ATLAS_ID_JOHTO
+	and a
+	jr z, .main_state
+	ld c, ATLAS_ID_KANTO
+.main_state
 	eventflagcheck EVENT_GOT_A_POKEMON_FROM_ELM
 	ld a, ATLAS_AVAILABLE
 	jr z, .main
 	ld a, ATLAS_ACTIVE
 .main
-	call DrawStoryAtlasMarker
+	call VisitStoryAtlasPin
 .stories
 	ld hl, StoryAtlasSites
 .site
 	ld a, [hli]
 	cp -1
-	jp z, UpdateStoryAtlas
+	ret z
 	ld c, a
 	ld a, [hli]
 	ld e, a
@@ -228,13 +361,7 @@ DrawStoryAtlas:
 	pop de
 	and a
 	jr z, .next_site
-	push af
-	ld hl, StoryAtlasStoryIcons
-	ld b, 0
-	add hl, bc
-	ld c, [hl]
-	pop af
-	call DrawStoryAtlasLocalMarker
+	call VisitStoryAtlasPin
 .next_site
 	pop hl
 	jr .site
@@ -242,12 +369,64 @@ DrawStoryAtlas:
 	pop af
 	jr .site
 
-.TerrainPals: db 0, 0, 1, 2, 1, 2, 2, 2
-.Johto: db "Story Atlas / Johto@"
-.Kanto: db "Story Atlas / Kanto@"
-.Orange: db "Story Atlas / Orange@"
-.Controls: db "◀▶ Region  SEL:Key@"
-.Exit: db "B:Back@"
+VisitStoryAtlasPin:
+; A = state, C = story, E = landmark.
+	ld b, a
+	ld a, [wStoryAtlasFocus]
+	cp ATLAS_NO_FOCUS
+	jr z, .category
+	cp c
+	ret nz
+.category
+	push de
+	ld a, c
+	call StoryAtlasStoryInfo
+	pop de
+	ld d, a
+	ld a, [wStoryAtlasFilter]
+	and a
+	jr z, .visible
+	push de
+	ld e, d
+	ld d, 0
+	ld hl, .IconCategories
+	add hl, de
+	cp [hl]
+	pop de
+	ret nz
+.visible
+	ld a, [wStoryAtlasCollecting]
+	and a
+	jp nz, CollectStoryAtlasPin
+	ld a, b
+	ld c, d
+	jr DrawStoryAtlasMarker
+
+.IconCategories:
+	db ATLAS_FILTER_MAIN, ATLAS_FILTER_LEGENDS, ATLAS_FILTER_LEGENDS
+	db ATLAS_FILTER_ECHOES, ATLAS_FILTER_RUINS, ATLAS_FILTER_ROCKET
+	db ATLAS_FILTER_RUINS, ATLAS_FILTER_LOCAL
+	db ATLAS_FILTER_MOVIES, ATLAS_FILTER_MOVIES, ATLAS_FILTER_MOVIES, ATLAS_FILTER_MOVIES
+	db ATLAS_FILTER_CUPS, ATLAS_FILTER_CUPS, ATLAS_FILTER_CUPS
+	assert @ - .IconCategories == ATLAS_NUM_ICONS
+
+StoryAtlasStoryInfo:
+; A = story ID. Return A = icon, DE = name.
+	push bc
+	ld c, a
+	ld b, 0
+	ld h, b
+	ld l, c
+	add hl, bc
+	add hl, bc
+	ld bc, StoryAtlasStories
+	add hl, bc
+	ld a, [hli]
+	ld e, [hl]
+	inc hl
+	ld d, [hl]
+	pop bc
+	ret
 
 ClearStoryAtlasRows:
 	push hl
@@ -267,42 +446,11 @@ UpdateStoryAtlas:
 
 DrawStoryAtlasMarker:
 ; A is the state, C the icon, E the landmark.
-	push af
-	call QuestMapGetRegion
-	ld hl, wQuestMapRegion
-	cp [hl]
-	jr nz, .wrong_region
-	pop af
-DrawStoryAtlasLocalMarker:
 	push de
 	call StoryAtlasMarkerTile
 	pop de
-	farcall GetLandmarkCoords
-	ld a, d
-	sub 16
+	call StoryAtlasMarkerCoords
 	ret c
-	srl a
-	srl a
-	srl a
-	cp 2
-	ret c
-	cp 17
-	ret nc
-	push bc
-	hlcoord 0, 0
-	ld bc, SCREEN_WIDTH
-	rst AddNTimes
-	ld a, e
-	sub 8
-	srl a
-	srl a
-	srl a
-	cp SCREEN_WIDTH
-	pop bc
-	ret nc
-	ld e, a
-	ld d, 0
-	add hl, de
 	push hl
 	ld de, wAttrmap - wTilemap
 	add hl, de
@@ -325,8 +473,40 @@ DrawStoryAtlasLocalMarker:
 	ld a, c
 	ld [de], a
 	ret
-DrawStoryAtlasMarker.wrong_region:
-	pop af
+
+StoryAtlasMarkerCoords:
+; E = landmark. Return HL = map cell, carry outside the pin area.
+	push bc
+	farcall GetLandmarkCoords
+	ld a, d
+	sub 16
+	jr c, .outside
+	srl a
+	srl a
+	srl a
+	cp 2
+	jr c, .outside
+	cp 17
+	jr nc, .outside
+	hlcoord 0, 0
+	ld bc, SCREEN_WIDTH
+	rst AddNTimes
+	ld a, e
+	sub 8
+	srl a
+	srl a
+	srl a
+	cp SCREEN_WIDTH
+	jr nc, .outside
+	ld e, a
+	ld d, 0
+	add hl, de
+	pop bc
+	and a
+	ret
+.outside
+	pop bc
+	scf
 	ret
 
 StoryAtlasMarkerTile:
@@ -419,7 +599,7 @@ DrawStoryAtlasKey:
 	jr .entry
 
 .Title: db "Story Atlas Key@"
-.Back: db "B:Map    START:Back@"
+.Back: db "B:Menu   START:Back@"
 
 MACRO atlas_key
 	db \1, \2
@@ -602,5 +782,10 @@ StoryAtlasGFX:
 StoryAtlasGFXEnd:
 	assert StoryAtlasGFXEnd - StoryAtlasGFX == (2 + 3 * ATLAS_ICON_STRIDE) tiles
 	assert StoryAtlasGFXEnd - StoryAtlasGFX <= vBGMap2 - vTiles5
+	assert StoryAtlasGFXEnd - StoryAtlasGFX <= vTiles5 - vTiles4
 
+INCLUDE "engine/pokegear/story_atlas_menu.asm"
 INCLUDE "data/events/story_atlas.asm"
+PURGE atlas_caption
+	assert ATLAS_NUM_STORIES <= $40
+	assert ATLAS_NUM_STORIES <= wStoryAtlasPinStoriesEnd - wStoryAtlasPinStories

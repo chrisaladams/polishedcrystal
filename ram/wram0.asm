@@ -747,6 +747,18 @@ wQuestMapSelected:: db
 wQuestMapMain:: db
 wQuestMapRegion:: db
 wQuestMapLeads:: ds NUM_LANDMARKS ; goal table size is asserted against this capacity
+; Story Atlas modal. Keep this separate from the Quest Map's lead list.
+wStoryAtlasFilter:: db
+wStoryAtlasFocus:: db
+wStoryAtlasPin:: dw
+wStoryAtlasCollecting:: db
+wStoryAtlasPinLandmark:: db
+wStoryAtlasMenuCursor:: db
+wStoryAtlasMenuTop:: db
+wStoryAtlasPinCount:: db
+wStoryAtlasPinStories:: ds 40
+wStoryAtlasPinStoriesEnd::
+	assert @ <= STARTOF("Misc 404") + 404
 
 
 SECTION UNION "Misc 404", WRAM0

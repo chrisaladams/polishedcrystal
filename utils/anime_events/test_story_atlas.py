@@ -81,6 +81,42 @@ def main():
         y = (g.m[bank, addr + 1] - 16) // 8
         return y * 20 + x, y * 32 + x
 
+    def selected_pin():
+        return g.rd('wStoryAtlasPin') | g.rd('wStoryAtlasPin', 1) << 8
+
+    def select_pin(name):
+        target = g.addr('wTilemap', cell(name)[0])
+        for _ in range(47):
+            if selected_pin() == target:
+                return
+            g.press('down', 35)
+        raise AssertionError(f'could not select {name}')
+
+    def screen_text(expected, y, x=0):
+        def tile(char):
+            if char == ' ':
+                return 0x7f
+            return ord(char) + 0x3f
+
+        assert bytes(g.rd('wTilemap', y * 20 + x + i) for i in range(len(expected))) == bytes(
+            tile(char) for char in expected
+        ), expected
+
+    def choose_filter(index, screenshot=None):
+        g.press('select', 50)
+        screen_text('Story Atlas Menu', 0)
+        current = g.rd('wStoryAtlasMenuCursor')
+        assert g.rd('wTilemap', 20 * (current + 3)) == 0xf0
+        assert g.rd('wTilemap', 20 * (current + 3) + 1) == 0xec
+        steps = (index - current) % 10
+        direction = 'down' if steps <= 5 else 'up'
+        for _ in range(min(steps, 10 - steps)):
+            g.press(direction, 18)
+        assert g.rd('wStoryAtlasMenuCursor') == index
+        if screenshot:
+            shot(screenshot)
+        g.press('a', 55)
+
     def pin(name, icon=None, state='available', stacked=False):
         offset, vram_offset = cell(name)
         attr = g.rd('wAttrmap', offset)
@@ -94,6 +130,12 @@ def main():
             tile = 2 + (('available', 'active', 'reward').index(state) * len(ICONS) + icon_index) * 2
             expected = INKS[icon_index] | 8
         tile += int(stacked)
+        if selected_pin() == g.addr('wTilemap', offset):
+            original = bytes(g.m[1, 0x9000 + tile * 16 + i] for i in range(16))
+            framed = bytes(g.m[1, 0x8800 + tile * 16 + i] for i in range(16))
+            assert framed == bytes(value | 0x81 if i in (0, 1, 14, 15) else value
+                                   for i, value in enumerate(original))
+            tile |= 0x80
         assert (g.rd('wTilemap', offset), attr) == (tile, expected), (name, icon, state, g.rd('wTilemap', offset), attr)
         address = g.rd('hBGMapAddress') | g.rd('hBGMapAddress', 1) << 8
         assert g.m[0, address + vram_offset] == tile and g.m[1, address + vram_offset] == expected, name
@@ -126,6 +168,12 @@ def main():
         pin('GOLDENROD_CITY')
         g.press('right', 35)
         assert not g.rd('wQuestMapRegion'), 'undiscovered regions should be skipped'
+        choose_filter(7)  # Movie campaigns
+        screen_text('Movie campaigns', 0)
+        screen_text('No pins here', 17)
+        assert not selected_pin() and not g.rd('wStoryAtlasPinCount')
+        g.press('a', 35)
+        screen_text('Movie campaigns', 0)
         g.press('b', 85)
         assert original == bytes(g.rd('wTilemap', i) for i in range(360)), 'ordinary map was not restored'
         assert original_colors == bytes(g.rd('wBGPals2', i) for i in range(64))
@@ -182,9 +230,48 @@ def main():
         pin('BURNED_TOWER', 'leaf', stacked=True)
         pin('NATIONAL_PARK', 'trophy', stacked=True)
         shot('johto')
-        g.press('select', 60)
+        choose_filter(9)  # Icon and state key
+        screen_text('Story Atlas Key', 0, 3)
         shot('key')
         g.press('b', 60)
+        screen_text('Story Atlas Menu', 0)
+        g.press('b', 60)
+        pin('RUINS_OF_ALPH', 'rune', 'reward', stacked=True)
+        select_pin('RUINS_OF_ALPH')
+        pin('RUINS_OF_ALPH', 'rune', 'reward', stacked=True)
+        selected = selected_pin()
+        g.press('down', 35)
+        assert selected_pin() != selected
+        g.press('up', 35)
+        assert selected_pin() == selected
+        g.press('a', 55)
+        screen_text('Stories at this pin', 0)
+        screen_text('Ruins of Alph', 1)
+        assert g.rd('wAttrmap') == 0  # footer text must stay inside the tilemap
+        assert g.rd('wStoryAtlasPinCount') == 2
+        screen_text('Reward waiting', 4, 4)
+        screen_text('Secrets of Alph', 5)
+        screen_text('Completed', 6, 4)
+        screen_text('Spell of the Unown', 7)
+        shot('pin-stories')
+        g.press('down', 35)
+        g.press('a', 55)
+        screen_text('Spell of the Unown', 0)
+        pin('RUINS_OF_ALPH', 'unown', 'done')
+        pin('NATIONAL_PARK')
+        g.press('right', 55)
+        assert not selected_pin()
+        pin('CERULEAN_CAVE')
+        g.press('b', 55)  # clear the story focus in this region
+        pin('CERULEAN_CAVE', 'psychic', 'active')
+        g.press('left', 55)
+        choose_filter(5, 'filter-menu')  # Team Rocket
+        screen_text('Team Rocket', 0)
+        pin('GOLDENROD_CITY', 'rocket', 'done')
+        pin('NATIONAL_PARK')
+        pin('RUINS_OF_ALPH')
+        shot('rocket-filter')
+        choose_filter(0)
         pin('RUINS_OF_ALPH', 'rune', 'reward', stacked=True)
         g.press('right', 60)
         assert g.rd('wQuestMapRegion') == 1
@@ -213,6 +300,17 @@ def main():
         pin('LIGHTNING_ISLAND', 'beacon', 'active')
         pin('VALENCIA_ISLAND', 'crown')
         shot('orange')
+        select_pin('ICE_ISLAND')
+        g.press('a', 55)
+        screen_text('The Power of One', 5)
+        g.press('a', 55)
+        screen_text('The Power of One', 0)
+        pin('ICE_ISLAND', 'beacon', 'active')
+        pin('LIGHTNING_ISLAND', 'beacon', 'active')
+        pin('VALENCIA_ISLAND')
+        shot('power-of-one')
+        g.press('b', 60)
+        pin('VALENCIA_ISLAND', 'crown')
         g.press('b', 60)
         g.press('b', 80)
         event('TUNED_ICE_BEACON')
@@ -257,12 +355,13 @@ def main():
         g.press('a', 55)
         assert g.rd('wBGPals2') == atlas_paper[0], 'Atlas must not queue Fly'
         g.press('b', 90)
+        g.press('b', 90)
         assert g.rd('wTownMapCanFlyHere')
         g.press('a', 500)
         assert (g.rd('wMapGroup'), g.rd('wMapNumber')) == (constants['GROUP_NEW_BARK_TOWN'], constants['MAP_NEW_BARK_TOWN'])
     finally:
         g.pb.stop(save=False)
-    print('Story Atlas screens, state transitions, shared pins, visibility, controls, Fly and existing save passed')
+    print('Story Atlas filters, story focus, pin lists, states, regions, Fly and existing save passed')
 
 
 if __name__ == '__main__':
