@@ -4,7 +4,7 @@
 
 QA Phase 1 starts from `09ad50a03d371ef21bbcee1b2cc8cf1aaaff60f1` (Story Atlas Phase 3). The v1.0 scope is frozen. Existing Adventure Album and cinematics are covered by defect tests. Album integration, dedicated visual and cinematic passes, additional adventures and rewards, and all 2.1 work are deferred.
 
-The release verdict is **hold**. Emulator tests reproduced a field sprite allocation defect and a virtual link battle setup stall. The sprite write defect has a tested fix in this checkpoint. The link result still needs an independent backend or physical cable check.
+The release verdict is **hold** pending original GBC checks, including physical link cable testing, and the remaining QA gates below. Phase 1 corrected the sprite allocation overflow. Phase 2 corrected the battle setup stall in emulator reproduction.
 
 ## Build and memory
 
@@ -61,7 +61,7 @@ World scenario placements, follower species, starting save and optional event pr
 | P2 | **Rock Run can still drop rock graphics at saturation (L66).** | Replay the same crowded bend with the fix. The player and allocation guards pass. The analyzer still sees an omitted rock at (18,19), a collision-carrying object. This is distinct from the resolved overflow. |
 | P2 | **National Park cycling misses about one in three VBlanks (L67).** | Reproduced in the regular Park across morning, day and night. The timing is materially worse than walking or biking the control maps. Profiler results show missed frames even on steps with no spawn attempt or placement. |
 | P2 | **A wild Pokémon can spawn in Fuchsia’s isolated pond (L68).** | On the QA fix ROM, Continue from the postgame fixture and use the audit’s land placement at Fuchsia City (10,20). A water resident was allocated at (6,17). A permissive collision scan confirms that the pond has no land, border or direct warp access. The audit also flagged Beautiful Beach, Olivine Port and Vermilion Port on both ROMs. Those coastal findings remain candidates until Surf and adjoining-map access are tested in play. |
-| P0 candidate | **Virtual battle setup stalls after an asymmetric party exchange (L69).** | Both players enter the Colosseum. Side A reports a swap retry and receives a different header order, while B reaches the first battle action and waits. Reproduced with Standard rules on the frozen and prior release ROMs, and in the broad and dedicated World final on the frozen ROM. Neither build completed a shared action in these rehearsals. Both test peers still reached the Trade Center after World rules. |
+| P1 | **One console retries battle setup while the other enters the battle (L69).** | Phase 1 reproduced this in Standard and World. Phase 2 traced the split to the verdict parser after a successful party exchange. The corrected reader accepts the observed framing and both consoles complete the battle in emulator tests. Physical cable verification remains open. |
 
 ### Fix applied
 
@@ -90,11 +90,54 @@ The new suites cover the earlier Lake of Rage and Rising Star fixes, bag-full cl
 
 ### Virtual cable and other limitations
 
-The first cable invocation found source files for an unbuilt serial extension. The reruns used the available compiled lockstep cable. It emits a PyBoy binary-layout warning for `SerialSharedMemory`. The same setup passed the dedicated Championship desk disconnect/retry, all seven quick byte-cut and reconnect cases, and post-Championship Trade Center entry. Stock and World battles reproduced the asymmetric setup issue. Save-based Championship prize and bracket checks passed. This evidence leaves the serial backend and the game's synchronization logic as separate suspects. Earlier dedicated linked finals are recorded in the [rewards implementation](v1-rewards-implementation.md#championship-evidence).
+Phase 1 used the compiled PyBoy lockstep cable. Championship desk disconnect and reconnect, all seven quick byte cuts, and post-Championship Trade Center entry passed. Stock and World battles reproduced the asymmetric setup issue. Earlier successful linked finals are recorded in the [rewards implementation](v1-rewards-implementation.md#championship-evidence).
+
+## QA Phase 2 — multiplayer synchronization
+
+The comparison starts at `640b875f84bdbef1d79cefaeb632aa0dd4bd2b13`, which includes the Phase 1 sprite correction. Both builds use RGBDS 1.0.4 and produce 4 MiB MBC5 ROMs.
+
+| Image | SHA-1 | SHA-256 |
+|---|---|---|
+| `640b875` release | `0485cf562d4a866716d285fa39aa9bde64259a5b` | `df2b0b620e7e930b4853b8d4c065228806b4d3c9e5c50134458b471ed0465bb6` |
+| `640b875` debug | `aedbfe6ddd2d7ace66b4827a3ed2ab7bf6310e35` | `08697ced354097db5a158acc6b72828de46b73c44ad7d73d4d733daf66ef9e9a` |
+| Phase 2 release | `3de70249371615a1f1e79e18361b92ab19aa8992` | `fe902b2bc4d45f57d7abe2bdb3b64b4fc58fbfe7e4271361f209c9da6ee90e1c` |
+| Phase 2 debug | `1ee934e87c316e35fa5c204832531da281ec9850` | `3c0e969e0f84b8c5d71136be60f5382588ba44ff97c782d54b4184129de7510d` |
+
+ROMX grows by 24 bytes in both variants. Free space across the 133 occupied ROMX banks is 6,657 B in release and 6,539 B in debug. ROM0 has 143 B free, WRAM0 4 B, WRAMX 3,028 B, HRAM 5 B and SRAM 535 B. All RAM allocations are unchanged. The change runs once per setup attempt and adds no work to the battle turn or overworld loops. The existing same-build battle check still applies. Plan to update both cartridges together for battles. The packet format and trade version are unchanged.
+
+### First divergence and correction
+
+`LINKTEST_TRACE_SETUP=1` reproduced the `640b875` stall in Standard and World under PyBoy 2.9.0. Side A drove the clock (`hSerialConnectionStatus=$02`), side B listened (`$01`). Registration and the party swap completed. Each side received the other's sent-party and received-party fingerprints in the expected mirrored order. Both random-number fingerprints matched and both local verdicts were `$1A`.
+
+| `640b875` Standard verdict | Side A, clock | Side B, external |
+|---|---|---|
+| Sent after framing | `1a 1a 1a 1a` | `1a 1a 1a 1a` |
+| Received prefix and verdict | `fe fd fd fd fd fd fd 1a 1a 1a 1a` | `fd fd fd fd fd fd 1a 1a 1a 1a` |
+| First byte examined by old parser | `fe` | `1a` |
+| Setup outcome | Zero approvals, one swap retry | Four approvals, enters battle |
+| Action exchange entered | 0 | 1 |
+
+The title used `$FE` as the serial no-data value. `LinkFailsafe_VerifySetup` skipped only `$FD` preambles before counting four verdict copies. An `$FE` at the start made it count the framing instead of the approvals. Both sides had switched from serial-only interrupts to serial and VBlank by the count. A retried the initial exchange while B waited in the first action. The Phase 2 reader skips leading `$FD` and `$FE` only while four verdict bytes still fit in the received buffer. It still requires at least three approvals and a successful local verdict. Send bytes, interrupt handling, retries and timeouts retain their existing rules.
+
+The PyBoy cable build imports a `SerialSharedMemory` object of 144 bytes where some compiled modules expect 112. The extension adds lockstep fields after the original fields. The warning and the leading `$FE` both remain on the successful PyBoy comparison, isolating the ROM's response to the byte. A separate SameBoy `ea667ad` CGB-E run interleaved two cores by instruction and clocked the cable one bit at a time through its serial callbacks. Both ROMs passed clean Standard setup in that run. Injecting the observed prefix into the clock side's receive buffer reproduced the retry/action split on `640b875` and passed with the correction, without PyBoy or its ABI warning. This isolates the parser defect. The origin and frequency of an unsolicited `$FE` on a physical cable remain unmeasured.
+
+### Focused results
+
+| Check | Result |
+|---|---|
+| Before and after, PyBoy | `640b875` Standard and World each stalled at 0/1 action entries. The corrected ROM received the same prefix and reached 2/2 in both short replays. Adding another `$FE` with the harness hook reproduced the split on the baseline and passed on the fix. Standard on `3a63118` reached 1/1 in one control and stalled at 0/1 in another. |
+| Complete battles, PyBoy | Standard 29, Random 33, Rising Star 19, Unrestricted 43, World 35 matched action exchanges. Both parties restored in every run. Normal, Rising Star, Unrestricted and World kept the other player's team under the correct Friend Battle rules. Random kept neither team. |
+| Timing and reconnect, PyBoy | Standard resumed with 7, 5 and 7 mirrored exchanges after 12-, 240- and 1,100-frame cuts. The long cut produced a cable-out notice on the clock side and a waiting notice on the peer. Both resumed after reconnection. Both desks refused a format mismatch and a mixed-build battle. Standard paired actions passed with different previous formats (`world,random`). |
+| Championship, PyBoy | The full suite and all seven quick cuts finished with zero reported problems. The full suite used Cable Club registration, a linked final, prize claim and reload, linked plaque, duplicate prevention and reconnects. It also exercised offline and mismatched opponents, one-sided record copies and a noisy desk session followed by a clean one. The prize test passed on first-career and established saves, including solo/linked plaque distinction, dirty or interrupted save scenarios, full Bag retry and backup recovery. |
+| Trade and prior saves, PyBoy | Squirtle and Totodile swapped through the real trade menu on first-career saves and on linked finalists with different previous formats (`world,normal`). Both parties matched the expected primary and backup save data. The established-career fixtures include a linked winner with an open prize claim. A third trade completed with one console on `640b875` and one on Phase 2. |
+| Direct ROM and save checks | All `make test` checks passed. Nine verdict packets passed on release and debug, including the observed framing, a damaged verdict copy, rejected verdicts, truncation and the buffer boundary. Desk link checks, options, format rules, Friend records and battles, cup eligibility, bracket and World plan checks passed. The Random generator passed 300 teams. Three legendary tests passed, including the real trade save routine with staged ownership. The layout check found zero moved or removed symbols in 1,513 checks. |
+| Independent emulator, SameBoy CGB-E | Clean Standard reached two mirrored actions on each build, and the fixed World final reached 2/2. With the prefix injected in Standard, `640b875` stalled at 0/1 and Phase 2 reached 2/2. This was a receive-buffer injection after the serial transfer. |
+
+Linked desk, trade and battle inputs run against the actual UI. The test saves use injected teams and progression gates. Friend Battle and offline Championship tests stage teams or battle outcomes. Direct packet and power-loss tests stage data at the affected boundaries. The harness now releases its lockstep wait if a worker fails. With a missing save on A, B exited and the runner reported the error. Mid-battle waiting is the existing design after a sustained cable disconnection. The native action exchange resumes when the line returns and has no automatic exit. See [link harness commands and the physical cable procedure](../utils/linktest/README.md).
 
 ## Remaining release work
 
-1. Reproduce Standard and World final setup with an independent accurate cable backend or two physical consoles. Verify shared actions, retries, disconnects, prize claim and reconnect before signing off on multiplayer.
+1. Run the physical GBC cable procedure. L69 is fixed in the emulator cases and remains a physical release validation gate. Confirm two-sided exit and reconnect after a sustained cable interruption and validate save and prize behavior on the target cartridge.
 2. Repeat the Training Falls approach, Lake of Rage and Rising Star on original GBC hardware. Check the remaining Rock Run graphics saturation and inspect OAM priority under real scanline limits.
 3. Profile National Park cycling on hardware. Reproduce the Fuchsia pond from a normal approach and check the three coastal candidates by Surf across connections, preserving the six graphical wild slots.
 4. Play through New Bark, Johto, Kanto, the four movies, the Orange Islands and Pallet on a normal save. Include repeat captures and release/trade cases for the legendary ledger, an older-save upgrade, reward pickup with full inventory and an actual linked tournament prize save. Confirm cart save/reset, backup recovery, clock, sprites, and scene handoff on the target cartridge.

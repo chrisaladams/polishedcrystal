@@ -127,6 +127,43 @@ class Side:
             if label in sym:
                 self.pb.hook_register(*sym[label], lambda _, label=label: self.say(
                     f'    (trace) {label}' + (f' (session byte {self.desk_bytes})' if self.desk_bytes is not None else '')), None)
+        if os.environ.get('LINKTEST_TRACE_SETUP'):
+            for label in ('LinkFailsafe_VerifySetup.save_verdict', 'LinkFailsafe_VerifySetup.verdict',
+                          'LinkFailsafe_VerifySetup.count_ok', 'LinkFailsafe_VerifySetup.failed',
+                          'Gen2ToGen2LinkComms.setup_ok'):
+                if label in sym:
+                    self.pb.hook_register(*sym[label], lambda _, label=label: self.trace_setup(label), None)
+        if os.environ.get('LINKTEST_INJECT_VERDICT_PREFIX'):
+            check = 'LinkFailsafe_VerifySetup.CheckPeerVerdict'
+            parser = check if check in sym else 'LinkFailsafe_VerifySetup.SkipPreamble'
+            self.pb.hook_register(*sym[parser], lambda _: self.inject_verdict_prefix(parser == check), None)
+
+    def trace_setup(self, label):
+        regs = self.pb.register_file
+        first_copy = label.endswith('.count_ok') and regs.B == 4
+        if label.endswith('.count_ok') and not first_copy:
+            return
+        offset = 64 * self.slot
+        cycle = int.from_bytes(self.cable.mm[offset:offset + 8], 'little')
+        self.say(f'    setup {cycle} {label}: A={regs.A:02x} BC={regs.B:02x}{regs.C:02x}'
+                 f' clock={self.rd("hSerialConnectionStatus"):02x} SC={self.mem[0xff02]:02x}'
+                 f' IF={self.mem[0xff0f]:02x} IE={self.mem[0xffff]:02x}'
+                 f' tries={self.rd("wLinkSetupTries")} local={self.rd("wLinkSetupFailed"):02x}')
+        if label.endswith('.verdict') or first_copy:
+            prefix = 'wLinkVerdict' if first_copy else 'wLinkCheck'
+            count = self.sym[prefix + 'Recv'][1] - self.sym[prefix + 'Send'][1]
+            for name in (prefix + 'Send', prefix + 'Recv'):
+                self.say(f'      {name}: ' + bytes(self.rd(name, k) for k in range(count)).hex(' '))
+
+    def inject_verdict_prefix(self, fixed_parser):
+        start = self.sym['wLinkVerdictRecv'][1]
+        # The old parser also skips the fingerprint preamble. Leave it alone.
+        regs = self.pb.register_file
+        if self.rd('hSerialConnectionStatus') != 2 or (not fixed_parser and (regs.D << 8 | regs.E) != start):
+            return
+        end = start + (start - self.sym['wLinkVerdictSend'][1])
+        self.mem[start:end] = [0xfe] + self.mem[start:end - 1]
+        self.say('    (test) added a leading serial no-data byte to the received verdict')
 
     # ---- memory helpers
     def rd(self, name, k=0):
@@ -427,6 +464,8 @@ class Side:
             if getattr(self, 'trade', False) and here == TRADE_CENTER:
                 self.tick(200)
                 self.shot('trade_center')
+                if self.trade_first:
+                    return self.exchange_first_trade(deadline)
                 return 'in the Trade Center'
             if in_battle:
                 state = 'battle'
@@ -520,7 +559,7 @@ class Side:
         """Walk to the free seat at the table and press A."""
         self.tick(120)
         x, y = self.rd('wXCoord'), self.rd('wYCoord')
-        self.say(f'in colosseum at {x},{y}')
+        self.say(f'in link room at {x},{y}')
         # the table is at x=4..5, y=4. The friend stands on one side
         # (Special_CableClubCheckWhichChris): the external-clock player sits
         # on the right facing left, the clock player on the left facing right
@@ -541,14 +580,41 @@ class Side:
         self.say(f'seated at {self.rd("wXCoord")},{self.rd("wYCoord")} facing {face}')
         self.press('a', 60)
 
+    def exchange_first_trade(self, deadline):
+        """Trade two distinct, non-evolving leads by input on disposable saves."""
+        self.seat()
+        while 'Summary   Trade' not in self.screen()[16]:
+            if time.time() >= deadline:
+                return 'timeout: trade selection'
+            if 'Cancel' in self.screen()[17]:
+                self.press('a', 12)
+            else:
+                self.tick(12)
+        incoming = tuple(self.rd('wOTPartyMon1' + field) for field in ('Species', 'Form', 'Level'))
+        expected = self.party_before['mons'][1:] + [incoming]
+        self.press('right', 12)
+        self.press('a', 30)
+        while 'Cancel' not in self.screen()[10]:
+            if time.time() >= deadline:
+                return 'timeout: trade confirmation'
+            self.tick(12)
+        self.press('a', 30)
+        while time.time() < deadline:
+            if 'Cancel' in self.screen()[17] and self.party_ids()['mons'] == expected:
+                self.say(f'trade complete: {self.party_before["mons"][0]} sent, {incoming} received')
+                return 'trade complete'
+            self.tick(12)
+        return 'timeout: trade completion or expected party missing'
+
 
 def worker(name, rom, sav, symp, cable, slot, out, turns, seconds, corrupt, seed, q, noise_setup,
            desync_at=0, shot_every=5, unplug=(0, 0, 0), rules='normal', force_moves=None,
            party_size=None, expect_rejection=False, noise_desk=False, day=None, trade=False, last_rules=None,
-           world_unplug=None, unplug_desk=(0, 0)):
+           world_unplug=None, unplug_desk=(0, 0), trade_first=False):
     try:
         s = Side(name, rom, sav, load_sym(symp), cable, slot, out, corrupt, seed, noise_setup)
         s.trade = trade
+        s.trade_first = trade_first
         s.last_rules = last_rules
         s.noise_desk = noise_desk
         if day is not None:
@@ -566,7 +632,7 @@ def worker(name, rom, sav, symp, cable, slot, out, turns, seconds, corrupt, seed
         result = s.run(turns, time.time() + seconds)
         # (a session that ends at the desk doesn't stop the other side early)
         if not (expect_rejection and result.startswith('rejected:')) and not result.startswith('desk:') \
-                and not result.startswith('in the Trade Center'):
+                and result not in ('in the Trade Center', 'trade complete'):
             cable.mm[127] = 1
         s.tick(120)
         s.dump_sram(sav)
@@ -577,6 +643,8 @@ def worker(name, rom, sav, symp, cable, slot, out, turns, seconds, corrupt, seed
         cable.mm[127] = 1
         import traceback
         q.put((name, 'error: ' + traceback.format_exc(), [], 0, {}))
+    finally:
+        cable.mm[64 * slot + 12] = 0  # release the other core's lockstep wait even on error
 
 
 FRIEND_TEAM_LENGTH = 16 + 20 * 6  # (constants/serial_constants.asm)
@@ -640,6 +708,8 @@ def main():
     ap.add_argument('--day-b', type=int, default=None, help="set side B's clock to this day")
     ap.add_argument('--trade', action='store_true',
                     help='go to the trade desk instead: both should reach the Trade Center')
+    ap.add_argument('--trade-first', action='store_true',
+                    help='with --trade, also exchange distinct first party members that do not evolve')
     ap.add_argument('--last-rules', default=None,
                     help="each cartridge's last battle rules (as --rules: one, or A,B), set at boot")
     ap.add_argument('--seed', type=int, default=1)
@@ -653,6 +723,8 @@ def main():
         ap.error('invalid --last-rules')
     if args.world_unplug and (any(rule != 'world' for rule in formats) or args.trade or args.unplug):
         ap.error('--world-unplug needs Championship rules on both sides and no other unplug')
+    if args.trade_first and not args.trade:
+        ap.error('--trade-first needs --trade')
     os.makedirs(args.out, exist_ok=True)
     force_ids = None
     if args.force_moves:
@@ -679,7 +751,7 @@ def main():
                                             args.trade, (last_rules * 2)[slot],
                                             args.world_unplug if not slot else None,
                                             tuple(map(int, args.unplug_desk.split(','))) if args.unplug_desk
-                                            and not slot else (0, 0)))
+                                            and not slot else (0, 0), args.trade_first))
         p.start()
         ctx_procs.append(p)
     res = {}
@@ -702,9 +774,10 @@ def main():
         print(f'Expected both desks to report {wanted}.')
         return 1
     if args.trade:
-        if all(res[name][0].startswith('in the Trade Center') for name in 'AB'):
+        wanted = 'trade complete' if args.trade_first else 'in the Trade Center'
+        if all(res[name][0].startswith(wanted) for name in 'AB'):
             return 0
-        print('Expected both sides to reach the Trade Center.')
+        print(f'Expected both sides to report {wanted}.')
         return 1
     if args.world_unplug:
         if all(res[name][0].startswith('desk: interrupted') and not res[name][1] for name in 'AB'):

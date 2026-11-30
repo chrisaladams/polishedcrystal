@@ -182,8 +182,26 @@ LinkFailsafe_VerifySetup::
 
 	; the other game is happy if most of its verdict copies say so (one bad
 	; byte mustn't make the two games decide differently)
+	call .CheckPeerVerdict
+	jr c, .failed
+	ld a, [wLinkSetupFailed]
+	cp LINK_CHECK_OK
+	jr nz, .failed
+	xor a
+	ld [wLinkSetupFailed], a
+	ld [wLinkSetupTries], a
+	ret
+
+.failed
+	ld a, 1
+	ld [wLinkSetupFailed], a
+	ret
+
+.CheckPeerVerdict:
+; Carry if there is no complete verdict or fewer than three OK copies.
 	ld de, wLinkVerdictRecv
-	call .SkipPreamble
+	call .FindVerdict
+	ret c
 	ld b, LINK_VERDICT_COPIES
 	ld c, 0
 .count_ok
@@ -197,18 +215,27 @@ LinkFailsafe_VerifySetup::
 	jr nz, .count_ok
 	ld a, c
 	cp LINK_VERDICT_COPIES - 1
-	jr c, .failed
-	ld a, [wLinkSetupFailed]
-	cp LINK_CHECK_OK
-	jr nz, .failed
-	xor a
-	ld [wLinkSetupFailed], a
-	ld [wLinkSetupTries], a
 	ret
 
-.failed
-	ld a, 1
-	ld [wLinkSetupFailed], a
+.FindVerdict:
+; A serial interrupt can still have the no-data byte queued in rSB when the
+; clock side gets the peer's preamble. Skip it and any preamble bytes, with
+; enough room left in the packet for every verdict copy.
+	ld b, LINK_VERDICT_LENGTH - LINK_VERDICT_COPIES + 1
+.verdict_prefix
+	ld a, [de]
+	cp SERIAL_PREAMBLE_BYTE
+	jr z, .skip_verdict_prefix
+	cp SERIAL_NO_DATA_BYTE
+	jr nz, .verdict_found
+.skip_verdict_prefix
+	inc de
+	dec b
+	jr nz, .verdict_prefix
+	scf
+	ret
+.verdict_found
+	and a
 	ret
 
 .PutNybbles:
