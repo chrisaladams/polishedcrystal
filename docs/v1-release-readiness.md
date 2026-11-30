@@ -175,6 +175,24 @@ The rebuilt release passed all 11 supported Mortar regressions, the direct OAM a
 
 National Park cycling (L67), aquatic placement (L68), the natural campaign playthrough, and original hardware checks are still open. They do not prevent an ordinary supervised playtest. Stop and preserve the save copy if physical testing finds corruption or a repeatable crash.
 
+### Hardware playtest sign-off — 2026-11-30
+
+The source for this candidate is tagged `v1.0-hardware-playtest-2026-11-30`. Two clean builds from `004b711a6b3b2100bc9aa5c59d1067b24b655ba3` produced the Phase 3 SHA-256 above byte for byte. The sign-off commit changes documentation only. The exact local copy is `polishedcrystal-3.2.3-hardware-playtest-2026-11-30.gbc`.
+
+Build with RGBDS 1.0.4. Pin the title-screen copyright year so the hash remains reproducible after 2026.
+
+```sh
+make tidy && make -j8 crystal 'COPYRIGHT=@2026 RANGI42 v3.2.3'
+shasum -a 256 polishedcrystal-3.2.3.gbc
+```
+
+- **Release configuration.** The clean build used the standard `crystal` assembler flags. The release symbols and data confirmed normal options and bedroom radio behavior and exclusion of the debug walk-through-walls branch. Debug grants and battle diagnostics are assembly-time gated. Wild profiling, serial fault injection and scenario staging run in host-side test tools.
+- **Cartridge and clock.** The header and checksums matched the table above. Direct PyBoy mapper checks selected five ROM banks including `$80` and `$FF` and independently wrote and read all four SRAM banks. The legacy hardware-clock, software-clock and backup-save fixtures passed the software clock test.
+- **Save continuity.** The SRAM audit found zero moved or removed labels. A Phase 2 save at the Training Falls bend passed button-driven Continue, Start-menu Save, power cycle and Continue with the same player ID, party size, lead species and level, and position. The candidate's input-only starter save also loaded at Elm's Lab with its level 5 Cyndaquil. Three targeted legendary migration, recovery and acquisition-history regressions passed, including simulated backup recovery. Keep an untouched copy of the 32 KiB save before flashing or upgrading.
+- **Known issues.** Cycling can stutter in National Park (L67). Wild Pokémon can appear in an isolated Fuchsia pond (L68). The Tide Run Lugia scene and Dance Theatre performance can reach the scanline sprite limit (L57, L58). Cutting power during a Friend Team update can lose that cached opponent team (L3); battling that friend again restores the cache.
+
+The focused review found no known open issue that invalidates ordinary solo progress. Original GBC cartridge retention, actual cable behavior and a full natural campaign remain release validation gates. This checkpoint is the hardware playtest candidate.
+
 ## Remaining release work
 
 1. Run the physical GBC cable procedure. L69 is fixed in the emulator cases and remains a physical release validation gate. Confirm two-sided exit and reconnect after a sustained cable interruption and validate save and prize behavior on the target cartridge.
