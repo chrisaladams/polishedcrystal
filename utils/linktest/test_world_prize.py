@@ -49,7 +49,8 @@ K = rgbasm_values(['WORLD_LINK_ID', 'WORLD_LINK_SEED', 'WORLD_LINK_HALF', 'WORLD
                    'WORLDDESK_CLAIMED', 'WORLDDESK_NONE', 'CUPWON_WORLD_F', 'MAX_ITEMS', 'MAX_ITEM_STACK',
                    'BIG_NUGGET', 'BOTTLE_CAP', 'ABILITYPATCH', 'EVENT_WORLD_CUP_PRIZE_PENDING',
                    'ADVF_WORLD_LINK_WIN', 'ADVF_WORLD_SOLO_WIN',
-                   'WORLDLINK_QUARTERFINAL', 'WORLDDESK_QUARTERFINAL', 'WORLD_LINK_NEW_GAME_MARK'], None)
+                   'WORLDLINK_QUARTERFINAL', 'WORLDDESK_QUARTERFINAL', 'WORLDLINK_FINAL',
+                   'WORLD_LINK_NEW_GAME_MARK', 'LINK_RULE_WORLD'], None)
 
 
 def check(cond, where, what):
@@ -126,6 +127,19 @@ def main():
     out = os.path.join(os.path.dirname(os.path.abspath(sav)), 'world_prize')
     os.makedirs(out, exist_ok=True)
     ID, OTHER = 0x4321, 0x5555
+    mark = (K['WORLD_LINK_NEW_GAME_MARK'], 0, 0)
+
+    # An earlier first-save fixture can still have a saved New Game marker.
+    # Let the game save it as the current career before staging a finished
+    # bracket. The cases below set the marker explicitly when testing it.
+    baseline = Desk(sav)
+    if baseline.receipt()[0] == K['WORLD_LINK_NEW_GAME_MARK']:
+        baseline.game_save()
+        sav = baseline.save(os.path.join(out, 'current_career.sav'))
+        reloaded = Desk(sav)
+        check(reloaded.receipt() == (0, 0, 0), 'fixture', 'the first-save marker survived the career save')
+        reloaded.g.pb.stop(save=False)
+    baseline.g.pb.stop(save=False)
 
     # the routines
     d = Desk(sav)
@@ -144,6 +158,28 @@ def main():
     d.call('WorldLinkCommitClaim')
     check(d.closed(), 'routines', 'not closed with its receipt')
     check(d.call('WorldLinkOpponent') == K['WORLDDESK_NONE'], 'routines', 'a closed bracket still offered')
+    d.g.pb.stop(save=False)
+
+    # Reproduce the current career that Continues before the final. The
+    # Cable Club saves while the bracket is still active, and the native
+    # battle result advances only the bracket on the cartridge.
+    d = Desk(sav)
+    d.set_receipt(mark)
+    d.make_record(ID, status=K['WORLDLINK_FINAL'])
+    d.cup_won(False)
+    d.game_save()
+    d.g.wr('wLinkBattleRules', K['LINK_RULE_WORLD'])
+    d.g.wr('wBattleResult', 0)  # won the battle
+    d.call('WorldLinkFinalResult')
+    post_final = d.save(os.path.join(out, 'first_career_final.sav'))
+    d.g.pb.stop(save=False)
+    d = Desk(post_final)
+    where = 'current adventure, reset after final'
+    check(d.record()['status'] == K['WORLDLINK_CHAMPION'] and d.receipt() == (0, 0, 0),
+          where, 'the pre-final save retained a New Game marker')
+    d.visit()
+    check(d.items('ABILITYPATCH') == 1 and d.event('ADVF_WORLD_LINK_WIN', 'wAdventureFlags'), where,
+          'Indigo did not grant the latest champion their prize and trophy')
     d.g.pb.stop(save=False)
 
     # the desk: a repeat win with a full Bag, then room, then saving
@@ -249,7 +285,6 @@ def main():
     # the previous trainer's finished bracket: not offered, closed at the
     # first save (here a champion's, left open as by a power cut after its
     # prize was saved, and a runner-up's)
-    mark = (K['WORLD_LINK_NEW_GAME_MARK'], 0, 0)
     for status in ('WORLDLINK_CHAMPION', 'WORLDLINK_RUNNER_UP'):
         where = f'new adventure, {status[10:].lower()}'
         d = Desk(sav)

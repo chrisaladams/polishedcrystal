@@ -672,6 +672,25 @@ WorldLinkHasReceipt:
 	cp [hl]
 	ret
 
+WorldLinkPrepareSave::
+; Keep the New Game marker across a cut only when there could be a finished
+; bracket to close after the save. Read only its status so none of the
+; overlapping link work RAM is used while serializing the player data.
+	ld a, [wWorldLinkReceipt]
+	cp WORLD_LINK_NEW_GAME_MARK
+	ret nz
+	ld a, BANK(sWorldLink)
+	call GetSRAMBank
+	ld a, [sWorldLink + WORLD_LINK_STATUS]
+	call CloseSRAM
+	cp WORLDLINK_CHAMPION
+	ret z
+	cp WORLDLINK_RUNNER_UP
+	ret z
+	xor a
+	ld [wWorldLinkReceipt], a
+	ret
+
 WorldLinkCommitClaim::
 ; From SaveGameData, once the game is saved: a champion whose prize is in
 ; that save (its receipt) closes the bracket. (Tidying only: the receipt

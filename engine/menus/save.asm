@@ -186,6 +186,7 @@ SaveGameData::
 	call StageGameClockForSave
 	call ValidateSave
 	call SaveOptions
+	farcall WorldLinkPrepareSave
 	call SavePlayerData
 	call SavePokemonData
 

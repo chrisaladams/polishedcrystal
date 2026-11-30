@@ -109,11 +109,19 @@ Check the directory on Goldenrod Department Store 6F to open the trophy case. Ea
 
 Past champions qualify as soon as they visit. Magic-checked Cup records determine eligibility, and each purchase flag is set after the item fits and the price is paid. A declined visit, full Bag or short funds leaves the order open. Standard merchants, existing first-win prizes, repeat payouts and bracket formats stay in place.
 
-The Indigo desk records a new solo or linked World win in the existing Adventure record. A saved Championship prize receipt also supports a linked plaque for an older save. An earlier shared World Cup win with no format evidence is identified as **Format unrecorded**. These claims use Adventure flags 556–563 and the existing save checksum. No link packet, receipt, save order or SRAM allocation changed.
+The Indigo desk records a new solo or linked World win in the existing Adventure record. A saved Championship prize receipt also supports a linked plaque for an older save. An earlier shared World Cup win with no format evidence is identified as **Format unrecorded**. These claims use Adventure flags 556–563 and the existing save checksum. The link packets, receipt format, save copy order and SRAM allocation are unchanged.
 
 ### Championship evidence
 
 `utils/linktest/make_championship_fixtures.py` creates three disposable careers by playing New Game, Save and Continue. It injects the six healthy team members, Pokédex access and progression gates before making the first save. No bracket or receipt is written by the fixture builder. The existing link suite drives both players through Cable Club registration, controls offline round outcomes with battle hooks, plays the linked final using input, and drives the Indigo prize and reconnect paths. The single-cart test stages records to exercise a full Bag, duplicate prevention, reset and corrupt-primary recovery. See the [harness instructions](../utils/linktest/README.md).
+
+The reported synthetic failures were reproduced by staging a finished bracket on a first-save file still carrying `WORLD_LINK_NEW_GAME_MARK`. The single-cart fixture now saves before staging a finished bracket for the current career. Cases deliberately modeling a previous trainer retain the marker.
+
+The actual linked sequence exposed a separate defect. First-time careers could finish a linked final with an earlier New Game marker still in the saved player data. After a reset before claiming, Indigo treated the new win as a bracket from the previous trainer and withheld the prize. The fix drops the marker before writing the player copies when there is no open finished bracket to protect. If a previous trainer has an open finished bracket, the original post-save cleanup still closes it after the save is durable. A save already holding both the marker and an open finished bracket has no evidence of which career earned it. Existing previous-trainer protection still applies to that ambiguous state.
+
+The single-cart tests report zero problems on both an earlier first save and an established career. Coverage includes a save before the final, a native linked battle result, resetting before the claim, getting the prize and linked trophy, and retaining both through backup recovery. A fresh in-game Save and Continue on each of the three new fixtures also confirms that a blank bracket no longer leaves the New Game marker in the saved data.
+
+Two fresh careers registered and qualified in the virtual Cable Club suite. In a dedicated replay of their finals save, the linked battle stayed in sync through all 29 action exchanges and restored both original parties. Resetting before the claim kept the Ability Patch and linked trophy available. A second reset after claiming but before saving left the prize retryable. After Save and Continue, the award stayed claimed. Reconnecting with the runner-up kept the same bracket and the champion's closed record. The dedicated interruption suite passed both exchange cuts and their reconnects. Its host timeout now allows for slower emulator runs. The broader virtual cable runner also stalled during link-battle setup, so use the dedicated runs as the evidence for these paths pending physical testing.
 
 ## Checkpoint 6 — story completion and retry
 
@@ -134,12 +142,26 @@ The existing Field Book and Quest Map already supply hints and regional leads. K
 | A-00/A-27 Awakening | The dawn sighting and Elm's research establish discovery. `ADVF_VIGIL_DONE` allows the Album presentation. Existing story flags select Elm's recognition and Ho-Oh's vigil dialogue. | `ADVF_NOTE_AWAKENING` records Elm's conclusion. Individual Johto rewards retain their own claims. | `ELMS_LAB` in `NEW_BARK_TOWN` ($01) after the vigil. |
 | Tournament record | Preserve each venue's existing eligibility and result predicates. A World bracket in progress and a World win are separate records. | Use the cup win gates above. Read the individual order flags for purchase state, and the existing pending event or receipt for the original prize. | `GOLDENROD_DEPT_STORE_6F` in `GOLDENROD_CITY` ($16) for earned trophies and orders. Keep the original desks as the lead to entering cups. |
 
+## Checkpoint 8 — release build and emulator checks
+
+The 4 MiB crystal ROM has SHA-1 `3a1ab5a886ecd5608845484c42f6d502e8e5bdc0`. It uses 2,161,030 bytes in ROMX, with 1,658 bytes free in its used banks. ROM0 has 146 bytes free. WRAM0 has four bytes free, WRAMX has 3,028, HRAM has five and SRAM has 535. The rewards, tournament records and Championship fix add no RAM allocations or overlays.
+
+| Check | Result |
+|---|---|
+| Regression | 152 passed, including wild density and seamless population persistence. |
+| General | 143 passed on PyBoy and SameBoy. One optional Gearboy check was skipped because its backend was unavailable. |
+| Direct ROM | `make test` passed, including the debug build, far-call, save-layout, palette and text-width checks. All 20 direct ROM tests passed. |
+| Save-based postgame | All 27 checks passed, including natural script input for the campaigns, Orange League, cups, and the ordinary wild and reachability sweeps. Battle fixtures set some outcomes directly. |
+| Championship prize | Zero problems in the earlier first-save and established career cases. |
+| Championship trophies | The Indigo solo bracket awarded the original prize and the solo trophy alone. The linked final awarded only the linked trophy. |
+| Virtual cable | Dedicated Championship final, reset, prize and reconnect cases passed. The interruption suite passed. Both players also entered the Trade Center with different last-used battle formats. |
+
 ## Remaining checkpoints
 
 | Order | Work remaining |
 |---|---|
 | 2 | E1 hardware and actual link-exchange verification, plus natural check of the Mewtwo echo, original beasts and Wing routes. The core ledger and recovery are implemented. |
-| 5 | Verify the virtual first-exchange disconnect is repeatable across fixtures and physical hardware. Keep the original prize protocol unless normal play establishes a defect. |
+| 5 | Validate physical Cable Club reconnects, first-save Championship wins, and reward recovery following a power cut. |
 | 6 | Evaluate the region-to-region level curve and revised adventure rewards through natural play. Pay particular attention to Whitney, the Radio Tower, the League, Red and the Orange Islands. |
 | 8 | Original GBC and physical cable validation remain release blockers. Complete natural campaigns across regions and review any new evidence of progression defects before 1.0. |
 

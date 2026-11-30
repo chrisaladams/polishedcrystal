@@ -284,8 +284,10 @@ def check_interruptions(a, b, step):
     for exchange, retry_want in ((1, 'desk: registered'), (2, 'desk: synced')):
         where = f'unplug_exchange_{exchange}'
         before = (record_bytes(a), record_bytes(b))
+        # Give both emulators time to finish boot, desk input, and recovery
+        # when the host is also running the ROM suites.
         outcome_a, outcome_b, cut_a, cut_b = link(
-            a, b, step(where), '--world-unplug', str(exchange), seconds=60)
+            a, b, step(where), '--world-unplug', str(exchange), seconds=120)
         check((outcome_a, outcome_b) == ('desk: interrupted', 'desk: interrupted'), where,
               f'after disconnect: {outcome_a} / {outcome_b}')
         check((record_bytes(cut_a), record_bytes(cut_b)) == before, where,

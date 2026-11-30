@@ -491,7 +491,10 @@ class Side:
             if here == POKECENTER_2F and not talked:
                 if self.slot:
                     self.tick(150)        # people never talk to the desk on the same frame
-                self.press('up', 30)
+                for _ in range(6):
+                    if self.rd('wPlayerDirection') & 12 == 4:
+                        break
+                    self.press('up', 30)
                 self.press('a', 60)
                 talked = True
                 continue
