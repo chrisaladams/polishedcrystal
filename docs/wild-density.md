@@ -139,6 +139,8 @@ The final build passed 121 PyBoy regression checks, 117 PyBoy general checks and
 
 ## 11. Population utilization and frame pacing
 
+The [adaptive population playtest](adaptive-wild-population.md) measures the later renderer-based admission gate, projected dormant activation order and five-resident covered entry against the National Park optimization baseline. This section records the earlier six-slot refinement.
+
 The refinement keeps six graphical slots, 16 dormant records and the existing save format. The compatible PyBoy runs compare `4131b759` (four slots), `f11a977` (initial six slots), and the refined build.
 
 ### Admission and workload

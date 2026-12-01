@@ -31,6 +31,7 @@ class WildProfile:
         'TryActivateDormantWildMon.no_local_resident': 'activation.no_ready_resident',
         'TryActivateDormantWildMon.record_in_view': 'activation.record_in_view',
         'CanActivateWildMon.no': 'activation.busy_object_budget',
+        'CheckWildGraphicalRoom.no': 'activation.graphical_budget',
         'CanActivateWildMon.palette_rejected': 'activation.palette_reserve',
         'CanShareDormantWildPalette.palette_shared': 'activation.palette_shared',
         'ActivateWildMon.failed': 'activation.object_allocator',

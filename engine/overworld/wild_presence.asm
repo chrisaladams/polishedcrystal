@@ -8,6 +8,8 @@ DEF WILD_RETENTION_MARGIN EQU 3 ; hysteresis when turning around
 DEF WILD_SPRITE_Y_OFFSET EQU 4
 DEF WILD_VISIBLE_COLUMNS EQU SCREEN_WIDTH_PX / WILD_TILE_PX
 DEF WILD_VISIBLE_ROWS EQU (SCREEN_HEIGHT_PX + WILD_SPRITE_Y_OFFSET + WILD_TILE_PX - 1) / WILD_TILE_PX
+DEF WILD_FACING_OAM EQU 4 * OBJ_SIZE
+DEF WILD_OAM_RESERVE EQU 8 * OBJ_SIZE ; room for approaching objects and effects
 
 ClearWildResidents:
 	ld a, BANK(wWildMons)
@@ -658,25 +660,7 @@ RememberNewWildMon:
 	pop de
 	; Give placement and graphics separate steps unless a move in the
 	; current direction could bring this particular sprite into the view.
-	ld a, [wPlayerDirection]
-	cp OW_UP
-	jr z, .up
-	cp OW_LEFT
-	jr z, .left
-	cp OW_RIGHT
-	jr z, .right
-	dec e ; move the reference point north one relative tile
-	jr .imminent
-.up
-	inc e
-	jr .imminent
-.left
-	inc d
-	jr .imminent
-.right
-	dec d
-.imminent
-	call WildMonTileMayBeVisible
+	call WildMonApproachingView
 	ret nc
 	jmp TryActivateDormantWildMon
 .Place:
@@ -698,13 +682,44 @@ RememberNewWildMon:
 	ld [hl], c
 	ret
 
+WildMonApproachingView:
+; Carry if this off-screen tile would show after one more step in the
+; current direction. Preserve the candidate coordinates.
+	push de
+	ld a, [wPlayerDirection]
+	cp OW_UP
+	jr z, .up
+	cp OW_LEFT
+	jr z, .left
+	cp OW_RIGHT
+	jr z, .right
+	dec e ; move the reference point north one relative tile
+	jr .imminent
+.up
+	inc e
+	jr .imminent
+.left
+	inc d
+	jr .imminent
+.right
+	dec d
+.imminent
+	call WildMonTileMayBeVisible
+	pop de
+	ret
+
 TryActivateDormantWildMon:
 ; At most one activation per completed step, and only in the approach band
 ; outside the complete sprite footprint. No activation on camera-only turns.
 	call FindFreeWildSlot
 	jr c, .slots_full
 	ld [wWildMonSpawnSlot], a
-	ld c, 0
+	; The renderer already composed the last frame. Check the global budget
+	; before scanning records, then test the proposed row against live actors.
+	ldh a, [hUsedOAMIndex]
+	call CheckWildGraphicalRoom
+	jr nc, .no_room
+	lb bc, $ff, 0 ; b = fallback record, c = record being inspected
 .loop
 	push bc
 	ld a, c
@@ -716,6 +731,14 @@ TryActivateDormantWildMon:
 	jr nc, .next
 	call WildMonTileMayBeVisible
 	jr c, .record_in_view
+	call WildMonApproachingView
+	jr c, .check_tile
+	pop bc
+	ld a, b
+	inc a
+	jr nz, .advance ; only a projected entrant can improve on the fallback
+	push bc
+.check_tile
 	call CheckWildMonCoordRoom
 	jr c, .next
 	push de
@@ -741,6 +764,13 @@ TryActivateDormantWildMon:
 	ld a, c
 	cp NUM_DORMANT_WILD_MONS
 	jr c, .loop
+	ld a, b
+	inc a
+	jr z, .no_local_resident
+	ld c, b
+	ld a, c
+	call DormantWildMonPosition
+	jr .restore_actor
 .no_local_resident
 	and a
 	ret
@@ -757,14 +787,18 @@ TryActivateDormantWildMon:
 	call CanActivateWildMon
 	pop de
 	pop bc
-	jr c, .restore_actor
-	jr nz, .no_room ; busy object budget, regardless of palette
+	jr c, .ready
 	push bc
 	push de
 	call CanShareDormantWildPalette
 	pop de
 	pop bc
-	jr nc, .no_room
+	jr nc, .advance
+.ready
+	call WildMonApproachingView
+	jr c, .restore_actor
+	ld b, c
+	jr .advance
 .restore_actor
 	; Copy identity into the active bank, keeping the dormant record until
 	; the engine has successfully allocated the graphical object.
@@ -900,11 +934,7 @@ CanShareDormantWildPalette:
 	ret
 
 CanActivateWildMon:
-; Reserve room for NPCs, follower, weather and their palettes. A fully
-; occupied row is checked separately against the proposed position.
-	call CountVisibleObjects
-	cp WILD_MON_BUSY_SCREEN
-	jr nc, .no
+; Budget palettes independently of the OAM and object structure checks.
 	call CountWildMons
 	cp WILD_MON_USUAL_MAX
 	ld e, 7
@@ -926,10 +956,39 @@ CanActivateWildMon:
 	cp e
 	ret c
 .palette_rejected
-	xor a ; distinguish palette denial from the busy object limit
+	xor a
 	ret
+
+CheckWildGraphicalRoom:
+; a = bytes already committed to object facings, estimated on covered entry.
+; Carry means room for one more four-entry body plus the reserve. Weather
+; owns the prefix and gets four additional entries while active or clearing.
+	ld e, a
+	ld a, [wCurWeather]
+	ld hl, wOverworldWeatherCooldown
+	or [hl]
+	ld a, OAM_SIZE - WILD_FACING_OAM - WILD_OAM_RESERVE
+	jr z, .compare
+	sub WILD_FACING_OAM
+.compare
+	cp e
+	jr c, .no
+	; Match CopyObjectStruct's availability check without requesting graphics.
+	ld hl, wObjectStructs + OBJECT_LENGTH + OBJECT_MAP_OBJECT_INDEX
+	ld de, OBJECT_LENGTH
+	ld b, NUM_OBJECT_STRUCTS - 1
+.check_struct
+	ld a, [hl]
+	inc a
+	jr z, .available
+	add hl, de
+	dec b
+	jr nz, .check_struct
 .no
 	and a
+	ret
+.available
+	scf
 	ret
 
 ActivateWildMon:

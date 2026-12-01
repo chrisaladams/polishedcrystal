@@ -35,7 +35,7 @@ class SpawnPathTests(unittest.TestCase):
             'WILD_PASSIVE', 'WILD_TIMID', 'WILD_CURIOUS', 'WILD_AGGRESSIVE',
             'WILD_TERRITORIAL', 'WILD_STATIONARY', 'WILD_ELUSIVE', 'WILD_SCHOOLING',
             'WILD_HONEY', 'WILD_NOCTURNAL', 'EXTSPECIES_MASK',
-            'PLAYER_NORMAL', 'PLAYER_RUN', 'PLAYER_BIKE', 'NITE', 'DAY',
+            'PLAYER_NORMAL', 'PLAYER_RUN', 'PLAYER_BIKE', 'NITE', 'DAY', 'OW_RIGHT',
             'STEP_WALK', 'STEP_BIKE', 'DOWN', 'LEFT', 'RIGHT', 'PAD_RIGHT',
             'SENTRET', 'EEVEE', 'BEEDRILL', 'URSARING', 'SLOWPOKE', 'GEODUDE',
             'CHANSEY', 'MAGIKARP', 'HOOTHOOT', 'HABITAT_GRASS', 'COLL_WALL',
@@ -69,6 +69,10 @@ class SpawnPathTests(unittest.TestCase):
                 ('wObjectStructs', K['NUM_OBJECT_STRUCTS'] * K['OBJECT_LENGTH'])):
             for i in range(count):
                 h.mem[h.addr(name) + i] = 0
+        for slot in range(1, K['NUM_OBJECT_STRUCTS']):
+            self.write(f'wObject{slot}MapObjectIndex', 255)
+        for name in ('hUsedOAMIndex', 'wCurWeather', 'wOverworldWeatherCooldown'):
+            self.write(name, 0)
         bank, start = h.symbols['wWildMons']
         for addr in range(start, h.addr('wWildDormantEnd')):
             h.mem[bank, addr] = 0
@@ -413,6 +417,41 @@ class SpawnPathTests(unittest.TestCase):
             h.call('TryActivateDormantWildMon')
             self.assertTrue(h.reg.F & 0x10)
         self.assertEqual(h.call('CountWildMons'), 6)
+
+    def test_graphical_budget_reserves_weather_and_an_object_struct(self):
+        h = self.h
+        for used, weather, allowed in ((112, 0, True), (116, 0, False),
+                                       (112, 1, False), (96, 1, True)):
+            with self.subTest(used=used, weather=weather):
+                self.write('wOverworldWeatherCooldown', weather)
+                h.call('CheckWildGraphicalRoom', a=used)
+                self.assertEqual(bool(h.reg.F & 0x10), allowed)
+        for slot in range(1, self.K['NUM_OBJECT_STRUCTS']):
+            self.write(f'wObject{slot}MapObjectIndex', slot)
+        h.call('CheckWildGraphicalRoom', a=0)
+        self.assertFalse(h.reg.F & 0x10)
+
+    def test_approaching_resident_wakes_before_earlier_record(self):
+        h, k = self.h, self.K
+        self.write('wXCoord', 20)
+        self.write('wYCoord', 20)
+        self.write('wPlayerDirection', k['OW_RIGHT'])
+        self.write('wMapGroup', k['GROUP_ROUTE_29'])
+        self.write('wMapNumber', k['MAP_ROUTE_29'])
+        self.write('wUsedObjectPals', 0)
+        self.write('wPalFlags', 1 << k['DISABLE_DYN_PAL_F'])
+        bank, base = h.symbols['wWildDormant']
+        h.mem[0xff40] = 0
+        for i, x in enumerate((18, 30)):
+            row = (k['GEODUDE'], 1, 0, 5, 0, k['HABITAT_FLOOR'], 0, 0,
+                   x, 24, x, 24, k['GROUP_ROUTE_29'], k['MAP_ROUTE_29'])
+            for j, value in enumerate(row):
+                h.mem[bank, base + i * k['DORMANT_WILD_LENGTH'] + j] = value
+        h.call('TryActivateDormantWildMon')
+        self.assertTrue(h.reg.F & 0x10)
+        self.assertEqual(self.read('wObject1MapX'), 30)
+        self.assertEqual(h.mem[bank, base], k['GEODUDE'])
+        self.assertEqual(h.mem[bank, base + k['DORMANT_WILD_LENGTH']], 0)
 
     def test_local_habitat_census_separates_water_land_and_other_maps(self):
         h, k = self.h, self.K

@@ -2,7 +2,7 @@
 ; Graphical objects are loaded under cover during map setup or outside the
 ; viewport. Off-screen residents can release their objects and be reused.
 
-DEF WILD_MON_PREFILL       EQU 3 ; at most this many on a covered map entry
+DEF WILD_MON_PREFILL       EQU 5 ; graphics are still subject to the live budget
 ; sides of a tile with a wall along them
 	const_def
 	const EDGE_RIGHT_F
@@ -24,8 +24,6 @@ DEF WILD_ROW_RESIDENT_LIMIT EQU 2
 DEF WILD_MON_FLEE_DISTANCE EQU 4 ; how close you get before one runs (Repel)
 
 DEF WILD_MON_USUAL_MAX    EQU 3 ; more than this only while the screen isn't busy
-DEF WILD_MON_BUSY_SCREEN  EQU 8 ; objects on screen (you, your follower and
-                                ; the rest) that leave no room for another
 DEF WILD_HONEY_DURATION EQU 12 ; completed player steps
 
 ; TrySpawnWildMon modes
@@ -369,6 +367,11 @@ TrySpawnWildMon:
 	ld a, [wWildMonSpawnMode]
 	and SPAWN_ANYWHERE
 	jr z, .choose
+	call CountVisibleObjects
+	add a
+	add a
+	call CheckWildGraphicalRoom
+	ret nc
 	call CanActivateWildMon
 	ret nc
 .choose

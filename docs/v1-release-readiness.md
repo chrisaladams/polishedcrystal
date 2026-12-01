@@ -229,6 +229,10 @@ Passed three direct palette tests (all 256 collision values, type/glow/weather m
 
 The release adds 220 bytes of banked ROM and uses the same WRAM and SRAM layouts. The exact file is `polishedcrystal-3.2.3-hardware-playtest-national-park.gbc`, SHA-256 `26364a128440919f27a23f62ba485c64b371b455873e79c4e0733f665331db1c`. Use the pinned release command and cartridge configuration above. The `098598f` follow-up ROM remains the immediate fallback. L67 remains open above the 15% target. Original GBC timing and cable validation are pending.
 
+### Adaptive wild population playtest
+
+The [adaptive population checkpoint](adaptive-wild-population.md) increased pooled visible density in the focused walking, cycling and surfing samples with zero visible lifecycle events or DMA scanlines over ten. Walking missed VBlanks rose from 4.16% to 4.63%. Park cycling stayed above 30%. The National Park candidate and the original hardware tag remain fallbacks. Physical cartridge and link-cable validation are pending.
+
 ## Remaining release work
 
 1. Run the physical GBC cable procedure. L69 is fixed in the emulator cases and remains a physical release validation gate. Confirm two-sided exit and reconnect after a sustained cable interruption and validate save and prize behavior on the target cartridge.

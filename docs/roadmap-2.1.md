@@ -35,6 +35,8 @@ compromise. Progress percentages, proposed quest designs, feature priorities
 and the final validation phase are assessments and recommendations, not newly
 approved requirements.
 
+The [adaptive wild population playtest](adaptive-wild-population.md) is a scoped v1.0 exception. It uses the existing six graphical slots and sixteen dormant records. Habitat selection work and natural encounter-rate and hardware validation remain open.
+
 ## Current baseline
 
 This review covers `fbbc45025`. The branch has the software world clock,
