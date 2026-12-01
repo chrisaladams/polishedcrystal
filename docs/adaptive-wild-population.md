@@ -34,3 +34,17 @@ The short battle-entry probe that rewinds the fixture logged 12 starts in 291 st
 Passed 23 direct wild tests, including graphical reservations, projected activation order, Surf reachability, six-slot use, identity persistence and Sweet Honey. Direct OAM/weather/Fly, three palette tests and nine link setup verdict cases passed. The Fuchsia and Route 32 reachability audit found zero problems. The software-clock smoke passed legacy and backup save recovery, the contest timer and Continue.
 
 The release adds 79 bytes of banked ROM with no RAM allocation changes. Build with RGBDS 1.0.4 using `make tidy && make -j8 crystal 'COPYRIGHT=@2026 RANGI42 v3.2.3'`. The playtest file is `polishedcrystal-3.2.3-hardware-playtest-adaptive-wild.gbc`, SHA-256 `c709dfc930a586e0ec500d4bdb44cf83426c48d1415c38e84c29b3eb78b1af83`.
+
+## Checkpoint B search experiment
+
+Two candidates used precomputed perimeter offsets to test the existing reach grid before the full placement check. Both kept 14 full checks as a ceiling. One allowed up to 18 probes. The other allowed the final four probes only if fewer than four of the first 14 were reachable. The trials used the same two seeds, map groups and requested sample lengths as above, with `755d15e95` as the baseline.
+
+| Mode | Baseline visible / missed VBlanks | 18-probe ceiling | Conditional four extra probes |
+|---|---:|---:|---:|
+| Walk | 1.63 / 4.63% | 1.52 / 4.99% | 1.51 / 4.67% |
+| Bike | 2.45 / 24.02% | 2.81 / 24.04% | 2.51 / 28.89% |
+| Surf | 1.62 / 1.98% | 1.46 / 2.37% | 1.38 / 1.88% |
+
+The first trial increased cycling placements from 54 to 77 and reduced searches that found no candidate from 15 to 2. Both trials had zero visible lifecycle events or over-limit DMA scanlines, with 194/194 and 189/189 exact restores respectively. The direct reach tests passed on both trial builds, including the added perimeter and viewport checks. The first trial also passed the OAM/weather/Fly checks and the targeted Fuchsia, Route 32 and Lake of Rage reachability audit. Routes diverged after encounter and timing differences, so these are scenario measurements.
+
+The combined trade-off did not justify replacing the playtest ROM. Checkpoint B remains open and the release uses the `755d15e95` engine. The next candidate can use collision habitat information for the existing perimeter budget, where a reachable tile can still be unsuitable.
