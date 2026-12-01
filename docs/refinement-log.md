@@ -1,5 +1,7 @@
 # Refinement batch log (2.1 creative refinement, R1-R7)
 
+> **Archived reference.** Batch history. Earlier work queues below reflect their checkpoints. [R4 first pass](r4-integration-plan.md) was completed. Current sequencing is in the [roadmap](roadmap-2.1.md).
+
 One row per batch, newest last. State words: planned / first pass / implemented / tested / reviewed / finalized ([`creative-decisions-2.1.md`](creative-decisions-2.1.md)). "Tested" here means the regression suite and staged evidence only; **no batch has been reviewed by a person or finalized**, and no natural playthrough exists (D19).
 
 | # | Date | Phase | Batch | Decisions | State | Evidence | Commit |

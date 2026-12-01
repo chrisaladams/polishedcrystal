@@ -83,3 +83,21 @@ hardware and natural-play work.
 | L69 | E4, E17, E19 | P1 | **Battle setup diverges when a serial no-data byte precedes the peer's verdict.** Party fingerprints match. Side A retries while B waits for the first action. The fixed parser skips framing bytes within the packet bounds and still requires three approvals and local success. | `LINKTEST_TRACE_SETUP=1` on `640b875`, Standard and World. Trace A reads `$FE` before the verdict preamble. SameBoy reproduces the split when the byte is injected. | fixed in emulator, physical release validation open | All five formats finished in sync with real parties restored. Desk reconnect, linked prize and trade checks passed. See [QA Phase 2](v1-release-readiness.md#qa-phase-2--multiplayer-synchronization). |
 | L70 | E1, E18 | P1 | **Weather can select a slot outside the OAM buffer when all 40 entries are assigned.** The free-slot counter wrapped when started at zero. | The direct ROM probe marks all OAM entries occupied and places a hidden-Y sentinel at `$C1A0`. The old scan returns that address as free. | fixed in emulator, needs hardware | `test/test_overworld_oam.py` covers full OAM, the last free weather slot, and player and Fly operations. |
 
+
+## Visual playtest observations
+
+Owner reports recorded December 1, 2026. Source notes establish what the script requests. Every report below remains open for rendered reproduction or artistic review. A lifecycle test passing does not resolve a choreography report.
+
+| ID | Observation | Evidence and next capture | Status |
+|---|---|---|---|
+| L71 | Lyra appears to teleport in the third-bottle scene. | **Source confirmed.** `BottleCheck` in `data/events/bottles.asm` places and shows object 13, then hides, moves and shows it at the rock. Capture entrance and exit. | Open |
+| L72 | Other story scenes may have abrupt choreography. | Audit candidate. Compare intentional cuts with unexplained actor jumps using source and frame evidence. | Open, audit |
+| L73 | Followers disappear and respawn between zones. | Owner report. Reproduce a connected-map transition and a door warp separately. Record visibility and object identity across both. | Open, root cause unverified |
+| L74 | Followers obstruct NPCs during scripted interactions. | Owner report. Capture actor positions, collision and expected movement at the interaction. | Open, root cause unverified |
+| L75 | Followers remain behind during scripted player movement. | Owner report. Trace the movement script, follower queue and return of normal control. | Open, root cause unverified |
+| L76 | Player disappears during the first Ho-Oh cinematic and returns facing the wrong direction. | Owner report. `Route29DawnScene` in `maps/Route29.asm` tints, pans and restores palettes. Measure visibility/facing through the return and distinguish clipping from removal. | Open, root cause unverified |
+| L77 | Grass flashes white under Lyra as she departs after Ho-Oh. | Owner report. The source requests an earlier scene flash, then ends the scene and moves Lyra. Capture departure BG tiles and palettes to identify the reported flash. | Open, root cause unverified |
+| L78 | Follower behaves abnormally during Rainbow Feather collection. | Owner report. Capture `Route29FeatherScript` and follower position, visibility and restoration. | Open, cause and precise trigger unverified |
+| L79 | Ho-Oh's overhead flight lacks impact. | Owner artistic feedback. The source stages a silhouette and cry and pans the camera to sell the movement. Compare timing and framing options against the rendered scene. | Open, artistic review |
+
+The simultaneous appearance of the three bottles is intentional. Preserve it in the replay and review rules.

@@ -1,5 +1,7 @@
 # Pokémon Polished Crystal Link Edition — v1.0 rewards, progression and pacing
 
+> **Archived reference.** Design review and evidence. Consult the [implementation record](v1-rewards-implementation.md) for adopted and shipped outcomes.
+
 Review baseline: `d0f54a0`, November 29, 2026. Accepted as the technical foundation at `c0a5cb4`. The owner subsequently approved implementation with expanded rewards. See the [implementation record](v1-rewards-implementation.md) for current status. Effort ratings refer to implementation and verification on the existing engine. Source and emulator evidence are identified separately from playtest hypotheses. Adventure IDs follow the [existing inventory](review/adventure-inventory.md), which also indexes the underlying scripts and dialogue.
 
 > **Implementation status.** Reward claim retries, legendary acquisition history, Johto rewards, and Goldenrod's trophy case with six winner orders are implemented. Oak's Sammy reveal now completes independently of the original gift. The [implementation record](v1-rewards-implementation.md) has exact gates, stock, release validation and the Story Atlas data handoff. The review below preserves the original proposals.

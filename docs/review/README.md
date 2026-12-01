@@ -6,7 +6,7 @@ Start with [`master-creative-review.md`](master-creative-review.md) (12 parts, e
 
 ## Evidence kinds
 
-STATIC (read from source), MODEL (estimated from a stated assumption), STAGED (measured in an emulator from an injected state), NATURAL (a person played it: **nothing exists**, ledger L9), JUDGEMENT (the reviewer's opinion). Nothing in these files measures enjoyment.
+STATIC (read from source), MODEL (estimated from a stated assumption), STAGED (measured in an emulator from an injected state), NATURAL (human play), JUDGEMENT (the reviewer's opinion). The review predates the [owner's playtest observations](../issue-ledger.md#visual-playtest-observations). A complete natural playthrough remains open under L9.
 
 ## Written by hand (curated)
 

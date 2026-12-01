@@ -1,5 +1,7 @@
 # QA campaign progress
 
+> **Archived reference.** Historical QA work record. See [release readiness](v1-release-readiness.md) for current gates.
+
 **Status: the QA phase is closed.** Development moved to content-first (Johto expansion, then the living Pokemon world). This file is the
 short record; the details are in:
 

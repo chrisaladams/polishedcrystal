@@ -4,7 +4,7 @@
 
 QA Phase 1 starts from `09ad50a03d371ef21bbcee1b2cc8cf1aaaff60f1` (Story Atlas Phase 3). The v1.0 scope is frozen. Existing Adventure Album and cinematics are covered by defect tests. Album integration, dedicated visual and cinematic passes, additional adventures and rewards, and all 2.1 work are deferred.
 
-The [Phase 3 hardware playtest candidate](#qa-phase-3--hardware-playtest-candidate) is ready for cartridge testing. Public v1.0 release remains on hold pending the physical and natural-play checks below.
+The [Phase 3 hardware playtest candidate](#qa-phase-3--hardware-playtest-candidate) remains the tagged fallback. The [adaptive and experimental habitat-first builds](adaptive-wild-population.md) are the later population checkpoints and were scoped exceptions to the freeze. The owner has reported [visual playtest observations](issue-ledger.md#visual-playtest-observations). Public v1.0 sign-off still requires the physical hardware, link and comprehensive natural-play checks. The [cinematic tooling milestone](cinematic-workbench.md) is the next development task.
 
 ## Build and memory
 

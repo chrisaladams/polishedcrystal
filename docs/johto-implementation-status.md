@@ -1,5 +1,7 @@
 # The Awakening of Johto v2: implementation status
 
+> **Archived reference.** First-pass slice evidence. The dated notices below describe earlier work orders. Use the [current handoff](claude-handoff.md).
+
 > **2026-11-29: feature implementation resumes as the owner-approved creative refinement (R1-R7), see [`creative-decisions-2.1.md`](creative-decisions-2.1.md).** Everything built so far is *first-pass*: implemented and tested with staged evidence, none reviewed by a person or finalized. Baseline: [`refinement-baseline.md`](refinement-baseline.md).
 
 > **Feature implementation is stopped at the checkpoint described in [`johto-checkpoint.md`](johto-checkpoint.md).** Next: the Game Design, Narrative and Adventure Review ([`review-phase-plan.md`](review-phase-plan.md)); comprehensive QA only after content is finalized.

@@ -1,5 +1,7 @@
 # Build and memory baseline
 
+> **Archived reference.** Memory evidence for the recorded build. Regenerate a linker-map report for current headroom.
+
 ## Cissy’s Surf checkpoints (2026-11-26)
 
 An accepted buoy plays a chime and animates a splash at the player’s

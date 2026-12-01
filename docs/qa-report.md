@@ -1,5 +1,7 @@
 # QA report: hardware reliability and automated testing
 
+> **Archived reference.** Historical QA evidence for the recorded ROM. Use [release readiness](v1-release-readiness.md) and the [issue ledger](issue-ledger.md) for current results and open risks.
+
 Branch `claude/sleepy-ramanujan-kc278b`. Framework: [`qa/`](../qa/README.md); run it with `make qa` or `make qa-full`.
 Findings are tracked in the [issue ledger](issue-ledger.md) as L28-L32.
 

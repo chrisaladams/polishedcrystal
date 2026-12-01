@@ -2,7 +2,7 @@
 
 Automated tests that run the **built ROM** in emulators, plus static checks of the
 repository. Used for Link Edition development through 2.1. The current results, findings
-and open risks are in [`docs/qa-report.md`](../docs/qa-report.md).
+and open risks are in [release readiness](../docs/v1-release-readiness.md) and the [issue ledger](../docs/issue-ledger.md).
 
 Nothing here is evidence about a physical console. Every result is from emulation or static
 analysis, and each test says how its starting state was reached (see *Provenance*).
@@ -137,3 +137,24 @@ affect them.
   exception/access-violation breakpoints; they do not cover every BGB check.
 * The link cable tests in `utils/linktest/` need a Cython build of PyBoy's serial layer and
   family save files; they are not wired into this runner yet.
+
+## Development tool inventory
+
+Run from the repository root. Use disposable fixture saves and place new captures in a working output directory. ROM-based comparisons need the `.sym` generated for the exact ROM. See [the cinematic milestone](../docs/cinematic-workbench.md) for how these pieces fit together.
+
+| Tool and entry point | What it provides | Limits and reuse |
+|---|---|---|
+| `make -j8 crystal`, `make debug`, `make test` ([Makefile](../Makefile)) | Release ROM, debug ROM and legacy build checks. RGBDS 1.0.4 is the release baseline. | For a dated release hash use the pinned copyright argument in [release readiness](../docs/v1-release-readiness.md). Keep captured baselines with their symbols, map and hashes. |
+| `python3 qa/run.py regression --rom ROM --only SUBSTR --out DIR`, `make qa-list` | Discovery and focused suites with per-test evidence, coverage, provenance and failure dumps. | Use existing cases as scene launch recipes. Keep missing backends and skipped checks explicit. |
+| `qa/gb/emu.py`, `sameboy.py`, `gearboy_mcp.py` via the QA runner and shared adapters | PyBoy hooks/input/state, SameBoy CGB/AGB models and native watchpoints, Gearboy debugger and third-opinion tests. | PyBoy is convenient for capture. SameBoy tests timing and model differences. Gearboy requires a working MCP backend. All are emulator evidence. |
+| `python3 -m qa.av.review RUN_DIR`, `python3 -m qa.av.refs list`, `make qa-av` | Frames, VRAM/OAM/PPU/palettes, audio and music checks, issue deduplication and human-approved image references. | Reuse [AV monitors](../docs/qa-av.md) for evidence. Pixel differences and detector alerts require review. Full AV runs are optional during narrow development. |
+| `python3 utils/review/build_review.py cinematics`; `python3 utils/review/measure_scenes.py /tmp/scene-metrics` | Source inventory and staged scene duration, OAM and frame pacing. | Reports can regenerate tracked files under `docs/review/`. The static inventory is a useful starting point, with runtime launch coverage to add. |
+| `python3 utils/bottles/capture_bottles.py /tmp/bottles`; `python3 utils/slice0/capture.py`; `python3 utils/awakening/capture_awakening.py /tmp/awakening` | Proven launch and capture recipes for bottles, dawn and Awakening scenes. See neighboring `utils/*/capture*.py` for other adventures. | Several legacy scripts write images into tracked `docs/*-screens/`. Reuse their setup logic for new playtest bundles in an output directory. |
+| `qa/gb/fixtures.py`, `qa/gb/saves.py`, `qa/tests/test_slice*.py`; `python3 qa/run.py regression --only slice0_dawn_scene_feather_and_notes` | Button-driven New Game and reusable progression fixtures with documented call/warp/flag injection. | A fixture can launch a late scene quickly. Natural reachability needs input-driven evidence and separately recorded provenance. |
+| `python3 -m qa.gb.campaign --out DIR --seconds 60 --seed 7 --rom ROM --av` | Autonomous input-driven navigation, AV review, checkpoint states and input logs. Add `--audio` for PCM or `--resume STATE` for checkpoint continuation. | Useful for transitions and smoke exploration. It neither evaluates enjoyment nor replaces an owner playthrough. |
+| `python3 -m qa.gb.world_scenarios --seed SEED --start INDEX --count 1 --jobs 1 --rom ROM --out DIR` | Replays a generated world scenario. Use `--indices FILE` for selected batches. | Staged starting position followed by real controller input. Keep original seed, index, build and matching artifact metadata. |
+| `python3 utils/wild/measure.py ROM OUT.json 42 NATIONAL_PARK --seed 7 --mode bike --frame-oam` | Camera and wild lifecycle, shadow and DMA OAM, scanline peaks, missed VBlanks and resident restoration. | Reuse probes when a scene shares actors with the overworld. Encounter fixture rewind can overcount repeat encounters. |
+| `make qa-general`, `qa/gb/scriptlint.py`, `python3 -m qa.inventory report` | Static map/script checks and coverage inventory, plus general emulator tests via the suite. | Source lints follow the checkout even when a different ROM is selected. Generated inventory is a snapshot of the reports available locally. |
+| `python3 utils/memory_report.py ROM.map --compare OLD.map`; `python3 utils/sram_layout/check_sram_layout.py ROM.sym` | Linked resource budgets and persistent symbol layout checks. | Use alongside actual runtime OAM and PPU monitors. Layout comparison alone does not prove save recovery. |
+| `python3 utils/save_upgrade/upgrade_save.py --help`; [save upgrade guide](../utils/save_upgrade/README.md) | Save inspection, source profile and conversion, with explicit source layout. | Use copies with known provenance. The shipped game has its own Continue and migration paths. |
+| [Virtual cable commands](../utils/linktest/README.md) and [physical validation plan](../docs/hardware-validation-plan.md) | Multiplayer reproduction, interruption and reconnection, plus real GBC cartridge and cable procedure. | Virtual serial needs the supported backend and fixtures. Only the physical checklist validates actual timing and cart retention. |

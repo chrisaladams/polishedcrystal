@@ -1,5 +1,7 @@
 # Pokémon Polished Crystal: Link Edition
 
+Development starts at the [documentation index](docs/README.md). The [current handoff](docs/claude-handoff.md) covers the next milestone.
+
 **Polished Crystal: Link Edition** is a competitive take on Pokémon Crystal, built for balanced L50 link battles. It rebalances the roster, tightens the link-battle rules, makes Cable Club connections forgiving, and sharpens the trainer AI, with its own Python balance-simulation toolkit (`meta_sim/`) to back each change with data.
 
 It's built on [Rangi42's Polished Crystal](https://github.com/Rangi42/polishedcrystal), itself based on [the Pokémon Crystal disassembly](https://github.com/pret/pokecrystal). All credit for the base game—the engine, mechanics overhaul, new maps, Pokédex, and everything else—goes to that project and its contributors.
@@ -552,9 +554,9 @@ These apply to every trainer battle, not just link play:
 
 Build exactly as Polished Crystal does (see [INSTALL.md](INSTALL.md)); RGBDS 1.0.4 is required. On top of that:
 
-- `make qa` runs the emulator QA suite (regression tests for every fixed defect, map and battle checks, hardware-rule checks on PyBoy, SameBoy and Gearboy); `make qa-full` runs everything. See [qa/README.md](qa/README.md) and the results and open risks in [docs/qa-report.md](docs/qa-report.md). It is emulation only: nothing there is evidence about a real console.
+- `make qa` runs the emulator QA suite. See the [QA guide](qa/README.md) for focused runs and [release readiness](docs/v1-release-readiness.md) for evidence and open risks.
 - `make test` builds the ROM and runs a small test suite against the real assembled code under the PyBoy emulator, plus a static check for cross-bank calls. CI runs it on every push. It needs `pip install pyboy`.
-- `python3 utils/memory_report.py polishedcrystal-3.2.3.map` reports free ROM, SRAM, WRAM, HRAM and VRAM bank by bank, with each bank's largest free gap; `--compare OLD.map` gives the change. The current figures are in [docs/memory-baseline.md](docs/memory-baseline.md); the plan ahead is [docs/link-edition-master-roadmap.md](docs/link-edition-master-roadmap.md).
+- `python3 utils/memory_report.py polishedcrystal-3.2.3.map` reports resources by bank. Use `--compare OLD.map` for deltas. The active plan is in the [2.1 roadmap](docs/roadmap-2.1.md).
 
 ## Upgrading old saves
 

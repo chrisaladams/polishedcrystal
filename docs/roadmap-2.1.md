@@ -1,5 +1,7 @@
 # Pokémon Polished Crystal: Link Edition — Updated development roadmap (final release 2.1)
 
+> **Current sequencing, December 1, 2026.** Start with the [local cinematic development and visual QA framework](cinematic-workbench.md). R4 is complete as a first pass, v1.0 rewards and Story Atlas are implemented, and the [release gates](v1-release-readiness.md) remain open. The framework prepares the approved creative work with rendered evidence. Keep v1.0 release scope and fallbacks as documented. See the [handoff](claude-handoff.md) for the first implementation batch.
+
 > **Update 2026-11-29: the owner approved the version 2.1 creative direction (decisions D1-D20) and the refinement roadmap R0-R7.** The authoritative record is [`creative-decisions-2.1.md`](creative-decisions-2.1.md); where it differs from anything below, it governs. Order of work (updated 2026-11-29): story and adventure refinement -> whole-game narrative integration (R4) -> audiovisual and cinematic pass (R5) -> whole-game Rewards, Progression and Pacing Review (R5b) -> natural playtesting and content finalization (R6, owner approves finalization) -> comprehensive QA (R7) -> the later 2.1 items in this roadmap (the clock and recurring world activities, the living Pokemon ecosystem, per-zone spawning, natural behavior, sprite allocation, follower personalities, final optimization and hardware validation). The later items remain approved and must not distract from the current phase.
 
 ## v1.0 release checkpoint and next milestone
@@ -331,7 +333,7 @@ Orange League Champion, Kimono Master, World Champion, Pallet Invitational
 Champion), subject to whether Pokémon-specific data fits the storage and link
 formats safely. Preserve all existing trophies and achievements.
 
-## Phase 14 — The Awakening of Johto (direction approved; plan awaiting approval)
+## Phase 14 — The Awakening of Johto (first pass implemented)
 
 The owner approved a full Johto expansion on a 4 MiB MBC5 cartridge with hybrid adventure-state storage. See
 [`johto-expansion-proposal.md`](johto-expansion-proposal.md), [`rom-banking-4mib.md`](rom-banking-4mib.md) and [`adventure-state.md`](adventure-state.md).
@@ -359,8 +361,9 @@ the roamers' random movement and captures, the four movie campaigns, existing sa
 - [x] Slice 14: reading tracks (the Presence layer's trail and the Field Book's Tracks) ([`slice14.md`](slice14.md)).
 - [x] Slice 15: Entei's trail, Raikou's ledger and where they end ([`slice15.md`](slice15.md)).
 - [x] Slice 16: the Rocket Research Station part 1 (found in a storm, power routing, tanks, executives, records) ([`slice16.md`](slice16.md)).
-- [x] **Feature implementation stopped at this checkpoint** (owner's instruction): see [`johto-checkpoint.md`](johto-checkpoint.md); the next phase is the Game Design, Narrative and Adventure Review ([`review-phase-plan.md`](review-phase-plan.md)); comprehensive QA follows the finalization of content.
-- [ ] Unbuilt, pending the review's decisions: the Alph annex and Archive, the beasts' trails, adventures and Eusine, the sea, the Rocket Station, the Dragon Legacy, the Tin Tower dawn.
+- [x] The [creative review](review/README.md) and [owner approvals](creative-decisions-2.1.md) followed the earlier [feature checkpoint](johto-checkpoint.md).
+- [x] The Alph Annex and Archive, beast trails and Eusine beats, Tide Run, Rocket Station, Dragon Legacy and Tin Tower vigil have first-pass implementations. See the [batch history](refinement-log.md), [R4 integration](r4-integration-plan.md) and [reward implementation](v1-rewards-implementation.md).
+- [ ] Review and refine presentation in the approved creative sequence. Owner acceptance and a complete natural-play review remain open.
 
 ## Phase 15 — Advanced battle AI and competitive simulation (foundation implemented)
 
@@ -383,15 +386,10 @@ provenance and credits; final patches, documentation and 2.1 release notes.
 
 ## Recommended work order
 
-1. Stabilization: outstanding championship, save and multiplayer defects.
-2. Upstream integration and optimization: Rangi's compression, lighting,
-   graphics and engine improvements.
-3. Artwork and cinematic presentation of the existing stories and characters.
-4. Version 2.0 validation.
-5. Living world expansion: ecology, environment, recurring activities.
-6. Competition and collection expansion: tournaments, multiplayer,
-   achievements, legendary investigations.
-7. AI refinement and final validation.
+1. Implement the [cinematic development and visual QA framework](cinematic-workbench.md).
+2. Use rendered evidence for owner-directed choreography, artwork and cinematic presentation in the approved creative sequence.
+3. Track release stabilization in the [issue ledger](issue-ledger.md) and complete the original-hardware, link and natural-play gates. Integrate upstream compression, lighting, graphics and engine improvements where they support the approved plan.
+4. Carry forward the approved 2.1 ecology, environment, recurring activities, tournaments, multiplayer, achievements, legendary investigations and AI phases. Finish with final optimization and validation.
 
 Hoenn, double battles and Link Adventure are outside the active roadmap.
 Cartridge architecture remains a separate engineering decision.

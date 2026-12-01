@@ -1,5 +1,7 @@
 # Link Edition 2.0 development roadmap
 
+> **Archived reference.** Earlier Complete Edition plan. The [current roadmap](roadmap-2.1.md) carries the active scope.
+
 > Superseded as the forward plan by [`link-edition-master-roadmap.md`](link-edition-master-roadmap.md); kept for its history. Current memory figures are in [`memory-baseline.md`](memory-baseline.md).
 
 The release keeps the 2 MiB Game Boy Color ROM and prioritizes the original

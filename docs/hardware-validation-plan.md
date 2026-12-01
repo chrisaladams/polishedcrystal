@@ -1,6 +1,6 @@
 # Hardware validation plan (decision D20)
 
-**Status: planned. Nothing here has been run.** All evidence to date is emulation (PyBoy, SameBoy, Gearboy) and static analysis. This document lists what only the owner's physical hardware can show, so the owner can run it at release validation (R7) and, where useful, earlier on a batch. It is kept current as batches land. Preserving existing saves, multiplayer and original-hardware compatibility is a standing requirement, not a final step.
+**Status: formal sign-off pending.** [Release readiness](v1-release-readiness.md) tracks emulator and static evidence. The [owner's playtest observations](issue-ledger.md#visual-playtest-observations) are separate from the checklist below. Use this plan for release validation (R7) and for targeted checks on earlier builds that affect cartridge, link or graphics behavior.
 
 ## What to bring
 
@@ -27,7 +27,7 @@
 
 ## How results should be recorded
 
-Add a row to `docs/qa-report.md` per test: date, hardware, ROM sha1, build, result, notes. Do not mark a test passed on emulation evidence.
+Record each result in [release readiness](v1-release-readiness.md) with date, hardware model, cartridge, ROM hash, commit, result and notes. Label emulator results separately.
 
 ## Dependencies on development phases
 

@@ -1,5 +1,7 @@
 # Pre-expansion baseline (end of the QA phase)
 
+> **Archived reference.** Historical baseline in the [documentation archive](README.md#historical-archive).
+
 The state of the build and of the QA results when the project switched to content-first development through 2.1.
 Everything here is emulation or static analysis. Nothing is physical-hardware evidence, and nothing here says the game is
 bug-free. The raw summaries are preserved in [`qa/baseline/2.1-pre/`](../qa/baseline/2.1-pre/); the git tag
