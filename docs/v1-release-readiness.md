@@ -205,6 +205,30 @@ The Friend Team power-cut test (L3) compared all four SRAM banks. The interrupte
 
 The follow-up file is `polishedcrystal-3.2.3-hardware-playtest-followup.gbc`. Use the same pinned release command and cartridge configuration above. Its SHA-256 is `cc524668f529b44aef1a769e2ce854d296b41528d5cd25ef8056db8f8462c955`.
 
+### National Park performance checkpoint
+
+Baseline `098598f`. In PyBoy, the detailed Park cycling sample attributed about 40,200 CPU clocks per overworld loop to object processing, including 17,000 for full palette scans. Sprite construction took about 21,500 clocks, player-step map preparation 4,500, and per-frame glow checks 6,500. The object phase includes NPC and resident processing. The palette scan was measured inside that phase. The baseline missed 32.1–32.9% of VBlanks on sampled steps without a spawn attempt or placement.
+
+Glow lookup now indexes a collision table directly. Palette matching reuses each slot's bit for both type comparison and marking the slot in use. It retains the same scan order, type and glow matches, weather reservation and allocation policy. The detailed Park replay measured about 15,100 clocks per loop for full palette scans and 3,300 for glow checks. These approximate timings use PyBoy hooks at phase boundaries and the divider and scanline registers. They include interrupt time.
+
+The [wild profiler](../utils/wild/measure.py) used seeds 7 and 29, the same movement mode and starting fixture per pair, and up to 90 samples per seed at each of three times of day. Differences in execution timing can change route interruptions and later encounter draws. Missed-VBlank rates pool measured frames. Population values average the two seed means.
+
+| Route and mode | Missed VBlanks | Longest miss streak | Mean active / visible | Peak shadow OAM / scanline |
+|---|---|---|---|---|
+| National Park bike | 36.08% → 33.82% | 13 → 13 | 3.83 / 2.10 → 3.77 / 2.22 | 36 / 10 → 36 / 10 |
+| National Park walk | 11.60% → 9.21% | 7 → 6 | 3.75 / 2.11 → 3.82 / 1.99 | 34 / 10 → 30 / 10 |
+| Route 29 bike | 19.20% → 18.18% | 9 → 7 | 3.12 / 1.56 → 3.04 / 1.46 | 26 / 8 → 28 / 8 |
+| Goldenrod bike | 9.00% → 7.77% | 3 → 3 | 0 / 0 → 0 / 0 | 20 / 8 → 20 / 8 |
+| Ilex Forest walk | 1.42% → 1.17% | 4 → 3 | 1.27 / 0.60 → 1.93 / 1.46 | 16 / 6 → 16 / 6 |
+| Route 32 walk | 7.60% → 6.23% | 5 → 6 | 2.52 / 1.35 → 2.71 / 1.77 | 30 / 10 → 28 / 10 |
+| Route 32 Surf | 0.45% → 0.44% | 6 → 4 | 2.65 / 1.48 → 2.29 / 1.50 | 22 / 6 → 22 / 4 |
+
+Park cycling by seed was 35.65% → 30.83% and 36.52% → 36.67%. The worst sampled Park bike spawn attempt took 4 → 5 VBlanks. Graphics activation peaked at 2 on both builds. Across the seven scenarios neither build logged a visible spawn or removal. Completed Park bike retraces saw 4 → 4 reactivations, with 4 → 6 residents found on their last cached tile. Residents can also return while dormant, so these two counters count different events. The direct wild tests also passed exact identity and position restoration and the six-slot check.
+
+Passed three direct palette tests (all 256 collision values, type/glow/weather matching, new slot allocation), 21 wild tests, the direct OAM and weather test, and the software clock and legacy-save test. Staged Tuesday entry followed by officer interaction through buttons enrolled the player, gave 20 Park Balls, started the timer and allowed movement in the contest map. Normal exploration was exercised by the profiler.
+
+The release adds 220 bytes of banked ROM and uses the same WRAM and SRAM layouts. The exact file is `polishedcrystal-3.2.3-hardware-playtest-national-park.gbc`, SHA-256 `26364a128440919f27a23f62ba485c64b371b455873e79c4e0733f665331db1c`. Use the pinned release command and cartridge configuration above. The `098598f` follow-up ROM remains the immediate fallback. L67 remains open above the 15% target. Original GBC timing and cable validation are pending.
+
 ## Remaining release work
 
 1. Run the physical GBC cable procedure. L69 is fixed in the emulator cases and remains a physical release validation gate. Confirm two-sided exit and reconnect after a sustained cable interruption and validate save and prize behavior on the target cartridge.

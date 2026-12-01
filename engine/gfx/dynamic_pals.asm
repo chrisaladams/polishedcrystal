@@ -354,7 +354,15 @@ MarkUsedPal:
 	ld d, a ; preserve the requested palette ID in a free internal register
 
 	; Check if pal is already loaded (must match both index and type)
-	lb bc, 8, 0
+	; e has one bit for every slot whose type differs from the request.
+	; b doubles as the current slot mask and loop bound.
+	ld a, [wNeededPalType]
+	dec a
+	cpl
+	ld hl, wLoadedObjPalType
+	xor [hl]
+	ld e, a
+	lb bc, 1, 0
 	ld hl, wLoadedObjPal0
 .loaded_loop
 	ld a, d
@@ -368,20 +376,8 @@ MarkUsedPal:
 	call CheckWeatherPalInUse
 	jr nz, .not_loaded_here
 .check_loaded_type
-	; Palette index matches - also check type
-	ld a, [wLoadedObjPalType]
-	ld e, c
-	inc e
-.type_shift
-	dec e
-	jr z, .type_shifted
-	rrca
-	jr .type_shift
-.type_shifted
-	and 1 ; bit 0 = type of this slot
-	ld e, a
-	ld a, [wNeededPalType]
-	cp e
+	ld a, e
+	and b
 	jr nz, .not_loaded_here
 	; The same base palette may need separate glow-transition slots.
 	ld a, c
@@ -413,8 +409,8 @@ MarkUsedPal:
 .not_loaded_here
 	inc hl
 	inc c
-	dec b
-	jr nz, .loaded_loop
+	sla b
+	jr nc, .loaded_loop
 
 	; If this is the first pass, we do not want to
 	; load any pals yet, just mark the still active pals
@@ -481,6 +477,7 @@ MarkUsedPal:
 	ld [wLoadedObjPalType], a
 
 	; Copy the needed pal
+	ld b, e ; reuse the mask to mark the slot in use
 	push bc
 	ld a, c
 	ld bc, 1 palettes
@@ -495,15 +492,7 @@ MarkUsedPal:
 	; A set bit corresponds to a used pal slot
 .mark_in_use
 	ld hl, wUsedObjectPals
-	ld e, c
-	inc e
-	ld a, 1
-.used_loop
-	dec e
-	jr z, .found_used
-	add a
-	jr .used_loop
-.found_used
+	ld a, b
 	or [hl]
 	ld [hl], a
 	ld a, c
@@ -655,16 +644,11 @@ RefreshObjectGlowTypes:
 	ld a, [hl]
 .got_collision
 	push de
+	ld e, a
+	ld d, 0
 	ld hl, GlowCollisions
-	ld d, a
-.lookup
-	ld a, [hli]
-	and a
-	jr z, .got_obj_glow
-	cp d
-	ld a, [hli]
-	jr nz, .lookup
-.got_obj_glow
+	add hl, de
+	ld a, [hl]
 	pop de
 	pop hl
 	ld [wPrevNeededObjPalGlow], a ; temporarily preserve the new glow
