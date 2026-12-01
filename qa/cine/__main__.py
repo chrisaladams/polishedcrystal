@@ -8,8 +8,8 @@ from qa.gb.emu import ROOT, default_rom
 
 
 def cmd_launch(a):
-    from . import core, detect, recipes, review
-    rec = recipes.RECIPES.get(a.id)
+    from . import core, detect, registry, review
+    rec = registry.find(a.id)
     if not rec:
         sys.exit('unknown scene %r; `python3 -m qa.cine list` shows the ids' % a.id)
     rom = os.path.abspath(a.rom or default_rom())
@@ -29,12 +29,46 @@ def cmd_list(a):
     rows = registry.entries()
     shown = [r for r in rows if r['launch'] == 'recipe' or a.all]
     for r in shown:
-        print('%-26s %-9s %s' % (r['id'], 'recipe' if r['launch'] == 'recipe' else 'no recipe', r['title']))
+        print('%-44s %-7s %s' % (r['id'], r['launch'] if r['launch'] == 'recipe' else 'auto:' + r.get('tier', '?'), r['title']))
         if a.verbose:
             print('    source: %s %s  discovered: %s  natural: %s%s' % (r['file'], r['label'], r['discovered'], r['natural'] or '-',
                                                                       '  ledger: ' + ','.join(r['ledger']) if r['ledger'] else ''))
-    print('\n%d launchable scenes; %d more found in the source without a recipe%s' % (
+    print('\n%d authored recipes; %d more scenes launch from a generated plan%s' % (
         sum(1 for r in rows if r['launch'] == 'recipe'), sum(1 for r in rows if r['launch'] != 'recipe'), '' if a.all else ' (--all lists them)'))
+    return 0
+
+
+def cmd_coverage(a):
+    from . import coverage
+    res = coverage.run(only=a.only, jobs=a.jobs, shot_every=a.shot_every, backend=a.backend, dest=os.path.abspath(a.dest) if a.dest else None)
+    from collections import Counter
+    print(dict(Counter(r['status'] for r in res)))
+    return 0
+
+
+def cmd_serve(a):
+    from . import server
+    server.serve(a.port)
+    return 0
+
+
+def cmd_rebuild(a):
+    """Re-run the detectors and rewrite findings.json, report.md and review.html of existing bundles from their trace.json (after a detector or viewer change)."""
+    from . import detect, review
+    for d in a.bundle:
+        d = os.path.abspath(d)
+        t = json.load(open(os.path.join(d, 'trace.json')))
+        findings = detect.run(t['bundle'], t['rows'])
+        review.write(d, t['bundle'], t['rows'], findings)
+        print('rebuilt', d, '(%d findings)' % len(findings))
+    return 0
+
+
+def cmd_validate(a):
+    from . import validate
+    faults, history, replays = validate.run(old_rom=os.path.abspath(a.old_rom) if a.old_rom else None, new_rom=os.path.abspath(a.rom) if a.rom else None,
+                                   dest=os.path.abspath(a.dest) if a.dest else None)
+    print(validate.md(faults, history, replays))
     return 0
 
 
@@ -127,6 +161,24 @@ def main():
     p.add_argument('--start', choices=('state', 'save'), default=None, help="'state': cached PyBoy state (default for PyBoy); 'save': New Game save + Continue (default for SameBoy)")
     p.add_argument('--audio', action='store_true', help='capture audio.wav (slower)')
     p.set_defaults(fn=cmd_launch)
+    p = sub.add_parser('coverage', help='launch every scene through its staging and tabulate the checks (slow: use --only to narrow)')
+    p.add_argument('--only', help='substring of the scene id')
+    p.add_argument('--jobs', type=int, default=4)
+    p.add_argument('--shot-every', type=int, default=60)
+    p.add_argument('--backend', choices=('pyboy', 'sameboy'), default='pyboy')
+    p.add_argument('--dest', help='path stem for coverage.json and coverage.md')
+    p.set_defaults(fn=cmd_coverage)
+    p = sub.add_parser('validate', help='check the detectors against injected faults and the historical Lake of Rage defect')
+    p.add_argument('--rom')
+    p.add_argument('--old-rom', help='a build from before the L28 fix (the .sym must sit beside it)')
+    p.add_argument('--dest', help='path stem for validation.json and validation.md')
+    p.set_defaults(fn=cmd_validate)
+    p = sub.add_parser('serve', help='the local workbench interface on 127.0.0.1')
+    p.add_argument('--port', type=int, default=8765)
+    p.set_defaults(fn=cmd_serve)
+    p = sub.add_parser('rebuild', help='re-run detectors and rewrite the reports and viewer of existing bundles from their traces')
+    p.add_argument('bundle', nargs='+')
+    p.set_defaults(fn=cmd_rebuild)
     p = sub.add_parser('export', help="copy a bundle's report, findings and a strip per kind of finding into a docs folder")
     p.add_argument('bundle')
     p.add_argument('dest')

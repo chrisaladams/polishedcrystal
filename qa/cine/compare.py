@@ -6,7 +6,7 @@ import hashlib
 import json
 import os
 
-from . import core, detect, recipes, review
+from . import core, detect, recipes, registry, review
 
 
 def digest(rows):
@@ -24,7 +24,7 @@ def replay(bundle_dir, rom, out_dir, cache):
     data = json.load(open(os.path.join(bundle_dir, 'trace.json')))
     old_b, old_rows = data['bundle'], data['rows']
     ops = json.load(open(os.path.join(bundle_dir, 'ops.json')))
-    recipe = dict(recipes.RECIPES[old_b['id']])
+    recipe = dict(registry.find(old_b['id']))
     recipe['replay_frames'] = old_b['frames']
     b, rows = core.run_recipe(recipe, rom, out_dir, cache, shot_every=old_b['shot_every'], ops=ops)
     findings = detect.run(b, rows)

@@ -125,11 +125,11 @@ RECIPES = {r['id']: r for r in [
          run=dawn, fixture='newgame_totodile', staged=True,
          source=[('maps/Route29.asm', r'^Route29DawnScene:', 46, 'the dawn scene: tints, pan, shadow, flash, Lyra departs')],
          natural='New Game by input; the tutorial scene id, Lyra\'s event flag and the player position are placed directly; the tutorial and dawn are played by input',
-         watch=['SPRITE_LYRA', 'SPRITE_BIG_HO_OH'], ledger=['L76', 'L77', 'L79']),
+         watch=['SPRITE_LYRA', 'SPRITE_BIG_HO_OH'], ledger=['L76', 'L77', 'L79'], art_from='Route29DawnScene'),
     dict(id='route29.dawn.morning', battle_ok=True, title='Route 29: the same dawn with the clock set to 06:00', map='ROUTE_29',
          run=dawn_morning, fixture='newgame_totodile', staged=True,
          source=[('maps/Route29.asm', r'^Route29DawnScene:', 46, 'the dawn scene')],
-         natural='as route29.dawn, with the hour placed directly', watch=['SPRITE_LYRA', 'SPRITE_BIG_HO_OH'], ledger=['L76', 'L77']),
+         natural='as route29.dawn, with the hour placed directly', watch=['SPRITE_LYRA', 'SPRITE_BIG_HO_OH'], ledger=['L76', 'L77'], art_from='Route29DawnScene'),
     dict(id='route29.feather', title='Route 29: picking up the Rainbow Feather with the follower beside you', map='ROUTE_29',
          run=feather, fixture='newgame_totodile', staged=True,
          source=[('maps/Route29.asm', r'^Route29FeatherScript:', 13, 'the feather pickup script')],
@@ -144,4 +144,23 @@ RECIPES = {r['id']: r for r in [
          run=dawn, fixture='newgame_totodile', staged=True,
          source=[('maps/Route29.asm', r'^Route29Tutorial2:', 20, 'follow / applymovement / stopfollow between Lyra and the player')],
          natural='as route29.dawn', ledger=['L74', 'L75']),
+]}
+
+
+# ------------------------------------------------------------------ validation scenes (qa/cine/validate.py)
+def lake_approach(rec):
+    """The L28 report: walk north from Route 43 into Lake of Rage up to the old man, with the follower (the repository's own test does the same)."""
+    rec.teleport('ROUTE_43', 10, 8, settle=150)
+    rec.repel()
+    rec.mark('Route 43, follower out')
+    rec.begin_scene('walking north into Lake of Rage')
+    for _ in range(48):
+        rec.press('up', 16, 6)
+    rec.mark('walked up to the old man')
+    rec.tick(40)
+
+
+VALIDATION = {r['id']: r for r in [
+    dict(id='validate.lake_approach', title='Validation: walking into Lake of Rage with a follower (the L28 report)', map='LAKE_OF_RAGE', run=lake_approach,
+         fixture='newgame_totodile', staged=True, source=[], natural='the position is placed directly; all walking is by input', ledger=['L73'], watch=[]),
 ]}

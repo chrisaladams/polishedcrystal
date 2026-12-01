@@ -185,6 +185,16 @@ class Recorder:
         self.g.wr('wRTCMinutes', 5)
         self.g.tick(40)
 
+    def script(self, label):
+        """INJECTED: point the script engine at `label` (no trigger started it). The tier of a bundle that uses this says so."""
+        self._log('injected', op='script', label=label)
+        _inject_script(self.g, label)
+
+    def give(self, item):
+        """INJECTED: one of `item` received as the game receives an item."""
+        self._log('injected', op='give', item=item)
+        _give_item(self.g, item)
+
     def mark(self, label):
         self.marks.append((self.g.frame, label))
 
@@ -194,6 +204,18 @@ class Recorder:
             self.g.tick(self.pad)
         self.window = self.g.frame
         self.mark(label)
+
+
+def _give_item(g, item):
+    g.wr('wCurItem', C[item])
+    g.wr('wItemQuantityChangeBuffer', 1)
+    g.call('ReceiveItem', hl=g.sym['wNumItems'][1])
+
+
+def _inject_script(g, label):
+    bank, addr = g.sym[label]
+    g.call('CallScript', a=bank, hl=addr)
+    g.wr('wScriptMode', C['SCRIPT_READ'])
 
 
 def _set_event(g, name, on):
@@ -221,6 +243,10 @@ def apply_op(g, op):
         g.call(op['label'], **op['regs'])
     elif k == 'event':
         _set_event(g, op['name'], op['on'])
+    elif k == 'script':
+        _inject_script(g, op['label'])
+    elif k == 'give':
+        _give_item(g, op['item'])
     elif k == 'hour':
         g.wr('wRTCHours', op['hour'])
         g.wr('wRTCMinutes', 5)
@@ -266,6 +292,20 @@ class Tracer:
             self.aud0 = exec_guard_lib().av_audio_count()
         os.makedirs(os.path.join(out_dir, 'frames'), exist_ok=True)
         self.syms = Syms(g)
+        self.scene_calls = []
+        self.script_labels = []              # (frame, label) each time the script engine moves into another labelled script (PyBoy)
+        if hasattr(g, 'pb'):
+            def _cmd_hook(_=None):
+                sb, sp = g.sym['hScriptBank'][1], g.sym['hScriptPos'][1]
+                lab = self.syms.near(g.read(sb), g.read(sp) | g.read(sp + 1) << 8)
+                if lab and (not self.script_labels or self.script_labels[-1][1] != lab) and len(self.script_labels) < 6000:
+                    self.script_labels.append((g.frame, lab))
+            g.hook('RunScriptCommand', _cmd_hook)
+            # and note when the engine routine behind each scene command runs
+            from .stage import scene_routines
+            for name in sorted(set(scene_routines().values())):
+                if name in g.sym:
+                    g.hook(name, lambda _=None, n=name: self.scene_calls.append((g.frame, n)))
         self.sprites = sprite_names()
         self.rows = []
         self.shots = {}
@@ -434,7 +474,7 @@ def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6, 
     Walking scenes can be spoiled by a visible wild Pokemon walking into the player. A recipe that expects no battle is retried with a timing
     offset (`pad` frames before the scene begins, recorded in the bundle) until a run has none, so the bundle always shows the scene itself."""
     os.makedirs(out_dir, exist_ok=True)
-    tries = 1 if ops is not None else attempts
+    tries = 1 if ops is not None else recipe.get('attempts', attempts)
     for attempt in range(tries):
         pad = 0 if attempt == 0 else 7 + 13 * attempt
         t0 = time.time()
@@ -462,6 +502,9 @@ def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6, 
         if ops is None and battled and not recipe.get('battle_ok') and attempt + 1 < tries:
             g.close()
             continue
+        if ops is None and recipe.get('accept') and not recipe['accept'](tr.rows, window) and attempt + 1 < tries:
+            g.close()
+            continue
         break
     bundle = dict(id=recipe['id'], title=recipe['title'], rom=os.path.basename(rom), rom_sha1=sha1(rom), sym_sha1=sha1(rom[:-4] + '.sym'),
                   git=git_info(), backend=backend, emulator_model=('PyBoy (not cycle-exact; CGB)' if backend == 'pyboy' else 'SameBoy %s (accuracy reference; still an emulator)' % model),
@@ -470,6 +513,12 @@ def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6, 
                   injected=[o for o in rec.ops if o['prov'] == 'injected'], gameplay_inputs=sum(1 for o in rec.ops if o['prov'] == 'gameplay'),
                   staged=recipe.get('staged', True), map=recipe.get('map'), source=recipe.get('source', []),
                   shot_every=shot_every, shots=tr.shots, created=time.strftime('%Y-%m-%dT%H:%M:%S'))
+    if hasattr(g, 'pb'):
+        bundle['scene_calls'] = tr.scene_calls
+        bundle['script_labels'] = tr.script_labels
+    if recipe.get('plan'):
+        from . import stage
+        bundle['staging'] = stage.validate(recipe['plan'], bundle, tr.rows)
     json.dump(rec.ops, open(os.path.join(out_dir, 'ops.json'), 'w'))
     json.dump(dict(bundle=bundle, rows=tr.rows), open(os.path.join(out_dir, 'trace.json'), 'w'), separators=(',', ':'))
     g.close()

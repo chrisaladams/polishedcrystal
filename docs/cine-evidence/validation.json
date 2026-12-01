@@ -1,0 +1,114 @@
+{
+ "faults": [
+  {
+   "id": "clean",
+   "title": "control: no injection",
+   "expect": null,
+   "injected_at": null,
+   "found_kinds": [
+    "object-relocated"
+   ],
+   "hit": false,
+   "hit_frames": [],
+   "bundle": "qa/cine/out/validation/clean"
+  },
+  {
+   "id": "hide_player",
+   "title": "the player object hidden for 40 frames",
+   "expect": "player-not-visible",
+   "injected_at": 999,
+   "found_kinds": [
+    "object-relocated",
+    "player-not-visible"
+   ],
+   "hit": true,
+   "hit_frames": [
+    [
+     1000,
+     1064
+    ]
+   ],
+   "bundle": "qa/cine/out/validation/hide_player"
+  },
+  {
+   "id": "relocate_lyra",
+   "title": "Lyra moved 6 tiles in one frame",
+   "expect": "actor-jump",
+   "injected_at": 473,
+   "found_kinds": [
+    "actor-jump",
+    "object-relocated"
+   ],
+   "hit": true,
+   "hit_frames": [
+    [
+     473,
+     474
+    ]
+   ],
+   "bundle": "qa/cine/out/validation/relocate_lyra"
+  },
+  {
+   "id": "flash",
+   "title": "the screen flashed white for 10 frames",
+   "expect": "screen-flash",
+   "injected_at": 999,
+   "found_kinds": [
+    "object-relocated",
+    "palette-not-restored",
+    "screen-flash"
+   ],
+   "hit": true,
+   "hit_frames": [
+    [
+     1001,
+     1061
+    ]
+   ],
+   "bundle": "qa/cine/out/validation/flash"
+  }
+ ],
+ "history": [
+  {
+   "build": "before the L28 fix (commit 52dff6451)",
+   "rom_sha1": "e28d623e0a8a",
+   "kinds": {
+    "player-not-visible": 1,
+    "screen-flash": 1,
+    "palette-not-restored": 1,
+    "follower-absent": 1,
+    "follower-respawn": 1
+   },
+   "player_not_visible": [
+    [
+     974,
+     978
+    ]
+   ],
+   "bundle": "qa/cine/out/validation/lake_old"
+  },
+  {
+   "build": "current",
+   "rom_sha1": "68ae5a312198",
+   "kinds": {
+    "follower-respawn": 1
+   },
+   "player_not_visible": [],
+   "bundle": "qa/cine/out/validation/lake_new"
+  }
+ ],
+ "replays": [
+  {
+   "bundle": "hide_player",
+   "identical": true,
+   "frames": 4904,
+   "first_difference": null
+  },
+  {
+   "bundle": "flash",
+   "identical": true,
+   "frames": 4854,
+   "first_difference": null
+  }
+ ]
+}

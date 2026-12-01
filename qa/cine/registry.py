@@ -7,7 +7,7 @@ import re
 
 from qa.gb.emu import ROOT
 
-from . import recipes
+from . import recipes, stage
 
 SCENE = re.compile(r'^\s*(scene_begin|scene_title|scene_pan|scene_enter|scene_shadow|scene_silhouette|scene_tint|scene_weather)\b')
 LABEL = re.compile(r'^([A-Za-z_][A-Za-z0-9_]*)::?\s*(;.*)?$')
@@ -58,7 +58,25 @@ def entries():
     for (path, label), e in sorted(found.items()):
         if (path, label) in covered:
             continue
-        rows.append(dict(id='src.%s.%s' % (os.path.basename(path)[:-4], label), title=label, map=os.path.basename(path)[:-4], file=path, label=label,
-                         discovered=True, launch='no recipe: this script was found in the source but nothing yet reaches it (%s)' % ', '.join(e['commands']),
-                         natural='unknown', ledger=[]))
+        pl = stage.plan(label)
+        rows.append(dict(id=scene_id(path, label), title=label, map=pl.get('map'), file=path, label=label, discovered=True, launch='auto',
+                         commands=e['commands'], tier=pl['tier'], chain=pl['chain'], trigger=pl.get('trigger'), problems=pl['problems'],
+                         natural='auto-staged, tier %s (%s)' % (pl['tier'], 'a trigger in the source reaches it' if pl['tier'] != 'injected-script' else 'nothing in the source reaches it'),
+                         ledger=[]))
     return rows
+
+
+def scene_id(path, label):
+    return 'src.%s.%s' % (os.path.basename(path)[:-4], label)
+
+
+def find(scene_id_):
+    """The recipe for any id: an authored recipe, or one generated from the plan of a discovered script (`src.<file>.<Label>` or a bare label)."""
+    if scene_id_ in recipes.RECIPES:
+        return recipes.RECIPES[scene_id_]
+    if scene_id_ in recipes.VALIDATION:
+        return recipes.VALIDATION[scene_id_]
+    for e in discover():
+        if scene_id_ in (scene_id(e['file'], e['label']), e['label']):
+            return stage.make_recipe(e['label'], scene_id(e['file'], e['label']))
+    return None

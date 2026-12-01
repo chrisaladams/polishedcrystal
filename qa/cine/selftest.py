@@ -16,6 +16,57 @@ def kinds(rows, window=0):
     return {f['kind'] for f in detect.run(dict(window=window), rows)}
 
 
+def _fake_source(text):
+    """A stage.Source holding one script body (no repository scan), to test the condition walker."""
+    from . import stage
+    src = stage.Source.__new__(stage.Source)
+    lines, locs = [], {}
+    for n, line in enumerate(text.strip('\n').split('\n')):
+        if line and not line[0].isspace() and line.startswith('.'):
+            locs[line.rstrip(':')] = len(lines)
+        lines.append((n + 1, line))
+    src.bodies = {'S': dict(file='x', line=1, lines=lines, locals=locs, label='S')}
+    return src
+
+
+def stage_checks(check):
+    from . import stage
+    body = '''	checkevent EVENT_A
+	iftruefwd .Go
+	end
+.Go:
+	advflagcheck ADVF_B
+	iffalse_jumptext NoText
+	checkitem FRESH_WATER
+	iffalse_jumptext NoWater
+	readvar VAR_TIMEOFDAY
+	ifnotequal NITE, .Late
+	scene_begin
+	end
+.Late:
+	end'''
+    c = _fake_source(body).conditions('S', goal=r'^\s*scene_begin')
+    check('the walker finds the event polarity that reaches the scene', c and ('event', 'EVENT_A', True) in c)
+    check('iffalse_jumptext means the flag must be set to carry on', c and ('advflag', 'ADVF_B', True) in c)
+    check('an item check becomes an item requirement', c and ('item', 'FRESH_WATER', True) in c)
+    check('ifnotequal NITE must not jump: the time has to be night', c and ('time', 'NITE', True) in c or c and ('time', 'NITE', False) in c)
+    check('a scene command no path reaches gives None, not an empty list', _fake_source('\tend\n\tscene_begin').conditions('S', goal=r'^\s*scene_begin') is None)
+    check('an hour that is night is chosen for NITE, and one that is not for not-NITE', stage.hour_for('NITE', True) >= 18 and stage.hour_for('NITE', False) < 18)
+    pl = dict(label='S', chain=['S'], tier='interaction', problems=[], unresolved=[], conditions=[], expected_objects={'X_NPC': 'SPRITE_NPC'}, scene_commands=['scene_begin'])
+    rows = [row(i, [me_(), actor(spr='SPRITE_NPC')], script='S' if i < 5 else None, running=i < 5) for i in range(10)]
+    b = dict(window=0, script_labels=[(0, 'S')], scene_calls=[(1, 'CinematicBegin')])
+    check('a run whose checks all pass is validated', stage.validate(pl, b, rows)['status'] == 'validated')
+    check('a run whose scene command never ran is only entered', stage.validate(pl, dict(b, scene_calls=[]), rows)['status'] == 'entered')
+    rows2 = [row(i, [me_()], script='S' if i < 5 else None, running=i < 5) for i in range(10)]
+    check('a missing expected actor stops it being validated', stage.validate(pl, b, rows2)['status'] == 'entered')
+    check('an injected script is validated only as an injected script', stage.validate(dict(pl, tier='injected-script'), b, rows)['status'] == 'validated (injected script)')
+    check('a script that never ran is not entered', stage.validate(pl, dict(window=0, script_labels=[], scene_calls=[]), rows)['status'] == 'not entered')
+
+
+def me_():
+    return actor('player', 'SPRITE_KRIS', 0, 0)
+
+
 def main():
     me = lambda **k: actor('player', 'SPRITE_KRIS', 0, 0, **k)
     ok = []
@@ -80,6 +131,7 @@ def main():
     check('four missed frames in a row are flagged', 'frame-stall' in kinds(rows))
     rows = [row(i, [me(vis='hidden')]) for i in range(10)] + [row(10 + i, [me()]) for i in range(10)]
     check('the window skips setup', 'player-not-visible' not in kinds(rows, window=10))
+    stage_checks(check)
     bad = [n for n, c in ok if not c]
     for n, c in ok:
         print('%s  %s' % ('ok  ' if c else 'FAIL', n))
