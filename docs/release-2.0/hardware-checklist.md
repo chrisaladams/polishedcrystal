@@ -72,6 +72,7 @@ Trainer Card must count the battle.
 | 4.4 | Unplug mid-trade | Pull the cable while the trade animation plays | Neither game loses or duplicates the Pokémon after a power cycle |
 | 4.5 | Different builds | Link a release cartridge with an older build | The desk refuses: not the same build |
 | 4.6 | Different clocks | One game in the morning, the other at night | They link and battle normally |
+| 4.7 | The desk under stress (blocker) | Ten times in a row at the battle desk, with the players saving at different speeds (one answers the save prompt at once, the other waits a few seconds), alternate Standard and Random teams | Every attempt either starts the battle or says the link didn't go through or timed out, with a way to try again. Neither console stays on "Please wait." for more than about a minute (issue ledger L80) |
 
 ## 5. The linked World Championship (blockers for 5.1–5.4)
 

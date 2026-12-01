@@ -93,6 +93,8 @@ class Side:
         self.turns = []
         self.corrupt = corrupt
         self.rng = random.Random(seed)
+        self.save_delay = int(os.environ.get('LINKTEST_SAVE_DELAY_B', 0)) if slot else 0
+        self.save_delayed = False
         self.noisy = False
         self.noise_setup = noise_setup
         self.noise_desk = False
@@ -526,6 +528,13 @@ class Side:
                     self.press('down', 10)
                 self.press('a', 30)
                 self.say(f'--- chose {self.rules} rules')
+                continue
+            if 'save your game' in joined and self.save_delay and not self.save_delayed:
+                # (LINKTEST_SAVE_DELAY_B: side B takes this many frames to
+                # answer the save prompt, as a slower player would)
+                self.save_delayed = True
+                self.say(f'--- waiting {self.save_delay} frames before saving')
+                self.tick(self.save_delay)
                 continue
             if here == POKECENTER_2F and not talked:
                 if self.slot:

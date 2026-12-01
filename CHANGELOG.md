@@ -23,6 +23,12 @@ cups and more), compatibility and installation, and
   followed the Default build's types
 - Placeholder "TODO" dialogue on the Orange Islands replaced (Prof. Ivy's
   assistants, Darach and Caitlin, the Sightseers Cy & Vi)
+- Faithful build: a Dragon-day Kimono Cup team froze the screen for about
+  three seconds and added a non-Dragon (Faithful has three Dragons); it now
+  brings all three at once
+- Each Orange Crew leader's title card shows once a visit, not before every
+  retry
+- Upstream typos (Route 43, Bonsly's Pokédex entry)
 - Dedicated trainer portraits for the Orange Crew
 
 ## v3.2.3

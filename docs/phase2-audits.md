@@ -63,5 +63,37 @@ in grass. Ways to remove it, not yet done: build the window over a few
 frames after the step that asks for a spawn, or update it by one row or
 column as the player moves instead of rebuilding it.
 
+## Sprites on screen (OAM)
+
+The Game Boy draws at most 40 sprites (8×8 here), and only 10 on any one
+line: an 11th on a line isn't drawn. Counting the sprites in OAM every frame
+while walking for 768 frames in the busiest overworld scenes (the follower,
+visible wild Pokémon, people), release candidate, November 2026:
+
+| Map | Most sprites | Most on one line |
+|---|---:|---:|
+| Route 29 | 18 / 40 | 6 / 10 |
+| Route 32 | 24 / 40 | 8 / 10 |
+| Goldenrod City | 20 / 40 | 6 / 10 |
+| Ilex Forest | 12 / 40 | 4 / 10 |
+| Shamouti Island | 25 / 40 | 6 / 10 |
+
+No frame went over either limit, so nothing drops out.
+
+## Generated teams
+
+The cups' generated teams (`CupMakeTeam`), timed in frames, worst of six
+draws, release candidate:
+
+| Team | Default | Faithful |
+|---|---:|---:|
+| 4 Dragon (a Kimono Girl's team) | 12 | 7 (was 168: L30) |
+| 4 Water | 10 | 10 |
+| 4 Fire | 11 | 12 |
+| 3 of any type (Rental) | 6 | 6 |
+
 Not yet measured: battles, menus and the link screens (each is paced by its
-own loop), and the VRAM and OAM budget of each screen.
+own loop), and the VRAM budget of each screen (both banks are allocated;
+Link Edition's sprites and portraits load into the same slots as the game's
+own, and the screenshots in `docs/phase5-screens/` and `docs/release-2.0/`
+show them drawn whole).

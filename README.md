@@ -8,6 +8,12 @@ It's built on [Rangi42's Polished Crystal](https://github.com/Rangi42/polishedcr
 
 It's kept in sync with Polished Crystal: the latest merge brings in Rangi42's `master` as of November 14, 2026, including the cable car cutscene, the link party corruption fix, the Bad Dreams/Magic Guard fix, and their other battle and item fixes.
 
+**Version 2.0:** [release notes](docs/release-2.0/release-notes.md)
+(what's in it, compatibility, installing, known limitations),
+[release checklist](docs/release-2.0/checklist.md) (the evidence behind it)
+and [hardware checklist](docs/release-2.0/hardware-checklist.md) (what needs
+real cartridges and cables).
+
 ## What's different here
 
 The [2.0 development roadmap](docs/link-edition-2.0-roadmap.md) tracks the

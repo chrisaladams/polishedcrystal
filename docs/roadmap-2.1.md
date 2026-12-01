@@ -70,7 +70,7 @@ Objective: finish, polish and stabilize the existing adventure.
 - [x] Expand virtual cable interruption and recovery tests. `test_world_plan.py` covers 27 crafted message pairs, including out-of-range values. `test_world_link.py` checks interruption before either exchange begins and recovery from one persisted registration or final result. `test_world_cuts.py` covers 12 registration and six result cuts across packet and commit boundaries, each followed by a clean session. Every session returned to the desk, and clean reconnects converged on one bracket with results intact. A cut at byte 110 persisted the result on one side and the next session reconciled it.
 - [ ] Verify interruption during SRAM writes and recovery on original hardware.
 - [x] Correct the simulator Baton Pass test harness. *(`oracle_turn.py` now answers "who comes in?" with the first Pokémon that can battle and isn't out; 48/48 matchups agree.)*
-- [ ] Audit remaining battle, save and progression defects.
+- [ ] Audit remaining battle, save and progression defects. *(2.0 hardening pass: the Faithful build's typed teams (L81, L82), placeholder dialogue (L83), Faithful test coverage (L84) fixed; an intermittent desk hang under investigation (L80). See the [release checklist](release-2.0/checklist.md).)*
 
 Acceptance: no reproducible save corruption, party loss, unintended reward
 duplication or unrecoverable tournament state in supported scenarios.
@@ -87,7 +87,7 @@ duplication or unrecoverable tournament state in supported scenarios.
 - [ ] Investigate more efficient text and graphics encoding.
 - [ ] Improve ROM bank packing. *(Not needed for space since the move to 4 MiB; left for build tidiness.)*
 - [ ] Audit temporary WRAM allocation lifetimes.
-- [ ] Audit VRAM and OAM usage per screen.
+- [ ] Audit VRAM and OAM usage per screen. *(OAM measured in the busiest overworld scenes: at most 25 of 40 sprites and 8 of 10 on a line, never over: [`phase2-audits.md`](phase2-audits.md). VRAM per screen not yet audited.)*
 - [ ] Measure CPU and frame-time costs. *(Overworld measured: visible wild Pokémon cost 3–5% lag frames in grass; their per-step choice now comes after the chance roll (odds unchanged); a spawn's reachability window is the remaining two-frame hitch. Battles, menus and link screens not yet measured. [`phase2-audits.md`](phase2-audits.md).)*
 - [x] Establish the actual memory requirements for the remaining roadmap. *([`memory-requirements.md`](memory-requirements.md): about 34–66 KB of ROM for the remaining phases against 10,171 B free; options for the owner: prioritize within 2 MiB, more lossless savings (1–4 KB likely), or an MBC5 cartridge, which the software clock now makes possible.)*
 
@@ -260,13 +260,28 @@ Default and Faithful build on the current MBC5 target. Emulator coverage
 includes old-save and backup recovery, the World bracket, and smoke tests
 in the four other Cable Club formats.
 
+The evidence for each item, split into automated, emulator and hardware
+validation, is in the [release checklist](release-2.0/checklist.md); what
+needs real cartridges is in the [hardware checklist](release-2.0/hardware-checklist.md).
+
 - [ ] Natural Johto and Kanto playthrough; all four movie campaigns; the Orange
-  League in different badge orders; Pallet Invitational.
-- [ ] All six cups and 18 Kimono types.
-- [ ] Existing saves and migration.
+  League in different badge orders; Pallet Invitational. *(Emulator: every
+  campaign, the League in a different badge order and the Invitational by
+  the story suites, on both builds. Natural play: owner.)*
+- [ ] All six cups and 18 Kimono types. *(Emulator: `test_cups.py`,
+  `test_whirl_cup.py`, every Kimono type's team on both builds. Natural
+  play: owner.)*
+- [x] Existing saves and migration. *(The three family saves through the
+  clock, migration, backup, link options, Friend record, story and prize
+  suites; older builds through `utils/save_upgrade/`.)*
 - [ ] Every multiplayer format; physical link cable interruption and recovery.
+  *(Virtual cable: every format, trades, a noisy cable, unplugs, staggered
+  saves, Championship cuts. Physical: owner.)*
 - [ ] Cartridge save persistence; graphics and frame pacing on original GBC.
-- [ ] Reproducible builds and release notes.
+  *(Owner, hardware checklist sections 1, 2 and 6.)*
+- [x] Reproducible builds and release notes. *(Upstream v3.2.3 Default and
+  Faithful rebuild byte for byte as released; `utils/release/build_release.py`
+  makes the ROMs, BPS patches and checksums; [release notes](release-2.0/release-notes.md).)*
 
 # Version 2.1 — Living World & Cinematic Update
 

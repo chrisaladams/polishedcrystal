@@ -69,7 +69,9 @@ release is in the [release checklist](checklist.md).
 - Real dialogue for upstream placeholders on the Orange Islands (Prof. Ivy's
   assistants, Darach and Caitlin, the Sightseers Cy & Vi).
 - Faithful build: generated typed teams (Kimono Cup, Dragon Masters, Rental)
-  now follow the Faithful build's types.
+  now follow the Faithful build's types, and a Dragon-day Kimono team no
+  longer freezes the screen for seconds.
+- Each Orange Crew leader's title card shows once a visit.
 
 ## Compatibility
 
