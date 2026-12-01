@@ -193,11 +193,17 @@ shasum -a 256 polishedcrystal-3.2.3.gbc
 
 The focused review found no known open issue that invalidates ordinary solo progress. Original GBC cartridge retention, actual cable behavior and a full natural campaign remain release validation gates. This checkpoint is the hardware playtest candidate.
 
+### Targeted follow-up to the hardware playtest
+
+The original `v1.0-hardware-playtest-2026-11-30` tag and its ROM remain the fallback. The follow-up fixes L68 by checking shoreline candidates against the existing local reach grid in a combined walk-and-Surf mode. Shore placement previously skipped the grid, so ordinary water collision alone could let a candidate through. The check runs on spawn searches, reuses the grid across compatible map-entry attempts, and preserves the six active slots and sixteen dormant records. Water reachable only by leaving the local window may be skipped until the player approaches by a valid route.
+
+PyBoy passed all 21 direct wild reach tests and the targeted map audit on Fuchsia City, Route 32 and Lake of Rage. The new direct test rejected three blocked approaches that the fallback accepted, and accepted paths through ordinary land or open water. Original cartridge validation is pending.
+
 ## Remaining release work
 
 1. Run the physical GBC cable procedure. L69 is fixed in the emulator cases and remains a physical release validation gate. Confirm two-sided exit and reconnect after a sustained cable interruption and validate save and prize behavior on the target cartridge.
 2. Repeat the Training Falls approach, Lake of Rage and Rising Star on original GBC hardware. Verify the Phase 3 sprite and weather corrections at physical scanline limits.
-3. Profile National Park cycling on hardware. Reproduce the Fuchsia pond from a normal approach and check the three coastal candidates by Surf across connections, preserving the six graphical wild slots.
+3. Profile National Park cycling on hardware. Spot-check Fuchsia and the remaining coastal audit candidates by Surf across connections.
 4. Play through New Bark, Johto, Kanto, the four movies, the Orange Islands and Pallet on a normal save. Include repeat captures and release/trade cases for the legendary ledger, an older-save upgrade, reward pickup with full inventory and an actual linked tournament prize save. Confirm cart save/reset, backup recovery, clock, sprites, and scene handoff on the target cartridge.
 
 To reproduce the confirmed sprite defect, run the world scenario above or `python3 qa/run.py regression --only mortar_rock_run_preserves_player_sprite --rom PATH` against the frozen ROM. For the Park result, run `python3 utils/wild/measure.py ROM OUT.json 180 NATIONAL_PARK --seed 29 --mode bike` with `WILD_PROBES=1`. The aquatic replay uses `python3 utils/audit/audit_reachability.py SAVE --wild` with the same disposable postgame fixture. The matching cable and save fixtures use the commands in the [link harness instructions](../utils/linktest/README.md).

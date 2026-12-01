@@ -1634,7 +1634,7 @@ wWildMonSpawnMode:: db
 wWildMonSpawnSlot:: db
 wWildMonSpawnHabitat:: db
 ; How many wild Pokemon the room around you supports (UpdateWildMonCap), and
-; whether ComputeWildMonReach was just done for this spawn.
+; which reach mode was just computed (0 invalid, 1 normal, 2 shore).
 wWildMonCap:: db
 wWildReachFresh:: db
 ; What the one being brought out is (WILDCLASS_*), whether it lives in the water

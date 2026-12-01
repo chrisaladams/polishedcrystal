@@ -39,7 +39,7 @@ class SpawnPathTests(unittest.TestCase):
             'STEP_WALK', 'STEP_BIKE', 'DOWN', 'LEFT', 'RIGHT', 'PAD_RIGHT',
             'SENTRET', 'EEVEE', 'BEEDRILL', 'URSARING', 'SLOWPOKE', 'GEODUDE',
             'CHANSEY', 'MAGIKARP', 'HOOTHOOT', 'HABITAT_GRASS', 'COLL_WALL',
-            'COLL_LEFT_WALL', 'WILD_STEP_QUICK_F',
+            'COLL_LEFT_WALL', 'COLL_WATER', 'WILD_KIND_WATER', 'WILD_STEP_QUICK_F',
             'GROUP_ROUTE_29', 'MAP_ROUTE_29', 'COLL_TALL_GRASS',
             'GROUP_PLAYERS_HOUSE_1F', 'MAP_PLAYERS_HOUSE_1F', 'PLAYERSTEP_STOP_F',
             'DISABLE_DYN_PAL_F', 'DORMANT_WILD_LENGTH', 'SPRITE_WILD_MON'], None)
@@ -55,6 +55,8 @@ class SpawnPathTests(unittest.TestCase):
         h.mem[h.addr('wMapHeight')] = 8
         h.mem[h.addr('wCurMapCoordEventCount')] = 0
         h.mem[h.addr('wWildMonSpawnHabitat')] = K['HABITAT_FLOOR']
+        self.write('wWildSpawnKind', 0)
+        self.write('wWildReachFresh', 0)
         # A padded 14x14 block grid, each block with its own collision entry.
         for i in range(196):
             h.mem[h.addr('wOverworldMapBlocks') + i] = i
@@ -131,6 +133,26 @@ class SpawnPathTests(unittest.TestCase):
         self.assertFalse(self.blocked())
         self.tile(6, 8, 0)
         self.assertTrue(self.blocked())
+
+    def test_shore_candidate_needs_a_surf_entry(self):
+        h, k = self.h, self.K
+        self.player()
+        self.write('wPlayerTileCollision', 0)
+        self.write('wWildMonSpawnHabitat', k['HABITAT_WATER'])
+        self.write('wWildSpawnKind', k['WILD_KIND_WATER'])
+        self.write('wWildMonSpawnMode', 2)  # covered map entry
+        self.write('wWildSpawnStrict', 0)
+        self.tile(4, 8, k['COLL_WATER'])
+        self.wall_with_gap(gap_collision=k['COLL_WALL'])
+        for gap, accepted in ((k['COLL_WALL'], False),
+                              (0xb0, False), (0x33, False),
+                              (0, True), (k['COLL_WATER'], True)):
+            with self.subTest(gap=hex(gap)):
+                self.tile(6, 8, gap)
+                h.call('ComputeWildMonReach')
+                h.reg.D, h.reg.E = 8, 12
+                h.call('CheckWildMonSpot')
+                self.assertEqual(not bool(h.reg.F & 0x10), accepted)
 
     def test_ledges_cannot_prove_a_way_back(self):
         for y in range(16):

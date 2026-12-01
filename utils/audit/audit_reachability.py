@@ -21,7 +21,7 @@ tile its way hops two tiles, so they're one-way); directional walls block
 their side.
 
 Usage (from the repository root, after make):
-  python3 utils/audit/audit_reachability.py SAVE.sav [--wild] [--shots DIR]
+  python3 utils/audit/audit_reachability.py SAVE.sav [--wild | --wild-map MAP ...] [--shots DIR]
 """
 import argparse
 import os
@@ -155,12 +155,13 @@ class MapGrid:
 
     def window_reach(self, p, kind, blocked=(), left=7, up=6):
         """ComputeWildMonReach: the tiles in the window around p you can walk to
-        and back within it: ordinary tiles of the Pokemon's kind ('land' or
-        'water'), not across a wall along a side, not through anyone."""
+        and back within it: ordinary land, water or both ('shore'), without
+        crossing an edge wall or anyone standing in the way."""
         def ordinary(c):
             if 0xb0 <= c <= 0xb9:
                 return True  # (a wall along one side: blocked by direction)
             return not (c >= 0x60 or c in (0x23, 0x24) or 0x30 <= c < 0x40)
+        accepted = ('land', 'water') if kind == 'shore' else (kind,)
         seen = {p}
         q = deque([p])
         while q:
@@ -172,7 +173,7 @@ class MapGrid:
                     continue
                 if d in EDGE_WALLS.get(self.coll[c], '') or OPPOSITE[d] in EDGE_WALLS.get(self.coll[n], ''):
                     continue
-                if self.kind(n) != kind or not ordinary(self.coll[n]):
+                if self.kind(n) not in accepted or not ordinary(self.coll[n]):
                     continue
                 seen.add(n)
                 q.append(n)
@@ -210,7 +211,10 @@ def entrances(grid, label, warps, conns):
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument('save')
-    ap.add_argument('--wild', action='store_true')
+    wild_options = ap.add_mutually_exclusive_group()
+    wild_options.add_argument('--wild', action='store_true')
+    wild_options.add_argument('--wild-map', action='append', metavar='MAP',
+                              help='restrict wild checks to these map constants')
     ap.add_argument('--shots')
     args = ap.parse_args()
     if args.shots:
@@ -221,6 +225,10 @@ def main():
     labels = sorted({a[0] for a in ADDED + STORY_STOPS})
     grass, water = wild_tables('grass'), wild_tables('water')
     wild_maps = sorted(set(grass) | set(water)) if args.wild else []
+    if args.wild_map:
+        wild_maps = args.wild_map
+        if unknown := set(wild_maps) - (set(grass) | set(water)):
+            ap.error('no wild tables for ' + ', '.join(sorted(unknown)))
     by_const = {v: k for k, v in consts.items()}
     names = ['LAND_TILE', 'WATER_TILE', 'WALL_TILE', 'COLL_TALL_GRASS', 'COLL_LONG_GRASS', 'COLL_FLOOR',
              'COLL_WATER', 'NUM_OBJECT_STRUCTS', 'OBJECT_LENGTH', 'OBJECT_MAP_X', 'OBJECT_MAP_Y',
@@ -366,6 +374,8 @@ def main():
                     if pl not in stands:
                         continue
                     kind = 'water' if grid.coll[s] == K['COLL_WATER'] else 'land'
+                    if kind == 'water' and grid.kind(pl) == 'land':
+                        kind = 'shore'
                     if (pl, kind) not in windows:
                         windows[pl, kind] = grid.window_reach(pl, kind, occupied)
                     if s in windows[pl, kind]:

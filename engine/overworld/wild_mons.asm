@@ -32,6 +32,7 @@ DEF WILD_HONEY_DURATION EQU 12 ; completed player steps
 DEF SPAWN_NO_CHANCE EQU 1 ; without the encounter chance
 DEF SPAWN_ANYWHERE  EQU 2 ; anywhere near you, not just past the edge of the screen
 DEF SPAWN_KEEP_REACH EQU 4 ; keep the reachable-tile window for the next try (on arrival: nothing moves between them)
+DEF WILD_REACH_SHORE EQU 2 ; land and water in the same reach window
 
 SpawnWildMons::
 ; Map setup command: the wild Pokemon you can see when you arrive.
@@ -403,11 +404,7 @@ TrySpawnWildMon:
 	ld a, HABITAT_FLOOR
 .reached_habitat
 	ld [wWildMonSpawnHabitat], a
-	ld a, [wWildReachFresh]
-	and a
-	call z, ComputeWildMonReach
-	ld a, TRUE
-	ld [wWildReachFresh], a
+	call EnsureWildMonReach
 	call UpdateWildMonCap
 	ld b, a
 	ld a, [wWildMonSpawnHabitat]
@@ -418,7 +415,7 @@ TrySpawnWildMon:
 	jr .check_target
 
 .shore_water
-	; Shore water has its own budget. Land reach is irrelevant to these tiles.
+	; Shore water has its own budget. Check its reach when searching for a spot.
 	ld a, HABITAT_WATER
 	ld [wWildMonSpawnHabitat], a
 	ld a, [wWildShoreTarget]
@@ -561,13 +558,7 @@ RollWildMonShininess:
 
 FindWildMonSpot:
 ; Return carry and a free spot (x, y) in de for a new wild Pokemon near you.
-	ld a, [wWildSpawnKind]
-	and a
-	jr nz, .has_reach
-	ld a, [wWildReachFresh]
-	and a
-	call z, ComputeWildMonReach
-.has_reach
+	call EnsureWildMonReach
 	ld a, [wWildMonSpawnMode]
 	and SPAWN_ANYWHERE
 	jr z, .edge
@@ -630,8 +621,8 @@ FindWildMonSpot:
 	ret
 
 .NearbySpot:
-; On a covered entry, sample the reachable habitat directly. Shore water
-; uses its own collision rules and is outside the land reach queue.
+; On a covered entry, sample the reach queue directly for land and Surf.
+; The shore queue mixes land and water, so sample water by position instead.
 	ld a, [wWildSpawnKind]
 	and a
 	jr nz, .random
@@ -731,18 +722,9 @@ CheckWildMonSpot:
 	and SPAWN_ANYWHERE
 	call z, WildMonTileMayBeVisible
 	jr c, .screen_rejected
-	; somewhere you can get to (not, say, the rock outside a cave's walls),
-	; unless it's water you only see from the shore
-	ld a, [wWildMonSpawnHabitat]
-	cp HABITAT_WATER
-	jr nz, .check_reach
-	ld a, [wWildSpawnKind]
-	and a
-	jr nz, .no_reach_needed
-.check_reach
+	; Somewhere you can get to, including from land to a Surf entry.
 	call IsWildMonSpotReached
 	jr nc, .path_rejected
-.no_reach_needed
 	push de
 	call GetCoordTileCollision
 	ld hl, wWildMonSpawnHabitat
@@ -1433,6 +1415,17 @@ CheckWildMonPath:
 	ccf
 	ret
 
+EnsureWildMonReach:
+; Reuse the current window on covered entry only if it used the same mode.
+; Whether the player is standing on land or water is fixed across those tries.
+	ld a, [wWildSpawnKind]
+	inc a
+	ld hl, wWildReachFresh
+	cp [hl]
+	ret z
+	ld [hl], a
+	; fall through
+
 ComputeWildMonReach:
 ; Mark which tiles in the window around you (WILD_REACH_*) you can walk to
 ; and back without leaving it: over ordinary tiles of the Pokemon's kind
@@ -1453,8 +1446,11 @@ ComputeWildMonReach:
 	ld a, [wMapHeight]
 	add a
 	ld [wWildReachMapHeight], a
-	; the kind of tile you're on: water, or land (a Pokemon that lives in the
-	; water you can see from the shore is nowhere you could walk to)
+	; Shore candidates can be reached by walking to water and using Surf.
+	ld a, [wWildSpawnKind]
+	and a
+	ld a, WILD_REACH_SHORE
+	jr nz, .got_kind_to_walk
 	call GetPlayerStandingTile
 	dec a ; cp WATER_TILE
 	ld a, WATER_TILE
@@ -1784,13 +1780,21 @@ ComputeWildMonReach:
 	; (walls along one side stay walkable: EdgeWallSides blocks that side)
 
 	ld a, [wWildReachKind]
-	ld c, a
+	ld d, a
+	ld c, $f
+	cp WILD_REACH_SHORE
+	jr nz, .class_mask
+	; Ignore the low bit to accept both land and water. Walls stay blocked.
+	assert LAND_TILE == 0 && WATER_TILE == 1 && WALL_TILE == 2
+	ld c, $e
+	ld d, LAND_TILE
+.class_mask
 	ld hl, wWildReachPermissions
 	ld b, 0
 .classify
 	ld a, [hl]
-	and $f
-	cp c
+	and c
+	cp d
 	ld a, 0
 	jr nz, .store_class
 	ld a, 1 << WILD_REACH_WALKABLE_F
