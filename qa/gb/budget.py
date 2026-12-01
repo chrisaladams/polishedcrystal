@@ -5,7 +5,7 @@ Read from the shadow OAM the game is about to copy, so it counts what a frame wi
 def oam_budget(g, *, hardware=False):
     """(visible sprites, most on a scanline) for shadow or DMA-copied OAM."""
     base = 0xfe00 if hardware else g.sym['wShadowOAM'][1]
-    tall = 16 if g.mem[0xff40] & 4 else 8
+    tall = 16 if g.read(0xff40) & 4 else 8
     top = 16 - tall if hardware else 0
     lines = {}
     count = 0

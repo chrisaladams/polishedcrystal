@@ -66,6 +66,17 @@ def compare(a_dir, b_dir, out_path):
         L.append('| %s | %s | %s | %s |' % (k, '-' if x is None else x, '-' if y is None else y,
                  'only in A' if y is None else 'only in B' if x is None else ('same' if x == y else '%+d' % (y - x))))
 
+    # what was on screen at each shared beat: a difference here is a real difference between the runs, whatever the finding counts say
+    def snap(rows, f):
+        r = min(rows, key=lambda x: abs(x['f'] - f))
+        return sorted((a['spr'][7:] if not a['spr'].isdigit() else 'unnamed', a['tx'], a['ty'], a['face'] & 12, a['vis']) for a in r['actors']
+                      if a['role'] != 'effect' and not a['spr'].endswith('WILD_MON'))
+    shared = [k for k in sa if k in sb]
+    L += ['', '## Actors at each shared beat (name, tile, facing, state)', '', '| beat | result |', '|---|---|']
+    for k in shared:
+        x, y = snap(A['rows'], sa[k] + ba.get('window', 0)), snap(B['rows'], sb[k] + bb.get('window', 0))
+        L.append('| %s | %s |' % (k, 'same' if x == y else 'differs: A %s / B %s' % ([t for t in x if t not in y], [t for t in y if t not in x])))
+
     def key(f):
         return (f['kind'], f.get('actor'), f['script'])
     ka, kb = {key(f) for f in fa['findings']}, {key(f) for f in fb['findings']}

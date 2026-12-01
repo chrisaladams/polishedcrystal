@@ -11,11 +11,56 @@ import subprocess
 import time
 
 from qa.gb import fixtures as F
+from qa.gb import saves
 from qa.gb.budget import oam_budget
 from qa.gb.consts import C
 from qa.gb.emu import ROOT, Game, sha1
 
 SAMPLE_BYTES = 56   # BG palettes 0-6: slot 7 is the text box, which changes whenever text opens
+
+
+# ---------------------------------------------------------------- backends
+def frame_image(g):
+    """The rendered frame as a PIL image, from either emulator wrapper."""
+    if hasattr(g, 'pb'):
+        return g.pb.screen.image
+    from PIL import Image
+    return Image.fromarray(g.frame_rgb())
+
+
+def make_game(backend, rom, workdir, model='CGB-E', sav=None, audio=False, seconds=240):
+    """One emulator behind the common Game API: 'pyboy' (the default, fast) or 'sameboy' (the accuracy reference, with a hardware model)."""
+    if backend == 'pyboy':
+        return Game(rom=rom, sav=sav, workdir=workdir, audio=audio)
+    if backend == 'sameboy':
+        from qa.gb.sameboy import SBGame
+        g = SBGame(rom=rom, sav=sav, workdir=workdir, model=model)
+        if audio:
+            g.enable_av(audio_seconds=seconds, guard=False)
+        return g
+    raise SystemExit('unknown backend %r (pyboy or sameboy)' % backend)
+
+
+def build_totodile(g):
+    """a level 10 Totodile given directly"""
+    F.give_mon(g, C['TOTODILE'], 10)
+    g.tick(60)
+
+
+def start_game(backend, rom, out_dir, cache, model, start, audio):
+    """(game, how it started). start='state': a cached emulator state (PyBoy only, fastest); 'save': the New Game save is built once by
+    button input and the game is booted from it by pressing Continue, on any backend, so two backends begin from the same save."""
+    if start == 'state':
+        if backend != 'pyboy':
+            raise SystemExit("start 'state' is a PyBoy state file; use --start save with %s" % backend)
+        g = make_game(backend, rom, out_dir, audio=audio)
+        return g, fixture_state(g, rom, 'newgame_totodile', new_game_totodile, cache)
+    path = saves.fixture('cine_newgame_totodile', build_totodile, rom=rom)
+    meta = saves.fixture_meta(path)
+    g = make_game(backend, rom, out_dir, model=model, sav=path, audio=audio)
+    saves.boot_continue(g, meta['where'])
+    g.frame = 0
+    return g, 'save (Continue)'
 
 
 # ---------------------------------------------------------------- symbols and names
@@ -212,8 +257,13 @@ class Tracer:
     """Samples the game every frame: actors (tile, screen position, facing, visibility and whether OAM draws them), the running script's label,
     the camera, the background palettes, the rendered frame's brightness, OAM budget and frame pacing."""
 
-    def __init__(self, g, out_dir, shot_every=6):
+    def __init__(self, g, out_dir, shot_every=6, audio=False):
         self.g, self.out, self.shot_every = g, out_dir, shot_every
+        self.audio, self.chunks, self.aud = audio, [], 0
+        if audio and not hasattr(g, 'pb'):
+            g.audio_pcm(reset=True)    # (SameBoy has been capturing since it was created: start at the scene)
+            from qa.gb.sameboy import exec_guard_lib
+            self.aud0 = exec_guard_lib().av_audio_count()
         os.makedirs(os.path.join(out_dir, 'frames'), exist_ok=True)
         self.syms = Syms(g)
         self.sprites = sprite_names()
@@ -229,6 +279,31 @@ class Tracer:
                                       'OBJECT_SPRITE_Y', 'OBJECT_SPRITE_X_OFFSET', 'OBJECT_SPRITE_Y_OFFSET', 'OBJECT_PALETTE', 'FOLLOWER_OBJECT', 'MAPOBJECT_LENGTH', 'MAPOBJECT_SPRITE', 'MAPOBJECT_Y_COORD',
                                       'MAPOBJECT_X_COORD', 'MAPOBJECT_OBJECT_STRUCT_ID', 'NUM_OBJECTS')}
         g.frame_hooks.append(self.sample)
+
+    def finish_audio(self):
+        """Write audio.wav (48 kHz, 16-bit, stereo) and give each row the sound level of its frame (`rms`, 0-100). Returns the file's details, or None."""
+        if not self.audio or not self.rows:
+            return None
+        import wave
+        import numpy as np
+        pcm = np.concatenate(self.chunks) if self.chunks else np.zeros((0, 2), np.int16)
+        if not hasattr(self.g, 'pb'):
+            pcm = self.g.audio_pcm()
+        if len(pcm) == 0:
+            return None
+        path = os.path.join(self.out, 'audio.wav')
+        with wave.open(path, 'wb') as w:
+            w.setnchannels(2)
+            w.setsampwidth(2)
+            w.setframerate(48000)
+            w.writeframes(pcm.astype('<i2').tobytes())
+        prev = 0
+        for r in self.rows:
+            a = min(r.get('aud', prev), len(pcm))
+            seg = pcm[prev:a]
+            r['rms'] = int(min(100, 100 * float(np.sqrt(np.mean(seg.astype(np.float64) ** 2))) / 12000)) if len(seg) else 0
+            prev = a
+        return dict(file='audio.wav', rate=48000, seconds=round(len(pcm) / 48000, 2), samples=int(len(pcm)))
 
     def close(self):
         if self.sample in self.g.frame_hooks:
@@ -309,7 +384,7 @@ class Tracer:
         return self.syms.near(g.rd('hScriptBank'), pos)
 
     def sample(self, g):
-        img = g.pb.screen.image
+        img = frame_image(g)
         lum = list(img.convert('L').resize((8, 8)).getdata())
         mean = sum(lum) / 64
         oam = self._oam()
@@ -330,9 +405,18 @@ class Tracer:
         over = sum(1 for _, oy in oam if box and oy + 8 > 96 and oy < 144)
         wy = 96 if box else 255
         row = dict(wy=wy, over=over, opal=opal, f=g.frame, map=(g.rd('wMapGroup'), g.rd('wMapNumber')), xy=(g.rd('wXCoord'), g.rd('wYCoord')), script=self.script_label(),
-                   running=bool(g.rd('wScriptRunning')), scx=g.mem[0xff43], scy=g.mem[0xff42], bgx=g.rd('wPlayerBGMapOffsetX'),
+                   running=bool(g.rd('wScriptRunning')), scx=g.read(0xff43), scy=g.read(0xff42), bgx=g.rd('wPlayerBGMapOffsetX'),
                    bgy=g.rd('wPlayerBGMapOffsetY'), pal=pal, lum=round(mean, 1), spr=n_oam, line=per_line, lag=lag,
                    battle=bool(g.rd('wBattleMode')), music=g.rd('wMusicID'), cin=g.rd('wCinematicFlags'), actors=self.actors(oam), mo=self.map_objects())
+        if self.audio:
+            if hasattr(g, 'pb'):
+                pcm = g.frame_pcm()
+                self.chunks.append(pcm.copy())
+                self.aud += len(pcm)
+            else:
+                from qa.gb.sameboy import exec_guard_lib
+                self.aud = exec_guard_lib().av_audio_count() - self.aud0
+            row['aud'] = self.aud
         self.rows.append(row)
         prev = self.rows[-2] if len(self.rows) > 1 else None
         key = (prev is None or row['f'] % self.shot_every == 0 or row['script'] != prev['script']
@@ -344,7 +428,7 @@ class Tracer:
 
 
 # ---------------------------------------------------------------- run
-def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6):
+def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6, backend='pyboy', model='CGB-E', start='state', audio=False):
     """Run one recipe (or replay `ops`) and write the bundle's raw data: trace.json, ops.json and frames/. Returns (bundle, rows).
 
     Walking scenes can be spoiled by a visible wild Pokemon walking into the player. A recipe that expects no battle is retried with a timing
@@ -353,12 +437,11 @@ def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6):
     tries = 1 if ops is not None else attempts
     for attempt in range(tries):
         pad = 0 if attempt == 0 else 7 + 13 * attempt
-        g = Game(rom=rom, workdir=out_dir)
         t0 = time.time()
-        start = fixture_state(g, rom, recipe['fixture'], new_game_totodile, cache)
+        g, started = start_game(backend, rom, out_dir, cache, model, start, audio)
         for f in os.listdir(os.path.join(out_dir, 'frames')) if os.path.isdir(os.path.join(out_dir, 'frames')) else []:
             os.unlink(os.path.join(out_dir, 'frames', f))
-        tr = Tracer(g, out_dir, shot_every)
+        tr = Tracer(g, out_dir, shot_every, audio=audio)
         rec = Recorder(g)
         rec.pad = pad
         if ops is None:
@@ -373,6 +456,7 @@ def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6):
             while g.frame < recipe.get('replay_frames', end + 30):
                 g.tick(1)
         tr.close()
+        audio_info = tr.finish_audio()
         window = rec.window if rec.window is not None else 0
         battled = any(r['battle'] for r in tr.rows if r['f'] >= window)
         if ops is None and battled and not recipe.get('battle_ok') and attempt + 1 < tries:
@@ -380,8 +464,8 @@ def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6):
             continue
         break
     bundle = dict(id=recipe['id'], title=recipe['title'], rom=os.path.basename(rom), rom_sha1=sha1(rom), sym_sha1=sha1(rom[:-4] + '.sym'),
-                  git=git_info(), backend='pyboy', emulator_model='PyBoy (not cycle-exact; CGB)', seed=g.seed, fixture=recipe['fixture'],
-                  fixture_start=start, frames=g.frame, wall_seconds=round(time.time() - t0, 1), marks=rec.marks, window=window,
+                  git=git_info(), backend=backend, emulator_model=('PyBoy (not cycle-exact; CGB)' if backend == 'pyboy' else 'SameBoy %s (accuracy reference; still an emulator)' % model),
+                  seed=getattr(g, 'seed', 1), fixture=recipe['fixture'], fixture_start=started, audio=audio_info, frames=g.frame, wall_seconds=round(time.time() - t0, 1), marks=rec.marks, window=window,
                   attempts=attempt + 1, timing_offset=pad, unexpected_battle=bool(battled and not recipe.get('battle_ok')),
                   injected=[o for o in rec.ops if o['prov'] == 'injected'], gameplay_inputs=sum(1 for o in rec.ops if o['prov'] == 'gameplay'),
                   staged=recipe.get('staged', True), map=recipe.get('map'), source=recipe.get('source', []),
