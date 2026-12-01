@@ -197,7 +197,13 @@ The focused review found no known open issue that invalidates ordinary solo prog
 
 The original `v1.0-hardware-playtest-2026-11-30` tag and its ROM remain the fallback. The follow-up fixes L68 by checking shoreline candidates against the existing local reach grid in a combined walk-and-Surf mode. Shore placement previously skipped the grid, so ordinary water collision alone could let a candidate through. The check runs on spawn searches, reuses the grid across compatible map-entry attempts, and preserves the six active slots and sixteen dormant records. Water reachable only by leaving the local window may be skipped until the player approaches by a valid route.
 
-PyBoy passed all 21 direct wild reach tests and the targeted map audit on Fuchsia City, Route 32 and Lake of Rage. The new direct test rejected three blocked approaches that the fallback accepted, and accepted paths through ordinary land or open water. Original cartridge validation is pending.
+PyBoy passed all 21 direct wild reach tests and the targeted map audit on Fuchsia City, Route 32 and Lake of Rage. A direct placement check on the loaded Fuchsia map at (10,20) accepted the pond tile (6,17) on the fallback and rejected it on the follow-up. Route 32 retained aquatic residents on foot and while Surfing. The Route 32 and Lake of Rage samples logged zero visible spawns or removals. Original cartridge validation is pending.
+
+The Friend Team power-cut test (L3) compared all four SRAM banks. The interrupted write changed only the cached record being replaced and the normal SRAM access counter, which is reset at boot. Both campaign save copies and the other Friend Team remained byte-identical. A fresh emulator boot from the interrupted image successfully continued the same campaign. The existing marker still makes the interrupted cache slot read as empty. Preserving the previous copy would require reserved SRAM and a recovery transaction, so this checkpoint adds coverage and defers that change.
+
+**Known issues on the follow-up ROM.** National Park cycling can stutter. Crowded Tide Run and Dance Theatre scenes can reach the scanline sprite limit. Power loss while replacing a Friend Team can discard that cached opponent. Battling the friend again restores it. Cartridge save retention and cable operation still need physical validation.
+
+The follow-up file is `polishedcrystal-3.2.3-hardware-playtest-followup.gbc`. Use the same pinned release command and cartridge configuration above. Its SHA-256 is `cc524668f529b44aef1a769e2ce854d296b41528d5cd25ef8056db8f8462c955`.
 
 ## Remaining release work
 

@@ -20,7 +20,8 @@ checks a real battle's keeping).
   (BT_SetLevel), hyper training included, at full HP;
 - a power cut partway through rewriting a record: SRAM as it was at that
   moment (taken while the third Pokemon is packed) reads that slot as empty
-  and the other slot's record (and its levels) exactly as before;
+  and leaves both campaign save copies and the other slot unchanged, with
+  only the target record and the SRAM access counter written;
 - an Unrestricted team keeps each Pokemon's own level beside the record
   (with a check byte tied to the record's checksum), unpacks at those
   levels, and reads as empty if a level or the check byte is wrong.
@@ -297,22 +298,47 @@ def main():
     opponent('B', K['LINK_RULE_UNRESTRICTED'])
     call('KeepFriendTeam')
     b_before = (kept(1), sram(levels[1], LV))
+    def campaign(g):
+        return (g.rd('wSaveFileExists'), g.rd('wPlayerID'), g.rd('wPlayerID', 1),
+                g.rd('wMapGroup'), g.rd('wMapNumber'), g.rd('wXCoord'),
+                g.rd('wYCoord'), g.rd('wPartyCount'))
+    campaign_before = campaign(g)
+    before = bytes(g.m[bank, addr] for bank in range(4) for addr in range(0xa000, 0xc000))
     snap = {}
     packs = []
 
     def mid_write(_):
         packs.append(1)
         if len(packs) == 3:
-            snap['bank0'] = sram(0xa000, 0x2000)
+            snap['sram'] = bytes(g.m[bank, addr] for bank in range(4) for addr in range(0xa000, 0xc000))
     hook = g.sym['PackFriendMon']
     g.pb.hook_register(*hook, mid_write, None)
     changed = [(m, h) for m, h in mine[1:]] + [mine[0]]  # (a rematch with the team reordered)
     opponent('A', K['LINK_RULE_STANDARD'], 0, changed)
     call('KeepFriendTeam')
     g.pb.hook_deregister(*hook)
-    check('bank0' in snap, 'power cut', '(no snapshot taken mid-write)')
-    if 'bank0' in snap:
-        set_sram(0xa000, snap['bank0'])  # the cartridge as the power cut left it
+    check('sram' in snap, 'power cut', '(no snapshot taken mid-write)')
+    if 'sram' in snap:
+        interrupted = snap['sram']
+        target = set(range(slots[0] - 0xa000, slots[0] - 0xa000 + R))
+        target.update(range(levels[0] - 0xa000, levels[0] - 0xa000 + LV))
+        changed = {i for i, (a, b) in enumerate(zip(before, interrupted)) if a != b}
+        count_bank, count_addr = g.sym['sSRAMAccessCount']
+        count = count_bank * 0x2000 + count_addr - 0xa000
+        outside = changed - target - {count}
+        check(changed & target and not outside, 'power cut',
+              f'expected only the target slot and access counter to change, outside: {sorted(outside)}')
+        check(interrupted[count] == (before[count] + 1) & 0xff, 'power cut',
+              'SRAM access counter did not advance once')
+        restarted = Game(interrupted)
+        try:
+            restarted.boot()
+            check(campaign_before[0] and campaign(restarted) == campaign_before, 'power cut',
+                  'Continue did not restore the same campaign')
+        finally:
+            restarted.pb.stop(save=False)
+        bank0 = interrupted[:0x2000]
+        set_sram(0xa000, bank0)  # the cartridge as the power cut left it
 
         def slot_ok(i):
             g.wr('wFriendTeamSlot', i)
@@ -323,7 +349,7 @@ def main():
         check((kept(1), sram(levels[1], LV)) == b_before, 'power cut', "the other friend's record changed")
         set_sram(slots[0], [0] * R)
         check(slot_ok(1), 'power cut', "the other friend's record no longer reads as a team")
-        set_sram(0xa000, snap['bank0'])
+        set_sram(0xa000, bank0)
         set_sram(slots[1], [0] * R)
         check(not slot_ok(0), 'power cut', 'the interrupted record reads as a team')
 
