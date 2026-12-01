@@ -1109,6 +1109,13 @@ Script_disappear:
 
 Script_follow:
 	call GetScriptWordBC
+	; Link Edition: a cutscene's follow takes over the one follow link, which
+	; the follower Pokemon rides on. Left alone it stood where it was, in view,
+	; until stopfollow (which brings it back under the player). Put it away
+	; for the cutscene instead.
+	push bc
+	farcall RemoveFollower
+	pop bc
 	farjp StartFollow
 
 Script_stopfollow:
@@ -1137,6 +1144,9 @@ Script_writeobjectxy:
 
 Script_follownotexact:
 	call GetScriptWordBC
+	push bc
+	farcall RemoveFollower ; (as Script_follow)
+	pop bc
 	farjp FollowNotExact
 
 Script_loademote:

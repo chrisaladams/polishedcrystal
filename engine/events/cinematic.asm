@@ -315,6 +315,10 @@ CinematicPan::
 	bit 7, a
 	jr nz, .move
 	push af
+	; the pan walks the hidden player, which turns them: keep the way they faced
+	ld bc, wPlayerStruct
+	call GetSpriteDirection
+	ld [wCinematicPanFacing], a
 	ld hl, wPlayerStruct + OBJECT_FLAGS1
 	set INVISIBLE_F, [hl]
 	set NOCLIP_TILES_F, [hl] ; (the view goes over walls and people)
@@ -355,6 +359,9 @@ CinematicPanEnd::
 	res INVISIBLE_F, [hl]
 	res NOCLIP_TILES_F, [hl]
 	res NOCLIP_OBJS_F, [hl]
+	ld a, [wCinematicPanFacing]
+	ld bc, wPlayerStruct
+	call SetSpriteDirection
 	farjp SpawnFollower
 
 CinematicPanSteps:

@@ -1674,3 +1674,4 @@ wWorldCupPairCursor:: db
 wWorldCupSeed:: dw ; its draw's: who wins the trainers' own matches (WorldCupWinner)
 wWorldCupMatch:: db ; the next trainers' match (WorldCupAdvance)
 wCinematicFlags:: db ; CINEMATIC_*_F (engine/events/cinematic.asm)
+wCinematicPanFacing:: db ; the way the player faced when scene_pan began, put back by scene_pan_back

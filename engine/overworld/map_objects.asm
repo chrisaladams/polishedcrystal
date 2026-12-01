@@ -2088,6 +2088,14 @@ ApplyMovementToFollower:
 	ret z
 	cp movement_step_bump
 	ret z
+	; Link Edition: showing and hiding an emote (ShowEmoteScript, for the player
+	; too) are not steps. Queued, each gave the follower a phantom step: the
+	; first pushed its real pending step out, so it walked onto the player's
+	; tile and stayed there, and the emote bytes were later replayed on it
+	cp movement_hide_emote
+	ret z
+	cp movement_show_emote
+	ret z
 	cp movement_turn_step_right + 1
 	ret c
 .queue_movement
