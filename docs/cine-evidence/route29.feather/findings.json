@@ -1,0 +1,368 @@
+{
+ "bundle": {
+  "id": "route29.feather",
+  "title": "Route 29: picking up the Rainbow Feather with the follower beside you",
+  "rom": "polishedcrystal-3.2.3.gbc",
+  "rom_sha1": "2dbf84cbd59fe91d03fc0000948e5b21c68a7e2c",
+  "sym_sha1": "248a17502ee8483c67adca26f943bb93db65f0cc",
+  "git": {
+   "commit": "5291713b8",
+   "dirty": true
+  },
+  "backend": "pyboy",
+  "emulator_model": "PyBoy (not cycle-exact; CGB)",
+  "seed": 1,
+  "fixture": "newgame_totodile",
+  "fixture_start": "cached",
+  "frames": 757,
+  "wall_seconds": 3.6,
+  "marks": [
+   [
+    151,
+    "three steps from the feather"
+   ],
+   [
+    151,
+    "walking to the feather"
+   ],
+   [
+    637,
+    "feather taken"
+   ]
+  ],
+  "window": 151,
+  "attempts": 1,
+  "timing_offset": 0,
+  "unexpected_battle": false,
+  "injected": [
+   {
+    "frame": 0,
+    "prov": "injected",
+    "op": "call",
+    "label": "AdventureFlagAction",
+    "regs": {
+     "bc": 256,
+     "de": 0
+    }
+   },
+   {
+    "frame": 1,
+    "prov": "injected",
+    "op": "write",
+    "name": "wRTCHours",
+    "value": 6,
+    "k": 0
+   },
+   {
+    "frame": 1,
+    "prov": "injected",
+    "op": "teleport",
+    "map": "ROUTE_29",
+    "x": 52,
+    "y": 10,
+    "settle": 150
+   },
+   {
+    "frame": 151,
+    "prov": "injected",
+    "op": "write",
+    "name": "wRepelEffect",
+    "value": 250,
+    "k": 0
+   },
+   {
+    "frame": 211,
+    "prov": "injected",
+    "op": "face",
+    "direction": "left"
+   }
+  ],
+  "gameplay_inputs": 26,
+  "staged": true,
+  "map": "ROUTE_29",
+  "source": [
+   [
+    "maps/Route29.asm",
+    "^Route29FeatherScript:",
+    13,
+    "the feather pickup script"
+   ]
+  ],
+  "shot_every": 6,
+  "shots": {
+   "2": "f000002.png",
+   "6": "f000006.png",
+   "12": "f000012.png",
+   "18": "f000018.png",
+   "24": "f000024.png",
+   "26": "f000026.png",
+   "28": "f000028.png",
+   "29": "f000029.png",
+   "30": "f000030.png",
+   "31": "f000031.png",
+   "32": "f000032.png",
+   "33": "f000033.png",
+   "34": "f000034.png",
+   "35": "f000035.png",
+   "36": "f000036.png",
+   "37": "f000037.png",
+   "42": "f000042.png",
+   "48": "f000048.png",
+   "54": "f000054.png",
+   "60": "f000060.png",
+   "66": "f000066.png",
+   "72": "f000072.png",
+   "78": "f000078.png",
+   "84": "f000084.png",
+   "90": "f000090.png",
+   "96": "f000096.png",
+   "102": "f000102.png",
+   "108": "f000108.png",
+   "114": "f000114.png",
+   "120": "f000120.png",
+   "126": "f000126.png",
+   "132": "f000132.png",
+   "138": "f000138.png",
+   "144": "f000144.png",
+   "150": "f000150.png",
+   "153": "f000153.png",
+   "156": "f000156.png",
+   "159": "f000159.png",
+   "162": "f000162.png",
+   "168": "f000168.png",
+   "174": "f000174.png",
+   "180": "f000180.png",
+   "186": "f000186.png",
+   "192": "f000192.png",
+   "198": "f000198.png",
+   "204": "f000204.png",
+   "210": "f000210.png",
+   "216": "f000216.png",
+   "220": "f000220.png",
+   "222": "f000222.png",
+   "228": "f000228.png",
+   "234": "f000234.png",
+   "240": "f000240.png",
+   "246": "f000246.png",
+   "252": "f000252.png",
+   "258": "f000258.png",
+   "264": "f000264.png",
+   "270": "f000270.png",
+   "276": "f000276.png",
+   "282": "f000282.png",
+   "288": "f000288.png",
+   "294": "f000294.png",
+   "300": "f000300.png",
+   "306": "f000306.png",
+   "312": "f000312.png",
+   "318": "f000318.png",
+   "324": "f000324.png",
+   "330": "f000330.png",
+   "336": "f000336.png",
+   "342": "f000342.png",
+   "348": "f000348.png",
+   "354": "f000354.png",
+   "360": "f000360.png",
+   "366": "f000366.png",
+   "372": "f000372.png",
+   "378": "f000378.png",
+   "384": "f000384.png",
+   "390": "f000390.png",
+   "396": "f000396.png",
+   "402": "f000402.png",
+   "408": "f000408.png",
+   "414": "f000414.png",
+   "420": "f000420.png",
+   "426": "f000426.png",
+   "432": "f000432.png",
+   "437": "f000437.png",
+   "438": "f000438.png",
+   "444": "f000444.png",
+   "450": "f000450.png",
+   "456": "f000456.png",
+   "462": "f000462.png",
+   "468": "f000468.png",
+   "471": "f000471.png",
+   "474": "f000474.png",
+   "480": "f000480.png",
+   "486": "f000486.png",
+   "492": "f000492.png",
+   "498": "f000498.png",
+   "504": "f000504.png",
+   "510": "f000510.png",
+   "516": "f000516.png",
+   "522": "f000522.png",
+   "528": "f000528.png",
+   "534": "f000534.png",
+   "540": "f000540.png",
+   "546": "f000546.png",
+   "552": "f000552.png",
+   "558": "f000558.png",
+   "564": "f000564.png",
+   "570": "f000570.png",
+   "576": "f000576.png",
+   "582": "f000582.png",
+   "588": "f000588.png",
+   "594": "f000594.png",
+   "600": "f000600.png",
+   "606": "f000606.png",
+   "612": "f000612.png",
+   "618": "f000618.png",
+   "624": "f000624.png",
+   "630": "f000630.png",
+   "631": "f000631.png",
+   "636": "f000636.png",
+   "637": "f000637.png",
+   "642": "f000642.png",
+   "648": "f000648.png",
+   "654": "f000654.png",
+   "660": "f000660.png",
+   "666": "f000666.png",
+   "672": "f000672.png",
+   "678": "f000678.png",
+   "684": "f000684.png",
+   "690": "f000690.png",
+   "696": "f000696.png",
+   "702": "f000702.png",
+   "708": "f000708.png",
+   "714": "f000714.png",
+   "720": "f000720.png",
+   "726": "f000726.png",
+   "732": "f000732.png",
+   "738": "f000738.png",
+   "744": "f000744.png",
+   "750": "f000750.png",
+   "756": "f000756.png"
+  },
+  "created": "2026-12-01T22:41:37"
+ },
+ "metrics": {
+  "frames": 607,
+  "max_sprites": 28,
+  "max_per_line": 6,
+  "lag_frames": 0,
+  "lag_percent": 0.0
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "kind": "actor-exit",
+   "frames": [
+    635,
+    636
+   ],
+   "script": "Route29FeatherScript",
+   "detail": "SCENE_PROPS was last seen at (48,10) and vanishes in place",
+   "evidence": [
+    635,
+    636
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_SCENE_PROPS",
+   "level": "context"
+  },
+  {
+   "id": "F02",
+   "kind": "sprite-over-textbox",
+   "frames": [
+    438,
+    470
+   ],
+   "script": "ShowEmoteScript",
+   "detail": "4 sprites drawn over the open text box for 33 frames: WILD_MON",
+   "evidence": [
+    438,
+    454,
+    470
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate"
+  },
+  {
+   "id": "F03",
+   "kind": "follower-on-player",
+   "frames": [
+    437,
+    757
+   ],
+   "script": "ShowEmoteScript",
+   "detail": "follower drawn on the player's own tile for 321 frames, both visible",
+   "evidence": [
+    437,
+    597,
+    757
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate"
+  }
+ ],
+ "beats": [
+  {
+   "kind": "mark",
+   "label": "three steps from the feather",
+   "start": 151
+  },
+  {
+   "kind": "mark",
+   "label": "walking to the feather",
+   "start": 151
+  },
+  {
+   "kind": "script",
+   "label": "ChangeDirectionScript",
+   "start": 153
+  },
+  {
+   "kind": "script",
+   "label": "Route29FeatherScript",
+   "start": 216
+  },
+  {
+   "kind": "script",
+   "label": "ShowEmoteScript",
+   "start": 437
+  },
+  {
+   "kind": "script",
+   "label": "Route29FeatherScript",
+   "start": 471
+  },
+  {
+   "kind": "mark",
+   "label": "feather taken",
+   "start": 637
+  }
+ ],
+ "ledger": [
+  {
+   "ledger": "L78",
+   "status": "reproduced as a review candidate: the follower is absent, behind, or drawn on someone (1 finding; see the frames)",
+   "findings": [
+    "F03"
+   ],
+   "source_supported": true
+  }
+ ],
+ "source": [
+  {
+   "file": "maps/Route29.asm",
+   "line": 110,
+   "text": "Route29FeatherScript:\n\topentext\n\twritetext Route29FeatherText\n\tplaysound SFX_KEY_ITEM\n\twaitsfx\n\tshowemote EMOTE_SPARKLE, PLAYER, 15\n\twritetext Route29FeatherGotText\n\twaitbutton\n\tclosetext\n\tadvraise ADVC_FEATHER, 1\n\tadvflagset ADVF_NOTE_FEATHER\n\tdisappear ROUTE29_FEATHER\n\tend",
+   "why": "the feather pickup script",
+   "found": true
+  }
+ ],
+ "notes": [
+  {
+   "id": "N1",
+   "author": "owner",
+   "kind": "observation",
+   "status": "open",
+   "refs": [
+    "L78"
+   ],
+   "text": "The follower behaves abnormally during Rainbow Feather collection (owner playtest, Dec 1 2026; precise trigger unknown).",
+   "evidence": []
+  }
+ ]
+}

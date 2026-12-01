@@ -1,0 +1,375 @@
+{
+ "bundle": {
+  "id": "follower.connection",
+  "title": "Follower across a connected-map transition (Route 29 and Cherrygrove)",
+  "rom": "polishedcrystal-3.2.3.gbc",
+  "rom_sha1": "2dbf84cbd59fe91d03fc0000948e5b21c68a7e2c",
+  "sym_sha1": "248a17502ee8483c67adca26f943bb93db65f0cc",
+  "git": {
+   "commit": "5291713b8",
+   "dirty": true
+  },
+  "backend": "pyboy",
+  "emulator_model": "PyBoy (not cycle-exact; CGB)",
+  "seed": 1,
+  "fixture": "newgame_totodile",
+  "fixture_start": "cached",
+  "frames": 770,
+  "wall_seconds": 3.6,
+  "marks": [
+   [
+    150,
+    "Route 29, west end"
+   ],
+   [
+    150,
+    "walking west"
+   ],
+   [
+    430,
+    "crossed into the next map"
+   ],
+   [
+    740,
+    "back again"
+   ]
+  ],
+  "window": 150,
+  "attempts": 1,
+  "timing_offset": 0,
+  "unexpected_battle": false,
+  "injected": [
+   {
+    "frame": 0,
+    "prov": "injected",
+    "op": "teleport",
+    "map": "ROUTE_29",
+    "x": 8,
+    "y": 7,
+    "settle": 150
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "write",
+    "name": "wRepelEffect",
+    "value": 250,
+    "k": 0
+   }
+  ],
+  "gameplay_inputs": 28,
+  "staged": true,
+  "map": "ROUTE_29",
+  "source": [],
+  "shot_every": 6,
+  "shots": {
+   "1": "f000001.png",
+   "6": "f000006.png",
+   "12": "f000012.png",
+   "18": "f000018.png",
+   "24": "f000024.png",
+   "26": "f000026.png",
+   "27": "f000027.png",
+   "28": "f000028.png",
+   "29": "f000029.png",
+   "30": "f000030.png",
+   "31": "f000031.png",
+   "32": "f000032.png",
+   "33": "f000033.png",
+   "34": "f000034.png",
+   "35": "f000035.png",
+   "36": "f000036.png",
+   "42": "f000042.png",
+   "48": "f000048.png",
+   "54": "f000054.png",
+   "60": "f000060.png",
+   "66": "f000066.png",
+   "72": "f000072.png",
+   "78": "f000078.png",
+   "84": "f000084.png",
+   "90": "f000090.png",
+   "96": "f000096.png",
+   "102": "f000102.png",
+   "108": "f000108.png",
+   "114": "f000114.png",
+   "120": "f000120.png",
+   "126": "f000126.png",
+   "132": "f000132.png",
+   "138": "f000138.png",
+   "144": "f000144.png",
+   "150": "f000150.png",
+   "152": "f000152.png",
+   "156": "f000156.png",
+   "158": "f000158.png",
+   "162": "f000162.png",
+   "168": "f000168.png",
+   "174": "f000174.png",
+   "180": "f000180.png",
+   "186": "f000186.png",
+   "192": "f000192.png",
+   "198": "f000198.png",
+   "204": "f000204.png",
+   "210": "f000210.png",
+   "216": "f000216.png",
+   "222": "f000222.png",
+   "228": "f000228.png",
+   "234": "f000234.png",
+   "240": "f000240.png",
+   "246": "f000246.png",
+   "252": "f000252.png",
+   "258": "f000258.png",
+   "264": "f000264.png",
+   "270": "f000270.png",
+   "276": "f000276.png",
+   "282": "f000282.png",
+   "288": "f000288.png",
+   "294": "f000294.png",
+   "300": "f000300.png",
+   "306": "f000306.png",
+   "312": "f000312.png",
+   "318": "f000318.png",
+   "324": "f000324.png",
+   "330": "f000330.png",
+   "334": "f000334.png",
+   "336": "f000336.png",
+   "337": "f000337.png",
+   "338": "f000338.png",
+   "340": "f000340.png",
+   "342": "f000342.png",
+   "344": "f000344.png",
+   "346": "f000346.png",
+   "348": "f000348.png",
+   "350": "f000350.png",
+   "352": "f000352.png",
+   "354": "f000354.png",
+   "356": "f000356.png",
+   "358": "f000358.png",
+   "360": "f000360.png",
+   "362": "f000362.png",
+   "366": "f000366.png",
+   "372": "f000372.png",
+   "378": "f000378.png",
+   "384": "f000384.png",
+   "390": "f000390.png",
+   "396": "f000396.png",
+   "402": "f000402.png",
+   "408": "f000408.png",
+   "414": "f000414.png",
+   "420": "f000420.png",
+   "426": "f000426.png",
+   "432": "f000432.png",
+   "438": "f000438.png",
+   "444": "f000444.png",
+   "450": "f000450.png",
+   "456": "f000456.png",
+   "462": "f000462.png",
+   "468": "f000468.png",
+   "474": "f000474.png",
+   "480": "f000480.png",
+   "486": "f000486.png",
+   "492": "f000492.png",
+   "498": "f000498.png",
+   "504": "f000504.png",
+   "510": "f000510.png",
+   "516": "f000516.png",
+   "522": "f000522.png",
+   "528": "f000528.png",
+   "534": "f000534.png",
+   "540": "f000540.png",
+   "546": "f000546.png",
+   "552": "f000552.png",
+   "558": "f000558.png",
+   "564": "f000564.png",
+   "570": "f000570.png",
+   "576": "f000576.png",
+   "581": "f000581.png",
+   "582": "f000582.png",
+   "588": "f000588.png",
+   "594": "f000594.png",
+   "600": "f000600.png",
+   "606": "f000606.png",
+   "612": "f000612.png",
+   "618": "f000618.png",
+   "624": "f000624.png",
+   "630": "f000630.png",
+   "636": "f000636.png",
+   "642": "f000642.png",
+   "648": "f000648.png",
+   "654": "f000654.png",
+   "660": "f000660.png",
+   "666": "f000666.png",
+   "672": "f000672.png",
+   "678": "f000678.png",
+   "684": "f000684.png",
+   "690": "f000690.png",
+   "696": "f000696.png",
+   "702": "f000702.png",
+   "708": "f000708.png",
+   "714": "f000714.png",
+   "720": "f000720.png",
+   "726": "f000726.png",
+   "732": "f000732.png",
+   "738": "f000738.png",
+   "744": "f000744.png",
+   "750": "f000750.png",
+   "756": "f000756.png",
+   "762": "f000762.png",
+   "768": "f000768.png"
+  },
+  "created": "2026-12-01T22:41:42"
+ },
+ "metrics": {
+  "frames": 621,
+  "max_sprites": 23,
+  "max_per_line": 5,
+  "lag_frames": 0,
+  "lag_percent": 0.0
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "kind": "actor-exit",
+   "frames": [
+    173,
+    174
+   ],
+   "script": null,
+   "detail": "COOL_DUDE was last seen at (13,4) and vanishes in place",
+   "evidence": [
+    173,
+    174
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_COOL_DUDE",
+   "level": "context"
+  },
+  {
+   "id": "F02",
+   "kind": "actor-entrance",
+   "frames": [
+    387,
+    387
+   ],
+   "script": null,
+   "detail": "GRAMPS first appears in place at (32,6), 4 tiles from the player",
+   "evidence": [
+    387
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_GRAMPS",
+   "level": "context"
+  },
+  {
+   "id": "F03",
+   "kind": "actor-exit",
+   "frames": [
+    501,
+    502
+   ],
+   "script": null,
+   "detail": "GRAMPS was last seen at (32,6) and vanishes in place",
+   "evidence": [
+    501,
+    502
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_GRAMPS",
+   "level": "context"
+  },
+  {
+   "id": "F04",
+   "kind": "follower-respawn",
+   "frames": [
+    328,
+    353
+   ],
+   "script": null,
+   "detail": "at the map change the follower had no object for 5 frames, rested hidden under the player, and was visible again after 25 frames (struct 3 before, 4 after)",
+   "evidence": [
+    328,
+    340,
+    353
+   ],
+   "status": "detector output, unreviewed",
+   "reemerged": true,
+   "frames_gone": 25,
+   "level": "candidate"
+  },
+  {
+   "id": "F05",
+   "kind": "follower-respawn",
+   "frames": [
+    578,
+    603
+   ],
+   "script": null,
+   "detail": "at the map change the follower had no object for 3 frames, rested hidden under the player, and was visible again after 25 frames (struct 4 before, 1 after)",
+   "evidence": [
+    578,
+    590,
+    603
+   ],
+   "status": "detector output, unreviewed",
+   "reemerged": true,
+   "frames_gone": 25,
+   "level": "candidate"
+  }
+ ],
+ "beats": [
+  {
+   "kind": "mark",
+   "label": "Route 29, west end",
+   "start": 150
+  },
+  {
+   "kind": "mark",
+   "label": "walking west",
+   "start": 150
+  },
+  {
+   "kind": "script",
+   "label": "ChangeDirectionScript",
+   "start": 152
+  },
+  {
+   "kind": "mark",
+   "label": "crossed into the next map",
+   "start": 430
+  },
+  {
+   "kind": "script",
+   "label": "ChangeDirectionScript",
+   "start": 462
+  },
+  {
+   "kind": "mark",
+   "label": "back again",
+   "start": 740
+  }
+ ],
+ "ledger": [
+  {
+   "ledger": "L73",
+   "status": "reproduced as a review candidate: the follower vanishes at a map change and re-emerges from under the player (2 findings; see the frames)",
+   "findings": [
+    "F04",
+    "F05"
+   ],
+   "source_supported": false
+  }
+ ],
+ "source": [],
+ "notes": [
+  {
+   "id": "N1",
+   "author": "owner",
+   "kind": "observation",
+   "status": "open",
+   "refs": [
+    "L73"
+   ],
+   "text": "Followers disappear and respawn between zones (owner playtest, Dec 1 2026). Connected-map case; the door case is follower.door.",
+   "evidence": []
+  }
+ ]
+}

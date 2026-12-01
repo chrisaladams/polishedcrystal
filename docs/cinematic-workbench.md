@@ -22,3 +22,23 @@
 4. Show a deterministic repeat and a before/after comparison, preserve a review annotation, and record any backend gaps. Expand registry and fixtures incrementally after the first complete workflow is usable.
 
 The existing creative work order remains in the [2.1 roadmap](roadmap-2.1.md). This milestone begins with tooling. Owner-directed scene edits and broader cinematic QA follow on the rendered evidence.
+
+## First checkpoint: status
+
+Implemented as [`qa/cine`](../qa/cine/README.md) on December 1, 2026 (emulator evidence only: PyBoy, commit `5291713b8`, ROM `2dbf84cb…`). Results are in the
+[issue ledger](issue-ledger.md#visual-playtest-observations) and `docs/cine-evidence/`.
+
+| Specification | State |
+|---|---|
+| Discover and register | Done in part: stable ids for 7 authored scenes, and 105 more scripts found in the source and listed with a failure reason (no recipe). Discovery and launchability are separate fields. Not yet: prerequisite metadata, authored entries beyond the starters |
+| Launch and replay | Done: `launch` and `replay` by native input plus labelled injections; replay is identical on every frame (bottle scene 1,108 frames, dawn 4,654). Staging is never presented as natural reachability |
+| Review and export | Done: a self-contained HTML viewer (frame step, timeline, jump-to-finding), `report.md`, `findings.json`, strips and `export`. Not done: rendered video, audio |
+| Trace actors and scripts | Done: player, follower, NPCs and effects with tile, screen position, facing and visibility (hidden, off-screen, not drawn); the running script label; the map-object table (so off-screen relocation shows); camera, palettes, brightness, OAM, frame pacing. Not done: script source ranges |
+| Detect and compare | Done: 17 kinds of finding, a self-test of 21 checks, and `compare` by story beat with resource deltas and a frame strip (shown on the build before and after the L28 fix). Detector output stays separate from source evidence and owner notes |
+| Direct and annotate | Done in part: per-scene owner and AI notes (`qa/cine/notes/`), seeded from the playtest observations. Not done: reference extraction, in-viewer editing |
+| Validate on hardware | Not started: no physical capture path |
+
+What the starter cases found is summarized in the ledger: L71, L73, L75, L76 and L78 reproduced; L74 and L77 not reproduced; L79 is artistic. The work also
+turned up two new items (L85, L86). **Owner decisions needed** before any fix: whether the follower's respawn at every map change is acceptable (L73),
+and whether the long player-off-screen pan in the dawn should change (L76); those are scene and engine behaviour, not tooling.
+

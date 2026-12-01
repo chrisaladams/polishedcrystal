@@ -1,0 +1,64 @@
+"""The scene registry: authored recipes (launchable) merged with entry points found in the source (discovered), as separate facts.
+
+`discovered` says the source has a scene-style script at this label; `launch` says whether a recipe exists to play it; `natural` says what is known
+about reaching it without staging. A discovered scene without a recipe is listed with a failure reason, never silently dropped."""
+import os
+import re
+
+from qa.gb.emu import ROOT
+
+from . import recipes
+
+SCENE = re.compile(r'^\s*(scene_begin|scene_title|scene_pan|scene_enter|scene_shadow|scene_silhouette|scene_tint|scene_weather)\b')
+LABEL = re.compile(r'^([A-Za-z_][A-Za-z0-9_]*)::?\s*(;.*)?$')
+SOURCES = ('maps', os.path.join('data', 'events'))
+
+
+def discover():
+    """[{id, map, label, file, line, commands}] for every top-level script label whose body uses the scene commands."""
+    out = []
+    for d in SOURCES:
+        base = os.path.join(ROOT, d)
+        for fn in sorted(os.listdir(base)):
+            if not fn.endswith('.asm'):
+                continue
+            path = os.path.join(d, fn)
+            label, start, cmds = None, 0, set()
+            for n, line in enumerate(open(os.path.join(ROOT, path), encoding='utf-8', errors='replace'), 1):
+                m = LABEL.match(line)
+                if m:
+                    if label and cmds:
+                        out.append(dict(label=label, file=path, line=start, commands=sorted(cmds)))
+                    label, start, cmds = m.group(1), n, set()
+                    continue
+                s = SCENE.match(line)
+                if s:
+                    cmds.add(s.group(1))
+            if label and cmds:
+                out.append(dict(label=label, file=path, line=start, commands=sorted(cmds)))
+    return out
+
+
+def _label_exists(path, label):
+    full = os.path.join(ROOT, path)
+    return os.path.isfile(full) and re.search(r'^%s::?' % re.escape(label), open(full, encoding='utf-8', errors='replace').read(), re.M) is not None
+
+
+def entries():
+    """Everything the registry knows: recipes first (by id), then discovered scenes without a recipe."""
+    found = {(e['file'], e['label']): e for e in discover()}
+    rows, covered = [], set()
+    for rid, r in recipes.RECIPES.items():
+        src = r.get('source', [])
+        files = [(p, re.sub(r'[\^$:]', '', pat)) for p, pat, *_ in src]
+        for key in files:
+            covered.add(key)
+        rows.append(dict(id=rid, title=r['title'], map=r.get('map'), file=files[0][0] if files else None, label=files[0][1] if files else None,
+                         discovered=_label_exists(*files[0]) if files else None, launch='recipe', natural=r.get('natural', ''), ledger=r.get('ledger', [])))
+    for (path, label), e in sorted(found.items()):
+        if (path, label) in covered:
+            continue
+        rows.append(dict(id='src.%s.%s' % (os.path.basename(path)[:-4], label), title=label, map=os.path.basename(path)[:-4], file=path, label=label,
+                         discovered=True, launch='no recipe: this script was found in the source but nothing yet reaches it (%s)' % ', '.join(e['commands']),
+                         natural='unknown', ledger=[]))
+    return rows

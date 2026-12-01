@@ -1,0 +1,492 @@
+{
+ "bundle": {
+  "id": "cherrygrove.bottle3",
+  "title": "Cherrygrove: the third bottle, Lyra reads them and runs to the rock",
+  "rom": "polishedcrystal-3.2.3.gbc",
+  "rom_sha1": "2dbf84cbd59fe91d03fc0000948e5b21c68a7e2c",
+  "sym_sha1": "248a17502ee8483c67adca26f943bb93db65f0cc",
+  "git": {
+   "commit": "5291713b8",
+   "dirty": true
+  },
+  "backend": "pyboy",
+  "emulator_model": "PyBoy (not cycle-exact; CGB)",
+  "seed": 1,
+  "fixture": "newgame_totodile",
+  "fixture_start": "cached",
+  "frames": 1111,
+  "wall_seconds": 4.3,
+  "marks": [
+   [
+    213,
+    "Cherrygrove, two bottles read"
+   ],
+   [
+    213,
+    "the third bottle is read"
+   ],
+   [
+    1021,
+    "scene over"
+   ]
+  ],
+  "window": 213,
+  "attempts": 1,
+  "timing_offset": 0,
+  "unexpected_battle": false,
+  "injected": [
+   {
+    "frame": 0,
+    "prov": "injected",
+    "op": "call",
+    "label": "RaiseAdventureCounter",
+    "regs": {
+     "bc": 256
+    }
+   },
+   {
+    "frame": 1,
+    "prov": "injected",
+    "op": "call",
+    "label": "AdventureFlagAction",
+    "regs": {
+     "bc": 256,
+     "de": 168
+    }
+   },
+   {
+    "frame": 2,
+    "prov": "injected",
+    "op": "call",
+    "label": "AdventureFlagAction",
+    "regs": {
+     "bc": 256,
+     "de": 169
+    }
+   },
+   {
+    "frame": 3,
+    "prov": "injected",
+    "op": "write",
+    "name": "wRTCHours",
+    "value": 6,
+    "k": 0
+   },
+   {
+    "frame": 3,
+    "prov": "injected",
+    "op": "teleport",
+    "map": "NEW_BARK_TOWN",
+    "x": 6,
+    "y": 8,
+    "settle": 60
+   },
+   {
+    "frame": 63,
+    "prov": "injected",
+    "op": "teleport",
+    "map": "CHERRYGROVE_CITY",
+    "x": 14,
+    "y": 10,
+    "settle": 150
+   },
+   {
+    "frame": 213,
+    "prov": "injected",
+    "op": "face",
+    "direction": "up"
+   }
+  ],
+  "gameplay_inputs": 44,
+  "staged": true,
+  "map": "CHERRYGROVE_CITY",
+  "source": [
+   [
+    "data/events/bottles.asm",
+    "^BottleCheck:",
+    28,
+    "Lyra placed, shown, hidden, moved and shown at the rock"
+   ]
+  ],
+  "shot_every": 6,
+  "shots": {
+   "4": "f000004.png",
+   "6": "f000006.png",
+   "12": "f000012.png",
+   "18": "f000018.png",
+   "19": "f000019.png",
+   "20": "f000020.png",
+   "21": "f000021.png",
+   "22": "f000022.png",
+   "23": "f000023.png",
+   "24": "f000024.png",
+   "25": "f000025.png",
+   "26": "f000026.png",
+   "27": "f000027.png",
+   "28": "f000028.png",
+   "29": "f000029.png",
+   "30": "f000030.png",
+   "36": "f000036.png",
+   "42": "f000042.png",
+   "48": "f000048.png",
+   "54": "f000054.png",
+   "60": "f000060.png",
+   "64": "f000064.png",
+   "66": "f000066.png",
+   "72": "f000072.png",
+   "78": "f000078.png",
+   "81": "f000081.png",
+   "82": "f000082.png",
+   "83": "f000083.png",
+   "84": "f000084.png",
+   "85": "f000085.png",
+   "86": "f000086.png",
+   "87": "f000087.png",
+   "88": "f000088.png",
+   "89": "f000089.png",
+   "90": "f000090.png",
+   "91": "f000091.png",
+   "96": "f000096.png",
+   "102": "f000102.png",
+   "108": "f000108.png",
+   "114": "f000114.png",
+   "120": "f000120.png",
+   "126": "f000126.png",
+   "132": "f000132.png",
+   "138": "f000138.png",
+   "144": "f000144.png",
+   "150": "f000150.png",
+   "156": "f000156.png",
+   "162": "f000162.png",
+   "168": "f000168.png",
+   "174": "f000174.png",
+   "180": "f000180.png",
+   "186": "f000186.png",
+   "192": "f000192.png",
+   "198": "f000198.png",
+   "204": "f000204.png",
+   "210": "f000210.png",
+   "216": "f000216.png",
+   "218": "f000218.png",
+   "222": "f000222.png",
+   "228": "f000228.png",
+   "234": "f000234.png",
+   "240": "f000240.png",
+   "246": "f000246.png",
+   "252": "f000252.png",
+   "258": "f000258.png",
+   "264": "f000264.png",
+   "270": "f000270.png",
+   "276": "f000276.png",
+   "282": "f000282.png",
+   "288": "f000288.png",
+   "294": "f000294.png",
+   "300": "f000300.png",
+   "306": "f000306.png",
+   "312": "f000312.png",
+   "318": "f000318.png",
+   "324": "f000324.png",
+   "330": "f000330.png",
+   "336": "f000336.png",
+   "342": "f000342.png",
+   "348": "f000348.png",
+   "354": "f000354.png",
+   "360": "f000360.png",
+   "366": "f000366.png",
+   "372": "f000372.png",
+   "378": "f000378.png",
+   "384": "f000384.png",
+   "390": "f000390.png",
+   "396": "f000396.png",
+   "402": "f000402.png",
+   "408": "f000408.png",
+   "414": "f000414.png",
+   "417": "f000417.png",
+   "420": "f000420.png",
+   "421": "f000421.png",
+   "426": "f000426.png",
+   "432": "f000432.png",
+   "438": "f000438.png",
+   "444": "f000444.png",
+   "450": "f000450.png",
+   "456": "f000456.png",
+   "462": "f000462.png",
+   "468": "f000468.png",
+   "474": "f000474.png",
+   "480": "f000480.png",
+   "486": "f000486.png",
+   "492": "f000492.png",
+   "498": "f000498.png",
+   "504": "f000504.png",
+   "510": "f000510.png",
+   "516": "f000516.png",
+   "522": "f000522.png",
+   "528": "f000528.png",
+   "534": "f000534.png",
+   "540": "f000540.png",
+   "543": "f000543.png",
+   "546": "f000546.png",
+   "551": "f000551.png",
+   "552": "f000552.png",
+   "558": "f000558.png",
+   "564": "f000564.png",
+   "570": "f000570.png",
+   "576": "f000576.png",
+   "582": "f000582.png",
+   "588": "f000588.png",
+   "594": "f000594.png",
+   "600": "f000600.png",
+   "606": "f000606.png",
+   "612": "f000612.png",
+   "618": "f000618.png",
+   "624": "f000624.png",
+   "630": "f000630.png",
+   "636": "f000636.png",
+   "642": "f000642.png",
+   "648": "f000648.png",
+   "654": "f000654.png",
+   "660": "f000660.png",
+   "666": "f000666.png",
+   "672": "f000672.png",
+   "678": "f000678.png",
+   "684": "f000684.png",
+   "690": "f000690.png",
+   "696": "f000696.png",
+   "702": "f000702.png",
+   "708": "f000708.png",
+   "714": "f000714.png",
+   "720": "f000720.png",
+   "726": "f000726.png",
+   "732": "f000732.png",
+   "738": "f000738.png",
+   "744": "f000744.png",
+   "750": "f000750.png",
+   "756": "f000756.png",
+   "762": "f000762.png",
+   "768": "f000768.png",
+   "774": "f000774.png",
+   "780": "f000780.png",
+   "786": "f000786.png",
+   "792": "f000792.png",
+   "798": "f000798.png",
+   "804": "f000804.png",
+   "810": "f000810.png",
+   "813": "f000813.png",
+   "816": "f000816.png",
+   "821": "f000821.png",
+   "822": "f000822.png",
+   "828": "f000828.png",
+   "834": "f000834.png",
+   "840": "f000840.png",
+   "846": "f000846.png",
+   "852": "f000852.png",
+   "858": "f000858.png",
+   "864": "f000864.png",
+   "870": "f000870.png",
+   "876": "f000876.png",
+   "882": "f000882.png",
+   "888": "f000888.png",
+   "894": "f000894.png",
+   "900": "f000900.png",
+   "906": "f000906.png",
+   "912": "f000912.png",
+   "918": "f000918.png",
+   "924": "f000924.png",
+   "930": "f000930.png",
+   "936": "f000936.png",
+   "942": "f000942.png",
+   "948": "f000948.png",
+   "954": "f000954.png",
+   "960": "f000960.png",
+   "966": "f000966.png",
+   "972": "f000972.png",
+   "975": "f000975.png",
+   "978": "f000978.png",
+   "984": "f000984.png",
+   "990": "f000990.png",
+   "996": "f000996.png",
+   "1002": "f001002.png",
+   "1008": "f001008.png",
+   "1014": "f001014.png",
+   "1019": "f001019.png",
+   "1020": "f001020.png",
+   "1026": "f001026.png",
+   "1032": "f001032.png",
+   "1038": "f001038.png",
+   "1044": "f001044.png",
+   "1050": "f001050.png",
+   "1056": "f001056.png",
+   "1062": "f001062.png",
+   "1068": "f001068.png",
+   "1074": "f001074.png",
+   "1080": "f001080.png",
+   "1086": "f001086.png",
+   "1092": "f001092.png",
+   "1098": "f001098.png",
+   "1104": "f001104.png",
+   "1110": "f001110.png"
+  },
+  "created": "2026-12-01T22:41:12"
+ },
+ "metrics": {
+  "frames": 899,
+  "max_sprites": 19,
+  "max_per_line": 5,
+  "lag_frames": 0,
+  "lag_percent": 0.0
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "kind": "actor-exit",
+   "frames": [
+    420,
+    421
+   ],
+   "script": "BottleThreeFar",
+   "detail": "BALL_CUT_TREE was last seen at (14,9) and vanishes in place",
+   "evidence": [
+    420,
+    421
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_BALL_CUT_TREE",
+   "level": "context"
+  },
+  {
+   "id": "F02",
+   "kind": "actor-entrance",
+   "frames": [
+    425,
+    425
+   ],
+   "script": "BottleCheck",
+   "detail": "LYRA first appears in place at (16,10), 2 tiles from the player",
+   "evidence": [
+    425
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_LYRA",
+   "level": "context"
+  },
+  {
+   "id": "F03",
+   "kind": "actor-exit",
+   "frames": [
+    978,
+    979
+   ],
+   "script": "BottleCheck",
+   "detail": "LYRA was last seen at (16,10) and vanishes in place",
+   "evidence": [
+    978,
+    979
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_LYRA",
+   "level": "context"
+  },
+  {
+   "id": "F04",
+   "kind": "object-relocated",
+   "frames": [
+    978,
+    979
+   ],
+   "script": "BottleCheck",
+   "detail": "LYRA (object 13) moved from (16,10) to (21,13) in one step: from on screen, to a place off screen",
+   "evidence": [
+    978,
+    979
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_LYRA",
+   "object": 13,
+   "tiles": {
+    "before": [
+     16,
+     10
+    ],
+    "after": [
+     21,
+     13
+    ]
+   },
+   "from_on_screen": true,
+   "to_on_screen": false,
+   "level": "candidate"
+  }
+ ],
+ "beats": [
+  {
+   "kind": "mark",
+   "label": "Cherrygrove, two bottles read",
+   "start": 213
+  },
+  {
+   "kind": "mark",
+   "label": "the third bottle is read",
+   "start": 213
+  },
+  {
+   "kind": "script",
+   "label": "BottleThreeFar",
+   "start": 218
+  },
+  {
+   "kind": "script",
+   "label": "BottleCheck",
+   "start": 421
+  },
+  {
+   "kind": "mark",
+   "label": "scene over",
+   "start": 1021
+  }
+ ],
+ "ledger": [
+  {
+   "ledger": "L71",
+   "status": "reproduced as a review candidate: a watched actor appears, vanishes or is moved between places without a visible walk (3 findings; see the frames)",
+   "findings": [
+    "F02",
+    "F03",
+    "F04"
+   ],
+   "source_supported": true
+  }
+ ],
+ "source": [
+  {
+   "file": "data/events/bottles.asm",
+   "line": 73,
+   "text": "BottleCheck:\n\tadvflagset ADVF_NOTE_BOTTLES\n\tadvflagcheck ADVF_BOTTLE_1\n\tiffalsefwd .More\n\tadvflagcheck ADVF_BOTTLE_2\n\tiffalsefwd .More\n\tadvflagcheck ADVF_BOTTLE_3\n\tiffalsefwd .More\n\t; all three: Lyra arrives, reads them aloud, and races to the rock\n\tscene_place 13, 2, 0\n\tappear 13\n\tshowtext BottleLyraText1\n\tshowtext BottleLyraText2\n\tshowtext BottleLyraText3\n\tdisappear 13\n\tmoveobject 13, 21, 13\n\tpause 20\n\tappear 13\n\tadvflagset ADVF_BOTTLE_LYRA\n.More:\n\tend\n\nBottleLyraGapFar:\n\tfaceplayer\n\topentext\n\twritetext BottleLyraGapText\n\tyesorno\n\tiffalse_jumpopenedtext BottleLyraGapLaterText",
+   "why": "Lyra placed, shown, hidden, moved and shown at the rock",
+   "found": true
+  }
+ ],
+ "notes": [
+  {
+   "id": "N1",
+   "author": "owner",
+   "kind": "observation",
+   "status": "open",
+   "refs": [
+    "L71"
+   ],
+   "text": "Lyra appears to teleport in the third-bottle scene (owner playtest, Dec 1 2026).",
+   "evidence": []
+  },
+  {
+   "id": "N2",
+   "author": "owner",
+   "kind": "decision",
+   "status": "approved",
+   "refs": [
+    "issue-ledger.md#visual-playtest-observations"
+   ],
+   "text": "The three bottles appearing at once is intentional; it is not a defect and must not be flagged.",
+   "evidence": []
+  }
+ ]
+}

@@ -1,0 +1,392 @@
+"""Recorder (every action a scene run takes, as a replayable op log), per-frame tracer and bundle writer.
+
+An op is a dict with 'op' and arguments; ops are applied at frames, and the emulator is deterministic, so replaying the log on the same ROM
+and starting state gives the same run. Each op carries provenance: 'gameplay' (button input) or 'injected' (memory write, routine call,
+warp), so a staged recipe is never mistaken for proof that a scene is naturally reachable."""
+import hashlib
+import json
+import os
+import re
+import subprocess
+import time
+
+from qa.gb import fixtures as F
+from qa.gb.budget import oam_budget
+from qa.gb.consts import C
+from qa.gb.emu import ROOT, Game, sha1
+
+SAMPLE_BYTES = 56   # BG palettes 0-6: slot 7 is the text box, which changes whenever text opens
+
+
+# ---------------------------------------------------------------- symbols and names
+class Syms:
+    """Nearest-label lookup in the build's .sym, per bank."""
+
+    def __init__(self, g):
+        self.by_bank = {}
+        for name, (bank, addr) in g.sym.items():
+            if addr < 0x4000:
+                bank = 0
+            if addr >= 0x8000:
+                continue
+            self.by_bank.setdefault(bank, []).append((addr, name))
+        for v in self.by_bank.values():
+            v.sort()
+
+    def near(self, bank, addr):
+        """The label at or before (bank, addr): 'Label' or None."""
+        import bisect
+        lst = self.by_bank.get(0 if addr < 0x4000 else bank)
+        if not lst:
+            return None
+        i = bisect.bisect_right(lst, (addr, '￿')) - 1
+        return lst[i][1] if i >= 0 else None
+
+
+_SPRITE_NAMES = {}
+
+
+def sprite_names():
+    """{sprite id: SPRITE_NAME} from constants/sprite_constants.asm, evaluated by rgbasm."""
+    if _SPRITE_NAMES:
+        return _SPRITE_NAMES
+    names = re.findall(r'^\s*const\s+(SPRITE_\w+)', open(os.path.join(ROOT, 'constants/sprite_constants.asm')).read(), re.M)
+    C.preload(names)
+    for n in names:
+        if n in C:
+            _SPRITE_NAMES.setdefault(C[n], n)
+    return _SPRITE_NAMES
+
+
+def git_info():
+    def run(*a):
+        return subprocess.run(['git', *a], cwd=ROOT, capture_output=True, text=True).stdout.strip()
+    return dict(commit=run('rev-parse', '--short', 'HEAD'), dirty=bool(run('status', '--porcelain', '--untracked-files=no')))
+
+
+# ---------------------------------------------------------------- recorder
+class Recorder:
+    """What a recipe drives. Every method logs an op, so the run can be replayed from the log alone."""
+
+    def __init__(self, g):
+        self.g = g
+        self.ops = []
+        self.marks = []     # (frame, label): story beats named by the recipe
+        self.window = None  # the frame the scene proper begins (what the detectors look at)
+        self.pad = 0        # frames waited before the scene begins: a timing offset, used to avoid a random wild encounter on retry
+
+    def _log(self, provenance, **kw):
+        self.ops.append(dict(frame=self.g.frame, prov=provenance, **kw))
+
+    # gameplay input
+    def tick(self, n):
+        self.g.tick(n)
+
+    def press(self, button, hold=4, wait=6):
+        self._log('gameplay', op='press', button=button, hold=hold, wait=wait)
+        self.g.press(button, hold, wait)
+
+    def hold(self, button, frames):
+        self._log('gameplay', op='hold', button=button, frames=frames)
+        self.g.hold(button, frames)
+
+    def mash(self, frames, until=None, every=4, button='a'):
+        """Press a button through whatever is on screen until `until(g)` holds or `frames` pass. The presses are logged one by one."""
+        for i in range(frames // every):
+            self.g.tick(every)
+            if i % 3 == 0:
+                self.press(button, 3, 3)
+            if until is not None and until(self.g):
+                return True
+        return False
+
+    def face(self, direction):
+        from qa.gb.sweep import set_facing
+        self._log('injected', op='face', direction=direction)
+        set_facing(self.g, direction)
+
+    # injections
+    def write(self, name, value, k=0):
+        self._log('injected', op='write', name=name, value=value, k=k)
+        self.g.wr(name, value, k)
+
+    def teleport(self, map_name, x, y, settle=120):
+        self._log('injected', op='teleport', map=map_name, x=x, y=y, settle=settle)
+        from qa.gb.consts import map_ids
+        F.teleport(self.g, *map_ids(map_name), x, y, settle=settle)
+
+    def call(self, label, **regs):
+        self._log('injected', op='call', label=label, regs=regs)
+        self.g.call(label, **regs)
+
+    def event(self, name, on):
+        """Set or clear a story event flag by constant name (INJECTED)."""
+        self._log('injected', op='event', name=name, on=bool(on))
+        _set_event(self.g, name, on)
+
+    def repel(self, steps=250):
+        """INJECTED: a Repel in effect, so a visible wild Pokemon that is bumped runs off instead of starting a battle that would spoil a walking scene."""
+        self.write('wRepelEffect', steps)
+
+    def setflag(self, n):
+        self.call('AdventureFlagAction', bc=1 << 8, de=n)
+
+    def raise_counter(self, i, v):
+        self.call('RaiseAdventureCounter', bc=v << 8 | i)
+
+    def set_hour(self, hour):
+        self._log('injected', op='hour', hour=hour)
+        self.g.wr('wRTCHours', hour)
+        self.g.wr('wRTCMinutes', 5)
+        self.g.tick(40)
+
+    def mark(self, label):
+        self.marks.append((self.g.frame, label))
+
+    def begin_scene(self, label='scene begins'):
+        """Setup (injections, warps, fades) is over: the detectors look at the run from here."""
+        if self.pad:
+            self.g.tick(self.pad)
+        self.window = self.g.frame
+        self.mark(label)
+
+
+def _set_event(g, name, on):
+    n = C[name]
+    byte = g.rd('wEventFlags', n >> 3)
+    g.wr('wEventFlags', (byte | 1 << (n & 7)) if on else (byte & ~(1 << (n & 7))) & 0xff, n >> 3)
+
+
+def apply_op(g, op):
+    """Replay one logged op on a Game (the inverse of Recorder's methods)."""
+    from qa.gb.consts import map_ids
+    from qa.gb.sweep import set_facing
+    k = op['op']
+    if k == 'press':
+        g.press(op['button'], op['hold'], op['wait'])
+    elif k == 'hold':
+        g.hold(op['button'], op['frames'])
+    elif k == 'face':
+        set_facing(g, op['direction'])
+    elif k == 'write':
+        g.wr(op['name'], op['value'], op['k'])
+    elif k == 'teleport':
+        F.teleport(g, *map_ids(op['map']), op['x'], op['y'], settle=op['settle'])
+    elif k == 'call':
+        g.call(op['label'], **op['regs'])
+    elif k == 'event':
+        _set_event(g, op['name'], op['on'])
+    elif k == 'hour':
+        g.wr('wRTCHours', op['hour'])
+        g.wr('wRTCMinutes', 5)
+        g.tick(40)
+    else:
+        raise ValueError('unknown op %r' % k)
+
+
+# ---------------------------------------------------------------- fixtures
+def fixture_state(g, rom, name, build, cache):
+    """A named starting state (a PyBoy state file), built once per ROM hash by button input, then reloaded."""
+    d = os.path.join(cache, sha1(rom)[:12])
+    os.makedirs(d, exist_ok=True)
+    path = os.path.join(d, name + '.state')
+    if os.path.isfile(path):
+        g.load_state_file(path)
+        g.frame = 0
+        return 'cached'
+    build(g)
+    g.dump_state(path)
+    g.frame = 0
+    return 'built'
+
+
+def new_game_totodile(g):
+    """GAMEPLAY: New Game by button input to the bedroom; INJECTED: a level 10 Totodile given directly."""
+    F.new_game_to_bedroom(g)
+    F.give_mon(g, C['TOTODILE'], 10)
+    g.tick(60)
+
+
+# ---------------------------------------------------------------- tracer
+class Tracer:
+    """Samples the game every frame: actors (tile, screen position, facing, visibility and whether OAM draws them), the running script's label,
+    the camera, the background palettes, the rendered frame's brightness, OAM budget and frame pacing."""
+
+    def __init__(self, g, out_dir, shot_every=6):
+        self.g, self.out, self.shot_every = g, out_dir, shot_every
+        os.makedirs(os.path.join(out_dir, 'frames'), exist_ok=True)
+        self.syms = Syms(g)
+        self.sprites = sprite_names()
+        self.rows = []
+        self.shots = {}
+        self.last_vbl = g.rd('hVBlankCounter')
+        self.mo_base = g.sym['wMapObjects'][1]
+        self.prev_mo = None
+        self.struct_base = g.sym['wPlayerStruct'][1]
+        self.oam_base = g.sym['wShadowOAM'][1]
+        self.lay = {k: C[k] for k in ('OBJECT_LENGTH', 'NUM_OBJECT_STRUCTS', 'OBJECT_SPRITE', 'OBJECT_MAP_OBJECT_INDEX', 'OBJECT_MAP_X', 'OBJECT_MAP_Y',
+                                      'OBJECT_FACING', 'OBJECT_FLAGS1', 'OBJECT_FLAGS2', 'INVISIBLE_F', 'OFF_SCREEN_F', 'OBJECT_SPRITE_X',
+                                      'OBJECT_SPRITE_Y', 'OBJECT_SPRITE_X_OFFSET', 'OBJECT_SPRITE_Y_OFFSET', 'OBJECT_PALETTE', 'FOLLOWER_OBJECT', 'MAPOBJECT_LENGTH', 'MAPOBJECT_SPRITE', 'MAPOBJECT_Y_COORD',
+                                      'MAPOBJECT_X_COORD', 'MAPOBJECT_OBJECT_STRUCT_ID', 'NUM_OBJECTS')}
+        g.frame_hooks.append(self.sample)
+
+    def close(self):
+        if self.sample in self.g.frame_hooks:
+            self.g.frame_hooks.remove(self.sample)
+
+    def _oam(self):
+        g = self.g
+        out = []
+        for i in range(40):
+            y, x = g.read(self.oam_base + 4 * i), g.read(self.oam_base + 4 * i + 1)
+            if 0 < y < 160 and 0 < x < 168:
+                out.append((x - 8, y - 16))
+        return out
+
+    def actors(self, oam):
+        g, L = self.g, self.lay
+        out = []
+        for i in range(L['NUM_OBJECT_STRUCTS']):
+            a = self.struct_base + i * L['OBJECT_LENGTH']
+            sprite = g.read(a + L['OBJECT_SPRITE'], 1)
+            if not sprite:
+                continue
+            moi = g.read(a + L['OBJECT_MAP_OBJECT_INDEX'], 1)
+            f1, f2 = g.read(a + L['OBJECT_FLAGS1'], 1), g.read(a + L['OBJECT_FLAGS2'], 1)
+            px = (g.read(a + L['OBJECT_SPRITE_X'], 1) + g.read(a + L['OBJECT_SPRITE_X_OFFSET'], 1) + g.rd('wPlayerBGMapOffsetX')) & 0xff
+            py = (g.read(a + L['OBJECT_SPRITE_Y'], 1) + g.read(a + L['OBJECT_SPRITE_Y_OFFSET'], 1) + g.rd('wPlayerBGMapOffsetY')) & 0xff
+            invisible = bool(f1 >> L['INVISIBLE_F'] & 1)
+            off = bool(f2 >> L['OFF_SCREEN_F'] & 1)
+            on_screen = -16 < px < 160 and -16 < py < 144
+            drawn = any(abs(ox - px) < 8 and abs(oy - py) < 8 for ox, oy in oam)
+            if invisible:
+                vis = 'hidden'
+            elif off or not on_screen:
+                vis = 'off-screen'
+            elif not drawn:
+                vis = 'not drawn'
+            else:
+                vis = 'visible'
+            # moi 255 (UNASSOCIATED_OBJECT) and 254 (TEMP_OBJECT) are engine effects: emote bubbles, the grass rustle, dust
+            pal = g.read(a + L['OBJECT_PALETTE'], 1) & 7
+            role = 'player' if i == 0 else 'follower' if moi == L['FOLLOWER_OBJECT'] else 'effect' if moi >= 254 else 'npc'
+            out.append(dict(pal=pal, white=self.pal_white(pal), s=i, moi=moi, spr=self.sprites.get(sprite, str(sprite)), role=role, tx=g.read(a + L['OBJECT_MAP_X'], 1) - 4,
+                            ty=g.read(a + L['OBJECT_MAP_Y'], 1) - 4, px=px, py=py, face=g.read(a + L['OBJECT_FACING'], 1), vis=vis))
+        return out
+
+    def map_objects(self):
+        """{index: [sprite name, tile x, tile y, struct id]} for the map's objects, on screen or not (a moved object shows here even when its
+        struct doesn't exist). Returned as the previous list when unchanged, to keep traces small."""
+        g, L = self.g, self.lay
+        mo = {}
+        for i in range(1, L['NUM_OBJECTS']):
+            a = self.mo_base + i * L['MAPOBJECT_LENGTH']
+            sprite = g.read(a + L['MAPOBJECT_SPRITE'], 1)
+            if sprite:
+                mo[i] = [self.sprites.get(sprite, str(sprite)), g.read(a + L['MAPOBJECT_X_COORD'], 1) - 4, g.read(a + L['MAPOBJECT_Y_COORD'], 1) - 4,
+                         g.read(a + L['MAPOBJECT_OBJECT_STRUCT_ID'], 1)]
+        if mo == self.prev_mo:
+            return None
+        self.prev_mo = mo
+        return mo
+
+    def pal_white(self, idx):
+        """Mean brightness (0-31) of an object palette's three visible colors in the palette now on screen (wOBPals2): 31 is white."""
+        g = self.g
+        base = idx * 8
+        total = 0
+        for c in (1, 2, 3):
+            lo, hi = g.rd('wOBPals2', base + 2 * c), g.rd('wOBPals2', base + 2 * c + 1)
+            v = lo | hi << 8
+            total += ((v & 31) + (v >> 5 & 31) + (v >> 10 & 31)) / 3
+        return round(total / 3, 1)
+
+    def script_label(self):
+        g = self.g
+        if not g.rd('wScriptRunning'):
+            return None
+        pos = g.rd('hScriptPos') | g.rd('hScriptPos', 1) << 8
+        return self.syms.near(g.rd('hScriptBank'), pos)
+
+    def sample(self, g):
+        img = g.pb.screen.image
+        lum = list(img.convert('L').resize((8, 8)).getdata())
+        mean = sum(lum) / 64
+        oam = self._oam()
+        vbl = g.rd('hVBlankCounter')
+        lag = ((vbl - self.last_vbl) & 0xff) > 1
+        self.last_vbl = vbl
+        pal = hashlib.md5(bytes(g.rd('wBGPals2', i) for i in range(SAMPLE_BYTES))).hexdigest()[:8]
+        opal = hashlib.md5(bytes(g.rd('wOBPals2', i) for i in range(64))).hexdigest()[:8]
+        n_oam, per_line = len(oam), 0
+        try:
+            n_oam, per_line = oam_budget(g)
+        except Exception:
+            pass
+        # sprites drawn over an open text box: the box is found in the picture (its black frame line across the screen at y 96-101), because
+        # the overworld draws it on the background layer as well as the window
+        px = img.convert('L')
+        box = any(sum(1 for x in range(8, 152, 4) if px.getpixel((x, y)) < 60) >= 0.8 * 36 for y in range(96, 102))
+        over = sum(1 for _, oy in oam if box and oy + 8 > 96 and oy < 144)
+        wy = 96 if box else 255
+        row = dict(wy=wy, over=over, opal=opal, f=g.frame, map=(g.rd('wMapGroup'), g.rd('wMapNumber')), xy=(g.rd('wXCoord'), g.rd('wYCoord')), script=self.script_label(),
+                   running=bool(g.rd('wScriptRunning')), scx=g.mem[0xff43], scy=g.mem[0xff42], bgx=g.rd('wPlayerBGMapOffsetX'),
+                   bgy=g.rd('wPlayerBGMapOffsetY'), pal=pal, lum=round(mean, 1), spr=n_oam, line=per_line, lag=lag,
+                   battle=bool(g.rd('wBattleMode')), music=g.rd('wMusicID'), cin=g.rd('wCinematicFlags'), actors=self.actors(oam), mo=self.map_objects())
+        self.rows.append(row)
+        prev = self.rows[-2] if len(self.rows) > 1 else None
+        key = (prev is None or row['f'] % self.shot_every == 0 or row['script'] != prev['script']
+               or abs(row['lum'] - prev['lum']) > 12 or row['pal'] != prev['pal'])
+        if key:
+            name = 'f%06d.png' % row['f']
+            img.convert('RGB').save(os.path.join(self.out, 'frames', name))
+            self.shots[row['f']] = name
+
+
+# ---------------------------------------------------------------- run
+def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6):
+    """Run one recipe (or replay `ops`) and write the bundle's raw data: trace.json, ops.json and frames/. Returns (bundle, rows).
+
+    Walking scenes can be spoiled by a visible wild Pokemon walking into the player. A recipe that expects no battle is retried with a timing
+    offset (`pad` frames before the scene begins, recorded in the bundle) until a run has none, so the bundle always shows the scene itself."""
+    os.makedirs(out_dir, exist_ok=True)
+    tries = 1 if ops is not None else attempts
+    for attempt in range(tries):
+        pad = 0 if attempt == 0 else 7 + 13 * attempt
+        g = Game(rom=rom, workdir=out_dir)
+        t0 = time.time()
+        start = fixture_state(g, rom, recipe['fixture'], new_game_totodile, cache)
+        for f in os.listdir(os.path.join(out_dir, 'frames')) if os.path.isdir(os.path.join(out_dir, 'frames')) else []:
+            os.unlink(os.path.join(out_dir, 'frames', f))
+        tr = Tracer(g, out_dir, shot_every)
+        rec = Recorder(g)
+        rec.pad = pad
+        if ops is None:
+            recipe['run'](rec)
+        else:
+            for op in ops:
+                while g.frame < op['frame']:
+                    g.tick(1)
+                apply_op(g, op)
+                rec.ops.append(op)
+            end = max([op['frame'] for op in ops] + [0])
+            while g.frame < recipe.get('replay_frames', end + 30):
+                g.tick(1)
+        tr.close()
+        window = rec.window if rec.window is not None else 0
+        battled = any(r['battle'] for r in tr.rows if r['f'] >= window)
+        if ops is None and battled and not recipe.get('battle_ok') and attempt + 1 < tries:
+            g.close()
+            continue
+        break
+    bundle = dict(id=recipe['id'], title=recipe['title'], rom=os.path.basename(rom), rom_sha1=sha1(rom), sym_sha1=sha1(rom[:-4] + '.sym'),
+                  git=git_info(), backend='pyboy', emulator_model='PyBoy (not cycle-exact; CGB)', seed=g.seed, fixture=recipe['fixture'],
+                  fixture_start=start, frames=g.frame, wall_seconds=round(time.time() - t0, 1), marks=rec.marks, window=window,
+                  attempts=attempt + 1, timing_offset=pad, unexpected_battle=bool(battled and not recipe.get('battle_ok')),
+                  injected=[o for o in rec.ops if o['prov'] == 'injected'], gameplay_inputs=sum(1 for o in rec.ops if o['prov'] == 'gameplay'),
+                  staged=recipe.get('staged', True), map=recipe.get('map'), source=recipe.get('source', []),
+                  shot_every=shot_every, shots=tr.shots, created=time.strftime('%Y-%m-%dT%H:%M:%S'))
+    json.dump(rec.ops, open(os.path.join(out_dir, 'ops.json'), 'w'))
+    json.dump(dict(bundle=bundle, rows=tr.rows), open(os.path.join(out_dir, 'trace.json'), 'w'), separators=(',', ':'))
+    g.close()
+    return bundle, tr.rows

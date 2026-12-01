@@ -1,0 +1,348 @@
+{
+ "bundle": {
+  "id": "follower.door",
+  "title": "Follower through a door warp (Cherrygrove Pokemon Center)",
+  "rom": "polishedcrystal-3.2.3.gbc",
+  "rom_sha1": "2dbf84cbd59fe91d03fc0000948e5b21c68a7e2c",
+  "sym_sha1": "248a17502ee8483c67adca26f943bb93db65f0cc",
+  "git": {
+   "commit": "5291713b8",
+   "dirty": true
+  },
+  "backend": "pyboy",
+  "emulator_model": "PyBoy (not cycle-exact; CGB)",
+  "seed": 1,
+  "fixture": "newgame_totodile",
+  "fixture_start": "cached",
+  "frames": 470,
+  "wall_seconds": 3.8,
+  "marks": [
+   [
+    150,
+    "five steps from the Pokemon Center door"
+   ],
+   [
+    150,
+    "walking to the door"
+   ],
+   [
+    250,
+    "inside"
+   ],
+   [
+    410,
+    "back out"
+   ]
+  ],
+  "window": 150,
+  "attempts": 1,
+  "timing_offset": 0,
+  "unexpected_battle": false,
+  "injected": [
+   {
+    "frame": 0,
+    "prov": "injected",
+    "op": "teleport",
+    "map": "CHERRYGROVE_CITY",
+    "x": 29,
+    "y": 8,
+    "settle": 150
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "write",
+    "name": "wRepelEffect",
+    "value": 250,
+    "k": 0
+   }
+  ],
+  "gameplay_inputs": 10,
+  "staged": true,
+  "map": "CHERRYGROVE_CITY",
+  "source": [],
+  "shot_every": 6,
+  "shots": {
+   "1": "f000001.png",
+   "6": "f000006.png",
+   "12": "f000012.png",
+   "18": "f000018.png",
+   "19": "f000019.png",
+   "21": "f000021.png",
+   "22": "f000022.png",
+   "23": "f000023.png",
+   "24": "f000024.png",
+   "25": "f000025.png",
+   "26": "f000026.png",
+   "27": "f000027.png",
+   "28": "f000028.png",
+   "29": "f000029.png",
+   "30": "f000030.png",
+   "36": "f000036.png",
+   "42": "f000042.png",
+   "48": "f000048.png",
+   "54": "f000054.png",
+   "60": "f000060.png",
+   "66": "f000066.png",
+   "72": "f000072.png",
+   "78": "f000078.png",
+   "84": "f000084.png",
+   "90": "f000090.png",
+   "96": "f000096.png",
+   "102": "f000102.png",
+   "108": "f000108.png",
+   "114": "f000114.png",
+   "120": "f000120.png",
+   "126": "f000126.png",
+   "132": "f000132.png",
+   "138": "f000138.png",
+   "144": "f000144.png",
+   "150": "f000150.png",
+   "152": "f000152.png",
+   "156": "f000156.png",
+   "158": "f000158.png",
+   "162": "f000162.png",
+   "168": "f000168.png",
+   "174": "f000174.png",
+   "180": "f000180.png",
+   "186": "f000186.png",
+   "192": "f000192.png",
+   "198": "f000198.png",
+   "204": "f000204.png",
+   "210": "f000210.png",
+   "216": "f000216.png",
+   "222": "f000222.png",
+   "228": "f000228.png",
+   "234": "f000234.png",
+   "240": "f000240.png",
+   "246": "f000246.png",
+   "248": "f000248.png",
+   "250": "f000250.png",
+   "251": "f000251.png",
+   "252": "f000252.png",
+   "253": "f000253.png",
+   "254": "f000254.png",
+   "255": "f000255.png",
+   "256": "f000256.png",
+   "257": "f000257.png",
+   "258": "f000258.png",
+   "259": "f000259.png",
+   "264": "f000264.png",
+   "268": "f000268.png",
+   "269": "f000269.png",
+   "270": "f000270.png",
+   "271": "f000271.png",
+   "272": "f000272.png",
+   "273": "f000273.png",
+   "274": "f000274.png",
+   "275": "f000275.png",
+   "276": "f000276.png",
+   "277": "f000277.png",
+   "278": "f000278.png",
+   "282": "f000282.png",
+   "288": "f000288.png",
+   "294": "f000294.png",
+   "300": "f000300.png",
+   "306": "f000306.png",
+   "312": "f000312.png",
+   "318": "f000318.png",
+   "319": "f000319.png",
+   "321": "f000321.png",
+   "322": "f000322.png",
+   "323": "f000323.png",
+   "324": "f000324.png",
+   "325": "f000325.png",
+   "326": "f000326.png",
+   "327": "f000327.png",
+   "328": "f000328.png",
+   "329": "f000329.png",
+   "330": "f000330.png",
+   "336": "f000336.png",
+   "340": "f000340.png",
+   "341": "f000341.png",
+   "342": "f000342.png",
+   "346": "f000346.png",
+   "347": "f000347.png",
+   "348": "f000348.png",
+   "349": "f000349.png",
+   "350": "f000350.png",
+   "351": "f000351.png",
+   "352": "f000352.png",
+   "353": "f000353.png",
+   "354": "f000354.png",
+   "355": "f000355.png",
+   "356": "f000356.png",
+   "360": "f000360.png",
+   "366": "f000366.png",
+   "372": "f000372.png",
+   "378": "f000378.png",
+   "384": "f000384.png",
+   "390": "f000390.png",
+   "396": "f000396.png",
+   "402": "f000402.png",
+   "408": "f000408.png",
+   "414": "f000414.png",
+   "420": "f000420.png",
+   "426": "f000426.png",
+   "432": "f000432.png",
+   "438": "f000438.png",
+   "444": "f000444.png",
+   "450": "f000450.png",
+   "456": "f000456.png",
+   "462": "f000462.png",
+   "468": "f000468.png"
+  },
+  "created": "2026-12-01T22:41:46"
+ },
+ "metrics": {
+  "frames": 321,
+  "max_sprites": 19,
+  "max_per_line": 5,
+  "lag_frames": 0,
+  "lag_percent": 0.0
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "kind": "actor-entrance",
+   "frames": [
+    267,
+    267
+   ],
+   "script": "WarpToNewMapScript",
+   "detail": "TEACHER first appears in place at (1,6), 4 tiles from the player",
+   "evidence": [
+    267
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_TEACHER",
+   "level": "context"
+  },
+  {
+   "id": "F02",
+   "kind": "actor-entrance",
+   "frames": [
+    267,
+    267
+   ],
+   "script": "WarpToNewMapScript",
+   "detail": "LADY first appears in place at (9,4), 4 tiles from the player",
+   "evidence": [
+    267
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_LADY",
+   "level": "context"
+  },
+  {
+   "id": "F03",
+   "kind": "actor-entrance",
+   "frames": [
+    345,
+    345
+   ],
+   "script": "WarpToNewMapScript",
+   "detail": "GRAMPS first appears in place at (32,6), 3 tiles from the player",
+   "evidence": [
+    345
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_GRAMPS",
+   "level": "context"
+  },
+  {
+   "id": "F04",
+   "kind": "follower-respawn",
+   "frames": [
+    259,
+    329
+   ],
+   "script": "WarpToNewMapScript",
+   "detail": "at the map change the follower vanished and stayed hidden under the player for the rest of the stay (70 frames; it comes out only after the player has walked, which they did not before leaving)",
+   "evidence": [
+    259,
+    294,
+    329
+   ],
+   "status": "detector output, unreviewed",
+   "reemerged": false,
+   "level": "candidate"
+  }
+ ],
+ "beats": [
+  {
+   "kind": "mark",
+   "label": "five steps from the Pokemon Center door",
+   "start": 150
+  },
+  {
+   "kind": "mark",
+   "label": "walking to the door",
+   "start": 150
+  },
+  {
+   "kind": "script",
+   "label": "ChangeDirectionScript",
+   "start": 152
+  },
+  {
+   "kind": "script",
+   "label": "WarpToNewMapScript",
+   "start": 248
+  },
+  {
+   "kind": "mark",
+   "label": "inside",
+   "start": 250
+  },
+  {
+   "kind": "script",
+   "label": "ChangeDirectionScript",
+   "start": 312
+  },
+  {
+   "kind": "script",
+   "label": "WarpToNewMapScript",
+   "start": 319
+  },
+  {
+   "kind": "script",
+   "label": "BottlesObjectsFar",
+   "start": 340
+  },
+  {
+   "kind": "script",
+   "label": "WarpToNewMapScript",
+   "start": 341
+  },
+  {
+   "kind": "mark",
+   "label": "back out",
+   "start": 410
+  }
+ ],
+ "ledger": [
+  {
+   "ledger": "L73",
+   "status": "reproduced as a review candidate: the follower vanishes at a map change and re-emerges from under the player (1 finding; see the frames)",
+   "findings": [
+    "F04"
+   ],
+   "source_supported": false
+  }
+ ],
+ "source": [],
+ "notes": [
+  {
+   "id": "N1",
+   "author": "owner",
+   "kind": "observation",
+   "status": "open",
+   "refs": [
+    "L73"
+   ],
+   "text": "Followers disappear and respawn between zones (owner playtest, Dec 1 2026). Door case.",
+   "evidence": []
+  }
+ ]
+}

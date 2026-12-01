@@ -85,3 +85,7 @@ qa/reports/campaigns/
 qa/av/reference/pending/
 qa/reports/av/
 qa/reports/validation/
+
+# Cinematic review workbench output and caches (qa/cine)
+/qa/cine/out/
+/qa/cine/.cache/

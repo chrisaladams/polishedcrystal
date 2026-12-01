@@ -1,0 +1,13 @@
+[
+ {
+  "id": "N1",
+  "author": "owner",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L78"
+  ],
+  "text": "The follower behaves abnormally during Rainbow Feather collection (owner playtest, Dec 1 2026; precise trigger unknown).",
+  "evidence": []
+ }
+]

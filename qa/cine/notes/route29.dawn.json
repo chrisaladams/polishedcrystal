@@ -1,0 +1,35 @@
+[
+ {
+  "id": "N1",
+  "author": "owner",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L76"
+  ],
+  "text": "The player disappears during the first Ho-Oh cinematic and returns facing the wrong direction (owner playtest, Dec 1 2026).",
+  "evidence": []
+ },
+ {
+  "id": "N2",
+  "author": "owner",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L77"
+  ],
+  "text": "Grass flashes white under Lyra as she departs after Ho-Oh (owner playtest, Dec 1 2026).",
+  "evidence": []
+ },
+ {
+  "id": "N3",
+  "author": "owner",
+  "kind": "artistic",
+  "status": "open",
+  "refs": [
+   "L79"
+  ],
+  "text": "Ho-Oh's overhead flight lacks impact (owner artistic feedback, Dec 1 2026). Not a defect; compare timing and framing options.",
+  "evidence": []
+ }
+]

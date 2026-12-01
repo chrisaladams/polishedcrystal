@@ -1,0 +1,24 @@
+[
+ {
+  "id": "N1",
+  "author": "owner",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L71"
+  ],
+  "text": "Lyra appears to teleport in the third-bottle scene (owner playtest, Dec 1 2026).",
+  "evidence": []
+ },
+ {
+  "id": "N2",
+  "author": "owner",
+  "kind": "decision",
+  "status": "approved",
+  "refs": [
+   "issue-ledger.md#visual-playtest-observations"
+  ],
+  "text": "The three bottles appearing at once is intentional; it is not a defect and must not be flagged.",
+  "evidence": []
+ }
+]

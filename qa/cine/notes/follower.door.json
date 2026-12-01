@@ -1,0 +1,13 @@
+[
+ {
+  "id": "N1",
+  "author": "owner",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L73"
+  ],
+  "text": "Followers disappear and respawn between zones (owner playtest, Dec 1 2026). Door case.",
+  "evidence": []
+ }
+]

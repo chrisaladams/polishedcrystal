@@ -1,0 +1,24 @@
+[
+ {
+  "id": "N1",
+  "author": "owner",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L74"
+  ],
+  "text": "Followers obstruct NPCs during scripted interactions (owner playtest, Dec 1 2026).",
+  "evidence": []
+ },
+ {
+  "id": "N2",
+  "author": "owner",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L75"
+  ],
+  "text": "Followers remain behind during scripted player movement (owner playtest, Dec 1 2026).",
+  "evidence": []
+ }
+]
