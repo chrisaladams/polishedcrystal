@@ -1688,6 +1688,9 @@ wWildMonReachQueue:: ds WILD_REACH_WIDTH * WILD_REACH_HEIGHT
 wWildMonReachWrite:: db
 wWildReachHalf:: db ; 2 in a block's bottom half
 wWildReachTableKind:: db ; cached collision classification, 1 + land/water kind
+; Candidate indices in the current reach window, rebuilt for each edge search.
+wWildHabitatCount:: db
+wWildHabitatCandidates:: ds WILD_EDGE_COUNT
 
 
 SECTION "Wild Overworld State", WRAMX, BANK[1]

@@ -17,7 +17,6 @@ DEF EDGE_DOWN  EQU 1 << EDGE_DOWN_F
 DEF WILD_MON_SPOT_TRIES    EQU 20 ; places tried for each one
 DEF WILD_EDGE_TRIES        EQU 14
 DEF WILD_EDGE_STRICT_TRIES EQU 10
-DEF WILD_EDGE_STRIDE       EQU 13
 ; Two overlapping wild bodies reserve the other six scanline entries for
 ; the player, follower, approaching NPCs and field effects.
 DEF WILD_ROW_RESIDENT_LIMIT EQU 2
@@ -566,23 +565,8 @@ FindWildMonSpot:
 	and SPAWN_ANYWHERE
 	jr z, .edge
 	lb bc, WILD_MON_SPOT_TRIES, 0
-	jr .loop
-.edge
-	ld a, WILD_EDGE_COUNT
-	call RandomRange
-	ld c, a
-	ld b, WILD_EDGE_TRIES
-.loop
+.covered_loop
 	push bc
-	ld a, [wWildMonSpawnMode]
-	and SPAWN_ANYWHERE
-	jr nz, .anywhere
-	ld a, b
-	cp WILD_EDGE_TRIES - WILD_EDGE_STRICT_TRIES + 1
-	call .SetStrict
-	call .EdgeSpot
-	jr .got_spot
-.anywhere
 	ld a, b
 	cp WILD_MON_SPOT_TRIES - WILD_STRICT_TRIES + 1
 	call .SetStrict
@@ -601,16 +585,56 @@ FindWildMonSpot:
 	call nc, CheckWildMonSpot
 	pop bc
 	jr nc, .found
-	ld a, c
-	add WILD_EDGE_STRIDE
-	cp WILD_EDGE_COUNT
-	jr c, .next_offset
-	sub WILD_EDGE_COUNT
-.next_offset
-	ld c, a
 	dec b
-	jr nz, .loop
+	jr nz, .covered_loop
 	and a
+	ret
+
+.edge
+	call BuildWildHabitatPool
+	and a
+	jr z, .edge_empty
+	push af
+	call RandomRange
+	ld c, a
+	pop af
+	cp WILD_EDGE_TRIES
+	jr c, .set_budget
+	ld a, WILD_EDGE_TRIES
+.set_budget
+	ld b, a
+.edge_loop
+	push bc
+	ld a, b
+	cp WILD_EDGE_TRIES - WILD_EDGE_STRICT_TRIES + 1
+	call .SetStrict
+	ld a, c
+	add LOW(wWildHabitatCandidates)
+	ld l, a
+	adc HIGH(wWildHabitatCandidates)
+	sub l
+	ld h, a
+	ld a, BANK(wWildHabitatCandidates)
+	call GetFarWRAMByte
+	call .ReachOffset
+	call .Offset
+.edge_candidate
+	call CheckWildMonSpot
+	pop bc
+	jr nc, .found
+	inc c
+	ld hl, wWildHabitatCount
+	ld a, BANK(wWildHabitatCount)
+	call GetFarWRAMByte
+	cp c
+	jr nz, .next_edge
+	ld c, 0
+.next_edge
+	dec b
+	jr nz, .edge_loop
+	and a
+	ret
+.edge_empty
 	ret
 
 .SetStrict:
@@ -640,6 +664,9 @@ FindWildMonSpot:
 	ld l, a
 	ld a, BANK(wWildMonReachQueue)
 	call GetFarWRAMByte
+	call .ReachOffset
+	jr .near_player
+.ReachOffset:
 	ld e, -WILD_REACH_UP
 .row
 	sub WILD_REACH_WIDTH
@@ -649,7 +676,7 @@ FindWildMonSpot:
 .column
 	add WILD_REACH_WIDTH - WILD_REACH_LEFT
 	ld d, a
-	jr .near_player
+	ret
 .random
 	call .RandomOffsets
 .near_player
@@ -663,20 +690,6 @@ FindWildMonSpot:
 	ret c ; too close
 	jr .Offset
 
-.EdgeSpot:
-; Random start, then visit distinct perimeter tiles without weighting the
-; edge the player faces. Every offset fits the existing reach window.
-	ld a, c
-	add a
-	ld hl, WildMonEdgeOffsets
-	add l
-	ld l, a
-	adc h
-	sub l
-	ld h, a
-	ld a, [hli]
-	ld d, a
-	ld e, [hl]
 .Offset:
 	ld a, [wPlayerMapX]
 	add d
@@ -699,22 +712,59 @@ FindWildMonSpot:
 	ld e, a
 	ret
 
-WildMonEdgeOffsets:
-DEF wild_y = -6
-rept 13
-DEF wild_x = -6
-rept 14
+BuildWildHabitatPool:
+; The grid carries the collision class alongside reachability. Gather just
+; ordinary tiles of the selected habitat, in interleaved spatial order.
+	ld a, BANK(wWildMonReach)
+	call StackCallInWRAMBankA
+	ld a, [wWildMonSpawnHabitat]
+	cp HABITAT_WATER
+	ld c, WILD_REACH_LAND_HABITAT
+	jr nz, .land
+	ld c, WILD_REACH_WATER_HABITAT
+.land
+	ld hl, WildMonEdgeIndices
+	ld de, wWildHabitatCandidates
+	ld b, WILD_EDGE_COUNT
+.tile
+	ld a, [hli]
+	push hl
+	ld l, a
+	ld h, HIGH(wWildMonReach)
+	ld a, [hl]
+	add a
+	jr nc, .skip
+	ld a, [hl]
+	and c
+	jr z, .skip
+	ld a, l
+	ld [de], a
+	inc de
+.skip
+	pop hl
+	dec b
+	jr nz, .tile
+	ld a, e
+	sub LOW(wWildHabitatCandidates)
+	ld [wWildHabitatCount], a
+.ready
+	ret
+
+WildMonEdgeIndices:
+; Interleave opposite sides and rows so successive candidates cover the rim.
+; 31 is coprime to the 14 by 13 candidate rectangle.
+FOR wild_i, 14 * 13
+DEF wild_tile = wild_i * 31 % (14 * 13)
+DEF wild_x = wild_tile % 14 - 6
+DEF wild_y = wild_tile / 14 - 6
 if wild_x < -4 || wild_x > 5 || wild_y < -4 || wild_y > 5
-	db wild_x, wild_y
+	db (wild_y + WILD_REACH_UP) * WILD_REACH_WIDTH + wild_x + WILD_REACH_LEFT
 endc
-REDEF wild_x = wild_x + 1
-endr
+PURGE wild_tile
 PURGE wild_x
-REDEF wild_y = wild_y + 1
-endr
 PURGE wild_y
-DEF WILD_EDGE_COUNT EQU (@ - WildMonEdgeOffsets) / 2
-	assert WILD_EDGE_COUNT == 82 ; coprime with WILD_EDGE_STRIDE
+ENDR
+	assert @ - WildMonEdgeIndices == WILD_EDGE_COUNT
 
 CheckWildMonSpot:
 ; Carry if a new wild Pokemon can't be put at (d, e). The cheap questions
@@ -1816,6 +1866,16 @@ ComputeWildMonReach:
 	inc de
 	dec b
 	jr nz, .edges
+	; These bits do not participate in edge traversal. Final validation
+	; still reads the actual collision and checks species and objects.
+	ld hl, wWildReachPermissions + COLL_FLOOR
+	set 4, [hl]
+	ld hl, wWildReachPermissions + COLL_TALL_GRASS
+	set 4, [hl]
+	ld hl, wWildReachPermissions + COLL_LONG_GRASS
+	set 4, [hl]
+	ld hl, wWildReachPermissions + COLL_WATER
+	set 5, [hl]
 	ret
 
 .Walls:

@@ -149,6 +149,9 @@ DEF WILD_REACH_HEIGHT EQU WILD_REACH_UP * 2 + 1
 	const WILD_REACH_WALKABLE_F ; the same kind of tile as yours (land or water)
 	const WILD_REACH_REACHED_F
 ; (bits 0-3: the sides with a wall along them, EDGE_*)
+DEF WILD_REACH_LAND_HABITAT  EQU 1 << 4
+DEF WILD_REACH_WATER_HABITAT EQU 1 << 5
+DEF WILD_EDGE_COUNT EQU 82
 
 ; wWildMons struct members (see engine/overworld/wild_mons.asm)
 rsreset

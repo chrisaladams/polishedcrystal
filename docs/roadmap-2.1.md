@@ -35,7 +35,7 @@ compromise. Progress percentages, proposed quest designs, feature priorities
 and the final validation phase are assessments and recommendations, not newly
 approved requirements.
 
-The [adaptive wild population playtest](adaptive-wild-population.md) is a scoped v1.0 exception. It uses the existing six graphical slots and sixteen dormant records. Habitat selection work and natural encounter-rate and hardware validation remain open.
+The [adaptive and habitat-first playtests](adaptive-wild-population.md) are scoped v1.0 exceptions. They use the existing six graphical slots and sixteen dormant records. Exploration can shortlist reachable terrain by habitat. Covered-entry selection, natural encounter rates and physical GBC validation remain open.
 
 ## Current baseline
 

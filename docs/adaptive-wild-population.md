@@ -48,3 +48,27 @@ Two candidates used precomputed perimeter offsets to test the existing reach gri
 The first trial increased cycling placements from 54 to 77 and reduced searches that found no candidate from 15 to 2. Both trials had zero visible lifecycle events or over-limit DMA scanlines, with 194/194 and 189/189 exact restores respectively. The direct reach tests passed on both trial builds, including the added perimeter and viewport checks. The first trial also passed the OAM/weather/Fly checks and the targeted Fuchsia, Route 32 and Lake of Rage reachability audit. Routes diverged after encounter and timing differences, so these are scenario measurements.
 
 The combined trade-off did not justify replacing the playtest ROM. Checkpoint B remains open and the release uses the `755d15e95` engine. The next candidate can use collision habitat information for the existing perimeter budget, where a reachable tile can still be unsuitable.
+
+## Habitat-first playtest
+
+Baseline `d42a30807`. Exploration searches now build a temporary list from the existing reachability grid. The collision classification table marks ordinary grass and open land separately from Surf water in two spare grid bits. The search collects only reachable positions matching the selected habitat on the existing off-screen rim. It visits that list from one random starting point, in interleaved spatial order, and tries at most 14 distinct positions. A small pool uses the existing relaxed grass preference sooner.
+
+The list is rebuilt for each search. Live checks still enforce the camera, actor and dormant spacing, doors, scene buffers, species habitat preference and row limits. The existing approach priority for dormant residents and the five-resident covered-entry budget still apply. The normal species, form and shiny rolls occur before placement as before. Realized resident composition can vary when more positions pass placement. No map-specific bonuses or new encounter rolls were added.
+
+The same two seeds, map groups and 42-sample request per time of day gave the following PyBoy results. Mode totals pool measured frames and sample-weight population. Timing and encounters can divert the same route inputs.
+
+| Mode | Samples | Mean visible / peak | Mean active | Missed VBlanks / longest streak | Exact restores |
+|---|---:|---:|---:|---:|---:|
+| Walk | 1,636 → 1,696 | 1.63 / 5 → 1.76 / 5 | 2.39 → 2.66 | 4.63% / 7 → 5.07% / 8 | 34/34 → 38/38 |
+| Bike | 504 → 473 | 2.45 / 5 → 2.53 / 5 | 4.44 → 4.63 | 24.02% / 7 → 25.11% / 8 | 94/94 → 89/89 |
+| Surf | 658 → 599 | 1.62 / 4 → 1.79 / 5 | 2.49 → 2.77 | 1.98% / 5 → 1.71% / 6 | 63/63 → 75/75 |
+
+Walking empty samples fell from 30.6% to 27.9%. Walking density rose in National Park (3.04 → 3.24), Route 32 (2.81 → 3.43), Ilex (1.17 → 1.20) and Union Cave (1.56 → 1.60). Route 29 eased from 2.90 to 2.70. Route 32 Surfing improved from 1.41 to 2.08, while Route 40 Surfing declined from 1.36 to 1.11. Peak DMA pressure was 36 entries and ten on a line. Across 97,432 candidate DMA frames the profiler found zero over-limit scanlines or visible lifecycle events. Peak spawn cost rose by one VBlank on land and held at four while Surfing. Peak graphical activation cost held at one.
+
+Walking placed 44 residents and failed to find a candidate 74 times, versus 33 and 113. The sampled Lake of Rage walking rim had zero suitable positions in all eight indexed searches. While Surfing there, 40 lists had a median of 46 eligible water positions, and graphical admission still blocked some activations. Union Cave had three empty lists in six searches. Ilex logged more habitat-cap denials than failed indexed placements. National Park had ample suitable terrain with a median of 57 positions when walking, and its projected row guard still rejected placements. These counts distinguish empty terrain lists from candidates constrained by capacity or local targets.
+
+Park cycling missed VBlanks fell from 32.23% to 29.06%. Park walking rose from 8.78% to 10.55% and Route 29 cycling from 16.55% to 20.69%. A shorter candidate-list loop that skipped redundant path checks produced poorer walking density and worse cycling performance in the matched scenarios, so the playtest keeps the fully revalidated version. A no-rewind Route 32 smoke completed 70 successful movements on each ROM, with three wild battles on baseline and one on the candidate. That route alone is too short to establish encounter balance.
+
+The candidate passed 24 direct wild tests, including partitioning land from reachable water and excluding sealed water, plus OAM/weather/Fly, the Fuchsia/Route 32/Lake of Rage reachability audit, the legacy-save/clock/contest-timer smoke and nine link setup verdict cases. It uses 13 additional banked ROM bytes and 83 bytes of bank 2 WRAM. The fixed WRAM and SRAM layouts are unchanged. Physical GBC timing remains unverified.
+
+Experimental ROM `polishedcrystal-3.2.3-hardware-playtest-habitat-first.gbc`, SHA-256 `2ee0406b07b198d245fce8feb175686a572c095abdf1413f04a3240fae5b470b`. The adaptive ROM and original hardware tag remain fallbacks.

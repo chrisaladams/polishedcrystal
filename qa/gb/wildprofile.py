@@ -14,6 +14,8 @@ class WildProfile:
         'TrySpawnWildMon.slot_rejected': 'spawn.no_graphical_slot',
         'TrySpawnWildMon.search_rejected': 'spawn.no_candidate',
         'FindWildMonSpot.candidate': 'candidate.examined',
+        'FindWildMonSpot.edge_candidate': 'candidate.habitat_examined',
+        'FindWildMonSpot.edge_empty': 'candidate.habitat_pool_empty',
         'CheckWildMonSpot.bounds_rejected': 'candidate.map_edge',
         'CheckWildMonSpot.screen_rejected': 'candidate.in_view',
         'CheckWildMonSpot.path_rejected': 'candidate.unreachable',
@@ -53,6 +55,8 @@ class WildProfile:
                 g.hook(sym, lambda _, key=reason: self._event(key))
                 addresses.add(g.sym[sym])
         g.hook('ComputeWildMonReach', lambda _: self._begin('reach'))
+        if 'BuildWildHabitatPool.ready' in g.sym:
+            g.hook('BuildWildHabitatPool.ready', self._habitat_pool_ready)
         if 'ComputeWildMonReach.finished' in g.sym:
             g.hook('ComputeWildMonReach.finished', lambda _: self._end('reach'))
         g.hook('RunMapSetupScript', lambda _: self._begin('map_setup'))
@@ -66,6 +70,7 @@ class WildProfile:
 
     def reset(self):
         self.events = Counter()
+        self.habitat_pool = Counter()
         self.timings = {}
         self.started = {}
         self.oam = Counter()
@@ -77,6 +82,10 @@ class WildProfile:
     def _event(self, key):
         if self.presence.enabled:
             self.events[key] += 1
+
+    def _habitat_pool_ready(self, _):
+        if self.presence.enabled:
+            self.habitat_pool[self.g.reg.A] += 1
 
     def _old_palette_gate(self, _):
         if self.g.reg.C >= self.g.reg.E:
@@ -146,6 +155,7 @@ class WildProfile:
         events['spawn.placed'] = self.presence.counts['exploration_spawn_events']
         return {
             'decisions': events,
+            'habitat_pool_sizes': dict(self.habitat_pool),
             'wild_contact_dispatches': len(self.contact_frames),
             'battle_resident_keys': len(self.battle_residents),
             'most_battle_repetitions_for_one_key': max(self.battle_residents.values(), default=0),

@@ -138,6 +138,34 @@ class SpawnPathTests(unittest.TestCase):
         self.tile(6, 8, 0)
         self.assertTrue(self.blocked())
 
+    def test_habitat_pool_separates_land_and_reachable_water(self):
+        h, k = self.h, self.K
+        self.player(x=12, y=12)
+        self.write('wPlayerTileCollision', 0)
+        self.write('wWildSpawnKind', k['WILD_KIND_WATER'])
+        for pos in ((2, 2), (14, 13)):
+            self.tile(*pos, k['COLL_WATER'])
+        # Seal one perimeter pool within this map.
+        for y in range(12, 15):
+            for x in range(13, 16):
+                if (x, y) != (14, 13):
+                    self.tile(x, y, k['COLL_WALL'])
+        h.call('ComputeWildMonReach')
+        bank, addr = h.symbols['wWildHabitatCandidates']
+
+        def pool(habitat):
+            self.write('wWildMonSpawnHabitat', k[habitat])
+            count = h.call('BuildWildHabitatPool')
+            return {h.mem[bank, addr + i] for i in range(count)}, count
+
+        # Grid origin is (1,2) in unpadded map coordinates.
+        self.assertEqual(pool('HABITAT_WATER'), ({1}, 1))
+        land, count = pool('HABITAT_FLOOR')
+        self.assertGreater(count, 0)
+        self.assertEqual(len(land), count)
+        self.assertNotIn(1, land)
+        self.assertNotIn(11 * 15 + 13, land)
+
     def test_shore_candidate_needs_a_surf_entry(self):
         h, k = self.h, self.K
         self.player()
