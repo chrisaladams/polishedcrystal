@@ -2599,7 +2599,10 @@ CheckCurSpriteCoveredByTextbox:
 .loop
 	ldh a, [hCurSpriteXPixel]
 	ld d, a
-	ldh a, [hUsedSpriteTile]
+	; (the sprite's own row: this read hUsedSpriteTile, the tile count of
+	; whichever facing was drawn last, so a sprite over the text box was only
+	; hidden when that happened to match: ledger L85)
+	ldh a, [hCurSpriteYCoord]
 	add e
 	dec a
 	cp SCREEN_HEIGHT
@@ -3068,6 +3071,14 @@ InitSprites:
 
 .InitSprite:
 	call .StorePlayerOAMLocation
+	; Link Edition: a sprite over an open text box is not drawn, whatever the
+	; object update did to its facing (a wild resident's own step rewrites it
+	; every frame, so UpdateCurObjectData's check alone left it drawn over the
+	; words: ledger L85)
+	push bc
+	call CheckCurSpriteCoveredByTextbox
+	pop bc
+	jmp c, .culled
 	ld hl, OBJECT_SPRITE_TILE
 	add hl, bc
 	ld a, [hl]
