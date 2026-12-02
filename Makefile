@@ -389,6 +389,15 @@ gfx/pokemon/%/frames.asm: gfx/pokemon/%/front.animated.tilemap gfx/pokemon/%/fro
 	$(if $(tools/gfx),\
 		$Qtools/gfx $(tools/gfx) -o $@ $@)
 
+# Link Edition: private follower art (purchased, licence forbids redistribution) lives
+# in gfx/followers_private/ (git-ignored); a PNG there replaces the tracked one of the
+# same name. Without that directory the tracked sprites are used and nothing changes.
+define PRIVATE_FOLLOWER
+gfx/followers/$1.2bpp: gfx/followers_private/$1.png
+	$$Q$$(RGBGFX) -c dmg $$(RGBGFXFLAGS) -o $$@ $$<
+endef
+$(foreach f,$(wildcard gfx/followers_private/*.png),$(eval $(call PRIVATE_FOLLOWER,$(basename $(notdir $f)))))
+
 %.1bpp: %.png
 	$(RGBGFX) -c dmg $(RGBGFXFLAGS) -d1 -o $@ $<
 	$(if $(tools/gfx),\

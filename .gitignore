@@ -89,3 +89,6 @@ qa/reports/validation/
 # Cinematic review workbench output and caches (qa/cine)
 /qa/cine/out/
 /qa/cine/.cache/
+
+# Private follower art (purchased; its licence forbids redistribution)
+/gfx/followers_private/
