@@ -336,13 +336,15 @@ ShamoutiRestoreBeacons:
 	showtext .Guardians
 	playsound SFX_THUNDER_OW
 	scene_flash 2
+	scene_tint TINT_DARK ; (the flash comes back to the scene's starting light: back into the storm, as after the other flashes)
 	disappear SHAMOUTISHRINERUINS_ARTICUNO
 	disappear SHAMOUTISHRINERUINS_ZAPDOS
 	disappear SHAMOUTISHRINERUINS_MOLTRES
 	scene_pan_back UP, 3
 	; Melody's song carries out where the lights meet
 	playmusic MUSIC_LUGIAS_SONG_2000
-	scene_restore
+	; Phase 1 pass: the storm turns to the song's blue without passing through
+	; full daylight (the restore here was 1.4 s of bright day with the rain still falling)
 	scene_tint TINT_BLUE
 	showtext .Song
 	; and the guardian of the sea rises: the camera goes up to meet it
@@ -357,6 +359,8 @@ ShamoutiRestoreBeacons:
 	scene_flash 2
 	scene_unshadow SHAMOUTISHRINERUINS_LUGIA
 	scene_weather OW_WEATHER_NONE ; (the storm breaks)
+	scene_tint TINT_WHITE ; the light rises over a moment instead of switching on
+	pause 16
 	scene_restore
 	showtext .Lugia
 	cry LUGIA
