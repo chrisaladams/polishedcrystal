@@ -118,8 +118,11 @@ SkyRainbow:
 
 SkyDepart:
 ; the hero gives way to the flyer, which climbs and shrinks over the top
+	call SkyCalm
+	jr nz, .no_flash
 	ld hl, SkyPals_FLASH
 	call SkyPalSet
+.no_flash
 	ldh a, [rLCDC]
 	and ~LCDC_BG_MAP
 	ldh [rLCDC], a
@@ -162,10 +165,13 @@ SkyFlyPath:
 	ret
 
 SkyFlash:
-; white, the great silhouette in the sky behind it
+; white (not with Flash & Shake off), the great silhouette in the sky behind it
 	call ClearSprites
+	call SkyCalm
+	jr nz, .no_flash
 	ld hl, SkyPals_FLASH
 	call SkyPalSet
+.no_flash
 	ld a, 1 ; the hero, wings up
 	call SkyLoadMap
 	ld c, 2
@@ -177,6 +183,12 @@ SkyFlash:
 	ld c, 24
 	jmp DelayFrames
 
+SkyCalm:
+; nz if the player turned Flash & Shake off (flashes and shakes are left out)
+	ld a, [wOptions3]
+	and 1 << CALM_SCREEN_F
+	ret
+
 SkyBloom:
 ; the colors come into the silhouette, a glow pulse on top, the sky trembling with the cry
 	ld hl, SkyTrack_BLOOM
@@ -186,6 +198,8 @@ SkyBloom:
 	ld [wSkyFrame], a
 .frame
 	call SkyTrackStep
+	call SkyCalm
+	jr nz, .still
 	ld a, [wSkyFrame]
 	cp 32
 	jr nc, .still

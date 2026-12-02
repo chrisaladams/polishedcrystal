@@ -463,8 +463,10 @@ RECIPES['story.route22_past'] = dict(id='story.route22_past', title='Route 22 Pa
 
 
 # ------------------------------------------------------------------ Phase 2: the sky shot on its own (scene_sky steps 0 to 7)
-def _sky_only(rec):
+def _sky_only(rec, calm=False):
     rec.teleport('ROUTE_29', 55, 9, settle=150)
+    if calm:
+        rec.write('wOptions3', rec.g.rd('wOptions3') | 0x20)   # Flash & Shake off (CALM_SCREEN_F)
     rec.mark('standing on Route 29')
     rec.begin_scene('scene_sky: every step, back to back')
     bank, addr = rec.g.sym['CinematicSky']
@@ -501,3 +503,7 @@ def dawn_resume(rec):
 
 RECIPES['route29.dawn.resume'] = dict(id='route29.dawn.resume', title='Route 29: the dawn, then wild Pokemon, follower and the feather afterwards', map='ROUTE_29', run=dawn_resume,
                                       fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='as route29.dawn; the walk and pick-up are by input')
+
+
+RECIPES['engine.sky_shot.calm'] = dict(id='engine.sky_shot.calm', title='The sky shot with Flash & Shake off', map='ROUTE_29', run=lambda rec: _sky_only(rec, calm=True), fixture='newgame_totodile',
+                                       party=None, staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the option is set directly; the script is injected')
