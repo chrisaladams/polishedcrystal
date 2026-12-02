@@ -345,10 +345,13 @@ def main():
             first = None
             for _ in range(200):
                 g.tick(1)
-                if g.rd('wScriptRunning') and where() is not None:
+                if g.rd('wScriptRunning') and where() not in (None, (-4, -4)):   # (-4, -4): the struct exists but is not placed yet
                     first = where()
                     break
-            check(first == (start_x, py), f'scene_enter {side}: came on at {first}, not {(start_x, py)}')
+            # the first sample is taken as soon as the object is placed; since the draw-time text-box test (L85) that can be one step in
+            # (the entrance is past the screen's edge either way, and the end position below is the real check)
+            toward = 1 if side == 'LEFT' else -1
+            check(first in ((start_x, py), (start_x + toward, py)), f'scene_enter {side}: came on at {first}, not {(start_x, py)}')
             for _ in range(300):
                 g.tick(2)
                 if not g.rd('wScriptRunning'):

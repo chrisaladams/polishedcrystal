@@ -15,6 +15,8 @@ Release candidate: commit `52dff6451`, ROMs `polishedcrystal-3.2.3.gbc`
 (Default, SHA-1 `e28d623e0a8ae6eb055c24a2865028202edd6a0f`) and `polishedcrystal-faithful-3.2.3.gbc`
 (Faithful, SHA-1 `370615c628f980bec81bd57b33acc15792cef8d7`), built with RGBDS 1.0.4.
 
+> **Update (Cinematic Phase 1, December 2026):** the release candidate named above (`52dff6451`) is the parent of the Lake of Rage fix (`d7350cfd5`) and does not contain it, so ROMs and patches built from it carry the L28 defect (ledger L89). The build recorded in [`../cinematic-phase1-review.md`](../cinematic-phase1-review.md) includes the fix and the follower, text-box and cinematic corrections made since; regenerate the release files from a commit at or after it.
+
 ## Verdict
 
 **Not declared release-ready.** On the evidence below, the emulator-verifiable items passed on commit `52dff6451`; the branch has since moved on (v1.0 playtest work), so this record covers that commit only. Real-hardware validation (L8) and a natural playthrough (L9) are still open, and they block release. Use [v1-release-readiness.md](../v1-release-readiness.md) for the current state.

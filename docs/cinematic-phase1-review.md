@@ -171,3 +171,45 @@ The 112 entries are what the source scan finds. Scripted visuals that use no `sc
 | `ShamoutiShrineRuins.ShamoutiShrineRuinsLawrenceScript` | interaction | validated | keyframe strip read | accepted |
 | `ValenciaHouse.OrangeCrewLuanaScript` | interaction | entered | partial: only text or an early branch seen | completed: the script was still running or never began before the capture ended |
 | `WarmBeach.OrangeCrewCissyScript` | interaction | validated | keyframe strip read | accepted |
+## Not in the registry (discovered, not reviewed)
+
+The registry finds scripts that use the `scene_*` commands. Scripted visuals written with plain commands are not found by it. A source count (not a review): 121 map files use `applymovement`, 143 use emotes, fades or screen shake. The movement-heavy ones, most likely to hold set pieces, are: AzaleaGym(30) BurnedTowerB1F(7) CeruleanCape(10) CherrygroveCity(13) CinnabarLab(14) CopycatsHouse2F(20) DragonShrine(9) ElmsLab(32) FastShip1F(10) IlexForest(36) KurtsHouse(6) LancesRoom(10) LavenderTown(8) MahoganyMart1F(6) NewBarkTown(9) OlivinePort(7) PokeCenter2F(8) Route10North(8) Route22Past(15) Route29(6) Route32(14) Route42(7) Route43Gate(8) SeafoamIslandsB4F(10) TeamRocketBaseB1F(16) TeamRocketBaseB2F(20) TeamRocketBaseB3F(8) TinTower1F(14) VermilionPort(6) (counts are `applymovement` lines). **Blocker:** each needs its own staging (the generated launcher starts from a trigger and a `scene_*` goal); none was reviewed in this pass. Also unreviewed: battle intros, Cable Club animations, the credits, the Hall of Fame, Fly, the Game Corner and other engine animations (`engine/movie`, `engine/events`), which are not scripts.
+
+## Blockers on the registered scenes
+
+* **12 not entered**: `awakening.ElmAwakeningFar`, `beast_ends.EnteiEndFar`, `bottles.CoveOldBottleFar`, `eusine_cove.EusineCoveFar`, `field_notes.FieldBookFeather`, `tide_run.TideLugiaFar`, `tower.TowerLanceFar`, `wreck.WreckFreedCheck`, `IlexForest.IlexForestIronMaskScript`, `IlexForest.IlexForestSammyScene`, `PalletTown.CameoAshScript`, `RockyPeak.RockyPeakSummitScript`. The staging reached the map but a condition decided by a menu, a returned value or a multi-stage story state kept the scene commands from running. Each bundle names the script path that ran (`script path taken`).
+* **34 entered, scene commands did not run**: the same causes. For these only text or an early branch was seen, so they are **not** counted as reviewed scenes.
+* **Battle-ending scenes** (Orange Crew, Molly, Lawrence, Drake): the fixture's level-10 Totodile loses and whites out, so the part after the battle is the white-out, not the story ending. A stronger fixture party is needed to review what follows.
+* The player-hidden spans of 8 to 26 frames in menu-driven scenes (cup picks) are battle transitions.
+
+## Remaining technical defects
+
+* **L73 (doors)**: the follower still re-creates under the player at a door and shows after one or two steps. Reads as emerging from the door; left as is.
+* **L77**: not reproduced as a white flash. Observed instead: an NPC in tall grass is drawn with a grass overlay in the NPC's own colour (Lyra's is orange-red; the player's is green). Probably intended by the engine's sprite-priority design; the owner may want a green overlay for NPCs. Recorded as L90.
+* **L74**: followers have no collision by design (`IsNPCAtCoord` skips them); not reproduced.
+* **`follower-on-player`** (15 scenes): the follower is drawn on the player's own tile, which costs sprites but is not visible; not corrected centrally because hiding it at the player's tile risks removing it mid-step.
+* **Test failures present before this work** (also on the Phase 2 ROM): `test_save.corrupted_primary_save_recovers_from_backup` (the test calls `Game.save_sram`, which the PyBoy wrapper lacks) and `test_wild_density.wild_density_habitats` ("only 2 of 7 Water types met on land stood by the water"). Both are outside cinematics and are recorded as L91 and L92.
+* Dawn and Shamouti were improved, not finished: Ho-Oh and Lugia are still small sprites on grass; reserved for Phase 2.
+
+## Hardware resources
+
+PyBoy and SameBoy readings of the scenes changed in this pass (sprites at most, on one scanline at most, frames missed): bottle 18/5/0, dawn 30/8/0, Shamouti 40/8/0 (was 10 on a line), Alph illusion 40/10/0 (was 12 on PyBoy), follower.connection 21/6/0. **No scanline above 10 on SameBoy in these five; one known 40-of-40 OAM peak** (Shamouti, 34 frames of earthquake and flash, thunderstorm weather uses about 20 sprites). The other 107 scenes were measured on PyBoy only (shadow OAM per scanline, not rendered): all at or under 10 except the Alph case fixed above. Not measured: VRAM, WRAM, ROM bank headroom per scene (free ROM 2,005,028 bytes at this build).
+
+## Emulator and fixture limits
+
+* Staging is injected (see each bundle); a validated scene is not proof a player reaches it that way.
+* The text-box detector is pixel based; the follower and palette detectors are heuristics.
+* Audio is PyBoy's or SameBoy's rendering, not a console's. No scene was checked on hardware.
+* The default fixture is a new game with a level-10 Totodile.
+
+## Stable build of this checkpoint
+
+Default `polishedcrystal-3.2.3.gbc` SHA-1 `6a390fe472c360c9c1135151e6b2820b57dbe41e`; Faithful (clean worktree build) `1744143304a5da2576efa73cc7c0770553b68157`; free ROM 2,005,028 bytes. General regression on PyBoy: 141 pass, 1 fail, 1 error, 1 skip; the failure and the error are the two pre-existing tests above (identical on the previous ROM). Lake of Rage on PyBoy and SameBoy (CGB-0, CGB-E, AGB), every map connection crossed on foot, the static checks and the bottle, cove and slice-0 stories pass. Release patches (BPS) were not regenerated.
+
+## Recommended signature cinematics for Phase 2
+
+1. **Shamouti, THE POWER OF ONE**: scale and presence of the guardians and Lugia; the build-up is already strong.
+2. **Route 29 dawn and Ho-Oh**: now a warm sunrise with music; the flight itself (one pass, a real reveal) is still the camera moving past a standing sprite.
+3. **Cerulean Cave Mewtwo and the Pokémon Mansion diary** (Mewtwo Strikes Back), **Ruins of Alph statue and Research Center** (Spell of the Unown), **Ilex Forest Marauder and Sammy** (Voice of the Forest; not yet enterable by the staging).
+4. **The three beast sightings** (Ecruteak) and **Suicune's cove**: strong frames, a place to give each legend its own identity.
+5. **The Celebi past scenes** (five near-identical tint, fade and map change formulas): the clearest repetition in the game.
