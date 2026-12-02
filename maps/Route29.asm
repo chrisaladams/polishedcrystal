@@ -84,12 +84,20 @@ Route29DawnScene:
 	pause 4
 	scene_restore
 	; something huge crosses the sky: the camera follows the road west so the shape slides by
+	; Phase 1 pass: eight steps out instead of fifteen (the hidden-player pan was 16.7 s),
+	; Ho-Oh placed so it is in the middle of the picture when the camera arrives, a warm
+	; sunrise tint, the cry at the reveal, and the route's music coming back under the pan
+	; instead of 18 s of silence
 	scene_place ROUTE29_HOOH, -8, -2
 	appear ROUTE29_HOOH
 	scene_silhouette
+	scene_tint TINT_GOLD
+	playmapmusic
+	scene_pan LEFT, 8
 	cry HO_OH
-	scene_pan LEFT, 15
-	scene_pan_back LEFT, 15
+	waitsfx
+	pause 20
+	scene_pan_back LEFT, 8
 	disappear ROUTE29_HOOH
 	scene_restore
 	scene_flash 1
