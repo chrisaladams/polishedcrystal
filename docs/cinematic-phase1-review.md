@@ -224,3 +224,15 @@ Discovery now also registers any script with four or more `applymovement` lines 
 * **Battle-triggered scenes** (the rival at Cherrygrove and the Plateau, Cianwood's Suicune and Eusine, Cinnabar's Celebi, Moltres, the Rocket boss, Giovanni, the Route 10 and Seafoam Lawrence encounters, the Azalea Gym cart) reach their battle and the level-10 fixture loses; what follows them was not reviewed.
 * **Did not start or showed no action** (Battle Tower, Dragon Shrine, Elm's cop, Lance's room, Mahogany Mart, Tin Tower Suicune, Mount Moon's Clefairy dance, Copycat's house, Route 22 Past): the staging reached the map but not the branch; blockers are as for the scene-command group (menus, returned values, multi-stage story state).
 * The remaining 85 or so movement lines in scripts with fewer than four are still unregistered.
+
+## Addendum: strong party, post-battle sequences, engine animations and curated set pieces
+
+Evidence level: emulator only (PyBoy; contact sheets every 0.75 s, `launch --full` bundles). No hardware validation. Commit 4528d04f7 and later.
+
+* **Strong test party** (`party='strong'`, state `newgame_strong`): six level-100 Pokémon, 999 HP, 30 PP, moves from `STRONG_MOVES`; the existing `qa.gb.autobattle` plays battles with logged presses, so runs replay. It does not change gameplay difficulty. It still loses to cup/post-game foes at L160 to L179, so those scenes stay blocked.
+* **Post-battle sequences:** 12 battle-triggered scenes were captured through the battle and reviewed afterwards. No defect found.
+* **Engine animations, one capture per implementation:** Fly out/in (`engine.fly_from`, `fly_to`, `fly_full`), Hall of Fame, Card Flip, Unown puzzle, credits (plays to THE END), heal machine. One defect, **corrected**: the follower stayed on screen during the Fly animation (`callasm RemoveFollower` added before `FlyFromAnim`, `engine/events/overworld.asm`). Not captured: Cable Club/trade (needs the link harness), evolution, the wild-battle intro. No Game Corner slot machine exists in this build.
+* **Short movement scripts:** 45 candidates were screened. 16 real set pieces were registered (`CURATED` in `qa/cine/registry.py`); ordinary NPC movement was not.
+  * **Reviewed from frames, no defect:** Olivine Lighthouse Jasmine, Dark Cave Falkner (the cave is dark without Flash, as designed), Olivine rival, Rocket Base rival, Sprout Tower 3F rival, Dragon's Den Clair (TM59 gift). The "Aaaaaaa" player name is the fixture's.
+  * **Launched and entered, not yet reviewed from frames:** Elm's ticket, Mr. Pokémon's/Oak, Mount Moon rival, Radio Tower 5F boss, Route 34 Lyra, Azalea rival 2, New Bark Lyra (intro and final), Elm's lab Lyra battle, Day Care grandma. Automatic checks passing does not make them reviewed.
+* **Remaining blockers:** Rudy/Luana cup loops, Lance's room, Tin Tower Suicune, awakening, the six whiteout battle scenes (foes above L100), Cable Club/trade, evolution, wild-battle intro.
