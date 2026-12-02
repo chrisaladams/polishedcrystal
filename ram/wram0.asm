@@ -827,7 +827,12 @@ wFlightTile:: db
 wFlightCols:: db
 wFlightRows:: db
 wFlightAttr:: db
-wFlightCur:: ds 19 ; the frame's record
+wFlightCur:: ds 20 ; the frame's record
+wFlybyHdr:: ds 8 ; (engine/events/flyby.asm) frames, species, form, tiles, element sound
+wFlybyPals:: ds 32 ; the pass's four sprite palettes (Ho-Oh's flight uses it too)
+wFlybyBank:: db
+wFlybyPtr:: dw
+wPoolSaved:: ds 6 ; the blocks the scene's flood replaced
 
 
 SECTION UNION "Misc 404", WRAM0

@@ -821,6 +821,17 @@ SECTION "Flight", ROMX
 
 INCLUDE "engine/events/flight.asm"
 INCLUDE "engine/events/rainbow.asm"
+INCLUDE "engine/events/flyby.asm"
+
+
+SECTION "Flyby Data A", ROMX
+
+INCLUDE "data/events/flyby_a.asm"
+
+
+SECTION "Flyby Data B", ROMX
+
+INCLUDE "data/events/flyby_b.asm"
 
 
 SECTION "Flight Tiles", ROMX

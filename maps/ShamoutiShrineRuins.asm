@@ -296,78 +296,134 @@ ShamoutiTunedBeaconText:
 
 ShamoutiRestoreBeacons:
 	setevent EVENT_RESTORED_SHAMOUTI_BEACONS
-	; (a story scene: the storm at its height, the three guardians in the
-	; lightning, Melody's song, Lugia rising from the dark, and the sky
-	; clearing as the storm ends)
+	; Phase 2 Batch 2 (docs/cinematic-phase2-power-of-one.md): the climax plays in the live plaza with the player on screen throughout. The storm gathers
+	; in stages, each legendary crosses the real map in turn (engine/events/flyby.asm: its own colors, shadow and element), Melody's song turns the storm
+	; blue, the ground floods into a pond and Lugia rises out of it, the storm unwinds, the pond goes back and the creatures return.
 	scene_begin
+	callasm FlightHideInit
 	musicfadeout MUSIC_NONE, 8
+	; ---- A. the gathering storm: a gust, rain, the light going, thunder, a far cry; the people look up and the creatures slip away, one after another
+	pause 24
+	playsound SFX_WHIRLWIND
+	turnobject SHAMOUTISHRINERUINS_KEEPER, UP
+	pause 20
+	scene_weather OW_WEATHER_RAIN
+	scene_tint TINT_DARK
+	scene_mobs_leave
+	pause 30
+	showemote EMOTE_SHOCK, SHAMOUTISHRINERUINS_MELODY, 15
+	turnobject SHAMOUTISHRINERUINS_MELODY, UP
+	playsound SFX_THUNDER_OW
+	earthquake 14
+	scene_mobs_leave
+	pause 20
+	scene_weather OW_WEATHER_THUNDERSTORM
+	scene_tint TINT_DARK
+	cry ARTICUNO ; (far off, beyond the sea)
+	waitsfx
+	scene_mobs_leave
+	pause 16
+	playsound SFX_THUNDER_OW
+	scene_flash 1
+	scene_tint TINT_DARK
+	scene_mobs_leave
+	cry MOLTRES
+	waitsfx
+	scene_mobs_leave
+	pause 10
+	scene_mobs_leave
+	earthquake 18
+	; ---- B. the birds, each in its own light (the rain stops while one crosses: the sprites it needs are the rain's; the storm returns between passes)
+	playmusic MUSIC_SUMMONING_DANCE_HGSS
+	scene_weather OW_WEATHER_NONE
+	pause 24 ; (the last of the rain clears out of the sprite budget before the pass)
+	scene_tint TINT_BLUE ; Articuno: cold and graceful, from the right (a tint, then a little dark: a cold light, not a blue screen)
+	scene_tint TINT_DARK
+	scene_flyby 2
 	scene_weather OW_WEATHER_THUNDERSTORM
 	scene_tint TINT_DARK
 	playsound SFX_THUNDER_OW
-	earthquake 30
-	; the camera rises into the storm: three shapes in the lightning
-	scene_pan UP, 3
-	playmusic MUSIC_SUMMONING_DANCE_HGSS
-	scene_place SHAMOUTISHRINERUINS_ARTICUNO, -3, -1
-	scene_place SHAMOUTISHRINERUINS_ZAPDOS, 0, -2
-	scene_place SHAMOUTISHRINERUINS_MOLTRES, 3, -1
-	appear SHAMOUTISHRINERUINS_ARTICUNO
-	scene_shadow SHAMOUTISHRINERUINS_ARTICUNO
-	playsound SFX_THUNDER_OW
-	scene_flash 1
-	scene_tint TINT_DARK ; (a flash comes back to the scene's own light)
-	cry ARTICUNO
-	waitsfx
-	appear SHAMOUTISHRINERUINS_MOLTRES
-	scene_shadow SHAMOUTISHRINERUINS_MOLTRES
-	playsound SFX_THUNDER_OW
 	scene_flash 1
 	scene_tint TINT_DARK
-	cry MOLTRES
-	waitsfx
-	appear SHAMOUTISHRINERUINS_ZAPDOS
-	scene_shadow SHAMOUTISHRINERUINS_ZAPDOS
-	playsound SFX_THUNDER_OW
-	scene_flash 1
+	earthquake 12
+	scene_weather OW_WEATHER_NONE
+	pause 24
+	scene_tint TINT_RED ; Moltres: a low slow sweep, the plaza lit orange, embers falling
 	scene_tint TINT_DARK
-	cry ZAPDOS
-	waitsfx
+	scene_flyby 0
+	scene_weather OW_WEATHER_THUNDERSTORM
+	scene_tint TINT_DARK
+	playsound SFX_THUNDER_OW
+	scene_flash 2
+	scene_tint TINT_DARK
+	scene_weather OW_WEATHER_NONE
+	pause 24
+	scene_tint TINT_GOLD ; Zapdos: fast, sharp turns, thunder at every corner
+	scene_tint TINT_DARK
+	scene_flyby 1
+	scene_weather OW_WEATHER_THUNDERSTORM
+	scene_tint TINT_DARK
 	earthquake 16
 	showtext .Guardians
-	playsound SFX_THUNDER_OW
-	scene_flash 2
-	scene_tint TINT_DARK ; (the flash comes back to the scene's starting light: back into the storm, as after the other flashes)
-	disappear SHAMOUTISHRINERUINS_ARTICUNO
-	disappear SHAMOUTISHRINERUINS_ZAPDOS
-	disappear SHAMOUTISHRINERUINS_MOLTRES
-	scene_pan_back UP, 3
-	; Melody's song carries out where the lights meet
+	; ---- C. Melody's song: she steps forward and faces the sea; the music comes in; the storm answers by easing, step by step, to rain, and the light goes blue
+	turnobject SHAMOUTISHRINERUINS_MELODY, DOWN
+	pause 14
 	playmusic MUSIC_LUGIAS_SONG_2000
-	; Phase 1 pass: the storm turns to the song's blue without passing through
-	; full daylight (the restore here was 1.4 s of bright day with the rain still falling)
+	pause 40
+	scene_weather OW_WEATHER_RAIN
+	scene_restore ; (the storm's dark lifts a little: the song is calmer than the storm)
 	scene_tint TINT_BLUE
+	pause 50
 	showtext .Song
-	; and the guardian of the sea rises: the camera goes up to meet it
-	scene_pan UP, 2
-	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -3
-	appear SHAMOUTISHRINERUINS_LUGIA
-	scene_shadow SHAMOUTISHRINERUINS_LUGIA
-	earthquake 24
-	cry LUGIA
+	pause 20
+	; ---- D. the ground floods and Lugia rises out of the pond
+	setval 1
+	callasm ShamoutiPool
+	playsound SFX_SURF
+	earthquake 10
+	pause 26
+	setval 2
+	callasm ShamoutiPool
+	playsound SFX_SURF
+	earthquake 14
+	pause 26
+	setval 3
+	callasm ShamoutiPool
+	playsound SFX_SURF
+	earthquake 20
+	disappear SHAMOUTISHRINERUINS_KEEPER ; (steps back into the shrine: the sprite budget, and the awe)
+	scene_weather OW_WEATHER_NONE
+	pause 24
+	scene_flyby 3
+	; ---- E. balance: the birds answer one after another from far off, each fainter than the one before, as the sea goes still
+	cry ARTICUNO
+	earthquake 12
 	waitsfx
-	playsound SFX_THUNDER_OW
-	scene_flash 2
-	scene_unshadow SHAMOUTISHRINERUINS_LUGIA
-	scene_weather OW_WEATHER_NONE ; (the storm breaks)
-	scene_tint TINT_WHITE ; the light rises over a moment instead of switching on
-	pause 16
+	pause 14
+	cry ZAPDOS
+	earthquake 8
+	waitsfx
+	pause 14
+	cry MOLTRES
+	earthquake 4
+	waitsfx
+	appear SHAMOUTISHRINERUINS_KEEPER
+	scene_tint TINT_WHITE ; the light rises over a moment
+	pause 24
 	scene_restore
 	showtext .Lugia
-	cry LUGIA
-	waitsfx
-	pause 30
-	disappear SHAMOUTISHRINERUINS_LUGIA
-	scene_pan_back UP, 2
+	; ---- F. the aftermath: the pond goes back, the creatures come home
+	setval 0
+	callasm ShamoutiPool
+	playsound SFX_SURF
+	scene_mobs_return
+	pause 20
+	scene_mobs_return
+	pause 20
+	scene_mobs_return
+	pause 20
+	scene_mobs_return
+	scene_mobs_return_all
 	showtext .Calm
 	opentext
 	scall ShamoutiGiveSilverWing

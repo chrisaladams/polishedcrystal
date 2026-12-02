@@ -12,6 +12,10 @@ DEF FLIGHT_FIRST_TILE_FEATHER EQU 51
 DEF FLIGHT_OAM_SLOTS EQU 27 ; feather 4, sparkles 3, Ho-Oh 16, shadow 4
 
 CinematicFlight::
+	ld hl, FlightObjPals
+	ld de, wFlybyPals
+	ld bc, 32
+	call CopyBytes
 	call FlightHideMobs
 	call FlightSetUp
 	ld a, LOW(FLIGHT_FRAMES)
@@ -128,6 +132,16 @@ FlightHideMobs:
 	pop af
 	ld [wFlightTmp2], a
 	ret
+
+FlightShowAll::
+; every one still hidden comes back (the end of a scene: however many there were)
+	ld a, [wFlightHide]
+	ld b, a
+	ld a, [wFlightHide + 1]
+	or b
+	ret z
+	call FlightShowNext
+	jr FlightShowAll
 
 FlightShowNext::
 ; the first hidden one comes back
@@ -304,7 +318,7 @@ FlightOurHL:
 	add a
 	ld e, a
 	ld d, 0
-	ld hl, FlightObjPals
+	ld hl, wFlybyPals
 	add hl, de
 	ret
 

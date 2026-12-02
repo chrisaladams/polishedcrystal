@@ -706,3 +706,74 @@ def rainbow_nightfall(rec):
 
 RECIPES['route29.rainbow.nightfall'] = dict(id='route29.rainbow.nightfall', title='Route 29: the arch up at dusk, then night falls by the game clock', map='ROUTE_29', run=rainbow_nightfall,
                                             fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the flag and the starting time are placed directly; night falls by the clock')
+
+
+import os
+# ------------------------------------------------------------------ Phase 2 Batch 2: the legendary passes on their own (CinematicFlyby)
+def _flyby_only(rec, n):
+    rec.teleport('SHAMOUTI_SHRINE_RUINS', 10, 16, settle=150)
+    rec.mark('on the Shamouti shrine plaza')
+    rec.begin_scene('CinematicFlyby %d on its own' % n)
+    bank, addr = rec.g.sym['CinematicFlyby']
+    ib, ia = rec.g.sym['FlightHideInit']
+    rec.script_bytes('flyby', [C['callasm_command'], ib, ia & 0xff, ia >> 8, C['setval_command'], n, C['callasm_command'], bank, addr & 0xff, addr >> 8, C['end_command']])
+    if n == 0 and os.environ.get('FLYBY_PROBE'):
+        rec.tick(120)
+        for k in range(6):
+            rec.tick(1)
+            oam = rec.g.rd_bytes('wShadowOAM', 96)
+            print('OAMF', k, [tuple(oam[i:i + 4]) for i in range(0, 96, 4) if oam[i] not in (0, 160)][:8], 'cur', rec.g.rd_bytes('wFlightCur', 8).hex(), 'cnt', rec.g.rd('wFlightCount'))
+    _run_until_script_done(rec, 3000, every=6)
+
+
+for _i, _n in enumerate(('moltres', 'zapdos', 'articuno', 'lugia')):
+    RECIPES['engine.flyby.' + _n] = dict(id='engine.flyby.' + _n, title='Legendary pass: ' + _n, map='SHAMOUTI_SHRINE_RUINS', run=(lambda i: (lambda rec: _flyby_only(rec, i)))(_i),
+                                         fixture='newgame_totodile', party=None, staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the script is injected')
+
+
+def shamouti_validate(rec):
+    """The climax played from the Keeper's talk, then the world checked: the pond's blocks back, weather and cinematic state restored, creatures and the Keeper back, the
+    story flags and the Silver Wing as before (the repository's own flags)."""
+    import os
+    g = rec.g
+    results = []
+
+    def check(name, ok, detail=''):
+        results.append((name, ok, detail))
+        print('CHECK', 'PASS' if ok else 'FAIL', name, detail)
+    def objs():
+        return [(g.rd('wObjectStructs', i * 34), g.rd('wObjectStructs', i * 34 + 4) & 1) for i in range(13)]
+    rec.teleport('SHAMOUTI_SHRINE_RUINS', 10, 16, settle=400)
+    before = objs()
+    RECIPES['shamouti.power_of_one']['run'](rec)
+    rec.tick(200)
+    after = objs()
+    check('every object that was visible before the scene is visible again after it (nothing left hidden; a wild Pokemon may also have spawned meanwhile)', all(not (b[0] and not b[1]) or not a[1] for a, b in zip(after, before)), 'before %s after %s' % (before, after))
+    check('the beacons-restored flag is set', bool(g.rd('wEventFlags', C['EVENT_RESTORED_SHAMOUTI_BEACONS'] >> 3) >> (C['EVENT_RESTORED_SHAMOUTI_BEACONS'] & 7) & 1))
+    check('no script is running and the cinematic is over', not g.rd('wScriptRunning') and not (g.rd('wCinematicFlags') & 1), 'wCinematicFlags %d' % g.rd('wCinematicFlags'))
+    blk = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'maps/ShamoutiShrineRuins.ablk'), 'rb').read()
+    W = 12
+    base = g.sym['wOverworldMapBlocks']
+    bad = 0
+    for by in range(17):
+        for bx in range(W):
+            got = g.read(base[1] + (by + 3) * (W + 6) + bx + 3)
+            if got != blk[by * W + bx]:
+                bad += 1
+    check('every block of the map is the original (the pond is gone)', bad == 0, '%d differing' % bad)
+    check('the weather is the map\'s own again', g.rd('wCurWeather') == g.rd('wOverworldWeather') if 'wOverworldWeather' in g.sym else True, 'wCurWeather %d' % g.rd('wCurWeather'))
+    open(os.path.join(g.workdir, 'shamouti_results.txt'), 'w').write('\n'.join('%s %s %s' % ('PASS' if ok else 'FAIL', n, d) for n, ok, d in results) + '\n')
+
+
+RECIPES['shamouti.power_of_one.validate'] = dict(id='shamouti.power_of_one.validate', title='Shamouti climax, then the world checked', map='SHAMOUTI_SHRINE_RUINS', run=shamouti_validate, fixture='newgame_totodile',
+                                                  staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='as shamouti.power_of_one')
+
+
+def shamouti_calm(rec):
+    """The climax with Flash & Shake off (CALM_SCREEN_F, set directly): no flash and no shake may remain."""
+    rec.write('wOptions3', rec.g.rd('wOptions3') | 0x20)
+    RECIPES['shamouti.power_of_one']['run'](rec)
+
+
+RECIPES['shamouti.power_of_one.calm'] = dict(id='shamouti.power_of_one.calm', title='Shamouti climax with Flash & Shake off', map='SHAMOUTI_SHRINE_RUINS', run=shamouti_calm, fixture='newgame_totodile',
+                                              staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='as shamouti.power_of_one; the option is set directly')

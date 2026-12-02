@@ -169,6 +169,17 @@ MACRO scene_flyover
 	callasm CinematicFlyover
 ENDM
 
+MACRO scene_mobs_return_all
+; all of those that left come back at once (after the staggered ones: there may be more than the script counted)
+	callasm FlightShowAll
+ENDM
+
+MACRO scene_flyby
+; one legendary pass over the live map (engine/events/flyby.asm): 0 Moltres, 1 Zapdos, 2 Articuno, 3 Lugia rising from the water
+	setval \1
+	callasm CinematicFlyby
+ENDM
+
 MACRO scene_mobs_leave
 ; one wild Pokemon or follower in sight leaves it (call again for the next; engine/events/flight.asm)
 	callasm FlightHideNext
