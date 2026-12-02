@@ -391,10 +391,27 @@ ShamoutiRestoreBeacons:
 	callasm ShamoutiPool
 	playsound SFX_SURF
 	earthquake 20
-	disappear SHAMOUTISHRINERUINS_KEEPER ; (steps back into the shrine: the sprite budget, and the awe)
 	scene_weather OW_WEATHER_NONE
 	pause 24
+	; Lugia is the game's own big Lugia object (SPRITE_BIG_LUGIA: it beats its wings by itself); it comes up out of the pond one step at a time, the water's ripples,
+	; spray and a shadow from the effects passes (engine/events/flyby.asm) around it
+	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -2
+	appear SHAMOUTISHRINERUINS_LUGIA
+	earthquake 16
 	scene_flyby 3
+	cry LUGIA
+	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -3
+	earthquake 14
+	pause 14
+	scene_flyby 3
+	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -4
+	pause 20
+	scene_flyby 4
+	pause 24
+	scene_flyby 4
+	pause 24
+	scene_flyby 4
+	waitsfx
 	; ---- E. balance: the birds answer one after another from far off, each fainter than the one before, as the sea goes still
 	cry ARTICUNO
 	earthquake 12
@@ -407,11 +424,15 @@ ShamoutiRestoreBeacons:
 	cry MOLTRES
 	earthquake 4
 	waitsfx
-	appear SHAMOUTISHRINERUINS_KEEPER
 	scene_tint TINT_WHITE ; the light rises over a moment
 	pause 24
 	scene_restore
 	showtext .Lugia
+	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -5
+	pause 16
+	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -7
+	pause 16
+	disappear SHAMOUTISHRINERUINS_LUGIA
 	; ---- F. the aftermath: the pond goes back, the creatures come home
 	setval 0
 	callasm ShamoutiPool

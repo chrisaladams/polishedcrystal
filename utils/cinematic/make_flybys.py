@@ -199,47 +199,45 @@ def main():
                         [rgb(0, 0, 0), rgb(24, 28, 31), rgb(7, 16, 30), rgb(0, 0, 0)], [rgb(0, 0, 0), rgb(31, 31, 31), rgb(18, 26, 31), rgb(10, 18, 30)], N, apath,
                         lambda t, ax, ay: aem(t), lambda t: 1 if t == 14 else (4 if t in (100, 200) else 0), poses_period=14))
 
-    # ---------------- Lugia: rises out of the pond in front of the player (front view, wings out; 48x32, drawn: lugia_flight_art.py), hangs and beats its wings, spray and ripples at the water, then climbs away
+    # ---------------- Lugia: the creature is the game's own big Lugia map object (SPRITE_BIG_LUGIA, 12 sprites, flaps by itself); these two passes are EFFECTS ONLY (no actor):
+    # the water's ripples and spray as it breaks the surface, and a hover with spray, wind and a shadow. Positions are the pond's (the screen's top middle).
     global PB
-    N = 380
-    WATER = 52 + 16          # the water's front edge on the screen (y+16): rows below it are not drawn
-    CX = 64                  # actor x (its left edge): centred over the pond
-    PB = 40
-    def lpath(t):
-        if t < 130:
-            return CX, smooth(52, 2, t / 130.0)
-        if t > 300:
-            return CX + 3 * math.sin(t / 37.0), smooth(4, -56, (t - 300) / 70.0)
-        return CX + 3 * math.sin(t / 37.0), 4 + 3 * math.sin(t / 23.0)
-    def lclip(t):
-        return WATER if t < 150 else 0
-    def lsp(t):
-        if t % 4 == 0 and 20 < t < 260:
-            side = -1 if (t // 4) % 2 else 1
-            return (CX + 16 + side * (12 + (t * 5) % 22), 46)
-        return None
-    sem = emitter(lsp, 30, lambda a: (int((a - 6) * 0.9 * (1 if a % 2 else -1) * 0.5), int(-9 * a / 6.0 + 0.45 * a * a / 6.0)), 2)
-    def lparts(t, ax, ay):
-        out = sem(t)[:2]
-        if 12 <= t < 300:
-            k = (t - 12) % 60
-            tile = PB + 3 if k < 30 else PB + 4
-            out = out + [(CX + 12 + (0 if tile == PB + 3 else -2), 44 + (0 if tile == PB + 3 else 2), tile)]
+    PB = 8
+    CXE = 64      # the pond's middle on the screen (x)
+    def ripples(t, y0=40):
+        k = t % 40
+        tile = PB + 3 if k < 20 else PB + 4
+        return [(CXE + 8 + (0 if tile == PB + 3 else -3), y0 + (0 if tile == PB + 3 else 2), tile)]
+    def spray_burst(t):
+        # a crown of droplets thrown up from the middle and falling to either side: three at a time
+        out = []
+        for j in range(3):
+            age = (t * 2 + j * 9) % 40
+            side = (-1, 0, 1)[j]
+            out.append((CXE + 16 + side * (6 + age // 3), 52 - int(14 * math.sin(math.pi * age / 40.0)) + age // 8, PB + (0 if age < 14 else 1 if age < 28 else 2)))
         return out
-    def lev(t):
+    def eparts(t, ax, ay):
+        return ripples(t)[:1] + spray_burst(t)
+    def eev(t):
         e = 0
-        if t == 40: e |= 1          # the cry as it breaks the surface
-        if t in (140, 195, 250, 305): e |= 4   # the wingbeats' gust
-        if t == 150: e |= 2
+        if t == 6: e |= 4
         return e
-    # Lugia is the follower's own art, as the birds are (owner's choice): its side-facing wing frames 4 and 5, doubled. A drawn front view (lugia_flight_art.py) is kept for
-    # comparison; the follower's front frames stretched wide read as a cloud with a face and were dropped.
-    lug_frames = follower('lugia', (0, 1))
-    pl = build('Lugia', 'LUGIA', 'SFX_WHIRLWIND', lug_frames, 'spray',
-               [rgb(0, 0, 0), rgb(30, 30, 31), rgb(14, 13, 27), rgb(0, 0, 0)], [rgb(0, 0, 0), rgb(26, 30, 31), rgb(12, 22, 31), rgb(6, 12, 28)], N, lpath, lparts, lev, clip_fn=lclip,
-               shadow_y=42, poses_period=18, cols=4, nparts=3, shadow_when=lambda t: 130 <= t <= 330)
+    pe_ = build('Emerge', 'LUGIA', 'SFX_SURF', [], 'spray', [rgb(0, 0, 0)] * 4, [rgb(0, 0, 0), rgb(26, 30, 31), rgb(12, 22, 31), rgb(6, 12, 28)], 70, lambda t: (0, 0), eparts, eev,
+                shadow=False, cols=0, nparts=4)
+    def hparts(t, ax, ay):
+        out = ripples(t, 44)[:1]
+        # wind: streaks leaving the wing tips to either side
+        for j in range(3):
+            age = (t * 3 + j * 17) % 60
+            side = -1 if j % 2 == 0 else 1
+            out.append((CXE + 16 + side * (22 + age), 20 + j * 9 + (age // 10), PB + 5 if False else PB + 2))
+        return out
+    ph_ = build('Hover', 'LUGIA', 'SFX_WHIRLWIND', [], 'spray', [rgb(0, 0, 0)] * 4, [rgb(0, 0, 0), rgb(26, 30, 31), rgb(12, 22, 31), rgb(6, 12, 28)], 70, lambda t: (CXE, 0), hparts,
+                lambda t: 4 if t in (6, 40) else 0, shadow=True, shadow_y=62, cols=0, nparts=4)
+    for r in ph_['recs']:
+        r.sx = CXE + 0
     PB = 40
-    passes.append(pl)
+    passes += [pe_, ph_]
 
     for ps in passes:
         ps['n'] = len(ps['recs'])

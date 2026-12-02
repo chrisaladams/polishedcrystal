@@ -11,7 +11,8 @@ FlybyTable:
 	dba FlybyMoltres
 	dba FlybyZapdos
 	dba FlybyArticuno
-	dba FlybyLugia
+	dba FlybyEmerge
+	dba FlybyHover
 
 CinematicFlyby::
 ; hScriptVar = the pass (0 Moltres, 1 Zapdos, 2 Articuno, 3 Lugia). The creatures of the road are out of sight already (FlightHideNext); this hides any left.
@@ -122,7 +123,14 @@ CinematicFlyby::
 	jr nz, .frame
 	; the actors away, the palettes given back
 	ld hl, wShadowOAMSprite00
-	ld c, FLYBY_OAM_SLOTS ; (every slot a pass could have used)
+	ld a, [wFlybyHdr + 6]
+	add a
+	add a
+	ld b, a
+	ld a, [wFlybyHdr + 7]
+	add b
+	add 4
+	ld c, a ; (the slots this pass used: particles, actor, shadow)
 .clear
 	ld a, OAM_YCOORD_HIDDEN
 	ld [hli], a
@@ -167,7 +175,10 @@ FlybyDrawFrame:
 	pop de
 	dec c
 	jr nz, .particle
-	; the actor
+	; the actor (none in an effects-only pass: the real map object is the creature)
+	ld a, [wFlybyHdr + 6]
+	and a
+	jr z, .shadow
 	ld a, [wFlightCur]
 	ld [wFlightX], a
 	ld a, [wFlightCur + 1]
