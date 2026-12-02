@@ -6,7 +6,7 @@ Branch `claude/sleepy-ramanujan-kc278b`. **Emulator evidence** (PyBoy for captur
 
 | | Scenes |
 |---|---|
-| Discovered (registry: 105 scripts using scene commands, 7 authored, plus the Shamouti authored entry = 112 rows) | 112 |
+| Discovered (registry: 105 scripts using scene commands, 7 authored plus Shamouti = 112, and 36 movement set pieces added later) | 148 |
 | Launched (a capture was produced) | 112 |
 | Automatic checks: validated | 52 |
 | Automatic checks: validated as an injected script (nothing in the game starts it) | 7 |
@@ -215,3 +215,12 @@ Default `polishedcrystal-3.2.3.gbc` SHA-1 `6a390fe472c360c9c1135151e6b2820b57dbe
 3. **Cerulean Cave Mewtwo and the Pokémon Mansion diary** (Mewtwo Strikes Back), **Ruins of Alph statue and Research Center** (Spell of the Unown), **Ilex Forest Marauder and Sammy** (Voice of the Forest; not yet enterable by the staging).
 4. **The three beast sightings** (Ecruteak) and **Suicune's cove**: strong frames, a place to give each legend its own identity.
 5. **The Celebi past scenes** (five near-identical tint, fade and map change formulas): the clearest repetition in the game.
+
+## Addendum: movement set pieces added to the registry
+
+Discovery now also registers any script with four or more `applymovement` lines and no scene command (the large unregistered group above). That adds **36** entries (registry now 148). Scene ids are now read from the map header order (14 of them could not launch before). Result of the same generated staging and checks: 22 entered, 8 not entered, 6 validated. A keyframe strip of every one was read.
+
+* **No new defect found.** Seen: the Misty date interruption, the Cherrygrove guide, Kurt, the Violet City Earl, the ferry gate scenes and Vermilion's Lawrence all play out with natural staging for this pass.
+* **Battle-triggered scenes** (the rival at Cherrygrove and the Plateau, Cianwood's Suicune and Eusine, Cinnabar's Celebi, Moltres, the Rocket boss, Giovanni, the Route 10 and Seafoam Lawrence encounters, the Azalea Gym cart) reach their battle and the level-10 fixture loses; what follows them was not reviewed.
+* **Did not start or showed no action** (Battle Tower, Dragon Shrine, Elm's cop, Lance's room, Mahogany Mart, Tin Tower Suicune, Mount Moon's Clefairy dance, Copycat's house, Route 22 Past): the staging reached the map but not the branch; blockers are as for the scene-command group (menus, returned values, multi-stage story state).
+* The remaining 85 or so movement lines in scripts with fewer than four are still unregistered.

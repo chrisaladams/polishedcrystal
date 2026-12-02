@@ -68,7 +68,7 @@ class Source:
         base = os.path.basename(path)[:-4]
         cur = None
         section = None
-        info = dict(const=by_label.get(base), objects=[], consts=[], file=path)
+        info = dict(const=by_label.get(base), objects=[], consts=[], scenes=[], file=path)
         if is_map:
             self.maps[base] = info
         const_mode = False
@@ -111,6 +111,10 @@ class Source:
             elif const_mode and s and not s.startswith(';'):
                 const_mode = False
             cmd, args = _cmd(line)
+            if cmd == 'scene_const' and args:
+                info['scenes'].append(args[0])
+            elif cmd == 'scene_script' and args:
+                info['scenes'].append(args[1] if len(args) > 1 else None)
             if cmd is None or not cmd.endswith(('_event', 'scene_script', 'callback')) and cmd != 'scene_script':
                 continue
             if cmd.endswith('_event') and len(args) >= 2 and not (re.match(r'-?\d+$', args[0]) and re.match(r'-?\d+$', args[1])):
@@ -302,6 +306,12 @@ def source():
 
 
 # ---------------------------------------------------------------- the plan
+def scene_value(map_label, name):
+    """A map's scene id: the position of its `scene_const` in the map header (the constants are made by the macro, so the evaluator doesn't know them)."""
+    scenes = source().maps.get(map_label, {}).get('scenes', [])
+    return scenes.index(name) if name in scenes else C[name]
+
+
 def scene_var(map_label):
     return 'w%sSceneID' % map_label
 
@@ -334,7 +344,7 @@ def plan(label, via=None, extra=()):
                 p['unresolved'].append(('route', 'no static route from the top of %s to %s' % (a, b), None))
             for c in cs or []:
                 (p['conditions'] if c[0] in ('event', 'advflag', 'time', 'item') else p['unresolved']).append(c)
-        goal = r'^\s*scene_\w+'
+        goal = r'^\s*scene_\w+' if any(re.match(r'\s*scene_\w+', t) for _, t in src.bodies[label]['lines']) else r'^\s*applymovement\b'
         p['scene_goal'] = goal
         cs = src.conditions(label, goal=goal)                       # what it takes to get from the top of the target script to its first scene command
         if cs is None:
@@ -446,7 +456,7 @@ def make_recipe(label, entry_id=None, via=None, extra=(), title=None):
             return
         # 1. arm the scene variable first, so a map-arrival scene runs when the map loads
         if trig.get('scene') and scene_var(pl['map_label']) in g.sym:
-            rec.write(scene_var(pl['map_label']), C[trig['scene']])
+            rec.write(scene_var(pl['map_label']), scene_value(pl['map_label'], trig['scene']))
         # 2. reach the map; first at the trigger to read the loaded collision, then at the standing tile
         tx, ty = trig.get('x', 6), trig.get('y', 6)
         rec.teleport(mp, tx, ty, settle=150)
@@ -558,7 +568,18 @@ def validate(pl, bundle, rows):
     else:                                                            # SameBoy: only the scene-active flag is visible
         scenes_ok = any(r.get('cin', 0) & bit for r in body) or 'scene_begin' not in cmds
         scenes_detail = 'scene-active flag %s (per-command hooks need PyBoy)' % ('seen' if scenes_ok else 'never seen')
-    needs_scene = bool(cmds)
+    if not cmds:                                                     # a movement scene: no scene command to hook; did anything other than the player move?
+        tiles = {}
+        moved = False
+        for r in body:
+            for a in r.get('actors', []):
+                if a['role'] != 'player':
+                    k = (a.get('moi'), a.get('spr'))
+                    if k in tiles and tiles[k] != (a['tx'], a['ty']) and a['vis'] == 'visible':
+                        moved = True
+                    tiles[k] = (a['tx'], a['ty'])
+        scenes_ok, scenes_detail = moved, ('an actor moved' if moved else 'no scene commands, and no actor moved')
+    needs_scene = True
     scene_began = scenes_ok
     battled = any(r.get('battle') for r in body) and not pl.get('expects_battle')
     checks = [

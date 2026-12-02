@@ -1,7 +1,7 @@
 [
  {
   "id": "cherrygrove.bottle3",
-  "seconds": 5.1,
+  "seconds": 4.9,
   "error": null,
   "status": "reviewed",
   "tier": null,
@@ -31,7 +31,7 @@
  },
  {
   "id": "route29.dawn",
-  "seconds": 7.9,
+  "seconds": 7.4,
   "error": null,
   "status": "reviewed",
   "tier": null,
@@ -71,7 +71,7 @@
  },
  {
   "id": "route29.dawn.morning",
-  "seconds": 8.0,
+  "seconds": 7.5,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -111,7 +111,7 @@
  },
  {
   "id": "route29.feather",
-  "seconds": 4.8,
+  "seconds": 4.3,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -139,7 +139,7 @@
  },
  {
   "id": "follower.connection",
-  "seconds": 4.8,
+  "seconds": 4.2,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -163,7 +163,7 @@
  },
  {
   "id": "follower.door",
-  "seconds": 4.7,
+  "seconds": 4.3,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -189,7 +189,7 @@
  },
  {
   "id": "follower.interaction",
-  "seconds": 7.8,
+  "seconds": 7.5,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -222,7 +222,7 @@
  },
  {
   "id": "shamouti.power_of_one",
-  "seconds": 7.6,
+  "seconds": 6.3,
   "error": null,
   "status": "reviewed",
   "tier": "interaction",
@@ -275,7 +275,7 @@
  },
  {
   "id": "src.alph.AlphGlyphWallScriptFar",
-  "seconds": 4.9,
+  "seconds": 4.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -316,7 +316,7 @@
  },
  {
   "id": "src.alph.AlphHumSpotScriptFar",
-  "seconds": 5.3,
+  "seconds": 4.9,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -355,7 +355,7 @@
  },
  {
   "id": "src.archive.AnnexTableFar",
-  "seconds": 5.7,
+  "seconds": 4.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -397,7 +397,7 @@
  },
  {
   "id": "src.archive.ArchiveAnswerFar",
-  "seconds": 5.6,
+  "seconds": 4.9,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -477,7 +477,7 @@
  },
  {
   "id": "src.archive.ArchivePedestalFar",
-  "seconds": 4.8,
+  "seconds": 4.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -551,7 +551,7 @@
  },
  {
   "id": "src.awakening.ElmAwakeningFar",
-  "seconds": 21.5,
+  "seconds": 17.2,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -595,7 +595,7 @@
  },
  {
   "id": "src.beast_ends.EnteiEndFar",
-  "seconds": 6.2,
+  "seconds": 5.5,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -641,7 +641,7 @@
  },
  {
   "id": "src.beast_ends.RaikouEndFar",
-  "seconds": 4.7,
+  "seconds": 4.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -682,7 +682,7 @@
  },
  {
   "id": "src.bottles.CoveOldBottleFar",
-  "seconds": 16.7,
+  "seconds": 15.4,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -723,7 +723,7 @@
  },
  {
   "id": "src.bottles.CoveOldSeeFar",
-  "seconds": 5.6,
+  "seconds": 5.4,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -761,7 +761,7 @@
  },
  {
   "id": "src.echoes.EchoesShrineCheck",
-  "seconds": 5.5,
+  "seconds": 4.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -805,7 +805,7 @@
  },
  {
   "id": "src.echoes.FirePastEntryFar",
-  "seconds": 6.1,
+  "seconds": 4.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -849,7 +849,7 @@
  },
  {
   "id": "src.echoes.WellPastEntryFar",
-  "seconds": 6.5,
+  "seconds": 4.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -894,7 +894,7 @@
  },
  {
   "id": "src.echoes_fire.FireRescueCheckAllOut",
-  "seconds": 20.7,
+  "seconds": 17.2,
   "error": null,
   "status": "entered",
   "tier": "injected-script",
@@ -938,7 +938,7 @@
  },
  {
   "id": "src.echoes_ilex.EchoIlexBellFar",
-  "seconds": 5.8,
+  "seconds": 4.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -974,7 +974,7 @@
  },
  {
   "id": "src.echoes_ilex.EchoIlexKilnFar",
-  "seconds": 5.9,
+  "seconds": 4.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1013,7 +1013,7 @@
  },
  {
   "id": "src.echoes_scale.EchoScaleRinFar",
-  "seconds": 10.3,
+  "seconds": 9.2,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1052,7 +1052,7 @@
  },
  {
   "id": "src.echoes_well.EchoWellPushed",
-  "seconds": 6.1,
+  "seconds": 4.4,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1092,7 +1092,7 @@
  },
  {
   "id": "src.echoes_well.EchoWellShaftFar",
-  "seconds": 6.5,
+  "seconds": 4.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1128,7 +1128,7 @@
  },
  {
   "id": "src.ember_hollow.EmberCheckAllLit",
-  "seconds": 5.9,
+  "seconds": 4.4,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1174,7 +1174,7 @@
  },
  {
   "id": "src.ember_hollow.EmberSourceFar",
-  "seconds": 5.4,
+  "seconds": 5.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1217,7 +1217,7 @@
  },
  {
   "id": "src.eusine_cove.EusineCoveFar",
-  "seconds": 6.4,
+  "seconds": 6.0,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1257,7 +1257,7 @@
  },
  {
   "id": "src.field_notes.FieldBookFeather",
-  "seconds": 17.5,
+  "seconds": 16.6,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -1301,7 +1301,7 @@
  },
  {
   "id": "src.kurt.KurtOvenFar",
-  "seconds": 5.5,
+  "seconds": 5.0,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1339,7 +1339,7 @@
  },
  {
   "id": "src.kurt.WellEchoFar",
-  "seconds": 4.6,
+  "seconds": 5.1,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -1421,7 +1421,7 @@
  },
  {
   "id": "src.legacy.LegacyDemoRite",
-  "seconds": 4.9,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1459,7 +1459,7 @@
  },
  {
   "id": "src.legacy.LegacyTorchRight",
-  "seconds": 4.9,
+  "seconds": 5.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1502,7 +1502,7 @@
  },
  {
   "id": "src.legacy.LegacyTorchSolved",
-  "seconds": 4.6,
+  "seconds": 4.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1545,7 +1545,7 @@
  },
  {
   "id": "src.legacy.LegacyTorchWrong",
-  "seconds": 4.8,
+  "seconds": 5.2,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1588,7 +1588,7 @@
  },
  {
   "id": "src.lost_found.LostFind",
-  "seconds": 4.9,
+  "seconds": 5.0,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1706,7 +1706,7 @@
  },
  {
   "id": "src.presence.EnteiSightingScript",
-  "seconds": 5.2,
+  "seconds": 4.9,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -1748,7 +1748,7 @@
  },
  {
   "id": "src.presence.RaikouSightingScript",
-  "seconds": 5.7,
+  "seconds": 4.9,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -1793,7 +1793,7 @@
  },
  {
   "id": "src.presence.SuicuneSightingScript",
-  "seconds": 5.0,
+  "seconds": 6.1,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -1833,7 +1833,7 @@
  },
  {
   "id": "src.quiet_water.QuietWaterFar",
-  "seconds": 9.5,
+  "seconds": 10.3,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1877,7 +1877,7 @@
  },
  {
   "id": "src.rescue.OutletSeeFar",
-  "seconds": 5.1,
+  "seconds": 5.2,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -1913,7 +1913,7 @@
  },
  {
   "id": "src.rescue.RescueOpened",
-  "seconds": 4.8,
+  "seconds": 5.0,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1953,7 +1953,7 @@
  },
  {
   "id": "src.rescue.RescueTank2Far",
-  "seconds": 4.1,
+  "seconds": 4.6,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1994,7 +1994,7 @@
  },
  {
   "id": "src.rescue.RescueTank3Far",
-  "seconds": 4.7,
+  "seconds": 4.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2033,7 +2033,7 @@
  },
  {
   "id": "src.rite.DragonLakeFar",
-  "seconds": 5.1,
+  "seconds": 5.2,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2074,7 +2074,7 @@
  },
  {
   "id": "src.route.RouteLamp1Far",
-  "seconds": 4.8,
+  "seconds": 5.3,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2115,7 +2115,7 @@
  },
  {
   "id": "src.route.RouteLamp2Far",
-  "seconds": 4.8,
+  "seconds": 5.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2156,7 +2156,7 @@
  },
  {
   "id": "src.sea.LighthouseWindowFar",
-  "seconds": 4.4,
+  "seconds": 4.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2194,7 +2194,7 @@
  },
  {
   "id": "src.sea.LookoutFar",
-  "seconds": 4.5,
+  "seconds": 4.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2232,7 +2232,7 @@
  },
  {
   "id": "src.sea.MirrorCommon",
-  "seconds": 4.1,
+  "seconds": 4.4,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2274,7 +2274,7 @@
  },
  {
   "id": "src.sprout_bells.SproutBellCommon",
-  "seconds": 4.0,
+  "seconds": 4.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2317,7 +2317,7 @@
  },
  {
   "id": "src.sprout_bells.SproutTower3FPaintingScriptFar",
-  "seconds": 4.8,
+  "seconds": 5.7,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2355,7 +2355,7 @@
  },
  {
   "id": "src.station.StationEntryFar",
-  "seconds": 10.0,
+  "seconds": 10.3,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2439,7 +2439,7 @@
  },
  {
   "id": "src.station.StationTankOpened",
-  "seconds": 5.6,
+  "seconds": 5.1,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -2477,7 +2477,7 @@
  },
  {
   "id": "src.storm_hollow.StormPad4Far",
-  "seconds": 5.5,
+  "seconds": 6.1,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -2523,7 +2523,7 @@
  },
  {
   "id": "src.storm_hollow.StormSeeFar",
-  "seconds": 4.9,
+  "seconds": 5.3,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -2564,7 +2564,7 @@
  },
  {
   "id": "src.suicune_cove.CoveSuicuneFar",
-  "seconds": 5.7,
+  "seconds": 5.0,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2642,7 +2642,7 @@
  },
  {
   "id": "src.theatre.TheatrePerformanceBody",
-  "seconds": 5.1,
+  "seconds": 5.0,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -2686,7 +2686,7 @@
  },
  {
   "id": "src.theatre.TheatreSolvedScene",
-  "seconds": 5.4,
+  "seconds": 5.7,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -2724,7 +2724,7 @@
  },
  {
   "id": "src.tide_run.TideLugiaFar",
-  "seconds": 17.4,
+  "seconds": 17.0,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -2769,7 +2769,7 @@
  },
  {
   "id": "src.tower.TowerLanceFar",
-  "seconds": 16.1,
+  "seconds": 15.4,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -2810,7 +2810,7 @@
  },
  {
   "id": "src.tower.TowerLeverFar",
-  "seconds": 4.6,
+  "seconds": 4.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2848,7 +2848,7 @@
  },
  {
   "id": "src.vigil.TinTowerDawnVigilFar",
-  "seconds": 16.5,
+  "seconds": 14.5,
   "error": null,
   "status": "entered",
   "tier": "step-on",
@@ -2891,7 +2891,7 @@
  },
  {
   "id": "src.whirl.WhirlGapFar",
-  "seconds": 4.6,
+  "seconds": 4.5,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2929,7 +2929,7 @@
  },
  {
   "id": "src.whirl.WhirlHallDoorFar",
-  "seconds": 4.0,
+  "seconds": 4.1,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2971,7 +2971,7 @@
  },
  {
   "id": "src.whirl.WhirlHallPoolFar",
-  "seconds": 5.4,
+  "seconds": 5.7,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3023,7 +3023,7 @@
  },
  {
   "id": "src.wreck.WreckFreedCheck",
-  "seconds": 15.7,
+  "seconds": 15.5,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -3064,7 +3064,7 @@
  },
  {
   "id": "src.wreck.WreckLanturnFar",
-  "seconds": 4.8,
+  "seconds": 5.2,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3100,7 +3100,7 @@
  },
  {
   "id": "src.wreck.WreckRustedPlateFar",
-  "seconds": 5.3,
+  "seconds": 4.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3139,7 +3139,7 @@
  },
  {
   "id": "src.wreck.WreckShellderFar",
-  "seconds": 4.4,
+  "seconds": 4.9,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3175,7 +3175,7 @@
  },
  {
   "id": "src.wreck.WreckSparkOne",
-  "seconds": 4.9,
+  "seconds": 5.3,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -3215,7 +3215,7 @@
  },
  {
   "id": "src.wreck.WreckSparkTwo",
-  "seconds": 5.0,
+  "seconds": 4.6,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -3255,7 +3255,7 @@
  },
  {
   "id": "src.wreck.WreckStaryuFar",
-  "seconds": 4.6,
+  "seconds": 4.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3290,8 +3290,145 @@
   "reviewed": false
  },
  {
+  "id": "src.AzaleaGym.SpinarakCart4Script",
+  "seconds": 9.6,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": false,
+   "expected-actors": true,
+   "no-battle": false,
+   "prerequisites": false
+  },
+  "failed": [
+   "completed: the script was still running or never began before the capture ended",
+   "no-battle: a battle began that the script does not start",
+   "prerequisites: unresolved conditions (not staged): readvar VAR_FACING; readvar VAR_XCOORD"
+  ],
+  "attempts": 1,
+  "frames": 6338,
+  "findings": [
+   "follower-absent",
+   "follower-overlaps-npc",
+   "player-not-visible",
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [
+   "readvar VAR_FACING",
+   "readvar VAR_XCOORD"
+  ],
+  "conditions": 0,
+  "injected": 4,
+  "gameplay_inputs": 335,
+  "label": "SpinarakCart4Script",
+  "file": "maps/AzaleaGym.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 286
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.BattleTowerBattleRoom.Script_BattleRoomLoop",
+  "seconds": 9.4,
+  "error": null,
+  "status": "not entered",
+  "tier": "injected-script",
+  "checks": {
+   "entered": false,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": false,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "entered: script labels seen: none",
+   "target-label: Script_BattleRoomLoop did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "completed: the script was still running or never began before the capture ended",
+   "expected-actors: not seen: BATTLETOWERBATTLEROOM_OPPONENT (SPRITE_SCHOOLBOY)"
+  ],
+  "attempts": 1,
+  "frames": 6245,
+  "findings": [],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 0,
+  "injected": 3,
+  "gameplay_inputs": 334,
+  "label": "Script_BattleRoomLoop",
+  "file": "maps/BattleTowerBattleRoom.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 88
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.BattleTowerHallway.BattleTowerHallwayEnterScene",
+  "seconds": 10.7,
+  "error": null,
+  "status": "not entered",
+  "tier": "map-arrival",
+  "checks": {
+   "entered": false,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": false,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "entered: script labels seen: none",
+   "target-label: BattleTowerHallwayEnterScene did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "completed: the script was still running or never began before the capture ended",
+   "prerequisites: unresolved conditions (not staged): no static route from the top of BattleTowerHallwayEnterScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "attempts": 1,
+  "frames": 6724,
+  "findings": [
+   "actor-relocation",
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [
+   "no static route from the top of BattleTowerHallwayEnterScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "conditions": 0,
+  "injected": 3,
+  "gameplay_inputs": 334,
+  "label": "BattleTowerHallwayEnterScene",
+  "file": "maps/BattleTowerHallway.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 47
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.BeautifulBeach.OrangeCrewRudyScript",
-  "seconds": 10.2,
+  "seconds": 9.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -3333,8 +3470,50 @@
   "reviewed": false
  },
  {
+  "id": "src.BurnedTowerB1F.ReleaseTheBeasts",
+  "seconds": 4.8,
+  "error": null,
+  "status": "entered",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "expected-actors: not seen: BURNEDTOWERB1F_EUSINE (SPRITE_EUSINE)"
+  ],
+  "attempts": 1,
+  "frames": 1266,
+  "findings": [],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 0,
+  "injected": 4,
+  "gameplay_inputs": 54,
+  "label": "ReleaseTheBeasts",
+  "file": "maps/BurnedTowerB1F.asm",
+  "priority": {
+   "legendary": [
+    "ENTEI",
+    "RAIKOU",
+    "SUICUNE"
+   ],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 66
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.BurnedTowerPast.FirePastBoyScript",
-  "seconds": 4.3,
+  "seconds": 4.9,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3372,7 +3551,7 @@
  },
  {
   "id": "src.BurnedTowerPast.FirePastCelebiScript",
-  "seconds": 4.1,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3412,7 +3591,7 @@
  },
  {
   "id": "src.BurnedTowerPast.FirePastSageScript",
-  "seconds": 4.6,
+  "seconds": 5.1,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3453,7 +3632,7 @@
  },
  {
   "id": "src.BurnedTowerPast.FirePastTrainerScript",
-  "seconds": 4.6,
+  "seconds": 6.1,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3492,8 +3671,44 @@
   "reviewed": false
  },
  {
+  "id": "src.CeruleanCape.CeruleanCapeDateInterruptedTrigger3",
+  "seconds": 6.4,
+  "error": null,
+  "status": "validated",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [],
+  "attempts": 1,
+  "frames": 1284,
+  "findings": [],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 2,
+  "injected": 6,
+  "gameplay_inputs": 55,
+  "label": "CeruleanCapeDateInterruptedTrigger3",
+  "file": "maps/CeruleanCape.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 45
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.CeruleanCaveB1F.CeruleanCaveCloneBattle",
-  "seconds": 9.9,
+  "seconds": 9.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3541,8 +3756,465 @@
   "reviewed": false
  },
  {
+  "id": "src.CeruleanGym.CeruleanGymGruntRunsOutScene",
+  "seconds": 6.2,
+  "error": null,
+  "status": "entered",
+  "tier": "map-arrival",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: CERULEANGYM_ROCKET (SPRITE_ROCKET)",
+   "prerequisites: unresolved conditions (not staged): no static route from the top of CeruleanGymGruntRunsOutScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "attempts": 1,
+  "frames": 1360,
+  "findings": [
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [
+   "no static route from the top of CeruleanGymGruntRunsOutScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 36,
+  "label": "CeruleanGymGruntRunsOutScene",
+  "file": "maps/CeruleanGym.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 29
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CherrygroveCity.CherrygroveCityGuideGent",
+  "seconds": 7.7,
+  "error": null,
+  "status": "validated",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [],
+  "attempts": 1,
+  "frames": 2940,
+  "findings": [
+   "follower-absent"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 2,
+  "injected": 6,
+  "gameplay_inputs": 146,
+  "label": "CherrygroveCityGuideGent",
+  "file": "maps/CherrygroveCity.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 43
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CherrygroveCity.CherrygroveRivalTriggerNorth",
+  "seconds": 10.1,
+  "error": null,
+  "status": "validated",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [],
+  "attempts": 1,
+  "frames": 6022,
+  "findings": [
+   "follower-absent",
+   "player-not-visible",
+   "sprite-drawn-white"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 0,
+  "injected": 4,
+  "gameplay_inputs": 318,
+  "label": "CherrygroveRivalTriggerNorth",
+  "file": "maps/CherrygroveCity.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 61
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CianwoodCity.CianwoodCitySuicuneAndEusine",
+  "seconds": 6.6,
+  "error": null,
+  "status": "validated",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [],
+  "attempts": 1,
+  "frames": 3193,
+  "findings": [
+   "player-not-visible"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 0,
+  "injected": 4,
+  "gameplay_inputs": 161,
+  "label": "CianwoodCitySuicuneAndEusine",
+  "file": "maps/CianwoodCity.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 44
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CinnabarLab.CinnabarLabCelebiEventScript",
+  "seconds": 8.5,
+  "error": null,
+  "status": "entered",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "expected-actors: not seen: CINNABARLAB_CELEBI (SPRITE_CELEBI)"
+  ],
+  "attempts": 1,
+  "frames": 4512,
+  "findings": [
+   "follower-absent",
+   "follower-overlaps-npc",
+   "player-not-visible",
+   "sprite-drawn-white"
+  ],
+  "explained": [
+   "screen-flash"
+  ],
+  "unresolved": [],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 216,
+  "label": "CinnabarLabCelebiEventScript",
+  "file": "maps/CinnabarLab.asm",
+  "priority": {
+   "legendary": [
+    "CELEBI",
+    "MEWTWO"
+   ],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 150
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CinnabarVolcanoB2F.CinnabarVolcanoB2FLawrenceEncounterScript",
+  "seconds": 6.6,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "target-label: CinnabarVolcanoB2FLawrenceEncounterScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: CINNABARVOLCANOB2F_LAWRENCE (SPRITE_LAWRENCE)",
+   "prerequisites: unresolved conditions (not staged): iftruefwd; readvar VAR_FACING"
+  ],
+  "attempts": 1,
+  "frames": 2336,
+  "findings": [
+   "player-not-visible",
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [
+   "iftruefwd",
+   "readvar VAR_FACING"
+  ],
+  "conditions": 4,
+  "injected": 8,
+  "gameplay_inputs": 112,
+  "label": "CinnabarVolcanoB2FLawrenceEncounterScript",
+  "file": "maps/CinnabarVolcanoB2F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 49
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CopycatsHouse2F.CopycatBetaScript",
+  "seconds": 5.3,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "target-label: CopycatBetaScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved"
+  ],
+  "attempts": 2,
+  "frames": 638,
+  "findings": [
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 17,
+  "label": "CopycatBetaScript",
+  "file": "maps/CopycatsHouse2F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 33
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CopycatsHouse2F.CopycatEnbyScript",
+  "seconds": 6.0,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "target-label: CopycatEnbyScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved"
+  ],
+  "attempts": 2,
+  "frames": 638,
+  "findings": [
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 17,
+  "label": "CopycatEnbyScript",
+  "file": "maps/CopycatsHouse2F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 33
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CopycatsHouse2F.CopycatFemaleScript",
+  "seconds": 4.3,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved"
+  ],
+  "attempts": 1,
+  "frames": 618,
+  "findings": [
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 17,
+  "label": "CopycatFemaleScript",
+  "file": "maps/CopycatsHouse2F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 33
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.CopycatsHouse2F.CopycatMaleScript",
+  "seconds": 4.9,
+  "error": null,
+  "status": "entered",
+  "tier": "injected-script",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved"
+  ],
+  "attempts": 1,
+  "frames": 543,
+  "findings": [
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 0,
+  "injected": 3,
+  "gameplay_inputs": 17,
+  "label": "CopycatMaleScript",
+  "file": "maps/CopycatsHouse2F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 33
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.DragonShrine.DragonShrineTestScript",
+  "seconds": 17.2,
+  "error": null,
+  "status": "entered",
+  "tier": "map-arrival",
+  "checks": {
+   "entered": true,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "target-label: DragonShrineTestScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: DRAGONSHRINE_CLAIR (SPRITE_CLAIR)"
+  ],
+  "attempts": 2,
+  "frames": 6414,
+  "findings": [],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 334,
+  "label": "DragonShrineTestScript",
+  "file": "maps/DragonShrine.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 139
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.DragonsDenPast.DragonsDenPastCelebiScript",
-  "seconds": 4.2,
+  "seconds": 4.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3581,8 +4253,91 @@
   "reviewed": false
  },
  {
+  "id": "src.ElmsLab.CopScript",
+  "seconds": 17.4,
+  "error": null,
+  "status": "not entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": false,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": false,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "entered: script labels seen: none",
+   "target-label: CopScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "completed: the script was still running or never began before the capture ended",
+   "expected-actors: not seen: ELMSLAB_LYRA (SPRITE_LYRA)"
+  ],
+  "attempts": 2,
+  "frames": 6358,
+  "findings": [],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 2,
+  "injected": 6,
+  "gameplay_inputs": 335,
+  "label": "CopScript",
+  "file": "maps/ElmsLab.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 32
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.FastShip1F.FastShip1FSailor1Script",
+  "seconds": 4.1,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved",
+   "prerequisites: unresolved conditions (not staged): no static route from the top of FastShip1FSailor1Script to its first scene command (menus, answers or return values decide it)"
+  ],
+  "attempts": 1,
+  "frames": 492,
+  "findings": [],
+  "explained": [],
+  "unresolved": [
+   "no static route from the top of FastShip1FSailor1Script to its first scene command (menus, answers or return values decide it)"
+  ],
+  "conditions": 0,
+  "injected": 4,
+  "gameplay_inputs": 10,
+  "label": "FastShip1FSailor1Script",
+  "file": "maps/FastShip1F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 57
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.FireIslandRoof.FireIslandBeacon",
-  "seconds": 5.3,
+  "seconds": 4.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3620,7 +4375,7 @@
  },
  {
   "id": "src.FireTowerPast.FireRescueCelebiScript",
-  "seconds": 4.3,
+  "seconds": 4.0,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3659,8 +4414,52 @@
   "reviewed": false
  },
  {
+  "id": "src.GiovannisCave.GiovannisCavePastBattleScene",
+  "seconds": 8.0,
+  "error": null,
+  "status": "entered",
+  "tier": "map-arrival",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: GIOVANNISCAVE_LYRA (SPRITE_LYRA), GIOVANNISCAVE_GIOVANNI (SPRITE_GIOVANNI), GIOVANNISCAVE_CELEBI (SPRITE_CELEBI)",
+   "prerequisites: unresolved conditions (not staged): no static route from the top of GiovannisCavePastBattleScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "attempts": 1,
+  "frames": 4618,
+  "findings": [
+   "player-not-visible"
+  ],
+  "explained": [],
+  "unresolved": [
+   "no static route from the top of GiovannisCavePastBattleScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "conditions": 3,
+  "injected": 7,
+  "gameplay_inputs": 217,
+  "label": "GiovannisCavePastBattleScene",
+  "file": "maps/GiovannisCave.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 63
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.IceIslandRoof.IceIslandBeacon",
-  "seconds": 4.6,
+  "seconds": 4.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3698,7 +4497,7 @@
  },
  {
   "id": "src.IlexClearingPast.IlexClearingCelebiScript",
-  "seconds": 4.5,
+  "seconds": 4.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3735,8 +4534,51 @@
   "reviewed": false
  },
  {
+  "id": "src.IlexForest.IlexForestFarfetchdScript",
+  "seconds": 4.2,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "expected-actors: not seen: ILEXFOREST_BLACK_BELT (SPRITE_BLACK_BELT)",
+   "prerequisites: unresolved conditions (not staged): readmem wFarfetchdPosition"
+  ],
+  "attempts": 1,
+  "frames": 420,
+  "findings": [
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [
+   "readmem wFarfetchdPosition"
+  ],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 6,
+  "label": "IlexForestFarfetchdScript",
+  "file": "maps/IlexForest.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 166
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.IlexForest.IlexForestIronMaskScript",
-  "seconds": 6.5,
+  "seconds": 6.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3778,7 +4620,7 @@
  },
  {
   "id": "src.IlexForest.IlexForestSammyScene",
-  "seconds": 7.0,
+  "seconds": 6.4,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -3827,8 +4669,51 @@
   "reviewed": false
  },
  {
+  "id": "src.IlexForest.IlexForestShrineScript",
+  "seconds": 5.2,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: ILEXFOREST_LASS (SPRITE_PICNICKER), ILEXFOREST_KURT (SPRITE_KURT), ILEXFOREST_CELEBI (SPRITE_CELEBI), ILEXFOREST_LYRA (SPRITE_LYRA)"
+  ],
+  "attempts": 2,
+  "frames": 459,
+  "findings": [
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 3,
+  "injected": 7,
+  "gameplay_inputs": 7,
+  "label": "IlexForestShrineScript",
+  "file": "maps/IlexForest.asm",
+  "priority": {
+   "legendary": [
+    "CELEBI"
+   ],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 164
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.IlexForestPast.IlexPastCelebiScript",
-  "seconds": 4.3,
+  "seconds": 4.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3865,8 +4750,134 @@
   "reviewed": false
  },
  {
+  "id": "src.IndigoPlateauPokecenter1F.PlateauRivalBattleTrigger2",
+  "seconds": 6.3,
+  "error": null,
+  "status": "entered",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "expected-actors: not seen: INDIGOPLATEAUPOKECENTER1F_RIVAL (SPRITE_RIVAL)"
+  ],
+  "attempts": 1,
+  "frames": 2724,
+  "findings": [
+   "player-not-visible"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 1,
+  "injected": 4,
+  "gameplay_inputs": 135,
+  "label": "PlateauRivalBattleTrigger2",
+  "file": "maps/IndigoPlateauPokecenter1F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 145
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.KurtsHouse.Kurt1",
+  "seconds": 5.2,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved",
+   "prerequisites: the chain needs EVENT_CLEARED_SLOWPOKE_WELL both set and clear; unresolved conditions (not staged): readvar VAR_FACING"
+  ],
+  "attempts": 1,
+  "frames": 1122,
+  "findings": [],
+  "explained": [],
+  "unresolved": [
+   "readvar VAR_FACING"
+  ],
+  "conditions": 6,
+  "injected": 10,
+  "gameplay_inputs": 45,
+  "label": "Kurt1",
+  "file": "maps/KurtsHouse.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 256
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.LancesRoom.LanceScript",
+  "seconds": 14.4,
+  "error": null,
+  "status": "not entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": false,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": false,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "entered: script labels seen: none",
+   "target-label: LanceScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "completed: the script was still running or never began before the capture ended",
+   "expected-actors: not seen: LANCESROOM_MARY (SPRITE_MARY), LANCESROOM_OAK (SPRITE_OAK)",
+   "prerequisites: unresolved conditions (not staged): readvar VAR_BADGES"
+  ],
+  "attempts": 2,
+  "frames": 6359,
+  "findings": [],
+  "explained": [],
+  "unresolved": [
+   "readvar VAR_BADGES"
+  ],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 335,
+  "label": "LanceScript",
+  "file": "maps/LancesRoom.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 328
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.LightningIslandRoof.LightningIslandBeacon",
-  "seconds": 4.4,
+  "seconds": 4.2,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3903,8 +4914,92 @@
   "reviewed": false
  },
  {
+  "id": "src.MahoganyMart1F.MahoganyMart1FLanceUncoversStairsScene",
+  "seconds": 9.7,
+  "error": null,
+  "status": "not entered",
+  "tier": "map-arrival",
+  "checks": {
+   "entered": false,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": false,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "entered: script labels seen: none",
+   "target-label: MahoganyMart1FLanceUncoversStairsScene did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "completed: the script was still running or never began before the capture ended",
+   "expected-actors: not seen: MAHOGANYMART1F_BLACK_BELT (SPRITE_BLACK_BELT)",
+   "prerequisites: unresolved conditions (not staged): no static route from the top of MahoganyMart1FLanceUncoversStairsScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "attempts": 1,
+  "frames": 6394,
+  "findings": [],
+  "explained": [],
+  "unresolved": [
+   "no static route from the top of MahoganyMart1FLanceUncoversStairsScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "conditions": 4,
+  "injected": 8,
+  "gameplay_inputs": 334,
+  "label": "MahoganyMart1FLanceUncoversStairsScene",
+  "file": "maps/MahoganyMart1F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 41
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.MountMoonSquare.ClefairyDance",
+  "seconds": 15.2,
+  "error": null,
+  "status": "entered",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: MOUNTMOONSQUARE_CLEFAIRY1 (SPRITE_CLEFAIRY), MOUNTMOONSQUARE_CLEFAIRY2 (SPRITE_CLEFAIRY), MOUNTMOONSQUARE_ROCK (SPRITE_N64)"
+  ],
+  "attempts": 2,
+  "frames": 6345,
+  "findings": [],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 0,
+  "injected": 3,
+  "gameplay_inputs": 335,
+  "label": "ClefairyDance",
+  "file": "maps/MountMoonSquare.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 46
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.OaksLab.Oak",
-  "seconds": 6.0,
+  "seconds": 5.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3941,8 +5036,52 @@
   "reviewed": false
  },
  {
+  "id": "src.OlivinePort.OlivinePortWalkUpToShipScript",
+  "seconds": 4.7,
+  "error": null,
+  "status": "not entered",
+  "tier": "step-on",
+  "checks": {
+   "entered": false,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": false,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "entered: script labels seen: ChangeDirectionScript, _DeleterNoComeAgainText, JumpTextFacePlayerScript, JumpTextScript, JumpOpenedTextScript",
+   "target-label: OlivinePortWalkUpToShipScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "completed: the script was still running or never began before the capture ended",
+   "prerequisites: unresolved conditions (not staged): readvar VAR_WEEKDAY"
+  ],
+  "attempts": 2,
+  "frames": 462,
+  "findings": [],
+  "explained": [],
+  "unresolved": [
+   "readvar VAR_WEEKDAY"
+  ],
+  "conditions": 4,
+  "injected": 8,
+  "gameplay_inputs": 8,
+  "label": "OlivinePortWalkUpToShipScript",
+  "file": "maps/OlivinePort.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 54
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.PalletTown.CameoAshScript",
-  "seconds": 8.2,
+  "seconds": 7.6,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -4036,7 +5175,7 @@
  },
  {
   "id": "src.RockyBeach.OrangeCrewDannyScript",
-  "seconds": 7.8,
+  "seconds": 6.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4119,8 +5258,102 @@
   "reviewed": false
  },
  {
-  "id": "src.RuinsOfAlphInnerChamber.HaleStatueScript",
+  "id": "src.Route10North.Route10NorthLawrenceEncounter2Script",
   "seconds": 6.2,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "target-label: Route10NorthLawrenceEncounter2Script did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: ROUTE10_LAWRENCE (SPRITE_LAWRENCE)",
+   "prerequisites: unresolved conditions (not staged): iftruefwd; readvar VAR_FACING"
+  ],
+  "attempts": 1,
+  "frames": 2198,
+  "findings": [
+   "player-not-visible"
+  ],
+  "explained": [],
+  "unresolved": [
+   "iftruefwd",
+   "readvar VAR_FACING"
+  ],
+  "conditions": 6,
+  "injected": 10,
+  "gameplay_inputs": 105,
+  "label": "Route10NorthLawrenceEncounter2Script",
+  "file": "maps/Route10North.asm",
+  "priority": {
+   "legendary": [
+    "ZAPDOS"
+   ],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 59
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.Route22Past.Route22PastSilverGiovanniScene",
+  "seconds": 10.0,
+  "error": null,
+  "status": "not entered",
+  "tier": "map-arrival",
+  "checks": {
+   "entered": false,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": false,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "entered: script labels seen: none",
+   "target-label: Route22PastSilverGiovanniScene did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "completed: the script was still running or never began before the capture ended",
+   "prerequisites: unresolved conditions (not staged): no static route from the top of Route22PastSilverGiovanniScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "attempts": 1,
+  "frames": 6394,
+  "findings": [],
+  "explained": [],
+  "unresolved": [
+   "no static route from the top of Route22PastSilverGiovanniScene to its first scene command (menus, answers or return values decide it)"
+  ],
+  "conditions": 0,
+  "injected": 3,
+  "gameplay_inputs": 334,
+  "label": "Route22PastSilverGiovanniScene",
+  "file": "maps/Route22Past.asm",
+  "priority": {
+   "legendary": [
+    "CELEBI"
+   ],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 78
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.RuinsOfAlphInnerChamber.HaleStatueScript",
+  "seconds": 5.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4165,7 +5398,7 @@
  },
  {
   "id": "src.RuinsOfAlphResearchCenter.RuinsOfAlphResearchCenterMollyScript",
-  "seconds": 7.2,
+  "seconds": 6.7,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4211,8 +5444,54 @@
   "reviewed": false
  },
  {
+  "id": "src.SeafoamIslandsB4F.SeafoamIslandsB4FLawrenceEncounterScript",
+  "seconds": 5.9,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "target-label: SeafoamIslandsB4FLawrenceEncounterScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: SEAFOAMISLANDSB4F_LAWRENCE_SURF (SPRITE_LAPRAS), SEAFOAMISLANDSB4F_LAWRENCE (SPRITE_LAWRENCE)",
+   "prerequisites: unresolved conditions (not staged): iftruefwd; readvar VAR_FACING"
+  ],
+  "attempts": 1,
+  "frames": 1858,
+  "findings": [
+   "player-not-visible"
+  ],
+  "explained": [],
+  "unresolved": [
+   "iftruefwd",
+   "readvar VAR_FACING"
+  ],
+  "conditions": 4,
+  "injected": 8,
+  "gameplay_inputs": 86,
+  "label": "SeafoamIslandsB4FLawrenceEncounterScript",
+  "file": "maps/SeafoamIslandsB4F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 67
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.ShamoutiHouse.OrangeLeagueDrakeScript",
-  "seconds": 7.7,
+  "seconds": 7.1,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4256,7 +5535,7 @@
  },
  {
   "id": "src.ShamoutiShrineRuins.ShamoutiShrineKeeper",
-  "seconds": 4.7,
+  "seconds": 5.1,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4296,7 +5575,7 @@
  },
  {
   "id": "src.ShamoutiShrineRuins.ShamoutiShrineRuinsLawrenceScript",
-  "seconds": 5.2,
+  "seconds": 4.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -4335,7 +5614,7 @@
  },
  {
   "id": "src.SlowpokeWellPast.WellPastCelebiScript",
-  "seconds": 4.3,
+  "seconds": 4.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4373,7 +5652,7 @@
  },
  {
   "id": "src.SlowpokeWellPast.WellPastShaftScript",
-  "seconds": 4.4,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4408,8 +5687,139 @@
   "reviewed": false
  },
  {
+  "id": "src.TeamRocketBaseB2F.RocketBaseBossFScript",
+  "seconds": 7.7,
+  "error": null,
+  "status": "entered",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "expected-actors: not seen: TEAMROCKETBASEB2F_ROCKET1 (SPRITE_ROCKET), TEAMROCKETBASEB2F_ROCKET2 (SPRITE_ROCKET), TEAMROCKETBASEB2F_ROCKET3 (SPRITE_ROCKET)"
+  ],
+  "attempts": 1,
+  "frames": 3300,
+  "findings": [
+   "follower-absent",
+   "follower-overlaps-npc",
+   "player-not-visible"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 3,
+  "injected": 7,
+  "gameplay_inputs": 167,
+  "label": "RocketBaseBossFScript",
+  "file": "maps/TeamRocketBaseB2F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 62
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.TinTower1F.TinTower1FSuicuneBattleScript",
+  "seconds": 10.3,
+  "error": null,
+  "status": "not entered",
+  "tier": "map-arrival",
+  "checks": {
+   "entered": false,
+   "target-label": false,
+   "scene-commands": false,
+   "completed": false,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "entered: script labels seen: none",
+   "target-label: TinTower1FSuicuneBattleScript did not run (a trigger earlier in the chain did, or nothing did)",
+   "scene-commands: no scene commands, and no actor moved",
+   "completed: the script was still running or never began before the capture ended",
+   "expected-actors: not seen: TINTOWER1F_EUSINE (SPRITE_EUSINE), TINTOWER1F_SAGE1 (SPRITE_ELDER), TINTOWER1F_SAGE2 (SPRITE_ELDER), TINTOWER1F_SAGE3 (SPRITE_ELDER)"
+  ],
+  "attempts": 1,
+  "frames": 6394,
+  "findings": [],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 0,
+  "injected": 4,
+  "gameplay_inputs": 334,
+  "label": "TinTower1FSuicuneBattleScript",
+  "file": "maps/TinTower1F.asm",
+  "priority": {
+   "legendary": [
+    "ENTEI",
+    "RAIKOU",
+    "SUICUNE"
+   ],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 94
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.TrainerHouseB1F.TrainerHouseReceptionistScript",
+  "seconds": 6.5,
+  "error": null,
+  "status": "validated",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "prerequisites: unresolved conditions (not staged): checkflag ENGINE_FOUGHT_IN_TRAINER_HALL_TODAY"
+  ],
+  "attempts": 1,
+  "frames": 2886,
+  "findings": [
+   "follower-absent",
+   "player-not-visible"
+  ],
+  "explained": [],
+  "unresolved": [
+   "checkflag ENGINE_FOUGHT_IN_TRAINER_HALL_TODAY"
+  ],
+  "conditions": 0,
+  "injected": 3,
+  "gameplay_inputs": 144,
+  "label": "TrainerHouseReceptionistScript",
+  "file": "maps/TrainerHouseB1F.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 69
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.ValenciaHouse.OrangeCrewLuanaScript",
-  "seconds": 8.8,
+  "seconds": 10.2,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -4450,8 +5860,127 @@
   "reviewed": false
  },
  {
+  "id": "src.VermilionCity.LawrenceIntroScript",
+  "seconds": 6.1,
+  "error": null,
+  "status": "entered",
+  "tier": "map-arrival",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": false,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved",
+   "expected-actors: not seen: VERMILIONCITY_LAWRENCE (SPRITE_LAWRENCE)"
+  ],
+  "attempts": 1,
+  "frames": 1796,
+  "findings": [
+   "screen-flash"
+  ],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 1,
+  "injected": 5,
+  "gameplay_inputs": 60,
+  "label": "LawrenceIntroScript",
+  "file": "maps/VermilionCity.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 30
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.VermilionPort.VermilionPortWalkUpToShipScript",
+  "seconds": 4.9,
+  "error": null,
+  "status": "validated",
+  "tier": "step-on",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": false
+  },
+  "failed": [
+   "prerequisites: unresolved conditions (not staged): readvar VAR_WEEKDAY"
+  ],
+  "attempts": 1,
+  "frames": 738,
+  "findings": [],
+  "explained": [],
+  "unresolved": [
+   "readvar VAR_WEEKDAY"
+  ],
+  "conditions": 2,
+  "injected": 6,
+  "gameplay_inputs": 24,
+  "label": "VermilionPortWalkUpToShipScript",
+  "file": "maps/VermilionPort.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 51
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
+  "id": "src.VioletCity.VioletCityEarlScript",
+  "seconds": 5.0,
+  "error": null,
+  "status": "entered",
+  "tier": "interaction",
+  "checks": {
+   "entered": true,
+   "target-label": true,
+   "scene-commands": false,
+   "completed": true,
+   "expected-actors": true,
+   "no-battle": true,
+   "prerequisites": true
+  },
+  "failed": [
+   "scene-commands: no scene commands, and no actor moved"
+  ],
+  "attempts": 1,
+  "frames": 474,
+  "findings": [],
+  "explained": [],
+  "unresolved": [],
+  "conditions": 2,
+  "injected": 6,
+  "gameplay_inputs": 9,
+  "label": "VioletCityEarlScript",
+  "file": "maps/VioletCity.asm",
+  "priority": {
+   "legendary": [],
+   "scene_commands": 0,
+   "spectacle": [],
+   "ledger_mentions": 0,
+   "lines": 38
+  },
+  "authored": false,
+  "reviewed": false
+ },
+ {
   "id": "src.WarmBeach.OrangeCrewCissyScript",
-  "seconds": 6.8,
+  "seconds": 7.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4492,7 +6021,7 @@
  },
  {
   "id": "src.WellHillPast.WellHillCelebiScript",
-  "seconds": 4.7,
+  "seconds": 4.2,
   "error": null,
   "status": "validated",
   "tier": "interaction",

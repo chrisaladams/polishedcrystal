@@ -23,17 +23,21 @@ def discover():
             if not fn.endswith('.asm'):
                 continue
             path = os.path.join(d, fn)
-            label, start, cmds = None, 0, set()
+            label, start, cmds, moves = None, 0, set(), 0
             for n, line in enumerate(open(os.path.join(ROOT, path), encoding='utf-8', errors='replace'), 1):
                 m = LABEL.match(line)
                 if m:
                     if label and cmds:
                         out.append(dict(label=label, file=path, line=start, commands=sorted(cmds)))
-                    label, start, cmds = m.group(1), n, set()
+                    label, start, cmds, moves = m.group(1), n, set(), 0
                     continue
                 s = SCENE.match(line)
                 if s:
                     cmds.add(s.group(1))
+                elif re.match(r'^\s*applymovement\b', line):
+                    moves += 1
+                    if moves >= 4:
+                        cmds.add('applymovement')            # a movement set piece with no scene command
             if label and cmds:
                 out.append(dict(label=label, file=path, line=start, commands=sorted(cmds)))
     return out
