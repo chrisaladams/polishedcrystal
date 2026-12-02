@@ -816,6 +816,8 @@ wFlightPals:: ds 4 ; the four sprite palette slots borrowed
 wFlightSavedPals:: ds 64 ; their own colors (target and displayed), given back at the end
 wFlightHide:: dw ; which object structs were made invisible
 wFlightPrevCol:: db
+wFlightCellPtr:: dw ; the next arch cell to put on the BG map
+wFlightCellsLeft:: db
 wFlightCount:: dw
 wFlightTmp:: db
 wFlightTmp2:: db

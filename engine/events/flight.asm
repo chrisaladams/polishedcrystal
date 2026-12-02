@@ -19,8 +19,13 @@ CinematicFlight::
 	ld [wFlightCount], a
 	ld a, HIGH(FLIGHT_FRAMES)
 	ld [wFlightCount + 1], a
-	ld a, 20
-	ld [wFlightPrevCol], a
+	ld hl, RainbowCells
+	ld a, l
+	ld [wFlightCellPtr], a
+	ld a, h
+	ld [wFlightCellPtr + 1], a
+	ld a, RAINBOW_CELL_COUNT
+	ld [wFlightCellsLeft], a
 .frame
 	push hl
 	call FlightDrawFrame
@@ -563,22 +568,7 @@ FlightClearOAM:
 FlightAfterFrame:
 ; the rainbow's new columns and the frame's sounds (wFlightCur)
 	ld a, [wFlightCur + 6]
-	ld b, a
-	ld a, [wFlightPrevCol]
-	cp b
-	jr z, .no_columns
-	jr c, .no_columns
-.column
-	dec a
-	push af
-	push bc
-	call FlightRainbowColumn
-	pop bc
-	pop af
-	cp b
-	jr nz, .column
-	ld a, b
-	ld [wFlightPrevCol], a
+	call FlightRainbowTo
 .no_columns
 	ld a, [wFlightCur + 7]
 	and a
@@ -623,28 +613,36 @@ FlightAfterFrame:
 FlightCryData:
 	dp HO_OH, PLAIN_FORM
 
-FlightRainbowColumn:
-; a = the screen column (0 to 19): the arch's tiles in it (the same cells the Route 29 map shows for the rest of the day)
+FlightRainbowTo:
+; a = the leftmost screen column the arch has reached (20 = none yet): every cell of the arch (RainbowCells, rightmost first) at or right of it that is not
+; yet on the BG map is written, from the pointer on. Few cells a frame, so they all land inside the VBlank that has just begun.
 	ldh [hMathBuffer], a
-	ld hl, RainbowCells
-	ld a, RAINBOW_CELL_COUNT
-	ldh [hMathBuffer + 1], a
+	ld hl, wFlightCellPtr
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
 .loop
+	ld a, [wFlightCellsLeft]
+	and a
+	ret z
+	ldh a, [hMathBuffer]
+	ld b, a
+	ld a, [hl] ; the cell's column
+	cp b
+	jr c, .done ; (further left than the arch has got)
+	ld c, a
+	ld a, [wFlightCellsLeft]
+	dec a
+	ld [wFlightCellsLeft], a
+	inc hl
 	ld a, [hli]
-	ld c, a ; the cell's column
-	ld a, [hli]
-	ld b, a ; its canvas row
+	sub RAINBOW_CANVAS_ROW0
+	jr c, .skip ; (above the screen)
+	ld b, a
 	ld a, [hli]
 	ld d, a ; tile
-	ld a, [hli]
-	ld e, a ; attributes
-	ldh a, [hMathBuffer]
-	cp c
-	jr nz, .next
-	ld a, b
-	sub RAINBOW_CANVAS_ROW0
-	jr c, .next ; above the screen
-	ld b, a
+	ld e, [hl] ; attributes
+	inc hl
 	push hl
 	push de
 	call FlightBGAddress
@@ -656,11 +654,16 @@ FlightRainbowColumn:
 	xor a
 	ldh [rVBK], a
 	pop hl
-.next
-	ldh a, [hMathBuffer + 1]
-	dec a
-	ldh [hMathBuffer + 1], a
-	jr nz, .loop
+	jr .loop
+.skip
+	inc hl
+	inc hl
+	jr .loop
+.done
+	ld a, l
+	ld [wFlightCellPtr], a
+	ld a, h
+	ld [wFlightCellPtr + 1], a
 	ret
 
 FlightBGAddress:

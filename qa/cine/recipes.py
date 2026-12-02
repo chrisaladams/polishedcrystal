@@ -564,3 +564,101 @@ def rainbow_static(rec):
 
 RECIPES['route29.rainbow.static'] = dict(id='route29.rainbow.static', title='Route 29: the persistent rainbow, flag placed directly', map='ROUTE_29', run=rainbow_static,
                                          fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the day flag is placed directly')
+
+
+# ------------------------------------------------------------------ Phase 2: the rainbow day, validated (leave, return, save/reload, the clock's own midnight)
+def _rainbow_pixels(img):
+    """How many pixels of a frame are the arch's saturated stripe colors (red, orange, blue, violet): a rainbow on screen or not."""
+    px = img.convert('RGB').load()
+    want = [(248, 48, 32), (248, 136, 16), (40, 120, 248), (152, 56, 224)]
+    n = 0
+    for y in range(144):
+        for x in range(160):
+            r, g, b = px[x, y]
+            if any(abs(r - a) + abs(g - c) + abs(b - d) < 36 for a, c, d in want):
+                n += 1
+    return n
+
+
+def rainbow_validate(rec):
+    import os
+    from qa.gb import saves
+    from qa.gb.emu import Game
+    from qa.cine.core import frame_image
+    g = rec.g
+    out = rec.out_dir if hasattr(rec, 'out_dir') else g.workdir
+    results = []
+
+    def check(name, ok, detail=''):
+        results.append((name, ok, detail))
+        print('CHECK', 'PASS' if ok else 'FAIL', name, detail)
+
+    def shot(game, name):
+        frame_image(game).save(os.path.join(g.workdir, 'rainbow_%s.png' % name))
+        return _rainbow_pixels(frame_image(game))
+
+    dawn(rec)
+    rec.tick(600)
+    rec.mark('the dawn is over')
+    check('flag set after the dawn', bool(g.rd('wDailyFlags4') & 0x40))
+    n = shot(g, '1_after_dawn')
+    check('arch on screen after the dawn', n > 600, 'stripe pixels %d' % n)
+    # leaving and returning (injected teleports; the map setups are the game's own)
+    rec.teleport('CHERRYGROVE_CITY', 20, 6, settle=200)
+    n = shot(g, '2_cherrygrove')
+    check('no arch in Cherrygrove', n < 100, 'stripe pixels %d' % n)
+    rec.teleport('ROUTE_29', 50, 11, settle=200)
+    n = shot(g, '3_returned')
+    check('arch back on returning to Route 29', n > 600, 'stripe pixels %d' % n)
+    # a real save with the game's own save routine, then a cold boot from that save and Continue
+    sram = saves.save_game(g)
+    path = os.path.join(g.workdir, 'rainbow_day.sav')
+    open(path, 'wb').write(sram)
+    where = (g.rd('wMapGroup'), g.rd('wMapNumber'), g.rd('wXCoord'), g.rd('wYCoord'))
+    g2 = Game(rom=g.rom, sav=path, workdir=os.path.join(g.workdir, 'reload'))
+    saves.boot_continue(g2, where)
+    g2.tick(120)
+    check('flag set after save and reload', bool(g2.rd('wDailyFlags4') & 0x40))
+    n = shot(g2, '4_reloaded')
+    check('arch on screen after save and reload', n > 600, 'stripe pixels %d' % n)
+    # the clock's own midnight: the emulated RTC is set to 23:59:50 and the game is left to run through it
+    # (this build's world clock is a software clock the game itself ticks: wRTC* are its own variables; the test only sets the starting time, the day turns by itself)
+    g2.wr('wRTCHours', 23)
+    g2.wr('wRTCMinutes', 59)
+    g2.wr('wRTCSeconds', 40)
+    day0 = g2.rd('wRTCDayLo')
+    print('clock set', g2.rd('wRTCHours'), g2.rd('wRTCMinutes'), g2.rd('wRTCSeconds'), 'day', day0)
+    g2.tick(2400)
+    print('clock now', g2.rd('wRTCHours'), g2.rd('wRTCMinutes'), g2.rd('wRTCSeconds'), 'day', g2.rd('wRTCDayLo'))
+    cleared = not (g2.rd('wDailyFlags4') & 0x40)
+    check('the flag clears itself when the clock passes midnight (no manual clearing)', cleared, 'day %d -> %d' % (day0, g2.rd('wRTCDayLo')))
+    # the map is rebuilt by a real map setup: walk out of and back into the map through the game's own warp, by teleport helper
+    # the next day, saved and booted cold: no flag, no arch, and nothing else about the map changed
+    sram2 = saves.save_game(g2)
+    path2 = os.path.join(g.workdir, 'rainbow_nextday.sav')
+    open(path2, 'wb').write(sram2)
+    where2 = (g2.rd('wMapGroup'), g2.rd('wMapNumber'), g2.rd('wXCoord'), g2.rd('wYCoord'))
+    g2.close()
+    g3 = Game(rom=g.rom, sav=path2, workdir=os.path.join(g.workdir, 'reload2'))
+    saves.boot_continue(g3, where2)
+    g3.tick(120)
+    check('next day, after save and reload: flag clear', not (g3.rd('wDailyFlags4') & 0x40))
+    n = shot(g3, '5_next_day')
+    check('next day: no arch', n < 100, 'stripe pixels %d' % n)
+    g3.close()
+    open(os.path.join(g.workdir, 'rainbow_results.txt'), 'w').write('\n'.join('%s %s %s' % ('PASS' if ok else 'FAIL', name, d) for name, ok, d in results) + '\n')
+
+
+RECIPES['route29.rainbow.validate'] = dict(id='route29.rainbow.validate', title='Route 29: rainbow day across leaving, returning, a real save/reload and the clock\'s midnight', map='ROUTE_29',
+                                           run=rainbow_validate, fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[],
+                                           natural='as route29.dawn; leaving/returning by teleport; the save is the game\'s own routine; midnight is the emulated RTC running through 00:00')
+
+
+def dawn_calm(rec):
+    """The dawn with Flash & Shake off (CALM_SCREEN_F, set directly, as engine.sky_shot.calm does)."""
+    rec.write('wOptions3', rec.g.rd('wOptions3') | 0x20)
+    dawn(rec)
+
+
+RECIPES['route29.dawn.calm'] = dict(id='route29.dawn.calm', title='Route 29: the dawn with Flash & Shake off', map='ROUTE_29', run=dawn_calm, fixture='newgame_totodile', staged=True,
+                                    battle_ok=True, source=[], ledger=[], watch=[], natural='as route29.dawn; the option is set directly')

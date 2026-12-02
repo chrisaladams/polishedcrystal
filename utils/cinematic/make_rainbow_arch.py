@@ -134,8 +134,8 @@ for vid, mt, at, co in metas:
 out += ['', 'RainbowTileGFX: ; 2bpp']
 for pal, data in tiles:
     out.append('\tdb ' + ', '.join('$%02x' % b for b in data))
-out += ['', 'RainbowCells: ; sorted by column: column, canvas row, tile id, BG attributes (the flight forms the same arch on the screen)']
-for (c, r) in sorted(cells):
+out += ['', 'RainbowCells: ; sorted by column, the rightmost first: column, canvas row, tile id, BG attributes (the flight forms the same arch on the screen)']
+for (c, r) in sorted(cells, key=lambda k: (-k[0], k[1])):
     ti, fl = cells[(c, r)]
     out.append('\tdb %d, %d, $%02x, $%02x' % (c, r, BANK1_FIRST + ti, 0x08 | PAL_BG[tiles[ti][0]] | (0x20 if fl else 0)))
 open('data/events/rainbow_arch.asm', 'w').write('\n'.join(out) + '\n')
