@@ -78,19 +78,36 @@ BottleCheck:
 	iffalsefwd .More
 	advflagcheck ADVF_BOTTLE_3
 	iffalsefwd .More
-	; all three: Lyra arrives, reads them aloud, and races to the rock
-	scene_place 13, 2, 0
-	appear 13
+	; all three: Lyra runs in from the right, reads them aloud, and races to the rock
+	scene_enter 13, RIGHT
+	turnobject 13, LEFT
+	showemote EMOTE_SHOCK, 13, 15 ; she sees what's in the player's hands
 	showtext BottleLyraText1
 	showtext BottleLyraText2
 	showtext BottleLyraText3
-	disappear 13
-	moveobject 13, 21, 13
-	pause 20
-	appear 13
+	; "Race you to it!": the player turns to watch her go, and smiles
+	turnobject PLAYER, RIGHT
+	pause 8
+	applymovement 13, BottleLyraRaceMovement
+	pause 10
+	showemote EMOTE_HAPPY, PLAYER, 20
 	advflagset ADVF_BOTTLE_LYRA
 .More:
 	end
+
+BottleLyraRaceMovement:
+; from beside the player at (15, 10) to the rock at (21, 13): the shore is
+; water under y 12 until x 20, so along the path first, then down
+	run_step_right
+	run_step_right
+	run_step_right
+	run_step_right
+	run_step_right
+	run_step_right
+	run_step_down
+	run_step_down
+	run_step_down
+	step_end
 
 BottleLyraGapFar:
 	faceplayer
