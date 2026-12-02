@@ -114,6 +114,45 @@ DropStaleFollowLink:
 	res HIGH_PRIORITY_F, [hl]
 	ret
 
+SpawnFollowerBehind::
+; Map setup command for a map connection (Link Edition): the follower walks in
+; right behind the player instead of reappearing under them two steps later.
+; It is created on the tile the player came from (the tile the player faces
+; away from), in view, and StartFollow queues its first step onto the player's
+; tile as it does for a cutscene's follow, so it moves off with the player's
+; next step and the chain carries on as before the crossing.
+	xor a
+	ld [wFollowerPending], a
+	call RemoveFollower
+	call CanHaveFollower
+	jr c, DropStaleFollowLink
+	ld a, [wPlayerMapX]
+	ld d, a
+	ld a, [wPlayerMapY]
+	ld e, a
+	ld a, [wPlayerDirection]
+	and %1100
+	cp OW_UP
+	jr z, .facing_up
+	cp OW_LEFT
+	jr z, .facing_left
+	cp OW_RIGHT
+	jr z, .facing_right
+	dec e ; facing down: it is north of the player
+	jr .place
+.facing_up
+	inc e
+	jr .place
+.facing_left
+	inc d
+	jr .place
+.facing_right
+	dec d
+.place
+	; It stays hidden (as SpawnFollower leaves it) until the player's next step queues one for it: that step shows it, with its palette loaded
+	; once the map's are settled (GetFollowerNextMovementByte). Shown at once, its palette cycled through colours that weren't its own.
+	jmp SpawnFollowerAtDE
+
 RemoveFollower::
 ; Delete the follower, if there is one.
 	ld a, FOLLOWER_OBJECT

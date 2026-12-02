@@ -121,6 +121,9 @@ def slice0_dawn_scene_feather_and_notes(ctx):
     Book's pages work; the scene stays inside the sprite limits and leaves the screen as it found it."""
     g = new_game(ctx)
     g.wr('wRoute29SceneID', 1)                                  # INJECTED: the tutorial is next
+    # INJECTED: Lyra is on the road. Elm's Lab clears EVENT_LYRA_ROUTE_29 (maps/ElmsLab.asm); without it she is never there and this test
+    # used to run the whole tutorial and dawn without her (ledger L86).
+    saves.set_event(g, 'EVENT_LYRA_ROUTE_29', False)
     F.teleport(g, *map_ids('ROUTE_29'), 55, 9, settle=120)
     ctx.expect(not flag(g, 0) and counter(g, 0) == 0, 'a new game starts without the dawn or the feather')
     F.teleport(g, *map_ids('ROUTE_29'), 50, 9, settle=120)
@@ -130,7 +133,9 @@ def slice0_dawn_scene_feather_and_notes(ctx):
     lag = LagMeter(g)
     g.press('left', 16, 4)
     g.press('left', 16, 4)
-    ok = mash(g, 8000, watch, until=lambda g: flag(g, 0) and g.rd('wScriptRunning') == 0)
+    lyra_seen = []
+    ok = mash(g, 8000, watch, until=lambda g: (lyra_seen.append(bool(objects_of(g, 'SPRITE_LYRA'))) or True) and flag(g, 0) and g.rd('wScriptRunning') == 0)
+    ctx.expect(any(lyra_seen), 'Lyra was never on screen during the tutorial and dawn (EVENT_LYRA_ROUTE_29 must be clear for her part of the scene)')
     g.tick(120)
     ctx.expect(ok, 'the dawn scene never finished')
     ctx.note('sprites on screen at most %d of 40, on one scanline at most %d of 10 (%d samples); %d of %d frames missed (%.1f%%)' % (watch.max_sprites, watch.max_line, watch.samples, lag.lag, lag.frames, lag.percent))

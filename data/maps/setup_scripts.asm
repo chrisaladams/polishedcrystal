@@ -105,7 +105,7 @@ MapSetupScript_Connection:
 	mapsetup DecompressMetatiles
 	mapsetup DisableDynPalUpdates
 	mapsetup LoadMapObjects_Connection
-	mapsetup SpawnFollower
+	mapsetup SpawnFollowerBehind
 	mapsetup SpawnWildMons
 	mapsetup FadeToMapMusic
 	mapsetup LoadMapPalettes

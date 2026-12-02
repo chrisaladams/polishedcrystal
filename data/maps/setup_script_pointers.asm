@@ -65,3 +65,4 @@ MapSetupCommands:
 	add_mapsetup ClearSavedObjPals ; 3a
 	add_mapsetup SpawnFollower ; 3b
 	add_mapsetup SpawnWildMons ; 3c
+	add_mapsetup SpawnFollowerBehind ; 3d
