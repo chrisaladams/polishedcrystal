@@ -90,7 +90,106 @@ Pokémon in the last struct would work only by design luck and would block every
    habitat choice and shiny logic are untouched.
 6. **Menus and icons** keep the existing 16x16 mini/icon for large Pokémon (cropping or scaling would degrade the art).
 
-## Not done, and what each needs
+## Charizard prototype: implemented (checkpoint, emulator evidence only)
+
+Owner approvals applied: adjacent VRAM slot reservation, Charizard's airborne pose as its normal overworld movement
+(Pokémon need not walk; flyers may fly or hover when the art supports it). No purchased art is committed: the strip and the
+facing data are generated into git-ignored paths by `utils/followers/anima/make_large.py` and enabled by the Makefile only when
+`gfx/followers_large_private/*.png` exists (`-DLARGE_FOLLOWERS`). A checkout without them builds the ordinary game: empty
+stand-ins satisfy the dependency scan and `IsLargeSpecies` is false. **A ROM built with the overlay must not be published.**
+
+### Architecture as built
+
+- **Deviation from the proposal, reported:** the prototype does not stream per direction. All four directions (stand 36
+  tiles, walk 36 tiles) stay resident in object structs 10-12 (VRAM1 tiles 24-59 and 88-123, the 36 tiles fit the 12-per-struct
+  layout exactly). A direction change therefore rewrites no VRAM and cannot show a half-updated sprite: atomic by construction.
+  The load itself (`LoadLargeActorGFX`) uses the blocking `Request2bpp`, so the object is first drawn only after all 72 tiles are
+  in place. Streaming stays an optimisation for blocks that do not fit (its cost is quantified below).
+- `engine/overworld/large_actor.asm`: `LargeObjectPlan` (called from `CopyObjectStruct`), `LeadIsLarge`, `LargeLoadWanted`,
+  `LoadLargeActorGFX`, `LargeWildMayActivate`. `OBJECT_FLAGS2` bit 7 (`LARGE_ACTOR`, previously unused) marks struct 10 and is cleared
+  with the struct, so no free-point hooks are needed. Two WRAM0 bytes (`wLargePlan`, `wLargeSearchLimit`); no save change.
+- `InitSprite` translates the follower/wild step facings 0-15 of a flagged struct to `FACING_LARGE_0..15` (generated tables in the
+  same bank; right = mirrored left via `OAM_XFLIP`, bottom row `RELATIVE_ATTRIBUTES` for grass priority) and culls by the real
+  extent (up to 32x32 around the 16x16 cell) instead of 16x16. Art is anchored bottom-centre on the logical cell; logical collision
+  stays one cell.
+- Reservation: while the lead is a large species and a follower is due (`CanHaveFollower`), ordinary objects use structs 1-9 only,
+  so the follower always gets its block (priority over optional wild activation). A large wild takes the block only when no large
+  follower exists or is due; otherwise it stays dormant (`LARGE_PLAN_REFUSE`, existing failure semantics keep the record). If the
+  block is taken when a follower spawns, the follower falls back to its 16x16 sprite.
+- Admission (`wild_presence.asm`): `AdjustForLarge` counts a large actor at its widest facing (16 entries), not the current pose,
+  and counts resident wilds as full bodies (map-entry bursts are admitted before anything is drawn); `LargeWildOAMRoom` and
+  `CheckDormantLargeRoom` use a 16-entry body for a large candidate and keep a refused large record from being retried first every
+  step. Nothing changes when no large actor is out or due (small-Pokémon path unchanged). Six active slots and sixteen dormant
+  records are untouched.
+- Menu icons, palettes and `GetFollowerWalkingSprite` data are unchanged.
+
+### Measured (PyBoy 2.9.0, CGB; `python3 -m qa.large_prototype walk|turns|battles|sameboy|clips`)
+
+Seventy-step random walks x three times of day, same seed and fixture, per scenario. Baseline = small follower (Pidgey) with the
+same ROM. `full` = draws dropped because shadow OAM was full (`InitSprites.full`).
+
+| Map / scenario | visible wilds (mean) | peak OAM | peak per scanline | full events |
+|---|---|---|---|---|
+| Route 29 small follower | 2.58 | 28 | 9 | 0 |
+| Route 29 Charizard follower | 1.79 | 40 | 10 | 0 |
+| Route 29 Charizard + wild Charizards offered | 1.40 | 40 | 8 | 0 |
+| Route 29 small follower + wild Charizards | 2.36 | 34 | 10 | 0 |
+| Route 36 small follower | 1.73 | 28 | 10 | 0 |
+| Route 36 Charizard follower | 1.38 | 40 | 10 | 0 |
+| Route 36 Charizard + wild Charizards offered | 1.24 | 38 | 10 | 0 |
+| Route 36 small follower + wild Charizards | 1.93 | 26 | 10 | 0 |
+| Ilex Forest (follower rare: the map fills the object slots) | 0.9-1.6 | 16-28 | 6 | 0 |
+
+- Zero scanlines over 10 and zero dropped draws in every scenario above. An earlier build that admitted wilds against the
+  current pose dropped 7-16 draws (80 with wild Charizards) on Routes 29/36; the widest-facing reservation removed them.
+- **Cost, stated plainly:** while a large follower is out, visible wild density falls about 30% on Route 29 and 20% on Route 36
+  (Charizard holds 16 of the 40 entries when it faces sideways). Density without a large actor is unchanged: the no-overlay and
+  small-follower runs match the baseline ROM (grass share 0.34-0.42 vs 0.39, visible mean 2.10 vs 2.07 over five timing variants).
+- Wild Charizard with a small follower: activates into struct 10, three fresh activations/battles/flees ran clean; with a Charizard
+  follower, offered wild Charizards stay dormant (never visible, no despawn of existing wilds; a refusal removes nothing).
+- Direction-change cost (48 alternating steps): VRAM requests 22 and tiles requested 264 for **both** a small and the Charizard
+  follower (the large follower adds none); frame lag 29 vs 31 of 1151 frames. If the block were streamed instead, each change would
+  queue 16 tiles (down/up: 8 standing + 8 walking) or up to 32 (sides), 256-512 bytes: small per change, but a back-and-forth
+  cycle of turns would repeat it every step and would need the "visually atomic" guard (draw the old pose until the copy
+  completes). The resident design avoids all of it at the price of three structs.
+- Battles before/after: Charizard follower with a wild Pidgey (battle, run, follower back, struct flag intact); small follower with
+  a wild Charizard (battle, run, block cleaned); Charizard + Charizard (second refused). Invariant "flag only on an owning
+  follower/wild" held on every frame.
+- SameBoy (CGB-E): same scripted zig-zag: peak OAM 26-28, peak 6-8 per scanline, zero full events, lag 2.5-6%; the large follower
+  was resident on all 192 samples. In the SameBoy wild-Charizard run the offered record happened not to activate (the planter
+  offers one at a time); the wild case is covered by the PyBoy runs above and the footage.
+- Existing suite on the overlay ROM (`qa/run.py regression`, PyBoy): see "Regression" below.
+
+### Regression
+
+Final full `qa/run.py regression` (PyBoy) on the overlay ROM at the checkpoint: **147 pass, 1 fail**. The failure is the statistical
+share in `test_wild_density.wild_density_land` (grass share on Route 36, needs >= 0.35 of a handful of samples). An earlier run
+of the same suite also failed `wild_density_habitats` (Water types by water, >= 0.5 of five). On the no-overlay ROM the same two
+tests fail the same way (the other wild tests pass). The shares measured on the **baseline ROM** across five timing variants were
+0.39 (grass) and 0.16 (shore), so these two thresholds are not stable even without this change (the baseline passes only by a
+lucky deterministic draw). They are reported, not "fixed" here; overall population means match the baseline.
+
+### Known limitations and recommendations
+
+- The side (airborne) view is 32 wide over a 16-wide logical cell: it visibly overlaps the player and adjacent NPCs/scenery
+  (one-cell collision kept as instructed). Recommend deciding whether the follower should draw behind the player (priority) and
+  whether side facings should shift a few pixels away from the player; footage `follower_turns` shows it.
+- Only one large actor at a time (the block is fixed at structs 10-12); NPC capacity drops from twelve to nine objects while one
+  is out; the Charizard follower is absent on maps whose own objects fill the follower slot (Ilex Forest) exactly as a small one is.
+- Palette is the existing shared Charizard pair (3 colours); the anime art has a richer body shading that the 2-bit sheet already
+  reduces. A per-species overworld palette is a separate decision.
+- A large follower swapped in via the menu while a wild large holds the block falls back to 16x16 until the next respawn.
+- Not measured: weather and map-connection crossings under large load beyond the existing suite, hardware (no physical console).
+- For the full migration: generalise `IsLargeSpecies` to the species table, allow wide-but-short (2-struct) and long (Gyarados-like)
+  classes in the same planner, make the block size per species (so small walkers keep structs free), and add real streaming only
+  for species that cannot be resident. Remaining sprite-block identification is still deferred.
+
+Reproduction: ROM hashes and fixtures are in the commit message trail; overlay ROM sha256 `bd84070d...` (private, not published).
+No-overlay builds at this checkpoint: default `58043058...`, Faithful `5ebbc420...` (baselines before the prototype: default
+`7680bfad...`, Faithful `786d3e42...`; free space 1,950,291 -> 1,949,752 bytes, +539 B). Footage and SameBoy screenshots are kept outside the
+repository (`/home/user/private_footage`).
+
+## Not done, and what each still needs (before the prototype)
 
 | Item | State |
 |---|---|
