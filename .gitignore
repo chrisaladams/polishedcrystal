@@ -92,3 +92,6 @@ qa/reports/validation/
 
 # Private follower art (purchased; its licence forbids redistribution)
 /gfx/followers_private/
+/gfx/followers_large_private/
+/data/sprites/large_private.asm
+/data/sprites/large_gfx_private.asm

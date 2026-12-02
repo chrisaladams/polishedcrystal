@@ -169,6 +169,15 @@ INCLUDE "engine/overworld/follower.asm"
 
 INCLUDE "gfx/followers.asm"
 
+INCLUDE "engine/overworld/large_actor.asm"
+
+IF DEF(LARGE_FOLLOWERS)
+	INCLUDE "data/sprites/large_gfx_private.asm"
+ELSE
+SECTION "Large Actor GFX", ROMX
+LargeActorGFX:: ds 1 ; no native-size art in this build
+ENDC
+
 
 SECTION "Friend Teams", ROMX
 

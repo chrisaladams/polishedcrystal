@@ -63,6 +63,22 @@ Facings:
 	dw FacingBigHoOh2         ; FACING_BIG_HO_OH_2
 	dw FacingBigLugia1        ; FACING_BIG_LUGIA_1
 	dw FacingBigLugia2        ; FACING_BIG_LUGIA_2
+	dw FacingLarge0         ; FACING_LARGE_0
+	dw FacingLarge1         ; FACING_LARGE_1
+	dw FacingLarge2         ; FACING_LARGE_2
+	dw FacingLarge3         ; FACING_LARGE_3
+	dw FacingLarge4         ; FACING_LARGE_4
+	dw FacingLarge5         ; FACING_LARGE_5
+	dw FacingLarge6         ; FACING_LARGE_6
+	dw FacingLarge7         ; FACING_LARGE_7
+	dw FacingLarge8         ; FACING_LARGE_8
+	dw FacingLarge9         ; FACING_LARGE_9
+	dw FacingLarge10         ; FACING_LARGE_10
+	dw FacingLarge11         ; FACING_LARGE_11
+	dw FacingLarge12         ; FACING_LARGE_12
+	dw FacingLarge13         ; FACING_LARGE_13
+	dw FacingLarge14         ; FACING_LARGE_14
+	dw FacingLarge15         ; FACING_LARGE_15
 	assert_table_length NUM_FACINGS
 	dw 0 ; end
 

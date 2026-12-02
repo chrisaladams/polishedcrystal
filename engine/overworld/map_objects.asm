@@ -1,4 +1,5 @@
 INCLUDE "data/sprites/facings.asm"
+INCLUDE "data/sprites/large.asm"
 
 DeleteMapObject::
 	push bc
@@ -3152,6 +3153,27 @@ InitSprites:
 	ld hl, OBJECT_FACING
 	add hl, bc
 	ld a, [hl]
+	; Link Edition: a native-size actor draws its own facing table, culled by
+	; its real extent (up to 32x32 around the 16x16 cell) instead of 16x16.
+	cp FACING_STEP_RIGHT_3 + 1
+	jr nc, .not_large
+	ld e, a
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	bit LARGE_ACTOR_F, [hl]
+	ld a, e
+	jr z, .not_large
+	ldh a, [hCurSpriteXPixel]
+	add 16
+	cp SCREEN_WIDTH_PX + 32
+	jr nc, .culled
+	ldh a, [hCurSpriteYPixel]
+	cp SCREEN_HEIGHT_PX + 48
+	jr nc, .culled
+	ld a, e
+	add FACING_LARGE_0
+	jr .draw
+.not_large
 	cp NUM_FACINGS
 	jr nc, .culled
 	; Walking facings use the same 16x16 extent for every object, including

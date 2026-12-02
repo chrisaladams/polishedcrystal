@@ -137,8 +137,27 @@ CopyObjectStruct::
 	and a
 	ret nz ; masked
 .unmasked
+	; Link Edition: a native-size Pokemon takes structs 10-12 together, and
+	; while one is out ordinary objects stay in structs 1-9.
+	push bc
+	farcall LargeObjectPlan
+	pop bc
+	ld a, [wLargePlan]
+	cp LARGE_PLAN_REFUSE
+	jr nz, .plan_ok
+	xor a
+	ld [wLargePlan], a
+	scf
+	ret
+.plan_ok
 	ld hl, wObjectStructs + OBJECT_LENGTH + OBJECT_MAP_OBJECT_INDEX
+	ld a, [wLargePlan]
+	cp LARGE_PLAN_LARGE
 	ld a, 1
+	jr nz, .start
+	ld hl, wObject10Struct + OBJECT_MAP_OBJECT_INDEX
+	ld a, FIRST_LARGE_STRUCT
+.start
 	ld de, OBJECT_LENGTH
 .loop
 	ldh [hObjectStructIndexBuffer], a
@@ -149,8 +168,13 @@ CopyObjectStruct::
 	add hl, de
 	ldh a, [hObjectStructIndexBuffer]
 	inc a
-	cp NUM_OBJECT_STRUCTS
+	push hl
+	ld hl, wLargeSearchLimit
+	cp [hl]
+	pop hl
 	jr nz, .loop
+	xor a
+	ld [wLargePlan], a
 	scf
 	ret ; overflow
 
@@ -159,6 +183,16 @@ CopyObjectStruct::
 	ld e, l
 	dec de
 	call CopyMapObjectToObjectStruct
+	ld a, [wLargePlan]
+	cp LARGE_PLAN_LARGE
+	jr nz, .not_large
+	ld hl, OBJECT_FLAGS2
+	add hl, de
+	set LARGE_ACTOR_F, [hl]
+	xor a
+	ld [wLargePlan], a
+.not_large
+	and a ; (a success is no carry: the plan check above left it set)
 	ld hl, wStateFlags
 	bit SCRIPTED_MOVEMENT_STATE_F, [hl]
 	ret z

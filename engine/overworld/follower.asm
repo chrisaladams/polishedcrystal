@@ -327,6 +327,10 @@ LoadFollowerSpriteGFX::
 LoadWalkingSpriteGFX:
 ; Put the walking sprite at wFollowerSpriteBank:wFollowerSpriteAddr in the
 ; tiles of the sprite being loaded (hUsedSpriteTile), and return carry.
+	farcall LargeLoadWanted
+	jr nc, .not_large
+	farjp LoadLargeActorGFX
+.not_large
 	call .Build
 	; copy the frames into the follower's tiles, as GetUsedSprite does
 	ldh a, [hUsedSpriteTile]

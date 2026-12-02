@@ -68,7 +68,7 @@ DEF OW_RIGHT EQU RIGHT << 2
 	shift_const BG_OFFSET      ; 4
 	shift_const FROZEN         ; 5
 	shift_const OFF_SCREEN     ; 6
-	const_skip                 ; 7 (unused)
+	shift_const LARGE_ACTOR    ; 7 (Link Edition: a native-size Pokemon spanning structs 10-12)
 
 ; object_struct OBJECT_PALETTE bit flags
 	const_def 4
@@ -450,6 +450,9 @@ DEF NUM_OBJECT_ACTIONS EQU const_value
 	const FACING_BIG_HO_OH_2        ; 3b
 	const FACING_BIG_LUGIA_1        ; 3c
 	const FACING_BIG_LUGIA_2        ; 3d
+	const FACING_LARGE_0            ; 3e (native-size sprites: 4 directions x 4 steps)
+	const_skip 15
+DEF FACING_LARGE_LAST EQU const_value - 1
 DEF NUM_FACINGS EQU const_value
 
 ; DoPlayerMovement.DoStep arguments (see engine/overworld/player_movement.asm)
@@ -468,3 +471,13 @@ DEF NUM_FACINGS EQU const_value
 	const STEP_STAIRS        ; b
 	const STEP_BIKE_LEDGE    ; c
 DEF NUM_STEPS EQU const_value
+
+; Native-size (large) actors: they own object structs 10-12 (VRAM1 tiles 24-59
+; standing, 88-123 walking), so every pose and direction stays resident.
+DEF FIRST_LARGE_STRUCT EQU 10
+DEF LARGE_STAND_TILES  EQU 36
+DEF LARGE_STAND_TILE0  EQU (FIRST_LARGE_STRUCT - FIRST_VRAM1_OBJECT_STRUCT) * 12 ; 24
+DEF LARGE_WALK_TILE0   EQU 64 + LARGE_STAND_TILE0 ; 88
+DEF LARGE_PLAN_NORMAL  EQU 0
+DEF LARGE_PLAN_LARGE   EQU 1
+DEF LARGE_PLAN_REFUSE  EQU 2

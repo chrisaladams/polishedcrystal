@@ -10,6 +10,7 @@ DEF WILD_VISIBLE_COLUMNS EQU SCREEN_WIDTH_PX / WILD_TILE_PX
 DEF WILD_VISIBLE_ROWS EQU (SCREEN_HEIGHT_PX + WILD_SPRITE_Y_OFFSET + WILD_TILE_PX - 1) / WILD_TILE_PX
 DEF WILD_FACING_OAM EQU 4 * OBJ_SIZE
 DEF WILD_OAM_RESERVE EQU 8 * OBJ_SIZE ; room for approaching objects and effects
+DEF WILD_LARGE_OAM EQU 16 * OBJ_SIZE ; a native-size Pokemon's widest facing
 
 ClearWildResidents:
 	ld a, BANK(wWildMons)
@@ -784,6 +785,12 @@ TryActivateDormantWildMon:
 .found
 	push bc
 	push de
+	call CheckDormantLargeRoom
+	pop de
+	pop bc
+	jr nc, .advance
+	push bc
+	push de
 	call CanActivateWildMon
 	pop de
 	pop bc
@@ -989,6 +996,47 @@ CheckWildGraphicalRoom:
 	ret
 .available
 	scf
+	ret
+
+LargeWildOAMRoom::
+; Carry if the last frame left room for a native-size body (the widest facing is
+; sixteen entries, not the four CheckWildGraphicalRoom assumes) plus the reserve.
+	ldh a, [hUsedOAMIndex]
+	ld e, a
+	ld a, [wCurWeather]
+	ld hl, wOverworldWeatherCooldown
+	or [hl]
+	ld a, OAM_SIZE - WILD_LARGE_OAM - WILD_OAM_RESERVE
+	jr z, .compare
+	sub WILD_FACING_OAM
+.compare
+	cp e
+	ccf
+	ret
+
+CheckDormantLargeRoom:
+; c = dormant record. Carry if it may be activated now: a native-size one needs
+; the object block and the sprite room, anything else always may. Without this a
+; record that cannot come out would be retried first every step and starve the rest.
+	push bc
+	ld a, c
+	call GetDormantWildSlot
+	ld a, BANK(wWildMons)
+	call .Read ; a = species, e = form
+	pop bc
+	push bc
+	farcall LargeWildMayActivate
+	pop bc
+	ret
+
+.Read:
+	call StackCallInWRAMBankA
+	ld a, [hli]
+	ld d, a
+	ld a, [hl]
+	and SPECIESFORM_MASK
+	ld e, a
+	ld a, d
 	ret
 
 ActivateWildMon:
