@@ -106,7 +106,7 @@ LargeWildMayActivate::
 	and a
 	ret
 
-LeadIsLarge:
+LeadIsLarge::
 ; Carry if there is, or should be, a following Pokemon with native-size art.
 	ld a, [wFollowerPersonality + 1]
 	and SPECIESFORM_MASK

@@ -966,11 +966,59 @@ CanActivateWildMon:
 	xor a
 	ret
 
+AdjustForLarge:
+; In: e = OAM bytes committed (as last drawn). Out: e = what to compare against the
+; room, carry on overflow. Unchanged unless a large actor is out, or due (the lead
+; is one and will follow). Its room is its widest facing, not the pose it shows now,
+; and the wild residents count as full bodies: those admitted together at map entry
+; have not been drawn yet, so the committed figure is still short.
+	ld a, [wObject10Struct + OBJECT_FLAGS2]
+	bit LARGE_ACTOR_F, a
+	jr z, .not_out
+	push bc
+	push de
+	farcall LargeActorOAMBytes
+	pop de
+	pop bc
+	cpl
+	add WILD_LARGE_OAM + 1 ; WILD_LARGE_OAM - current
+	jr .reserve
+
+.not_out
+	push bc
+	push de
+	farcall LeadIsLarge
+	pop de
+	pop bc
+	ret nc
+	ld a, WILD_LARGE_OAM
+.reserve
+	add e
+	ret c
+	ld e, a
+	push bc
+	push de
+	call CountWildMons
+	pop de
+	pop bc
+	swap a
+	add WILD_LARGE_OAM
+	ret c
+	cp e
+	jr c, .keep
+	ld e, a
+.keep
+	and a
+	ret
+
 CheckWildGraphicalRoom:
 ; a = bytes already committed to object facings, estimated on covered entry.
 ; Carry means room for one more four-entry body plus the reserve. Weather
 ; owns the prefix and gets four additional entries while active or clearing.
+; A large resident counts at its widest facing, not the one it shows now.
 	ld e, a
+	call AdjustForLarge
+	jr c, .no
 	ld a, [wCurWeather]
 	ld hl, wOverworldWeatherCooldown
 	or [hl]
@@ -1003,6 +1051,8 @@ LargeWildOAMRoom::
 ; sixteen entries, not the four CheckWildGraphicalRoom assumes) plus the reserve.
 	ldh a, [hUsedOAMIndex]
 	ld e, a
+	call AdjustForLarge
+	jr c, .none
 	ld a, [wCurWeather]
 	ld hl, wOverworldWeatherCooldown
 	or [hl]
@@ -1012,6 +1062,10 @@ LargeWildOAMRoom::
 .compare
 	cp e
 	ccf
+	ret
+
+.none
+	and a
 	ret
 
 CheckDormantLargeRoom:

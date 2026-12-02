@@ -83,7 +83,7 @@ class Planter:
         slot = next((i for i in range(16) if not g.rd('wWildDormant', i * 14)), None)
         if slot is None:
             return
-        rec = [C['CHARIZARD'] & 0xff, 1, 0, 50, 0, C['HABITAT_GRASS'], 0, 0, x + 4, y + 4, x + 4, y + 4,
+        rec = [C['CHARIZARD'] & 0xff, 1, 0, 50, 0, C['HABITAT_FLOOR'], 0, 0, x + 4, y + 4, x + 4, y + 4,
                g.rd('wMapGroup'), g.rd('wMapNumber')]
         for i, v in enumerate(rec):
             g.wr('wWildDormant', v, slot * 14 + i)
@@ -287,6 +287,75 @@ def run_sameboy(lead, plant, model='CGB-E', out=None):
     return res
 
 
+def invariant_ok(g):
+    """Struct 10 carries LARGE_ACTOR only for a following or wild Pokemon that owns it."""
+    s10 = [x for x in structs(g) if x[0] == 10]
+    if not s10:
+        return True
+    _, sprite, mapobj, flags = s10[0]
+    return not (flags & FLAG_LARGE) or sprite in (0xed, WILD_SPRITE)
+
+
+def run_battle(lead, wild):
+    """A wild Pokemon is put beside the player (the engine's own ActivateWildMon), the player faces it and presses A,
+    runs from the battle, and the objects are checked afterwards: the large follower is back, the block is consistent."""
+    from qa.gb import collision
+    g = boot(lead)
+    F.teleport(g, *map_ids('ROUTE_29'), 10, 8, settle=180)
+    g.wr('wRepelEffect', 0)
+    bad = []
+    g.frame_hooks.append(lambda g: bad.append(g.frame) if not invariant_ok(g) else None)
+    for _ in range(3):
+        g.hold('left', 16)
+        g.hold('right', 16)
+    g.tick(30)
+    px, py = g.rd('wXCoord'), g.rd('wYCoord')
+    res = {'lead': lead, 'wild': wild, 'before': large_state(g)}
+    # clear the wild residents so the slot and block are ours
+    for sl in wildpop.active_slots(g):
+        g.call('RemoveWildMon', a=sl)
+    g.tick(20)
+    spot = next(((x, py) for x in (px + 1, px - 1) if collision.walkable(g, x, py)), None)
+    face = 'right' if spot and spot[0] > px else 'left'
+    if spot is None:
+        res['error'] = 'no free tile beside the player'
+        g.close()
+        return res
+    ident = [C[wild] & 0xff, 1, 0, 30, 0, C['HABITAT_FLOOR'], 0, 0]
+    slot = 5
+    for i, v in enumerate(ident):
+        g.wr('wWildMons', v, slot * 8 + i)
+    g.wr('wWildMonSpawnSlot', slot)
+    g.call('ActivateWildMon', de=((spot[0] + 4) << 8) | (spot[1] + 4))
+    g.tick(30)
+    res['wild_active'] = large_state(g)
+    g.hold(face, 4)
+    g.tick(20)
+    g.press('a', 4, 30)
+    for _ in range(600):
+        g.tick(1)
+        if g.in_battle():
+            break
+    res['battle_started'] = bool(g.in_battle())
+    for i in range(60):
+        if not g.in_battle():
+            break
+        for b in ('a', 'down', 'right', 'a', 'a'):
+            g.press(b, 4, 24)
+            if not g.in_battle():
+                break
+    res['battle_left'] = not g.in_battle()
+    g.tick(240)
+    for _ in range(3):
+        g.hold('left', 16)
+        g.hold('right', 16)
+    g.tick(60)
+    res['after'] = large_state(g)
+    res['invariant_violations'] = len(bad)
+    g.close()
+    return res
+
+
 def main(argv):
     cmd = argv[0] if argv else 'walk'
     if cmd == 'sameboy':
@@ -296,6 +365,10 @@ def main(argv):
             os.makedirs(out, exist_ok=True)
         for lead, plant in (('PIDGEY', False), ('CHARIZARD', False), ('CHARIZARD', True), ('PIDGEY', True)):
             print(json.dumps(run_sameboy(lead, plant, out=out)), flush=True)
+        return
+    if cmd == 'battles':
+        for lead, wild in (('CHARIZARD', 'PIDGEY'), ('PIDGEY', 'CHARIZARD'), ('CHARIZARD', 'CHARIZARD')):
+            print(json.dumps(run_battle(lead, wild)), flush=True)
         return
     if cmd == 'clips':
         return clips(argv[1])

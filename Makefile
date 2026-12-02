@@ -32,8 +32,10 @@ POCKET_LOGO = gfx/logo/pocket.bin
 
 RGBASMFLAGS    = -Weverything -Wtruncation=1 -E -Q8 -P includes.asm
 RGBASMVCFLAGS  = $(RGBASMFLAGS) -DVIRTUAL_CONSOLE
-# Native-size (large) overworld sprites: only when the private generated data exists.
-ifneq ($(wildcard data/sprites/large_private.asm),)
+# Native-size (large) overworld sprites: only when the private strip exists (made, with its
+# data, by utils/followers/anima/make_large.py). The dependency scan reads the INCLUDEs that
+# sit inside IF DEF(LARGE_FOLLOWERS), so a checkout without that art gets empty stand-ins.
+ifneq ($(wildcard gfx/followers_large_private/*.png),)
 RGBASMFLAGS += -DLARGE_FOLLOWERS
 endif
 RGBLINKFLAGS   = -Weverything -Wtruncation=1 -Werror=truncation -M -n $(ROM_NAME).sym -m $(ROM_NAME).map -p $(FILLER)
@@ -401,6 +403,10 @@ gfx/followers/$1.2bpp: gfx/followers_private/$1.png
 	$$Q$$(RGBGFX) -c dmg $$(RGBGFXFLAGS) -o $$@ $$<
 endef
 $(foreach f,$(wildcard gfx/followers_private/*.png),$(eval $(call PRIVATE_FOLLOWER,$(basename $(notdir $f)))))
+
+# Empty stand-ins for the private native-size data (see RGBASMFLAGS above).
+data/sprites/large_private.asm data/sprites/large_gfx_private.asm:
+	$Qtouch $@
 
 %.1bpp: %.png
 	$(RGBGFX) -c dmg $(RGBGFXFLAGS) -d1 -o $@ $<
