@@ -272,3 +272,19 @@ None beyond the Fly follower fix recorded earlier: no new confirmed technical de
 * Cable Club desk, trade desk and the live link battle were not frame-reviewed; the link harness only keeps an end-state screenshot (the uploaded v10 saves cannot boot on this build without the save upgrader's profiles).
 * The door-lock scene at the start of Lance's room was skipped by the fixture (an `earthquake` script stalled with the player on the entry tile); it was reviewed in earlier batches only as launched.
 * Not reviewed: evolution by stone/Hall of Fame variants, individual Pokémon, cosmetic variants, per-trainer battle intros.
+
+### Validation and stable build (closure)
+* **ROM:** default `polishedcrystal-3.2.3.gbc`, SHA-1 `eede6eeae76a48e43c08748529e3d7cc42326723`, built from commit `cd7442497`. Every commit after it (`Route 22 Past arrival fixture`, the closure docs) changes only `qa/` and `docs/`, not the ROM. Faithful was not rebuilt in the closure; the last recorded Faithful hash above predates the Fly change.
+* **General regression (PyBoy, run once):** 144 runs, **141 pass, 1 fail, 1 error, 1 skip**, identical to the previous baseline. The failure (`test_wild_density.wild_density_habitats`: "only 2 of 7 Water types met on land stood by the water") and the error (`test_save.corrupted_primary_save_recovers_from_backup`: `Game` has no `save_sram`) are the two pre-existing items already in the ledger (L92); the skip is the unavailable Gearboy backend. No regression.
+* **Fly follower correction:** verified by the `engine.fly_full` capture (the follower is put away before the take-off) and by the unchanged regression result. Nothing else in the ROM changed in the closure; every other change was to `qa/cine` and docs.
+* Not run this closure: SameBoy, the full link battle suites, physical hardware.
+
+## Prioritized inventory of signature cinematics recommended for Phase 2 (proposals, not decisions)
+1. **Shamouti, THE POWER OF ONE** (ledger S1 to S5 in its review): fade from the storm straight into the song's blue, a held beat on Lugia, the guardians shown once in colour, and the unexplained `scene_end` light step. The strongest build-up, with the weakest payoff.
+2. **Route 29 dawn and Ho-Oh**: the reveal still has the camera passing a standing sprite; one real flight would make it a signature.
+3. **The Celebi past scenes** (five near-identical tint, fade and map-change formulas, plus the Route 22 Past arrival): the clearest repetition; give each its own identity.
+4. **Tin Tower, the three beasts and Suicune** (reviewed in this closure: functional, the beasts leave by a sound and a hop) and the **Ecruteak sightings and Suicune's cove**: each legend should get its own light and music.
+5. **Lance's room and the Hall of Fame** (reviewed: dialogue-heavy, the battle intro is the standard transition): the champion fight is the place for one memorable image.
+6. **Cerulean Cave Mewtwo and the Mansion diary, Ruins of Alph (statue and Research Center), Ilex Forest Marauder and Sammy**: the movie campaigns; Ilex is still not enterable by the staging.
+7. **Lyra's farewell at New Bark** and **the Plateau rival fights** (reviewed: warm, plain staging): the emotional payoffs of the rival thread.
+8. **Orange Crew cups** (Rudy's per-round tint is a good start; Luana's and the others reuse text and a menu).
