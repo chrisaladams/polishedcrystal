@@ -34,3 +34,11 @@ Evidence is emulator evidence throughout. The release is still not declared read
 
 First pass over every registered scene is done: see [cinematic-phase1-review.md](cinematic-phase1-review.md) (totals, corrections with commits, blockers, hardware numbers, the stable build and Phase 2 candidates). **Not done**: the 46 scenes whose staging does not reach their scene commands, and scripted visuals outside the registry (list in the review). Phase 2 has not been started. Open owner questions: NPC grass overlay colour (L90), whether doors should get the same follower treatment as connections (L73), and the release files (L89).
 
+
+
+## Ho-Oh in-world refinement (Phase 2, awaiting the owner's artistic review)
+
+Status: complete for review, not signed off. Ho-Oh uses the follower's own frames (owner's choice); the persistent Route 29 rainbow, the projected shadow, the staggered creature hide/return and the emote fix are in.
+Full report, validation and limits: [cinematic-phase2-ho-oh.md](cinematic-phase2-ho-oh.md) sections 7-10. Review material: `docs/cine-evidence/reviews/ho-oh-inworld/`.
+ROM `polishedcrystal-3.2.3.gbc`, SHA-256 `7165048726dadb0a0398adacad899038890793994979bb1595012d09f2dbb657`, built from commit `7b2d35184` (the following commit is documentation and review media only).
+Not done: hardware, the Faithful build, the broad regression suites. Do not start the next legendary cinematic before the owner's review.

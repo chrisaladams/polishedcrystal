@@ -102,46 +102,76 @@ The sky shot alone uses at most 22 sprites and 5 per scanline. VRAM: every tile 
 
 ## 7. In-world version (the primary style; supersedes the sequence in section 2 for the game)
 
-Owner direction: in-world cinematics are the primary style; the full-screen sky shot (section 3) is kept (`scene_sky`) for ceremonies, endings, visions and
-distant events. Route 29's dawn now plays in the live map (`scene_flight`, `engine/events/flight.asm`, generator `utils/cinematic/make_ho_oh_flight.py`,
-data `data/events/ho_oh_flight.asm`): the player and Lyra stay on screen throughout.
+Owner direction: in-world cinematics are the primary style; the full-screen sky shot (section 3) is kept (`scene_sky`) for ceremonies, endings, visions and distant
+events. Route 29's dawn plays in the live map (`scene_flight`, `engine/events/flight.asm`, generator `utils/cinematic/make_ho_oh_flight.py`, data
+`data/events/ho_oh_flight.asm`); the player and Lyra stay on screen throughout. Review material: `docs/cine-evidence/reviews/ho-oh-inworld/` (video with audio,
+contact sheet, keyframes); earlier versions in `docs/cine-evidence/reviews/ho-oh-dawn/` (Phase 1 overworld and the Phase 2 full-screen sky shot).
 
 | Beat | What happens |
 |---|---|
-| A anticipation | music fades, Lyra's shock and first line, the light goes gold (`scene_tint`), a gust (SFX), both turn toward it, player's shock emote |
-| B flight | Ho-Oh crosses the upper screen right to left in full color, smooth pixel movement, wing animation (372 frames, no random numbers) |
-| C shadow | a flattened Ho-Oh silhouette travels along the ground and passes the player's feet |
-| D rainbow, sparkles | a rainbow forms behind it (two BG tiles in VRAM bank 1, BG palettes 3 and 4, stepped arch), golden/multicolored sparkles from its tail; cry and Tin Tower music on the timeline |
-| E feather | the Rainbow Feather leaves Ho-Oh, flutters down to the existing landing tile (-2,+1 of the player), sparkle on landing; the real `ROUTE29_FEATHER` object takes over (same pickup, flags, reward) |
-| F exit | Ho-Oh leaves, shadow and sparkles end, the two look after it, Lyra's second shock and lines, control returns |
+| A anticipation | music fades, Lyra's shock and first line, the light goes gold (`scene_tint`), the road's creatures slip out of sight one by one (`scene_mobs_leave`), a gust, both turn toward it, the player's shock emote |
+| B flight | Ho-Oh crosses the upper screen right to left in full color, 372 frames, no random numbers, wing animation |
+| C shadow | a projected shadow (dark core, dithered edge, narrowing with the wing stroke) travels the ground and passes the player's feet |
+| D rainbow, sparkles | the arch forms behind it, column by column; golden/pink sparkles from its tail; cry and Tin Tower music on the timeline |
+| E feather | the Rainbow Feather lets go, flutters down to its existing landing tile (-2,+1 of the player), a glint on landing; the real `ROUTE29_FEATHER` object takes over (pickup, flags, reward unchanged) |
+| F exit | Ho-Oh is gone, Lyra's second shock (in the gold light), the light returns and the creatures come back one by one, her lines, control returns; the arch stays |
 
-**Art reuse (owner instruction).** No new bird art: Ho-Oh is the follower's own side-facing wing frames (`gfx/followers/ho_oh.png` frames 4 and 5, 2x),
-in its colors; the shadow is the same shape flattened; the feather is the prop sprite already used for the landing; the rainbow, the sparkles and the shadow
-are separate effects. The only new art is the two rainbow BG tiles (`gfx/cinematics/flight_bg.png`) and a few sparkle tiles (`flight_obj.png`).
+**Ho-Oh's art (owner's choice).** The follower's own side-facing wing frames (`gfx/followers/ho_oh.png` frames 4 and 5), doubled with Scale2x, in the follower's colors.
+A drawn alternative (40x32, four wing poses, crest, long neck, tail plumes) was made on request and shown side by side; the owner chose the follower frames.
+It is kept, unused, in `utils/cinematic/ho_oh_flight_art.py` (its shadow generator is used). The shadow, sparkles and rainbow are separate effects; the feather is the existing prop sprite.
 
-**How it fits the hardware.** Sprite tiles live in VRAM bank 1's sprite half (empty in the overworld); four sprite palettes unused by any visible
-sprite are borrowed and given back; wild Pokemon and the follower are hidden for the flight and restored (the 40-OAM budget). The routine owns the frame
-loop (script light changes happen before/after it). Its variables use the idle battle union in WRAM0 ("Misc 404"); the first attempt put them in the
-scratch-RAM union and the overworld overwrote them every frame (found by probe; the palettes never took).
+**The persistent rainbow (owner-approved metatile route).** `utils/cinematic/make_rainbow_arch.py` cuts an analytic six-stripe arch into 8x8 tiles over a 5x3-block canvas of
+Route 29 (blocks 23-27, 3-5: the view from the dawn spot): 40 BG tiles in VRAM bank 1 slots $B0-$D7 (free for Route 29 and its neighbours, checked), drawn with the terrain's
+flat color where the band does not cover a tile, in three palettes (BG palettes 3, 4 and 6, unused by Route 29; their stripe colors are set by `RainbowSetPalettes`, the
+terrain color is copied from palette 2). Each 4x4-tile metatile the arch touches becomes a *variant* of its base (same tiles elsewhere, same collision bytes) under a metatile
+id that Route 29 and its three connected maps do not use. **ROM tilesets, map data and collision are unchanged**: the variants exist only in WRAM while `ENGINE_RAINBOW_DAY` is
+set on Route 29 (`engine/events/rainbow.asm`): the map callback switches the 12 blocks, `DecompressMetatiles` patches the decompressed tables (a marker in the unused last
+metatile makes the next map setup of any other map decompress the tileset afresh, so no other map ever sees a variant), `LoadTilesetGFX` loads the tiles. The subtle
+one-eighth palette wash (`ApplyRainbowWash`) stays. The dawn scene commits the arch into this data at its end (`RainbowCommit`), so what the flight drew stays and the map scrolls on with it.
+The flag is the existing unused daily flag (bit 6 of `wDailyFlags4`), saved with the daily flags and cleared by the game's daily reset.
 
-**Measured (PyBoy CGB-E, build `5a383cf7...`, workbench `route29.dawn`, frames 3150-3500 of the capture):** peak 35 OAM entries of 40, at most 8 sprites on
-one scanline during the flight (10 at the scene's start, before the flight, unchanged from the baseline), 0 lag frames across the scene.
-SameBoy cross-check of the new flight is NOT yet run. No hardware validation.
+**Validation (PyBoy CGB-E unless stated; ROM and commit in section 9).** `route29.rainbow.validate` (all checks PASS): flag set and arch on screen after the dawn; no arch in
+Cherrygrove; arch back on returning; after a real in-game save (`SilentGameSave`) and a cold boot with Continue the flag and arch are still there; with the clock set to 23:59:40
+the game's own software clock ticks into the next day (day 0 to 1), the daily reset clears the flag by itself (no manual clearing), and after saving and a cold boot on the
+next day there is no arch (0 stripe pixels). Leaving/returning uses teleports (injected position, the game's own map setups). In this build one in-game day is 90 minutes of play (the world clock runs 16x).
+Sprite budget at the busiest moment (Ho-Oh 16, shadow 4, sparkles 3, feather 4, player 4, Lyra 4): 35 of 40 OAM entries, at most 7 sprites on one scanline during the flight
+(10 earlier in the scene, from the unchanged opening), identical on SameBoy (CGB-E): 35 and 7; 1 lag frame in the whole scene, at map entry (frame 147), none during the cinematic.
+Flash & Shake off (`route29.dawn.calm`): the dawn is pixel-identical to the normal run at every fifth frame sampled (the in-world flight has no flash or shake to remove). Deterministic
+replay: `qa.cine replay` IDENTICAL on all 4276 frames. Focused regression: `qa.cine selftest` 32/32; `general --only dawn` 5, `scene` 2, `feather` 4, `follower` 2 pass. Not run: the broad
+suites, the Faithful build, hardware.
 
-**The rainbow's lingering (honest status).** `ENGINE_RAINBOW_DAY` (unused daily flag, bit 6 of `wDailyFlags4`) is set at the end of the scene. It is saved
-with the daily flags and cleared by the existing daily reset, so it survives leaving and returning to Route 29 and a save/reload (probe `route29.dawn.persist`:
-flag stays set after Cherrygrove and back; the day rollover was simulated by clearing the bit, not by advancing the real clock; save/reload is a source
-finding, not run). While set, Route 29's map palettes lean one eighth toward the colors of a spectrum (`ApplyRainbowWash`). **Limit: this is a subtle
-warm wash, not a persistent arc.** The flight's rainbow tiles are removed by the map reload at the end of the scene; a lasting arc would need
-metatiles added to Route 29's tileset (proposal, needs owner approval: it changes map data and tileset budget).
+**Defects found and fixed on the way.**
+1. *The teal/white shock emote is a pre-existing cinematic defect, not a flight regression* (reproduced with a plain tint, restore, emote). `CinematicFadeBack` called
+`EnableDynPalUpdatesNoApply` and then `LoadWeatherPalNoApply`; the latter sets "do not apply once" and, with no weather, returns without clearing it, so the next sprite palette
+loaded (the emote's) was never applied to the displayed palette and drew white. Fixed by loading the weather slot first. The `sprite-drawn-white` finding that this produced is gone from the isolated test.
+2. The flight's variables were first put in the scratch-RAM union, which the overworld overwrites every frame; they now live in the idle battle union ("Misc 404").
+3. DelayFrame returns at the top of the frame, where VRAM is not writable: the arch's BG writes now wait for VBlank, are capped at six cells a frame, and are flushed at the end.
+4. A palette save routine copied onto itself (the borrowed sprite palettes were never really saved); fixed.
 
-**Known issues.** (1) The rainbow is a stepped arch of 8-pixel tiles; edges between steps are blocky (proposal: a sloped tile pair). (2) A shock emote
-spawned after a gold-tint restore draws in the wrong palette (teal); worked around by placing Lyra's reaction while the gold light is still on; root cause
-not investigated (it predates this change as far as known: not verified against the baseline). (3) The Ho-Oh sprite is the follower's 16x16 art doubled, so
-it reads as a simple, chunky bird; owner judgement needed on whether it carries the moment. (4) Flash & Shake (`CALM_SCREEN_F`) handling of the new
-flight is not yet tested. (5) Comparison video and SameBoy capture not produced in this checkpoint.
+**Known limits and open points.** (1) The arch is built from 8x8 tiles with the terrain's flat color in partly covered tiles, so over the pale path it leaves small flat-green notches at the band's edge. (2) The persistent arch is
+at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Night: the arch's colors are not dimmed at night (the flag lasts to the day's end, up to 90 minutes of play). (4) The wild/follower hiding is staggered
+and covered by the gold light, but they still leave and return without an animation of their own. (5) The Ho-Oh follower art reads chunky; the drawn alternative is available. (6) No hardware validation; SameBoy and PyBoy only.
 
-**Focused regression.** `qa.cine selftest` 32/32; `qa/run.py general --only dawn` 5 pass; `--only scene` 2 pass. Broad suites not rerun.
+## 9. Build record
+
+See the commit that last touched this file and `docs/cine-evidence/reviews/ho-oh-inworld/`; the ROM checksum is recorded in the implementation report (`docs/claude-handoff.md`, Ho-Oh section).
+
+## 10. Reusable in-world cinematic techniques (and what they cost)
+
+| Technique | Where | Cost / limit | Other uses |
+|---|---|---|---|
+| Sprite overlay actor with its own frame loop (smooth pixel movement, animated large Pokemon from existing follower frames) | `CinematicFlight` | up to 27 OAM entries for the flight plus the world's; the overworld's sprite engine allocates objects from the end of OAM, so the budget is 40 minus the visible objects; wild Pokemon and the follower must leave | Lugia's passes, Celebi, any flyer |
+| Synchronized ground shadow | `FlightDrawFrame` | 4 entries, own palette | any airborne Pokemon |
+| Sprite palettes borrowed and given back | `FlightFindPals/PalsIn/PalsBack` | needs 4 unused slots | any extra-colored effect |
+| Tile-based BG effect written during the scene, then committed to world data | `FlightRainbowTo`, `RainbowCommit` | BG writes only in VBlank, six cells a frame | Suicune's ripples, Entei's embers |
+| Persistent aftermath with no ROM tileset change (variant metatiles in WRAM, marker-guarded) | `engine/events/rainbow.asm` | free metatile ids and tile slots must be checked per map and its connections; one map | scorched earth, a lasting storm sky |
+| Day-long persistence by an existing daily flag | `ENGINE_RAINBOW_DAY` | the game clock: one day = 90 minutes of play | any "for the rest of the day" aftermath |
+| Staggered creature hide/return | `scene_mobs_leave/return` | wild/follower only | any sprite-budget-heavy scene |
+| Tint and restore | `scene_tint/scene_restore` | now safe to follow with an emote | everything |
+
+**Lugia and others.** Lugia's wings, turbulent water and wind could use the same overlay for a flying Lugia with a water-surface shadow and ripple tiles written like the arch; wind can be sprite streaks.
+Physical confrontations (Dark Lugia, Entei, Raikou) stay in the overworld: the overlay is for passing spectacle, not for an actor the player fights or walks beside. Limits: a large
+actor costs a whole OAM budget (a 32x32 Pokemon is 16 entries); two such actors at once do not fit with the player, a partner and a follower. Not authorization to start any legendary.
 
 ## 8. Legendary direction philosophy (approved creative direction, NOT authorization to implement)
 

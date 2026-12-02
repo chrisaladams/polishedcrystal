@@ -96,4 +96,4 @@ and the object palettes; there are no sky tiles on the overworld (a "sky" is the
 
 Prefer cinematics in the live map with the player and actors visible. Keep the full-screen engine (`scene_sky`) for ceremonies, endings, visions and distant
 events. Reusable pieces: `scene_flight` (sprite-overlay airborne actor from existing follower art, synchronized ground shadow, sparkle trail, falling
-object, BG-tile effect, borrowed sprite palettes, a daily flag for aftermath). Legendary philosophy and the Ho-Oh status: `docs/cinematic-phase2-ho-oh.md` sections 7 and 8.
+object, BG-tile effect, borrowed sprite palettes, a daily flag for aftermath). The techniques, their costs and applications (Lugia and others): `docs/cinematic-phase2-ho-oh.md` sections 7, 8 and 10.
