@@ -353,6 +353,15 @@ CinematicPan::
 	res SCRIPT_RUNNING, [hl]
 	ret
 
+CinematicFollowerAway::
+; The follower put away for a scene whose crowd needs its sprites (Phase 1:
+; the Alph illusion reached 12 on a scanline with it), back under the player
+; on their first step after the scene (wFollowerPending, as after surfing).
+	farcall RemoveFollower
+	ld a, 1
+	ld [wFollowerPending], a
+	ret
+
 CinematicPanEnd::
 ; After the way back: the player seen again, the follower under them.
 	ld hl, wPlayerStruct + OBJECT_FLAGS1

@@ -202,6 +202,7 @@ HaleStatueScript:
 	checkevent EVENT_RESCUED_PROF_HALE
 	iftrue_jumptext .Empty
 	scene_begin ; (the illusion in a dream's purple light)
+	scene_follower_away ; (the crystals, Unown and Entei fill the rows: 12 sprites on a line with it)
 	musicfadeout MUSIC_RUINS_OF_ALPH_RADIO, 8 ; (the Unown's own signal)
 	showtext .Knocks
 	; the Unown's crystals spread out from the statue, one by one

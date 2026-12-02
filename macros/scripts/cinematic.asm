@@ -125,6 +125,12 @@ MACRO scene_restore
 	callasm CinematicRestoreNow
 ENDM
 
+MACRO scene_follower_away
+; The follower Pokemon put away for the scene (a crowded one: its sprites are
+; needed); it comes back under the player at their first step afterwards.
+	callasm CinematicFollowerAway
+ENDM
+
 MACRO scene_pan
 ; The camera moves \2 steps (1-15) toward \1 (DOWN, UP, LEFT, RIGHT), the
 ; player hidden, the follower put away; the script waits until it's there.
