@@ -2020,6 +2020,7 @@ wSkyPalSteps:: db ; sets left in the track
 wSkyHold:: db ; frames each set stays
 wSkyHoldLeft:: db
 wSkyStreakX:: ds 6 ; the wind streaks' x positions
+wSkySavedSCY:: db ; the map's scroll, put back by SKY_END
 ENDU
 
 

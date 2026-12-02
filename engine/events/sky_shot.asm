@@ -35,6 +35,8 @@ CinematicSky::
 	dw SkyEnd
 
 SkyBegin:
+	ldh a, [hSCY]
+	ld [wSkySavedSCY], a
 	xor a
 	assert NO_BG_MAP_TRANSFER == 0
 	ldh [hBGMapMode], a
@@ -74,6 +76,8 @@ SkyBegin:
 	call FarCopyBytes
 	xor a
 	ldh [rVBK], a
+	call SkyExtendMap
+	call SkyWriteAltMap
 	call EnableLCD
 	; the wind streaks start spread across the sky
 	ld hl, wSkyStreakX
@@ -116,6 +120,9 @@ SkyDepart:
 ; the hero gives way to the flyer, which climbs and shrinks over the top
 	ld hl, SkyPals_FLASH
 	call SkyPalSet
+	ldh a, [rLCDC]
+	and ~LCDC_BG_MAP
+	ldh [rLCDC], a
 	ld a, 0
 	call SkyLoadMap
 	ld c, 3
@@ -137,10 +144,16 @@ SkyFlyPath:
 	call ClearSprites
 	pop hl
 	push hl
+	ld de, 4
+	add hl, de
+	ld a, [hl] ; the camera's tilt
+	ldh [hSCY], a
+	pop hl
+	push hl
 	call SkyDrawFlyer
 	call DelayFrame
 	pop hl
-	ld de, 4
+	ld de, 5
 	add hl, de
 	ld a, [wSkyFrame]
 	dec a
@@ -165,27 +178,43 @@ SkyFlash:
 	jmp DelayFrames
 
 SkyBloom:
-; the colors come into the silhouette, a glow pulse on top
+; the colors come into the silhouette, a glow pulse on top, the sky trembling with the cry
 	ld hl, SkyTrack_BLOOM
 	ld bc, SKY_TRACK_BLOOM_STEPS << 8 | SKY_TRACK_BLOOM_HOLD
 	call SkyTrackInit
-	ld c, SKY_TRACK_BLOOM_STEPS * SKY_TRACK_BLOOM_HOLD
+	xor a
+	ld [wSkyFrame], a
 .frame
-	push bc
 	call SkyTrackStep
+	ld a, [wSkyFrame]
+	cp 32
+	jr nc, .still
+	ld e, a
+	ld d, 0
+	ld hl, SkyShakeTable
+	add hl, de
+	ld a, [hl]
+	jr .scroll
+.still
+	xor a
+.scroll
+	ldh [hSCY], a
 	call DelayFrame
-	pop bc
-	dec c
-	jr nz, .frame
+	ld a, [wSkyFrame]
+	inc a
+	ld [wSkyFrame], a
+	cp SKY_TRACK_BLOOM_STEPS * SKY_TRACK_BLOOM_HOLD
+	jr c, .frame
+	xor a
+	ldh [hSCY], a
 	ret
 
 SkyHover:
-; wings beating (the flap cycle), the plumage shimmering, wind streaks sweeping by
+; wings beating: the second hero frame sits in BG map 1, and the flap is a switch of the BG map (LCDC bit 3), instant and whole; the camera
+; rises and falls, wind streaks sweep by
 	ld hl, SkyTrack_HOVER
 	ld bc, SKY_TRACK_HOVER_STEPS << 8 | SKY_TRACK_HOVER_HOLD
 	call SkyTrackInit
-	xor a
-	ld [wSkyTemp2], a ; the flap step
 	ld a, SKY_TRACK_HOVER_STEPS * SKY_TRACK_HOVER_HOLD
 	ld [wSkyFrame], a
 .frame
@@ -193,23 +222,22 @@ SkyHover:
 	ld a, [wSkyFrame]
 	and %111
 	jr nz, .no_flap
-	ld a, [wSkyTemp2]
+	ldh a, [rLCDC]
+	xor LCDC_BG_MAP
+	ldh [rLCDC], a
+.no_flap
+	ld a, [wSkyFrame]
+	and %111111
 	ld e, a
-	inc a
-	cp SKY_HERO_SEQUENCE
-	jr c, .step_ok
-	xor a
-.step_ok
-	ld [wSkyTemp2], a
 	ld d, 0
-	ld hl, SkyHeroSequence
+	ld hl, SkyBobTable
 	add hl, de
 	ld a, [hl]
-	call SkyLoadMap
-.no_flap
+	ldh [hSCY], a
 	call ClearSprites
 	ld hl, wShadowOAMSprite00
 	call SkyDrawStreaks
+	call SkyDrawGlints
 	call DelayFrame
 	ld a, [wSkyFrame]
 	dec a
@@ -218,13 +246,26 @@ SkyHover:
 	ret
 
 SkyEnd:
+	ld a, [wSkySavedSCY]
+	ldh [hSCY], a
 	call ClearSprites
 	ld c, 14
 	call FadeToBlack
-	; the sprite tiles in bank 1 go back to empty (the overworld's own tiles come back with ExitAllMenus)
+	; the sprite tiles in bank 1 go back to empty (the overworld's own tiles come back with ExitAllMenus), BG map 1 (the window's) too
 	call DisableLCD
+	ldh a, [rLCDC]
+	and ~LCDC_BG_MAP
+	ldh [rLCDC], a
+	ld hl, vBGMap1
+	ld bc, $400
+	xor a
+	call ByteFill
 	ld a, 1
 	ldh [rVBK], a
+	ld hl, vBGMap1
+	ld bc, $400
+	xor a
+	call ByteFill
 	ld hl, vTiles0
 	ld bc, SKY_OBJ_TILES * TILE_SIZE
 	xor a
@@ -233,6 +274,100 @@ SkyEnd:
 	ldh [rVBK], a
 	call EnableLCD
 	jmp ExitAllMenus
+
+SkyExtendMap:
+; (the LCD is off) The BG map is 32 rows and the screen shows 18: rows 18 to 29 repeat the sky's last row (the horizon) and 30 and 31 its first,
+; so a camera tilt shows more sky and never the map's old tiles.
+	xor a
+	ldh [rVBK], a
+	ld hl, SkyMaps + 17 * SCREEN_WIDTH
+	ld de, vBGMap0 + 18 * 32
+	ld b, 12
+	call .rows
+	ld hl, SkyMaps
+	ld de, vBGMap0 + 30 * 32
+	ld b, 2
+	call .rows
+	ld a, 1
+	ldh [rVBK], a
+	ld hl, SkyMaps + SCREEN_AREA + 17 * SCREEN_WIDTH
+	ld de, vBGMap0 + 18 * 32
+	ld b, 12
+	call .rows
+	ld hl, SkyMaps + SCREEN_AREA
+	ld de, vBGMap0 + 30 * 32
+	ld b, 2
+	call .rows
+	xor a
+	ldh [rVBK], a
+	ret
+
+.rows
+	push bc
+	push hl
+	ld bc, SCREEN_WIDTH
+	call CopyBytes
+	ld a, e
+	add 32 - SCREEN_WIDTH
+	ld e, a
+	jr nc, .no_carry
+	inc d
+.no_carry
+	pop hl
+	pop bc
+	dec b
+	jr nz, .rows
+	ret
+
+SkyWriteAltMap:
+; (the LCD is off) The hero's second wing position (SkyMaps map 2) whole into BG map 1: 18 rows, and the same sky below them as BG map 0 has.
+	xor a
+	ldh [rVBK], a
+	ld hl, SkyMaps + SCREEN_AREA * 2 * 2
+	ld de, vBGMap1
+	ld b, SCREEN_HEIGHT
+	call SkyCopyRows
+	ld hl, SkyMaps + SCREEN_AREA * 2 * 2 + 17 * SCREEN_WIDTH
+	ld b, 12
+	call SkyCopyRows
+	ld hl, SkyMaps + SCREEN_AREA * 2 * 2
+	ld b, 2
+	call SkyCopyRows
+	ld a, 1
+	ldh [rVBK], a
+	ld hl, SkyMaps + SCREEN_AREA * 2 * 2 + SCREEN_AREA
+	ld de, vBGMap1
+	ld b, SCREEN_HEIGHT
+	call SkyCopyRows
+	ld hl, SkyMaps + SCREEN_AREA * 2 * 2 + SCREEN_AREA + 17 * SCREEN_WIDTH
+	ld b, 12
+	call SkyCopyRows
+	ld hl, SkyMaps + SCREEN_AREA * 2 * 2 + SCREEN_AREA
+	ld b, 2
+	call SkyCopyRows
+	xor a
+	ldh [rVBK], a
+	ret
+
+SkyCopyRows:
+; b rows of 20 from hl (each next row follows, except that rows given a single source repeat: see the callers) to de, 32 apart
+	push bc
+	push hl
+	ld bc, SCREEN_WIDTH
+	call CopyBytes
+	ld a, e
+	add 32 - SCREEN_WIDTH
+	ld e, a
+	jr nc, .no_carry
+	inc d
+.no_carry
+	pop hl
+	ld bc, SCREEN_WIDTH
+	add hl, bc
+	pop bc
+	dec b
+	jr nz, SkyCopyRows
+	ret
 
 SkyLoadMap:
 ; a = 0 for the empty sky, 1 and up the hero's maps (SkyMaps): tiles and attributes onto the screen
@@ -389,6 +524,50 @@ SkyDrawStreaks:
 	ld [wSkyTemp], a
 	jr nz, .loop
 	ret
+
+SkyDrawGlints:
+; hl = the next OAM slot: eight glints around the hero, each shining for a few frames of every 32 (SkyGlintTable: y, x, phase)
+	ld de, SkyGlintTable
+	ld c, 8
+.loop
+	ld a, [de]
+	inc de
+	ld b, a ; y
+	ld a, [de]
+	inc de
+	ld [wSkyTemp], a ; x
+	ld a, [de]
+	inc de ; (a = the phase)
+	push bc
+	ld c, a
+	ld a, [wSkyFrame]
+	add c
+	and %11111
+	cp 7
+	pop bc
+	jr nc, .next
+	ld a, b
+	ld [hli], a
+	ld a, [wSkyTemp]
+	ld [hli], a
+	ld a, SKY_GLINT_TILE
+	ld [hli], a
+	ld a, OAM_BANK1 | 1
+	ld [hli], a
+.next
+	dec c
+	jr nz, .loop
+	ret
+
+SkyGlintTable: ; y (OAM), x (OAM), phase
+	db 56, 40, 0
+	db 52, 138, 11
+	db 104, 30, 21
+	db 112, 144, 5
+	db 36, 78, 16
+	db 144, 96, 26
+	db 140, 52, 9
+	db 90, 124, 29
 
 SkyPlaceGrid:
 ; hl = OAM write pointer, d = x, e = y, c = the first tile, b = size: a b x b block of 8x8 sprites, tiles in reading order, sprite palette 0

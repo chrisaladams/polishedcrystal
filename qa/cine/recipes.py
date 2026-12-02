@@ -478,3 +478,26 @@ def _sky_only(rec):
 
 RECIPES['engine.sky_shot'] = dict(id='engine.sky_shot', title='The sky shot, every step in a row (CinematicSky)', map='ROUTE_29', run=_sky_only, fixture='newgame_totodile', party=None,
                                   staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the script is injected; what it draws is the engine\'s own')
+
+
+
+def dawn_resume(rec):
+    """The dawn, then 25 more seconds on the road: wild Pokemon, the follower and the player's control come back; then the feather is picked up."""
+    dawn(rec)
+    rec.mark('dawn over; waiting on the road')
+    rec.tick(1500)
+    rec.mark('walking to the feather and taking it')
+    g = rec.g
+    # the feather lies two tiles left of and one below where the player stood: walk down, left, face it, A
+    rec.press('down', 16, 8)
+    rec.press('left', 16, 8)
+    rec.press('left', 16, 8)
+    rec.face('left')
+    rec.press('a', 4, 40)
+    _run_script(rec, 1200)
+    rec.mark('feather script over')
+    rec.tick(60)
+
+
+RECIPES['route29.dawn.resume'] = dict(id='route29.dawn.resume', title='Route 29: the dawn, then wild Pokemon, follower and the feather afterwards', map='ROUTE_29', run=dawn_resume,
+                                      fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='as route29.dawn; the walk and pick-up are by input')

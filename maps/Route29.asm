@@ -75,7 +75,8 @@ Route29DawnScene:
 	scene_tint TINT_GOLD
 	turnobject PLAYER, UP
 	pause 25
-	; the rainbow: each color washes over the whole road and gives way to the next
+	; the rainbow: each color washes over the whole road and gives way to the next, bells under it
+	playsound SFX_HEAL_BELL
 	scene_tint TINT_RED
 	pause 4
 	scene_restore
@@ -96,13 +97,16 @@ Route29DawnScene:
 	; the cut to the sky: a speck climbs out of the dawn, the sky runs through the spectrum, and
 	; Ho-Oh fills it (the cry and the music land on the flash)
 	scene_sky SKY_BEGIN
+	playsound SFX_WHIRLWIND
 	scene_sky SKY_APPROACH
+	playsound SFX_SHINE
+	playmusic MUSIC_TIN_TOWER
 	scene_sky SKY_RAINBOW
 	scene_sky SKY_FLASH
-	playmusic MUSIC_TIN_TOWER
 	cry HO_OH
 	scene_sky SKY_BLOOM
 	scene_sky SKY_HOVER
+	playsound SFX_FLY
 	scene_sky SKY_DEPART
 	scene_sky SKY_END
 	; back on the road, in the first orange of the sunrise: the two of them still looking up
