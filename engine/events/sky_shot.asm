@@ -632,3 +632,91 @@ SkyStreakTable: ; y (OAM), pixels per frame
 SkyStreakStart: ; x (OAM)
 	db 20, 90, 150, 60, 120, 10
 
+
+CinematicFlyover::
+; hScriptVar = 0: a Ho-Oh passes over the live map from right to left, above the player; 1: from left to right, below (scene_flyover). The map and its
+; characters stay as they are; the flyer is sprites added after theirs (so they stand in front of it) and, with scene_silhouette, all black: a shadow
+; crossing the world. Its tiles go in VRAM bank 1's sprite half, which the overworld leaves empty.
+	ldh a, [hScriptVar]
+	and a
+	ld hl, SkyPathD
+	ld b, SKY_PATH_D_LENGTH
+	jr z, .got_path
+	ld hl, SkyPathE
+	ld b, SKY_PATH_E_LENGTH
+.got_path
+	push bc
+	push hl
+	ld a, 1
+	ldh [rVBK], a
+	ld hl, vTiles0
+	ld de, SkyObjTiles
+	ld b, BANK(SkyObjTiles)
+	ld c, SKY_OBJ_TILES
+	call Get2bpp
+	xor a
+	ldh [rVBK], a
+	pop hl
+	pop bc
+	ld a, b
+	ld [wSkyFrame], a
+.frame
+	push hl
+	call SkyFreeOAM ; hl = the first free OAM slot
+	pop de
+	push de
+	push hl
+	ld hl, 0
+	add hl, de ; (hl = the path entry again)
+	ld a, [hli]
+	ld d, a
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld b, a
+	ld a, [hl]
+	ld c, a
+	pop hl
+	ld a, b
+	cp 1
+	jr nz, .nothing
+	ld a, c
+	swap a
+	add SKY_MID_TILE
+	ld c, a
+	ld b, 4
+	call SkyPlaceGrid
+.nothing
+	call DelayFrame
+	pop hl
+	ld de, 5
+	add hl, de
+	ld a, [wSkyFrame]
+	dec a
+	ld [wSkyFrame], a
+	jr nz, .frame
+	; the flyer's sprites away (hidden: y = 160)
+	call SkyFreeOAM
+	ld bc, 16 * 4
+	ld a, OAM_YCOORD_HIDDEN
+	call ByteFill
+	jmp DelayFrame
+
+SkyFreeOAM:
+; hl = the first OAM slot that nothing uses (hidden: y = 0 or 160); the 16 after it are taken to be free too (the map's sprites leave most of the 40 hidden)
+	ld hl, wShadowOAMSprite00
+	ld c, OAM_COUNT - 16
+.loop
+	ld a, [hl]
+	and a
+	ret z
+	cp OAM_YCOORD_HIDDEN
+	ret z
+	inc hl
+	inc hl
+	inc hl
+	inc hl
+	dec c
+	jr nz, .loop
+	ld hl, wShadowOAMSprite24
+	ret

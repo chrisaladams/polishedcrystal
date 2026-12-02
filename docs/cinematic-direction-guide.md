@@ -90,3 +90,10 @@ and the object palettes; there are no sky tiles on the overworld (a "sky" is the
 2. Write what you *felt* first (separate from numbers), then measure: pacing, composition, choreography, atmosphere (`report.md`).
 3. Technical findings and artistic observations stay in separate lists; proposals are labelled as proposals; the owner's decisions are recorded as decisions.
 4. After a change: `compare BEFORE AFTER`, read the aligned beats, the light and audio tables, then watch both. Revise or revert what did not work.
+
+
+## 9. In-world first (Phase 2 owner direction)
+
+Prefer cinematics in the live map with the player and actors visible. Keep the full-screen engine (`scene_sky`) for ceremonies, endings, visions and distant
+events. Reusable pieces: `scene_flight` (sprite-overlay airborne actor from existing follower art, synchronized ground shadow, sparkle trail, falling
+object, BG-tile effect, borrowed sprite palettes, a daily flag for aftermath). Legendary philosophy and the Ho-Oh status: `docs/cinematic-phase2-ho-oh.md` sections 7 and 8.

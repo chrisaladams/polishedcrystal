@@ -507,3 +507,44 @@ RECIPES['route29.dawn.resume'] = dict(id='route29.dawn.resume', title='Route 29:
 
 RECIPES['engine.sky_shot.calm'] = dict(id='engine.sky_shot.calm', title='The sky shot with Flash & Shake off', map='ROUTE_29', run=lambda rec: _sky_only(rec, calm=True), fixture='newgame_totodile',
                                        party=None, staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the option is set directly; the script is injected')
+
+
+# ------------------------------------------------------------------ Phase 2: the in-world flight on its own (CinematicFlight)
+def _flight_only(rec, probe=()):
+    rec.teleport('ROUTE_29', 50, 11, settle=150)
+    rec.mark('standing on Route 29')
+    rec.begin_scene('CinematicFlight on its own')
+    bank, addr = rec.g.sym['CinematicFlight']
+    rec.script_bytes('flight', [C['callasm_command'], bank, addr & 0xff, addr >> 8, C['end_command']])
+    for f in probe:
+        rec.tick(f)
+        oam = rec.g.rd_bytes('wShadowOAM', 160)
+        print('PROBE', f, [tuple(oam[i:i + 4]) for i in range(0, 160, 4) if oam[i] not in (0, 160)])
+        print('FP', rec.g.rd_bytes('wFlightPals', 4).hex(), rec.g.rd_bytes('wFlightSavedPals', 64).hex())
+        print('OBPALS', rec.g.rd_bytes('wOBPals1', 64).hex(), rec.g.rd_bytes('wOBPals2', 64).hex())
+    _run_until_script_done(rec, 3000, every=6)
+
+
+RECIPES['engine.flight'] = dict(id='engine.flight', title='The in-world flight on its own (CinematicFlight)', map='ROUTE_29', run=_flight_only, fixture='newgame_totodile', party=None,
+                                staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the script is injected; what it draws is the engine\'s own')
+RECIPES['engine.flight.probe'] = dict(RECIPES['engine.flight'], id='engine.flight.probe', run=lambda rec: _flight_only(rec, probe=(3, 5, 120)))
+
+
+def dawn_persist(rec):
+    """The dawn, then away to Cherrygrove and back to Route 29 (the rainbow day flag and the map's wash are checked), then a day rollover."""
+    dawn(rec)
+    rec.tick(300)
+    g = rec.g
+    print('FLAG after dawn', g.rd('wDailyFlags4') & 0x40)
+    rec.teleport('CHERRYGROVE_CITY', 20, 6, settle=200)
+    rec.teleport('ROUTE_29', 50, 11, settle=200)
+    rec.mark('back on Route 29 the same day')
+    print('FLAG after return', g.rd('wDailyFlags4') & 0x40)
+    g.wr('wDailyFlags4', g.rd('wDailyFlags4') & ~0x40)   # what the daily reset does to the bit
+    rec.teleport('CHERRYGROVE_CITY', 20, 6, settle=200)
+    rec.teleport('ROUTE_29', 50, 11, settle=200)
+    rec.mark('next day: the flag cleared, the wash gone')
+
+
+RECIPES['route29.dawn.persist'] = dict(id='route29.dawn.persist', title='Route 29: the rainbow day across leaving and returning, then next day', map='ROUTE_29', run=dawn_persist,
+                                       fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='as route29.dawn; leaving/returning by teleport; the daily reset is applied by clearing its bit directly')

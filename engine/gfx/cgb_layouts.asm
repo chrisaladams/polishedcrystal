@@ -670,6 +670,7 @@ INCLUDE "gfx/mail/mail.pal"
 
 _CGB_MapPals:
 	farcall LoadMapPals
+	farcall ApplyRainbowWash ; (Link Edition: Route 29 after Ho-Oh's dawn)
 	ld a, CGB_MAPPALS
 	ld [wMemCGBLayout], a
 	ret

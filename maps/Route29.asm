@@ -61,10 +61,9 @@ Route29DawnObjects:
 	endcallback
 
 Route29DawnScene:
-	; Lyra was about to leave. The light warms, a rainbow washes over the road, and the sky opens on
-	; Ho-Oh (the sky shot: engine/events/sky_shot.asm). Phase 2: the old out-and-back camera pan,
-	; with a small black sprite sliding by, is gone; the camera, the follower and the player's facing
-	; are never touched, so nothing needs putting back.
+	; Lyra was about to leave. The light warms; something is overhead. Ho-Oh crosses the real route (engine/events/flight.asm: Ho-Oh, its shadow
+	; across the road, a sparkle trail, a rainbow behind it, and the Rainbow Feather letting go of it); the route keeps a rainbow's light for the day.
+	; (The full-screen sky version of this scene is kept: scene_sky, engine/events/sky_shot.asm, docs/cinematic-phase2-ho-oh.md.)
 	scene_begin
 	special Special_FadeOutMusic
 	pause 30
@@ -75,53 +74,26 @@ Route29DawnScene:
 	scene_tint TINT_GOLD
 	turnobject PLAYER, UP
 	pause 25
-	; the rainbow: each color washes over the whole road and gives way to the next, bells under it
-	playsound SFX_HEAL_BELL
-	scene_tint TINT_RED
-	pause 4
-	scene_restore
-	scene_tint TINT_GOLD
-	pause 4
-	scene_restore
-	scene_tint TINT_GREEN
-	pause 4
-	scene_restore
-	scene_tint TINT_BLUE
-	pause 4
-	scene_restore
-	scene_tint TINT_PURPLE
-	pause 4
-	scene_restore
-	showemote EMOTE_SHOCK, PLAYER, 15
-	pause 10
-	; the cut to the sky: a speck climbs out of the dawn, the sky runs through the spectrum, and
-	; Ho-Oh fills it (the cry and the music land on the flash)
-	scene_sky SKY_BEGIN
+	; the first sign: a gust, and the two turn toward where it comes from
 	playsound SFX_WHIRLWIND
-	scene_sky SKY_APPROACH
-	playsound SFX_SHINE
-	playmusic MUSIC_TIN_TOWER
-	scene_sky SKY_RAINBOW
-	scene_sky SKY_FLASH
-	cry HO_OH
-	scene_sky SKY_BLOOM
-	scene_sky SKY_HOVER
-	playsound SFX_FLY
-	scene_sky SKY_DEPART
-	scene_sky SKY_END
-	; back on the road, in the first orange of the sunrise: the two of them still looking up
-	scene_tint TINT_GOLD
-	scene_tint TINT_RED
-	pause 45
-	scene_restore
-	showemote EMOTE_SHOCK, ROUTE29_LYRA, 15
+	turnobject ROUTE29_LYRA, RIGHT
+	turnobject PLAYER, RIGHT
+	showemote EMOTE_SHOCK, PLAYER, 15
 	pause 15
-	; the feather drifts down out of the sky, rocking, and settles in the grass
-	scene_place ROUTE29_FEATHER, -2, -2
+	; the feather's resting place, for when it lands
+	scene_place ROUTE29_FEATHER, -2, 1
+	scene_flight
 	appear ROUTE29_FEATHER
-	playsound SFX_SHINE
-	applymovement ROUTE29_FEATHER, Route29FeatherFallsMovement
-	showemote EMOTE_SPARKLE, ROUTE29_FEATHER, 30
+	; it is gone over the edge of the screen; the two watch it go
+	turnobject ROUTE29_LYRA, LEFT
+	turnobject PLAYER, LEFT
+	showemote EMOTE_SHOCK, ROUTE29_LYRA, 15
+	pause 25
+	scene_restore
+	; the route keeps a rainbow's light for the rest of the day (a daily flag: ApplyRainbowWash); the reload gives every palette back to the map
+	setflag ENGINE_RAINBOW_DAY
+	scene_reload_map
+	pause 10
 	turnobject PLAYER, DOWN
 	turnobject ROUTE29_LYRA, DOWN
 	showtext Route29DawnLyraText2

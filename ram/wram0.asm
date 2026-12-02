@@ -809,6 +809,26 @@ wCardFlipEnd::
 
 
 SECTION UNION "Misc 404", WRAM0
+; Link Edition: scene_flight (engine/events/flight.asm): idle in the overworld, where no battle, menu or minigame shares it
+	ds 16 ; (the Pokedex LCD code's)
+; scene_flight (engine/events/flight.asm)
+wFlightPals:: ds 4 ; the four sprite palette slots borrowed
+wFlightSavedPals:: ds 64 ; their own colors (target and displayed), given back at the end
+wFlightHide:: dw ; which object structs were made invisible
+wFlightPrevCol:: db
+wFlightCount:: dw
+wFlightTmp:: db
+wFlightTmp2:: db
+wFlightX:: db
+wFlightY:: db
+wFlightTile:: db
+wFlightCols:: db
+wFlightRows:: db
+wFlightAttr:: db
+wFlightCur:: ds 19 ; the frame's record
+
+
+SECTION UNION "Misc 404", WRAM0
 ; Unown puzzle
 	ds 172
 

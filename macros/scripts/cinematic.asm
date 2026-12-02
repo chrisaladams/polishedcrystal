@@ -161,3 +161,16 @@ MACRO scene_sky
 	setval \1
 	callasm CinematicSky
 ENDM
+
+MACRO scene_flyover
+; Ho-Oh passes over the live map (the map and its people stay; sprites only): \1 = 0 from right to left above the player, 1 from left to right below. With
+; scene_silhouette first, it is a black shadow crossing the world; the script waits until it is gone.
+	setval \1
+	callasm CinematicFlyover
+ENDM
+
+MACRO scene_flight
+; Ho-Oh's flight over the live map (engine/events/flight.asm): Ho-Oh, its shadow on the ground, a sparkle trail, the Rainbow Feather falling from it and a rainbow
+; behind it; the script waits until it has gone. Wild Pokemon and the follower are out of sight meanwhile.
+	callasm CinematicFlight
+ENDM

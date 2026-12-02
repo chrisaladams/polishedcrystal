@@ -490,6 +490,7 @@ DEF LUCKYNUMBERSHOW_GAME_OVER_F EQU 0
 	const DAILYFLAGS4_BOUGHT_MOOMOO_MILK_F            ; 3
 	const DAILYFLAGS4_CHANGED_TRENDY_PHRASE_F         ; 4
 	const DAILYFLAGS4_ALL_HIDDEN_GROTTOES_F           ; 5
+	const DAILYFLAGS4_RAINBOW_DAY_F                   ; 6
 
 ; wWeeklyFlags::
 	const_def

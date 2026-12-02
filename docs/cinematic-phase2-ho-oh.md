@@ -98,3 +98,59 @@ The sky shot alone uses at most 22 sprites and 5 per scanline. VRAM: every tile 
 * **Sound:** every beat has a sound or a chosen silence; the cry lands on the flash, not before or after; the map's music returns at the end.
 * **Hardware efficiency:** big things are tiles, motion is scroll, color is palette, OAM is for what moves on its own (at most 22 of 40 sprites, 5 per scanline in the shot); VRAM taken is VRAM given back; Flash & Shake off removes flashes and shakes.
 * **Verification:** a scene counts as done when a frame-level capture exists for PyBoy and SameBoy, the replay is identical, the story flags and the end state are checked, and the owner has seen it.
+
+
+## 7. In-world version (the primary style; supersedes the sequence in section 2 for the game)
+
+Owner direction: in-world cinematics are the primary style; the full-screen sky shot (section 3) is kept (`scene_sky`) for ceremonies, endings, visions and
+distant events. Route 29's dawn now plays in the live map (`scene_flight`, `engine/events/flight.asm`, generator `utils/cinematic/make_ho_oh_flight.py`,
+data `data/events/ho_oh_flight.asm`): the player and Lyra stay on screen throughout.
+
+| Beat | What happens |
+|---|---|
+| A anticipation | music fades, Lyra's shock and first line, the light goes gold (`scene_tint`), a gust (SFX), both turn toward it, player's shock emote |
+| B flight | Ho-Oh crosses the upper screen right to left in full color, smooth pixel movement, wing animation (372 frames, no random numbers) |
+| C shadow | a flattened Ho-Oh silhouette travels along the ground and passes the player's feet |
+| D rainbow, sparkles | a rainbow forms behind it (two BG tiles in VRAM bank 1, BG palettes 3 and 4, stepped arch), golden/multicolored sparkles from its tail; cry and Tin Tower music on the timeline |
+| E feather | the Rainbow Feather leaves Ho-Oh, flutters down to the existing landing tile (-2,+1 of the player), sparkle on landing; the real `ROUTE29_FEATHER` object takes over (same pickup, flags, reward) |
+| F exit | Ho-Oh leaves, shadow and sparkles end, the two look after it, Lyra's second shock and lines, control returns |
+
+**Art reuse (owner instruction).** No new bird art: Ho-Oh is the follower's own side-facing wing frames (`gfx/followers/ho_oh.png` frames 4 and 5, 2x),
+in its colors; the shadow is the same shape flattened; the feather is the prop sprite already used for the landing; the rainbow, the sparkles and the shadow
+are separate effects. The only new art is the two rainbow BG tiles (`gfx/cinematics/flight_bg.png`) and a few sparkle tiles (`flight_obj.png`).
+
+**How it fits the hardware.** Sprite tiles live in VRAM bank 1's sprite half (empty in the overworld); four sprite palettes unused by any visible
+sprite are borrowed and given back; wild Pokemon and the follower are hidden for the flight and restored (the 40-OAM budget). The routine owns the frame
+loop (script light changes happen before/after it). Its variables use the idle battle union in WRAM0 ("Misc 404"); the first attempt put them in the
+scratch-RAM union and the overworld overwrote them every frame (found by probe; the palettes never took).
+
+**Measured (PyBoy CGB-E, build `5a383cf7...`, workbench `route29.dawn`, frames 3150-3500 of the capture):** peak 35 OAM entries of 40, at most 8 sprites on
+one scanline during the flight (10 at the scene's start, before the flight, unchanged from the baseline), 0 lag frames across the scene.
+SameBoy cross-check of the new flight is NOT yet run. No hardware validation.
+
+**The rainbow's lingering (honest status).** `ENGINE_RAINBOW_DAY` (unused daily flag, bit 6 of `wDailyFlags4`) is set at the end of the scene. It is saved
+with the daily flags and cleared by the existing daily reset, so it survives leaving and returning to Route 29 and a save/reload (probe `route29.dawn.persist`:
+flag stays set after Cherrygrove and back; the day rollover was simulated by clearing the bit, not by advancing the real clock; save/reload is a source
+finding, not run). While set, Route 29's map palettes lean one eighth toward the colors of a spectrum (`ApplyRainbowWash`). **Limit: this is a subtle
+warm wash, not a persistent arc.** The flight's rainbow tiles are removed by the map reload at the end of the scene; a lasting arc would need
+metatiles added to Route 29's tileset (proposal, needs owner approval: it changes map data and tileset budget).
+
+**Known issues.** (1) The rainbow is a stepped arch of 8-pixel tiles; edges between steps are blocky (proposal: a sloped tile pair). (2) A shock emote
+spawned after a gold-tint restore draws in the wrong palette (teal); worked around by placing Lyra's reaction while the gold light is still on; root cause
+not investigated (it predates this change as far as known: not verified against the baseline). (3) The Ho-Oh sprite is the follower's 16x16 art doubled, so
+it reads as a simple, chunky bird; owner judgement needed on whether it carries the moment. (4) Flash & Shake (`CALM_SCREEN_F`) handling of the new
+flight is not yet tested. (5) Comparison video and SameBoy capture not produced in this checkpoint.
+
+**Focused regression.** `qa.cine selftest` 32/32; `qa/run.py general --only dawn` 5 pass; `--only scene` 2 pass. Broad suites not rerun.
+
+## 8. Legendary direction philosophy (approved creative direction, NOT authorization to implement)
+
+In-world first; full-screen shots complement the world; physical confrontations stay in the overworld.
+- Ho-Oh: flight, shadows, rainbows, golden light, sparkles.
+- Lugia: wings, turbulent water, wind.
+- Dark Lugia: aggressive, direct confrontation.
+- Entei: heat, embers, tremors.
+- Raikou: lightning, thunder.
+- Suicune: graceful wind, water ripples, purification.
+- Celebi: temporal distortions, forest, magic particles.
+- Mewtwo: psychic energy.

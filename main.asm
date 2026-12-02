@@ -817,6 +817,17 @@ SECTION "Sky Shot", ROMX
 INCLUDE "engine/events/sky_shot.asm"
 
 
+SECTION "Flight", ROMX
+
+INCLUDE "engine/events/flight.asm"
+
+
+SECTION "Flight Tiles", ROMX
+
+FlightObjTiles: INCBIN "gfx/cinematics/flight_obj.2bpp"
+FlightBGTiles: INCBIN "gfx/cinematics/flight_bg.2bpp"
+
+
 SECTION "Sky Shot Tiles", ROMX
 
 SkyBG0Tiles: INCBIN "gfx/cinematics/sky_bg0.2bpp"

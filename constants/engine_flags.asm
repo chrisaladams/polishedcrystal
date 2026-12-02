@@ -136,7 +136,8 @@ DEF ENGINE_BADGES EQU const_value
 	const ENGINE_BOUGHT_MOOMOO_MILK
 	const ENGINE_CHANGED_TRENDY_PHRASE
 	const ENGINE_ALL_HIDDEN_GROTTOES
-	const_skip 2 ; unused
+	const ENGINE_RAINBOW_DAY ; Link Edition: Ho-Oh passed over Route 29 today (the route keeps a rainbow's light until the day ends)
+	const_skip 1 ; unused
 ; wWeeklyFlags
 	const ENGINE_MT_MOON_SQUARE_CLEFAIRY
 	const ENGINE_UNION_CAVE_LAPRAS

@@ -170,6 +170,7 @@ CinematicReloadMap::
 	bit CINEMATIC_ACTIVE_F, [hl]
 	ret z
 	farcall LoadMapPals ; (into wBGPals1; the screen shows wBGPals2)
+	farcall ApplyRainbowWash
 	ld hl, wBGPals1
 	ld de, wCinematicSavedPals
 	ld bc, 8 palettes
@@ -762,4 +763,132 @@ CinematicTintColors:
 	RGB 31, 24,  4 ; TINT_GOLD
 	RGB 31, 31, 31 ; TINT_WHITE
 	assert_table_length NUM_TINTS
+endc
+
+ApplyRainbowWash::
+; Link Edition: Route 29 keeps a rainbow's light for the rest of the day Ho-Oh passed over it (ENGINE_RAINBOW_DAY, one of the daily flags: it clears
+; itself when the day turns). Called after the map's palettes are loaded into wBGPals1: each of the seven map palettes goes an eighth of the way toward
+; its own color of the spectrum, per channel (7x + t) / 8, so the terrain is touched by every color of a rainbow and nothing is hidden or hard to read.
+; The text box's palette (7) is left alone.
+	ld a, [wDailyFlags4]
+	bit DAILYFLAGS4_RAINBOW_DAY_F, a
+	ret z
+	ld a, [wMapGroup]
+	cp GROUP_ROUTE_29
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_29
+	ret nz
+if DEF(MONOCHROME)
+	ret
+else
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wBGPals1)
+	ldh [rWBK], a
+	ld hl, wBGPals1
+	ld de, RainbowWashTargets
+	ld b, 7 ; palettes
+.palette
+	push bc
+	ld a, [de]
+	inc de
+	ldh [hMathBuffer], a ; target red
+	ld a, [de]
+	inc de
+	ldh [hMathBuffer + 1], a ; green
+	ld a, [de]
+	inc de
+	ldh [hMathBuffer + 2], a ; blue
+	push de ; (the next palette's target)
+	ld c, 4 ; colors
+.color
+	push bc
+	ld a, [hli]
+	ld e, a ; (the target pointer is on the stack below: keep it)
+	ld a, [hld]
+	ld d, a
+	; red
+	ldh a, [hMathBuffer]
+	ld b, a
+	ld a, e
+	and %11111
+	call .Quarter
+	ldh [hProduct], a
+	; green: bits 5-9
+	ldh a, [hMathBuffer + 1]
+	ld b, a
+	ld a, e
+	and %11100000
+	swap a
+	rrca
+	ld c, a
+	ld a, d
+	and %11
+	rlca
+	rlca
+	rlca
+	or c
+	call .Quarter
+	ldh [hProduct + 1], a
+	; blue: bits 10-14
+	ldh a, [hMathBuffer + 2]
+	ld b, a
+	ld a, d
+	srl a
+	srl a
+	and %11111
+	call .Quarter
+	ldh [hProduct + 2], a
+	; back into the color
+	ldh a, [hProduct + 1]
+	and %111
+	swap a
+	rlca
+	ld c, a
+	ldh a, [hProduct]
+	or c
+	ld [hli], a
+	ldh a, [hProduct + 1]
+	srl a
+	srl a
+	srl a
+	ld c, a
+	ldh a, [hProduct + 2]
+	add a
+	add a
+	or c
+	ld [hli], a
+	pop bc
+	dec c
+	jr nz, .color
+	pop de
+	pop bc
+	dec b
+	jr nz, .palette
+	pop af
+	ldh [rWBK], a
+	ret
+
+.Quarter:
+; a = a channel (0-31), b = the target's: (7a + b) / 8
+	ld c, a
+	add a
+	add a
+	add a
+	sub c
+	add b
+	srl a
+	srl a
+	srl a
+	ret
+
+RainbowWashTargets: ; r, g, b per map palette: the spectrum, red to violet, then gold twice (the grass palettes)
+	db 31, 12,  8 ; 0
+	db 31, 22,  4 ; 1
+	db 31, 30,  6 ; 2
+	db  8, 31, 12 ; 3
+	db  6, 22, 31 ; 4
+	db 24, 10, 31 ; 5
+	db 31, 24, 10 ; 6
 endc
