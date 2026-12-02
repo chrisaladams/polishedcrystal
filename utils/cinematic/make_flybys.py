@@ -234,7 +234,7 @@ def main():
         return e
     # Lugia is the follower's own art, as the birds are (owner's choice): its side-facing wing frames 4 and 5, doubled. A drawn front view (lugia_flight_art.py) is kept for
     # comparison; the follower's front frames stretched wide read as a cloud with a face and were dropped.
-    lug_frames = follower('lugia', (4, 5))
+    lug_frames = follower('lugia', (0, 1))
     pl = build('Lugia', 'LUGIA', 'SFX_WHIRLWIND', lug_frames, 'spray',
                [rgb(0, 0, 0), rgb(30, 30, 31), rgb(14, 13, 27), rgb(0, 0, 0)], [rgb(0, 0, 0), rgb(26, 30, 31), rgb(12, 22, 31), rgb(6, 12, 28)], N, lpath, lparts, lev, clip_fn=lclip,
                shadow_y=42, poses_period=18, cols=4, nparts=3, shadow_when=lambda t: 130 <= t <= 330)
