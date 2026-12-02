@@ -8,13 +8,12 @@
 INCLUDE "data/events/ho_oh_flight.asm"
 
 DEF FLIGHT_SLOT_FEATHER EQU 0
-DEF FLIGHT_FIRST_TILE_FEATHER EQU 99
-DEF FLIGHT_OAM_SLOTS EQU 31 ; feather 4, sparkles 3, Ho-Oh 20, shadow 4
+DEF FLIGHT_FIRST_TILE_FEATHER EQU 51
+DEF FLIGHT_OAM_SLOTS EQU 27 ; feather 4, sparkles 3, Ho-Oh 16, shadow 4
 
 CinematicFlight::
 	call FlightHideMobs
 	call FlightSetUp
-	ld hl, FlightTimeline
 	ld a, LOW(FLIGHT_FRAMES)
 	ld [wFlightCount], a
 	ld a, HIGH(FLIGHT_FRAMES)
@@ -26,6 +25,7 @@ CinematicFlight::
 	ld [wFlightCellPtr + 1], a
 	ld a, RAINBOW_CELL_COUNT
 	ld [wFlightCellsLeft], a
+	ld hl, FlightTimeline
 .frame
 	push hl
 	call FlightDrawFrame
@@ -46,6 +46,15 @@ CinematicFlight::
 	jr nz, .frame
 	; the actors away (the landed feather's sprites stay for the script's appear to take over without a gap), the palettes given back; the hidden
 	; Pokemon come back one at a time by the script (FlightShowNext)
+.flush
+	ld a, [wFlightCellsLeft]
+	and a
+	jr z, .flushed
+	call DelayFrame
+	xor a
+	call FlightRainbowTo
+	jr .flush
+.flushed
 	call FlightClearOAM
 	jmp FlightPalsBack
 
@@ -173,7 +182,7 @@ FlightSetUp:
 	ld hl, vTiles0
 	ld de, FlightObjTiles
 	ld b, BANK(FlightObjTiles)
-	ld c, 103
+	ld c, 55
 	call Get2bpp
 	ld hl, vTiles1 + (RAINBOW_TILE_FIRST - $80) * TILE_SIZE
 	ld de, RainbowTileGFX
@@ -398,7 +407,7 @@ FlightPalsBack:
 	ret
 
 FlightDrawFrame:
-; hl = the frame's record: copied, then the 31 sprites drawn from OAM slot 0: feather (4), sparkles (3), Ho-Oh (20), shadow (4)
+; hl = the frame's record: copied, then the 27 sprites drawn from OAM slot 0: feather (4), sparkles (3), Ho-Oh (16), shadow (4)
 	ld de, wFlightCur
 	ld bc, FLIGHT_RECORD
 	call CopyBytes
@@ -453,16 +462,11 @@ FlightDrawFrame:
 	ld a, [wFlightCur + 1]
 	ld [wFlightY], a
 	ld a, [wFlightCur + 2]
-	add a
-	add a ; (the wing pose x 20 tiles: x4 + x16)
-	ld c, a
-	add a
-	add a
-	add c
+	and 1
+	swap a ; (the wing pose: 0 or 16 tiles on)
 	ld [wFlightTile], a
-	ld a, 5
-	ld [wFlightCols], a
 	ld a, 4
+	ld [wFlightCols], a
 	ld [wFlightRows], a
 	ld a, [wFlightPals]
 	or OAM_BANK1
@@ -476,7 +480,7 @@ FlightDrawFrame:
 	ld a, [wFlightCur + 2]
 	add a
 	add a
-	add 80
+	add 32
 	ld [wFlightTile], a
 	ld a, 4
 	ld [wFlightCols], a
@@ -617,6 +621,10 @@ FlightRainbowTo:
 ; a = the leftmost screen column the arch has reached (20 = none yet): every cell of the arch (RainbowCells, rightmost first) at or right of it that is not
 ; yet on the BG map is written, from the pointer on. Few cells a frame, so they all land inside the VBlank that has just begun.
 	ldh [hMathBuffer], a
+	xor a
+	ldh [hMathBuffer + 1], a ; (not yet waited for VBlank)
+	ld a, 6
+	ldh [hMathBuffer + 2], a ; (cells this frame at most: they must all land inside one VBlank)
 	ld hl, wFlightCellPtr
 	ld a, [hli]
 	ld h, [hl]
@@ -625,15 +633,32 @@ FlightRainbowTo:
 	ld a, [wFlightCellsLeft]
 	and a
 	ret z
+	ldh a, [hMathBuffer + 2]
+	and a
+	jr z, .done
 	ldh a, [hMathBuffer]
 	ld b, a
 	ld a, [hl] ; the cell's column
 	cp b
 	jr c, .done ; (further left than the arch has got)
 	ld c, a
+	ldh a, [hMathBuffer + 1]
+	and a
+	jr nz, .waited
+	; DelayFrame returns at the top of the frame, where VRAM is not writable: wait for the next VBlank, then write (a few cells, well inside it)
+	inc a
+	ldh [hMathBuffer + 1], a
+.wait
+	ldh a, [rLY]
+	cp LY_VBLANK
+	jr c, .wait
+.waited
 	ld a, [wFlightCellsLeft]
 	dec a
 	ld [wFlightCellsLeft], a
+	ldh a, [hMathBuffer + 2]
+	dec a
+	ldh [hMathBuffer + 2], a
 	inc hl
 	ld a, [hli]
 	sub RAINBOW_CANVAS_ROW0

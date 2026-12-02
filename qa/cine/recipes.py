@@ -517,6 +517,9 @@ def _flight_only(rec, probe=()):
     bank, addr = rec.g.sym['CinematicFlight']
     ib, ia = rec.g.sym['FlightHideInit']
     rec.script_bytes('flight', [C['callasm_command'], ib, ia & 0xff, ia >> 8, C['callasm_command'], bank, addr & 0xff, addr >> 8, C['end_command']])
+    lys = []
+    g0 = rec.g
+    g0.hook('FlightAfterFrame', lambda *_a: lys.append(g0.mem[0xff44]))
     for f in probe:
         rec.tick(f)
         oam = rec.g.rd_bytes('wShadowOAM', 160)
@@ -524,6 +527,7 @@ def _flight_only(rec, probe=()):
         print('FP', rec.g.rd_bytes('wFlightPals', 4).hex(), rec.g.rd_bytes('wFlightSavedPals', 64).hex())
         print('OBPALS', rec.g.rd_bytes('wOBPals1', 64).hex(), rec.g.rd_bytes('wOBPals2', 64).hex())
     _run_until_script_done(rec, 3000, every=6)
+    print('CELLSLEFT', rec.g.rd('wFlightCellsLeft'), 'LY at AfterFrame', sorted(set(lys))[:12], len(lys))
 
 
 RECIPES['engine.flight'] = dict(id='engine.flight', title='The in-world flight on its own (CinematicFlight)', map='ROUTE_29', run=_flight_only, fixture='newgame_totodile', party=None,
