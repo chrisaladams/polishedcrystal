@@ -519,7 +519,7 @@ wLargeFollowerOut:: db
 wLargeTmp:: db
 wLargeMaxSum:: db
 wLargeFreeMask:: dw ; bit n = object struct n can take an object
-	ds 1 ; unused
+wLargeCacheKey:: db ; (head struct << 4) | facing of what wLargeFacingBuf holds, 0 for nothing
 
 wResurrectFossilScriptBank:: db
 wResurrectFossilScript:: dw
@@ -534,7 +534,7 @@ wMapTileset:: db
 wEnvironment:: db
 wSign:: db
 
-	ds 1 ; unused
+wLargeCacheCount:: db ; its entry count
 
 wMapAttributes::
 wMapBorderBlock:: db

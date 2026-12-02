@@ -80,8 +80,9 @@ def large_state(g):
 
 class Planter:
     """Offers a wild Charizard now and then: a dormant record on a walkable tile just outside the view."""
-    def __init__(self, g, rng):
-        self.g, self.rng, self.planted, self.every = g, rng, 0, 48
+    def __init__(self, g, rng, species=('CHARIZARD',), every=48):
+        self.g, self.rng, self.planted, self.every = g, rng, 0, every
+        self.species = species
         self.frame = 0
         g.frame_hooks.append(self.on_frame)
 
@@ -90,7 +91,10 @@ class Planter:
         if self.frame % self.every:
             return
         records = wildpop.dormant_records(g)
-        if any(r[0] == C['CHARIZARD'] & 0xff for r in records):
+        ids = [C[n] & 0xff for n in self.species]
+        have = [r[0] for r in records if r[0] in ids]
+        want = [i for i in ids if i not in have]
+        if not want:
             return
         px, py = g.rd('wXCoord'), g.rd('wYCoord')
         from qa.gb import collision
@@ -102,7 +106,7 @@ class Planter:
         slot = next((i for i in range(16) if not g.rd('wWildDormant', i * 14)), None)
         if slot is None:
             return
-        rec = [C['CHARIZARD'] & 0xff, 1, 0, 50, 0, C['HABITAT_FLOOR'], 0, 0, x + 4, y + 4, x + 4, y + 4,
+        rec = [self.rng.choice(want), 1, 0, 50, 0, C['HABITAT_FLOOR'], 0, 0, x + 4, y + 4, x + 4, y + 4,
                g.rd('wMapGroup'), g.rd('wMapNumber')]
         for i, v in enumerate(rec):
             g.wr('wWildDormant', v, slot * 14 + i)

@@ -1428,6 +1428,63 @@
    1
   ]
  },
+ "persian": {
+  "anim": "walk-large (airborne pose?)",
+  "confidence": "likely",
+  "dirs": {
+   "down": [
+    [
+     10,
+     24,
+     1,
+     2
+    ],
+    [
+     10,
+     25,
+     1,
+     2
+    ]
+   ],
+   "left": [
+    [
+     10,
+     32,
+     2,
+     1
+    ],
+    [
+     10,
+     34,
+     2,
+     1
+    ]
+   ],
+   "right": null,
+   "up": [
+    [
+     10,
+     28,
+     1,
+     2
+    ],
+    [
+     10,
+     29,
+     1,
+     2
+    ]
+   ]
+  },
+  "form": null,
+  "gen": 1,
+  "missing": [],
+  "native_cells": [
+   2,
+   2
+  ],
+  "note": "native 16x32 down/up, 32x16 side (wide). Layout test species for the large-actor engine"
+ },
  "primeape": {
   "anim": "walk",
   "confidence": "likely",
@@ -1544,6 +1601,63 @@
    1,
    1
   ]
+ },
+ "rapidash": {
+  "anim": "walk-large (airborne pose?)",
+  "confidence": "likely",
+  "dirs": {
+   "down": [
+    [
+     14,
+     64,
+     1,
+     2
+    ],
+    [
+     14,
+     65,
+     1,
+     2
+    ]
+   ],
+   "left": [
+    [
+     14,
+     68,
+     2,
+     2
+    ],
+    [
+     14,
+     70,
+     2,
+     2
+    ]
+   ],
+   "right": null,
+   "up": [
+    [
+     14,
+     66,
+     1,
+     2
+    ],
+    [
+     14,
+     67,
+     1,
+     2
+    ]
+   ]
+  },
+  "form": null,
+  "gen": 1,
+  "missing": [],
+  "native_cells": [
+   2,
+   2
+  ],
+  "note": "native 16x32 down/up, 32x32 side (flame mane). Layout test species for the large-actor engine"
  },
  "squirtle": {
   "anim": "walk",

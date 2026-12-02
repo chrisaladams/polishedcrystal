@@ -131,14 +131,12 @@ endr
 	ld a, b
 	ld [wLargeFreeMask + 1], a
 	; spans of live large actors
+	ld hl, wObject1Struct + OBJECT_FLAGS2
 	ld b, 1
 .claim
-	ld a, b
-	call StructPtr
-	ld de, OBJECT_FLAGS2
-	add hl, de
 	bit LARGE_ACTOR_F, [hl]
 	jr z, .next
+	push hl
 	push bc
 	ld a, b
 	call HeadRecordPtr
@@ -148,7 +146,10 @@ endr
 	ld a, b
 	call ClearSpanBits
 	pop bc
+	pop hl
 .next
+	ld de, OBJECT_LENGTH
+	add hl, de
 	inc b
 	ld a, b
 	cp LARGE_LAST_STRUCT + 1
@@ -286,6 +287,7 @@ AllocateObjectStruct::
 ; wLargePlan = LARGE_PLAN_LARGE when it is the head of a span for wLargeRecPending.
 	xor a
 	ld [wLargePlan], a
+	ld [wLargeCacheKey], a ; a struct may now hold something else
 	call BuildLargeFree
 	ld hl, MAPOBJECT_SPRITE
 	add hl, bc
@@ -440,20 +442,18 @@ HeadEntries:
 
 LargeReserveBytes::
 ; a = OAM bytes to keep for what the large actors out now (and a large lead that is due)
-; may still draw beyond their current facing; saturates at 255.
-	call BuildLargeFree
+; may still draw beyond their current facing; saturates at 255. wLargeMaxSum = what they
+; may draw in all. Cheap when nothing large is out and the lead is not large.
 	xor a
 	ld [wLargeTmp], a
 	ld [wLargeMaxSum], a
+	ld hl, wObject1Struct + OBJECT_FLAGS2
 	ld b, 1
 .loop
-	push bc
-	ld a, b
-	call StructPtr
-	ld de, OBJECT_FLAGS2
-	add hl, de
 	bit LARGE_ACTOR_F, [hl]
 	jr z, .next
+	push hl
+	push bc
 	call HeadEntries
 	ld c, a
 	ld a, b
@@ -465,7 +465,7 @@ LargeReserveBytes::
 	add a
 	add a
 	ld hl, wLargeMaxSum
-	call .AddTo
+	call LargeAddTo
 	pop af
 	sub c
 	jr nc, .positive
@@ -474,18 +474,20 @@ LargeReserveBytes::
 	add a
 	add a
 	ld hl, wLargeTmp
-	call .AddTo
-.next
+	call LargeAddTo
 	pop bc
+	pop hl
+.next
+	ld de, OBJECT_LENGTH
+	add hl, de
 	inc b
 	ld a, b
 	cp LARGE_LAST_STRUCT + 1
 	jr c, .loop
-	ld a, [wLargeFollowerOut]
-	and a
-	jr nz, .done
 	call LeadIsLarge
 	jr nc, .done
+	call FollowerOut
+	jr c, .done
 	call LargeRecordPtr
 	ld de, LARGE_REC_MAXENTS
 	add hl, de
@@ -494,15 +496,35 @@ LargeReserveBytes::
 	add a
 	push af
 	ld hl, wLargeMaxSum
-	call .AddTo
+	call LargeAddTo
 	pop af
 	ld hl, wLargeTmp
-	call .AddTo
+	call LargeAddTo
 .done
 	ld a, [wLargeTmp]
 	ret
 
-.AddTo:
+FollowerOut:
+; Carry if the follower has an object struct.
+	ld hl, wObjectStructs + OBJECT_LENGTH + OBJECT_MAP_OBJECT_INDEX
+	ld de, OBJECT_LENGTH
+	ld b, NUM_OBJECT_STRUCTS - 1
+.loop
+	ld a, [hl]
+	cp FOLLOWER_OBJECT
+	jr z, .yes
+	add hl, de
+	dec b
+	jr nz, .loop
+	and a
+	ret
+
+.yes
+	scf
+	ret
+
+LargeAddTo:
+; hl = a byte, a = amount to add to it, saturating at 255
 	add [hl]
 	jr nc, .ok
 	ld a, $ff
@@ -574,9 +596,20 @@ LargeLoadFacing::
 	inc d
 	jr .div
 .index
+	pop af
+	ld e, a
+	ld a, d
+	swap a
+	or e ; the head and facing the buffer would hold
+	ld hl, wLargeCacheKey
+	cp [hl]
+	jr z, .cached
+	ld [hl], a
+	push de
 	ld a, d
 	call HeadRecordPtr
-	pop af
+	pop de
+	ld a, e
 	call LargeFacingBlock ; a = bank, hl = block, d = mirror
 	push de
 	ld e, a
@@ -597,6 +630,12 @@ LargeLoadFacing::
 	and a
 	call nz, .Mirror
 	ld a, [wLargeTmp]
+	ld [wLargeCacheCount], a
+	ld hl, wLargeFacingBuf + 1
+	ret
+
+.cached
+	ld a, [wLargeCacheCount]
 	ld hl, wLargeFacingBuf + 1
 	ret
 
