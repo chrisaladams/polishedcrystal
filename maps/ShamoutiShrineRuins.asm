@@ -400,11 +400,13 @@ ShamoutiRestoreBeacons:
 	earthquake 16
 	scene_flyby 3
 	cry LUGIA
+	; (an object takes its place when it appears: it hops up the pond a step at a time, the water answering at each step)
+	disappear SHAMOUTISHRINERUINS_LUGIA
 	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -3
+	appear SHAMOUTISHRINERUINS_LUGIA
 	earthquake 14
-	pause 14
-	scene_flyby 3
-	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -4
+	pause 10
+	scene_flyby 5
 	pause 20
 	scene_flyby 4
 	pause 24
@@ -428,10 +430,14 @@ ShamoutiRestoreBeacons:
 	pause 24
 	scene_restore
 	showtext .Lugia
+	disappear SHAMOUTISHRINERUINS_LUGIA
+	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -4
+	appear SHAMOUTISHRINERUINS_LUGIA
+	pause 10
+	disappear SHAMOUTISHRINERUINS_LUGIA
 	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -5
-	pause 16
-	scene_place SHAMOUTISHRINERUINS_LUGIA, -1, -7
-	pause 16
+	appear SHAMOUTISHRINERUINS_LUGIA
+	pause 10
 	disappear SHAMOUTISHRINERUINS_LUGIA
 	; ---- F. the aftermath: the pond goes back, the creatures come home
 	setval 0

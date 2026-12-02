@@ -42,3 +42,10 @@ Status: complete for review, not signed off. Ho-Oh uses the follower's own frame
 Full report, validation and limits: [cinematic-phase2-ho-oh.md](cinematic-phase2-ho-oh.md) sections 7-10. Review material: `docs/cine-evidence/reviews/ho-oh-inworld/`.
 ROM `polishedcrystal-3.2.3.gbc`, SHA-256 `081c9e08687059d3b2a3179fd14c79abf81ffb69fb641f82dae273915a080ef2`, built from the commit that precedes the documentation commit that records it. World clock now 8x (3-hour day, 1.5 h day / 1.5 h night); the persistent arch is now a thin dithered see-through veil that fades with the time of day (final tuning: stronger and crisper; removed from the map at nightfall).
 Not done: hardware, the Faithful build, the broad regression suites. Do not start the next legendary cinematic before the owner's review.
+
+
+## Shamouti climax (Phase 2 Batch 2, awaiting the owner's artistic review)
+
+Status: complete for review, not signed off. In-world climax with the three guardians crossing the plaza, Melody's song, a temporary pond and the existing big Lugia object: [cinematic-phase2-power-of-one.md](cinematic-phase2-power-of-one.md).
+Review media: `docs/cine-evidence/reviews/shamouti-power-of-one-phase2/`. ROM `polishedcrystal-3.2.3.gbc` SHA-256 `7680bfad07ba7d5e0677c7e917bef2cba1fd1cae7ebebfa16c8185412404cc0c`; Faithful (clean build) `786d3e423708a5d767e964f85fb472babdffab3ba74a65b1e06265db5167cc11`.
+Not done: hardware, alternate campaign branches. Do not begin the next legendary cinematic before the owner's review.

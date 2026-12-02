@@ -199,45 +199,33 @@ def main():
                         [rgb(0, 0, 0), rgb(24, 28, 31), rgb(7, 16, 30), rgb(0, 0, 0)], [rgb(0, 0, 0), rgb(31, 31, 31), rgb(18, 26, 31), rgb(10, 18, 30)], N, apath,
                         lambda t, ax, ay: aem(t), lambda t: 1 if t == 14 else (4 if t in (100, 200) else 0), poses_period=14))
 
-    # ---------------- Lugia: the creature is the game's own big Lugia map object (SPRITE_BIG_LUGIA, 12 sprites, flaps by itself); these two passes are EFFECTS ONLY (no actor):
-    # the water's ripples and spray as it breaks the surface, and a hover with spray, wind and a shadow. Positions are the pond's (the screen's top middle).
+    # ---------------- Lugia: the creature is the game's own big Lugia map object (SPRITE_BIG_LUGIA, 12 sprites, flaps by itself); these passes are EFFECTS ONLY (no actor): rings
+    # of ripples spreading outward on either side and droplets thrown up and falling, at the water level of each rise step (Emerge low, Rise higher, Hover highest, with a shadow).
     global PB
     PB = 8
-    CXE = 64      # the pond's middle on the screen (x)
-    def ripples(t, y0=40):
-        k = t % 40
-        tile = PB + 3 if k < 20 else PB + 4
-        return [(CXE + 8 + (0 if tile == PB + 3 else -3), y0 + (0 if tile == PB + 3 else 2), tile)]
-    def spray_burst(t):
-        # a crown of droplets thrown up from the middle and falling to either side: three at a time
-        out = []
-        for j in range(3):
-            age = (t * 2 + j * 9) % 40
-            side = (-1, 0, 1)[j]
-            out.append((CXE + 16 + side * (6 + age // 3), 52 - int(14 * math.sin(math.pi * age / 40.0)) + age // 8, PB + (0 if age < 14 else 1 if age < 28 else 2)))
-        return out
-    def eparts(t, ax, ay):
-        return ripples(t)[:1] + spray_burst(t)
-    def eev(t):
-        e = 0
-        if t == 6: e |= 4
-        return e
-    pe_ = build('Emerge', 'LUGIA', 'SFX_SURF', [], 'spray', [rgb(0, 0, 0)] * 4, [rgb(0, 0, 0), rgb(26, 30, 31), rgb(12, 22, 31), rgb(6, 12, 28)], 70, lambda t: (0, 0), eparts, eev,
-                shadow=False, cols=0, nparts=4)
-    def hparts(t, ax, ay):
-        out = ripples(t, 44)[:1]
-        # wind: streaks leaving the wing tips to either side
-        for j in range(3):
-            age = (t * 3 + j * 17) % 60
-            side = -1 if j % 2 == 0 else 1
-            out.append((CXE + 16 + side * (22 + age), 20 + j * 9 + (age // 10), PB + 5 if False else PB + 2))
-        return out
-    ph_ = build('Hover', 'LUGIA', 'SFX_WHIRLWIND', [], 'spray', [rgb(0, 0, 0)] * 4, [rgb(0, 0, 0), rgb(26, 30, 31), rgb(12, 22, 31), rgb(6, 12, 28)], 70, lambda t: (CXE, 0), hparts,
-                lambda t: 4 if t in (6, 40) else 0, shadow=True, shadow_y=62, cols=0, nparts=4)
+    CXE = 64      # Lugia's middle on the screen (x)
+    def fx(y0, frames, shadow):
+        def parts(t, ax, ay):
+            out = []
+            for side in (-1, 1):
+                k = (t + (0 if side < 0 else 14)) % 44
+                tile = PB + 3 if k < 22 else PB + 4
+                out.append((CXE - 4 + side * (8 + k * 7 // 4) + (0 if side < 0 else 8), y0 + 2 + (0 if k < 22 else 2), tile))
+            for j, side in enumerate((-1, 1)):
+                age = (t * 2 + j * 20) % 40
+                out.append((CXE + 4 + side * (8 + age * 3 // 4) + (0 if side < 0 else 8), y0 - int(16 * math.sin(math.pi * age / 40.0)) + age // 5, PB + (0 if age < 14 else 1 if age < 28 else 2)))
+            return out
+        def ev(t):
+            return 4 if t in (4, 30) else 0
+        return build(parts.__name__, 'LUGIA', 'SFX_SURF', [], 'spray', [rgb(0, 0, 0)] * 4, [rgb(0, 0, 0), rgb(26, 30, 31), rgb(12, 22, 31), rgb(6, 12, 28)], frames, lambda t: (0, 0),
+                     parts, ev, shadow=shadow, shadow_y=y0 - 2, cols=0, nparts=4)
+    pe_ = fx(58, 60, False); pe_['name'] = 'Emerge'
+    pr_ = fx(52, 60, False); pr_['name'] = 'Rise'
+    ph_ = fx(46, 70, True); ph_['name'] = 'Hover'
     for r in ph_['recs']:
-        r.sx = CXE + 0
+        r.sx = CXE - 12
     PB = 40
-    passes += [pe_, ph_]
+    passes += [pe_, pr_, ph_]
 
     for ps in passes:
         ps['n'] = len(ps['recs'])

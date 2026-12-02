@@ -97,3 +97,10 @@ and the object palettes; there are no sky tiles on the overworld (a "sky" is the
 Prefer cinematics in the live map with the player and actors visible. Keep the full-screen engine (`scene_sky`) for ceremonies, endings, visions and distant
 events. Reusable pieces: `scene_flight` (sprite-overlay airborne actor from existing follower art, synchronized ground shadow, sparkle trail, falling
 object, BG-tile effect, borrowed sprite palettes, a daily flag for aftermath). The techniques, their costs and applications (Lugia and others): `docs/cinematic-phase2-ho-oh.md` sections 7, 8 and 10.
+
+
+## 10. Legendary passes (Phase 2 Batch 2)
+
+A creature crossing the live map costs a data-driven pass (`scene_flyby`, `engine/events/flyby.asm`, `utils/cinematic/make_flybys.py`): own palettes, shadow, element particles and sounds, a movement profile by waypoints.
+A large existing map object can be the creature and the pass only its effects. Water can be made temporarily (`ShamoutiPool`). Rain shares the sprite budget: stop it while a pass plays. See
+`docs/cinematic-phase2-power-of-one.md` sections 3, 4 and 7.

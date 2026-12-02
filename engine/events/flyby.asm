@@ -13,6 +13,7 @@ FlybyTable:
 	dba FlybyArticuno
 	dba FlybyEmerge
 	dba FlybyHover
+	dba FlybyRise
 
 CinematicFlyby::
 ; hScriptVar = the pass (0 Moltres, 1 Zapdos, 2 Articuno, 3 Lugia). The creatures of the road are out of sight already (FlightHideNext); this hides any left.
