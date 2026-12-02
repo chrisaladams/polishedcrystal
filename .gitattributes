@@ -24,3 +24,6 @@ Makefile text
 *.ablk binary diff=hex
 *.tilemap binary diff=hex
 *.ips  binary diff=hex
+
+# Rendered review videos are binary
+*.mp4 binary
