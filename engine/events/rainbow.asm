@@ -173,30 +173,40 @@ LoadRainbowGFX::
 	ret
 
 RainbowSetPalettes::
-; BG palettes 3, 4 and 6 get the spectrum, each with the terrain's own base color (palette 2's color 0) behind it; wBGPals1 and wBGPals2
+; BG palettes 3, 4 and 6: the land's own two colors (the grass's, palette 2's, in 3 and 4; the road's, palette 0's, in 6) and two of the arch's three pastel hues
+; (rose and lime in 3 and 6, lime and periwinkle in 4); the arch's tiles keep the land's pixels and replace only its light ones, so the land shows through; wBGPals1 and wBGPals2. The hues are blended toward that flat color by the time of day, so the dithered arch
+; (a see-through veil by its pixels) also thins with the light: morning slightly, noon not at all, dusk by half, and at night it is gone, not glowing.
 	ld a, [wTimeOfDay] ; (before the WRAM bank changes)
+	ld hl, .Levels
+	ld e, a
+	ld d, 0
+	add hl, de
+	ld a, [hl]
 	ldh [hMathBuffer + 3], a
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wBGPals1)
 	ldh [rWBK], a
 	ld hl, wBGPals1 palette 2
-	ld a, [hli]
-	ldh [hMathBuffer], a
-	ld a, [hl]
-	ldh [hMathBuffer + 1], a
+	call .FlatColors
 	ld hl, RainbowPalColors
 	ld de, wBGPals1 palette 3
 	call .Palette
+	ld hl, RainbowPalColors + 2
 	ld de, wBGPals1 palette 4
-	call .Palette
-	ld de, wBGPals1 palette 6
 	call .Palette
 	ld hl, RainbowPalColors
 	ld de, wBGPals2 palette 3
 	call .Palette
+	ld hl, RainbowPalColors + 2
 	ld de, wBGPals2 palette 4
 	call .Palette
+	ld hl, wBGPals1 palette 0
+	call .FlatColors
+	ld hl, RainbowPalColors
+	ld de, wBGPals1 palette 6
+	call .Palette
+	ld hl, RainbowPalColors
 	ld de, wBGPals2 palette 6
 	call .Palette
 	pop af
@@ -205,60 +215,133 @@ RainbowSetPalettes::
 	ldh [hCGBPalUpdate], a
 	ret
 
+.Levels ; by wTimeOfDay (MORN, DAY, NITE, EVE): how far the hues are blended into the land: 0 none, 1 a quarter, 2 half, 3 wholly (invisible)
+	db 1, 0, 3, 2
+
+.FlatColors
+; the land's light and dark colors (a palette's colors 0 and 1)
+	ld a, [hli]
+	ldh [hMathBuffer], a
+	ld a, [hli]
+	ldh [hMathBuffer + 1], a
+	ld a, [hli]
+	ldh [hMathBuffer + 2], a
+	ld a, [hl]
+	ldh [hMathBuffer + 4], a
+	ret
+
 .Palette
+; hl = the first of two hues, de = the palette: the land's two colors, then the two hues
+	push hl
 	ldh a, [hMathBuffer]
 	ld [de], a
 	inc de
 	ldh a, [hMathBuffer + 1]
 	ld [de], a
 	inc de
-	ld c, 6
-.copy
-	ld a, [hli]
-	ld [de], a
-	inc de
-	dec c
-	jr nz, .copy
-	; at night the arch is dimmed to half brightness (each channel halved), the terrain color behind it left as it is
-	ldh a, [hMathBuffer + 3]
-	cp NITE
-	ret nz
-	ld a, e
-	sub 6
-	ld e, a
-	ld a, d
-	sbc 0
-	ld d, a
-	ld c, 3
-.dim
-	ld a, [de]
-	ld b, a ; low byte
-	inc de
-	ld a, [de]
-	srl a
-	ldh [hMathBuffer + 2], a
-	ld a, b
-	rra
-	and $ef
-	dec de
-	ld [de], a
-	inc de
 	ldh a, [hMathBuffer + 2]
-	and $3d
 	ld [de], a
 	inc de
-	dec c
-	jr nz, .dim
+	ldh a, [hMathBuffer + 4]
+	ld [de], a
+	inc de
+	pop hl
+	call .Blend
+	; fallthrough
+.Blend
+	ld a, [hli]
+	ld c, a
+	ld a, [hli]
+	ld b, a ; bc = the hue
+	ldh a, [hMathBuffer + 3]
+	and a
+	jr z, .store
+	cp 3
+	jr z, .land
+	push hl
+	push de
+	push bc
+	call .Target ; de = the land's color (the mean of its light and dark)
+	pop hl ; the hue again (.Target used bc)
+	push hl
+	call .Mix ; hl = (hue + land) / 2
+	ldh a, [hMathBuffer + 3]
+	cp 2
+	jr z, .mixed
+	ld d, h
+	ld e, l
+	pop hl ; the hue
+	push hl
+	call .Mix ; hl = (hue + that) / 2: three quarters hue
+.mixed
+	ld b, h
+	ld c, l
+	pop hl ; (the saved hue, not needed)
+	pop de
+	pop hl
+	jr .store
+.land
+	push de ; (the destination)
+	call .Target
+	ld b, d
+	ld c, e
+	pop de
+.store
+	ld a, c
+	ld [de], a
+	inc de
+	ld a, b
+	ld [de], a
+	inc de
 	ret
 
-; red, orange, yellow | yellow, green, blue | green, blue, violet
+.Target
+; de = the mean of the land's light and dark colors (the arch's hues fade into it)
+	ldh a, [hMathBuffer]
+	ld l, a
+	ldh a, [hMathBuffer + 1]
+	ld h, a
+	ldh a, [hMathBuffer + 2]
+	ld e, a
+	ldh a, [hMathBuffer + 4]
+	ld d, a
+	call .Mix
+	ld d, h
+	ld e, l
+	ret
+
+.Mix
+; hl = (hl + de) / 2, per 5-bit channel
+	ld a, h
+	and d
+	and $04
+	ld b, a
+	ld a, l
+	and e
+	and $21
+	ld c, a ; bc = both colors' shared low bits
+	ld a, h
+	and $7b
+	ld h, a
+	ld a, l
+	and $de
+	ld l, a
+	srl h
+	rr l
+	ld a, d
+	and $7b
+	ld d, a
+	ld a, e
+	and $de
+	ld e, a
+	srl d
+	rr e
+	add hl, de
+	add hl, bc
+	ret
+
+; rose, lime, periwinkle (pastel)
 RainbowPalColors:
-	RGB 31, 6, 4
-	RGB 31, 17, 2
-	RGB 31, 29, 5
-	RGB 31, 29, 5
-	RGB 8, 26, 10
-	RGB 5, 15, 31
-	RGB 8, 26, 10
-	RGB 5, 15, 31
-	RGB 19, 7, 28
+	RGB 31, 14, 12
+	RGB 25, 31, 8
+	RGB 12, 18, 31

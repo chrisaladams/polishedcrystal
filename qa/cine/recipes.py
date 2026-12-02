@@ -574,12 +574,12 @@ RECIPES['route29.rainbow.static'] = dict(id='route29.rainbow.static', title='Rou
 def _rainbow_pixels(img):
     """How many pixels of a frame are the arch's saturated stripe colors (red, orange, blue, violet): a rainbow on screen or not."""
     px = img.convert('RGB').load()
-    want = [(248, 48, 32), (248, 136, 16), (40, 120, 248), (152, 56, 224)]
+    want = [(248, 112, 96), (96, 144, 248)]   # the soft arch's rose and periwinkle (the lime is too near the grass to count)
     n = 0
     for y in range(144):
         for x in range(160):
             r, g, b = px[x, y]
-            if any(abs(r - a) + abs(g - c) + abs(b - d) < 36 for a, c, d in want):
+            if any(abs(r - a) + abs(g - c) + abs(b - d) < 40 for a, c, d in want):
                 n += 1
     return n
 
@@ -606,14 +606,14 @@ def rainbow_validate(rec):
     rec.mark('the dawn is over')
     check('flag set after the dawn', bool(g.rd('wDailyFlags4') & 0x40))
     n = shot(g, '1_after_dawn')
-    check('arch on screen after the dawn', n > 600, 'stripe pixels %d' % n)
+    check('arch on screen after the dawn', n > 40, 'stripe pixels %d' % n)
     # leaving and returning (injected teleports; the map setups are the game's own)
     rec.teleport('CHERRYGROVE_CITY', 20, 6, settle=200)
     n = shot(g, '2_cherrygrove')
-    check('no arch in Cherrygrove', n < 100, 'stripe pixels %d' % n)
+    check('no arch in Cherrygrove', n < 12, 'stripe pixels %d' % n)
     rec.teleport('ROUTE_29', 50, 11, settle=200)
     n = shot(g, '3_returned')
-    check('arch back on returning to Route 29', n > 600, 'stripe pixels %d' % n)
+    check('arch back on returning to Route 29', n > 40, 'stripe pixels %d' % n)
     # a real save with the game's own save routine, then a cold boot from that save and Continue
     sram = saves.save_game(g)
     path = os.path.join(g.workdir, 'rainbow_day.sav')
@@ -624,7 +624,7 @@ def rainbow_validate(rec):
     g2.tick(120)
     check('flag set after save and reload', bool(g2.rd('wDailyFlags4') & 0x40))
     n = shot(g2, '4_reloaded')
-    check('arch on screen after save and reload', n > 600, 'stripe pixels %d' % n)
+    check('arch on screen after save and reload', n > 40, 'stripe pixels %d' % n)
     # the clock's own midnight: the emulated RTC is set to 23:59:50 and the game is left to run through it
     # (this build's world clock is a software clock the game itself ticks: wRTC* are its own variables; the test only sets the starting time, the day turns by itself)
     g2.wr('wRTCHours', 23)
@@ -648,7 +648,7 @@ def rainbow_validate(rec):
     g3.tick(120)
     check('next day, after save and reload: flag clear', not (g3.rd('wDailyFlags4') & 0x40))
     n = shot(g3, '5_next_day')
-    check('next day: no arch', n < 100, 'stripe pixels %d' % n)
+    check('next day: no arch', n < 12, 'stripe pixels %d' % n)
     g3.close()
     open(os.path.join(g.workdir, 'rainbow_results.txt'), 'w').write('\n'.join('%s %s %s' % ('PASS' if ok else 'FAIL', name, d) for name, ok, d in results) + '\n')
 
@@ -668,12 +668,14 @@ RECIPES['route29.dawn.calm'] = dict(id='route29.dawn.calm', title='Route 29: the
                                     battle_ok=True, source=[], ledger=[], watch=[], natural='as route29.dawn; the option is set directly')
 
 
-def rainbow_night(rec):
-    """The day's rainbow at 22:00 (the arch is dimmed at night)."""
-    rec.write('wRTCHours', 22)
-    rainbow_static(rec)
-    print('TOD', rec.g.rd('wTimeOfDay'), rec.g.rd('wRTCHours'), rec.g.rd_bytes('wBGPals1', 64)[24:48].hex(), rec.g.rd_bytes('wBGPals2', 64)[24:48].hex())
+def _rainbow_at(hour):
+    def run(rec):
+        rec.write('wRTCHours', hour)
+        rainbow_static(rec)
+    return run
 
 
-RECIPES['route29.rainbow.night'] = dict(id='route29.rainbow.night', title='Route 29: the persistent rainbow at night', map='ROUTE_29', run=rainbow_night, fixture='newgame_totodile',
-                                        staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the flag and the hour are placed directly')
+for _name, _hour in (('morning', 7), ('noon', 12), ('dusk', 16), ('night', 22)):
+    RECIPES['route29.rainbow.' + _name] = dict(id='route29.rainbow.' + _name, title='Route 29: the persistent rainbow at %02d:00' % _hour, map='ROUTE_29', run=_rainbow_at(_hour),
+                                               fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[],
+                                               natural='the flag and the hour are placed directly')

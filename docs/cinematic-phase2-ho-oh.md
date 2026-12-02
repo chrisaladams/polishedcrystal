@@ -120,15 +120,21 @@ contact sheet, keyframes); earlier versions in `docs/cine-evidence/reviews/ho-oh
 A drawn alternative (40x32, four wing poses, crest, long neck, tail plumes) was made on request and shown side by side; the owner chose the follower frames.
 It is kept, unused, in `utils/cinematic/ho_oh_flight_art.py` (its shadow generator is used). The shadow, sparkles and rainbow are separate effects; the feather is the existing prop sprite.
 
-**The persistent rainbow (owner-approved metatile route).** `utils/cinematic/make_rainbow_arch.py` cuts an analytic six-stripe arch into 8x8 tiles over a 5x3-block canvas of
-Route 29 (blocks 23-27, 3-5: the view from the dawn spot): 40 BG tiles in VRAM bank 1 slots $B0-$D7 (free for Route 29 and its neighbours, checked), drawn with the terrain's
-flat color where the band does not cover a tile, in three palettes (BG palettes 3, 4 and 6, unused by Route 29; their stripe colors are set by `RainbowSetPalettes`, the
-terrain color is copied from palette 2). Each 4x4-tile metatile the arch touches becomes a *variant* of its base (same tiles elsewhere, same collision bytes) under a metatile
-id that Route 29 and its three connected maps do not use. **ROM tilesets, map data and collision are unchanged**: the variants exist only in WRAM while `ENGINE_RAINBOW_DAY` is
-set on Route 29 (`engine/events/rainbow.asm`): the map callback switches the 12 blocks, `DecompressMetatiles` patches the decompressed tables (a marker in the unused last
-metatile makes the next map setup of any other map decompress the tileset afresh, so no other map ever sees a variant), `LoadTilesetGFX` loads the tiles. The subtle
-one-eighth palette wash (`ApplyRainbowWash`) stays. The dawn scene commits the arch into this data at its end (`RainbowCommit`), so what the flight drew stays and the map scrolls on with it.
-The flag is the existing unused daily flag (bit 6 of `wDailyFlags4`), saved with the daily flags and cleared by the game's daily reset.
+**The persistent rainbow (owner-approved metatile route; refined to a soft veil).** `utils/cinematic/make_rainbow_arch.py` cuts a thin (14 px) arch into 8x8 tiles over a 5x3-block canvas of
+Route 29 (blocks 23-27, 3-5: the view from the dawn spot). It is not a solid object but a see-through veil: each band pixel is an *ordered dither* (4x4 Bayer) of three pastel hues
+(rose, lime, periwinkle; the dither also mixes neighbouring hues into orange-yellow and teal), its opacity highest mid-width, thin at both edges, and falling to nothing down the lower third
+of the arch so the ends dissolve into the land. A rainbow tile keeps the tileset's own pixels: the arch replaces only the land's light and mid shades, the darker detail stays, so
+grass tufts and road speckle show through (the land is reduced to two shades inside these tiles: palette 3 grass + rose/lime, 4 grass + lime/periwinkle, 6 road + rose/lime; BG palettes
+3, 4 and 6 are unused by Route 29). Tiles dominated by dark detail (trees) are left alone, and tiles with under six band pixels stay plain land. Tile pixels are read from the tileset graphics
+(`gfx/tilesets/johto_common.2bpp`, `johto_traditional.johto_common.2bpp.vram0/vram1`). 47 BG tiles in VRAM bank 1 slots $B0-$DE (free for Route 29 and its neighbours, checked). Each 4x4-tile
+metatile the arch touches becomes a *variant* of its base (same tiles elsewhere, same collision bytes) under a metatile id that Route 29 and its three connected maps do not use.
+**ROM tilesets, map data and collision are unchanged**: the variants exist only in WRAM while `ENGINE_RAINBOW_DAY` is set on Route 29 (`engine/events/rainbow.asm`): the map callback switches the
+blocks, `DecompressMetatiles` patches the decompressed tables (a marker in the unused last metatile makes the next map setup of any other map decompress the tileset afresh, so no other map ever sees
+a variant), `LoadTilesetGFX` loads the tiles. The subtle one-eighth palette wash (`ApplyRainbowWash`) stays. **Time of day:** `RainbowSetPalettes` blends the hues toward the mean of the land's own two
+colors by the time of day: morning a quarter, midday none, dusk (15:00-18:00) half, night wholly, so it is gone at night rather than glowing; the game's own palette fade carries the change. Rendered
+comparison: `docs/cine-evidence/reviews/ho-oh-inworld/rainbow-times-of-day.png` (the previous solid arch, then 07:00, 12:00, 16:00, 22:00). The dawn scene commits the arch into this data at its
+end (`RainbowCommit`), so what the flight drew stays and the map scrolls on with it. The flag is the existing unused daily flag (bit 6 of `wDailyFlags4`), saved with the daily flags and cleared by the
+game's daily reset.
 
 **Validation (PyBoy CGB-E unless stated; ROM and commit in section 9).** `route29.rainbow.validate` (all checks PASS): flag set and arch on screen after the dawn; no arch in
 Cherrygrove; arch back on returning; after a real in-game save (`SilentGameSave`) and a cold boot with Continue the flag and arch are still there; with the clock set to 23:59:40
@@ -136,7 +142,7 @@ the game's own software clock ticks into the next day (day 0 to 1), the daily re
 next day there is no arch (0 stripe pixels). Leaving/returning uses teleports (injected position, the game's own map setups). The world clock now runs 8x (`WORLD_CLOCK_SPEED`, owner's request): one in-game day is 3 hours of play, 1.5 of daylight (06:00-18:00) and 1.5 of night; it was 16x (90 minutes).
 Sprite budget at the busiest moment (Ho-Oh 16, shadow 4, sparkles 3, feather 4, player 4, Lyra 4): 35 of 40 OAM entries, at most 7 sprites on one scanline during the flight
 (10 earlier in the scene, from the unchanged opening), identical on SameBoy (CGB-E): 35 and 7; 1 lag frame in the whole scene, at map entry (frame 147), none during the cinematic.
-Flash & Shake off (`route29.dawn.calm`): the dawn is pixel-identical to the normal run at every fifth frame sampled (the in-world flight has no flash or shake to remove). Deterministic
+Flash & Shake off (`route29.dawn.calm`, run on the previous arch, the flight is unchanged): the dawn is pixel-identical to the normal run at every fifth frame sampled (the in-world flight has no flash or shake to remove). Deterministic
 replay: `qa.cine replay` IDENTICAL on all 4276 frames. Focused regression: `qa.cine selftest` 32/32; `general --only dawn` 5, `scene` 2, `feather` 4, `follower` 2 pass. Not run: the broad
 suites, the Faithful build, hardware.
 
@@ -148,8 +154,8 @@ loaded (the emote's) was never applied to the displayed palette and drew white. 
 3. DelayFrame returns at the top of the frame, where VRAM is not writable: the arch's BG writes now wait for VBlank, are capped at six cells a frame, and are flushed at the end.
 4. A palette save routine copied onto itself (the borrowed sprite palettes were never really saved); fixed.
 
-**Known limits and open points.** (1) The arch is built from 8x8 tiles with the terrain's flat color in partly covered tiles, so over the pale path it leaves small flat-green notches at the band's edge. (2) The persistent arch is
-at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Night: the arch is dimmed to half brightness at night (`route29.rainbow.night`); the flag lasts to the day's end, up to 3 hours of play. (4) The wild/follower hiding is staggered
+**Known limits and open points.** (1) Inside rainbow tiles the land has two shades, not four (the darkest tufts are lost under the arch), and where the arch has faded out at night a faint paler ghost of those flattened tiles remains. (2) The persistent arch is
+at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Dusk and night: the arch fades with the time of day in steps (morning, day, dusk, night) smoothed by the game's palette fade, not hour by hour; the flag lasts to the day's end, up to 3 hours of play. Over the road the periwinkle is missing (palette 6 carries rose and lime). (4) The wild/follower hiding is staggered
 and covered by the gold light, but they still leave and return without an animation of their own. (5) The Ho-Oh follower art reads chunky; the drawn alternative is available. (6) No hardware validation; SameBoy and PyBoy only.
 
 ## 9. Build record
