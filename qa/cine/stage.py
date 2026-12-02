@@ -441,7 +441,7 @@ def _walk_tile(g, trig):
 
 
 # where a map-arrival scene has to start so its movement is not blocked (the default is the tile near the map's corner)
-ARRIVAL_XY = {'TinTower1FSuicuneBattleScript': (7, 14)}
+ARRIVAL_XY = {'TinTower1FSuicuneBattleScript': (7, 14), 'Route22PastSilverGiovanniScene': (6, 7)}
 
 
 def make_recipe(label, entry_id=None, via=None, extra=(), title=None):

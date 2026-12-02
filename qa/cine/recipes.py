@@ -436,3 +436,27 @@ def _evolution_after_battle(rec):
 RECIPES['engine.evolution_after_battle'] = dict(id='engine.evolution_after_battle', title='Evolution through the real path: level-up after a battle', map='ROUTE_29', run=_evolution_after_battle,
                                                 fixture='newgame_totodile', party=None, staged=True, battle_ok=True, source=[], ledger=[], watch=[],
                                                 natural='experience and level placed directly; the battle, level-up and evolution are the game\'s own')
+
+
+def _route22_past(rec):
+    """The time-travel arrival: the scene needs a real `warp` (a teleport leaves the player unable to move), so the warp command is injected, as Ilex Forest's script issues it."""
+    from qa.gb.consts import map_ids
+    g_, n_ = map_ids('ROUTE_22_PAST')
+    rec.event('EVENT_TIME_TRAVELING', True)
+    rec.teleport('ILEX_FOREST', 20, 20, settle=150)
+    rec.mark('Ilex Forest; the warp into the past is injected')
+    rec.begin_scene('time travel: Route 22 Past, Lyra, Silver and Giovanni')
+    rec.script_bytes('warp ROUTE_22_PAST, 6, 7', [C['warp_command'], g_, n_, 6, 7, C['end_command']])
+    started = [False]
+
+    def done(g):
+        started[0] = started[0] or bool(g.rd('wScriptRunning')) and (g.rd('wMapGroup'), g.rd('wMapNumber')) == (g_, n_)
+        return started[0] and not g.rd('wScriptRunning')
+    rec.mash(30000, until=done, every=6, battles=True)
+    rec.mark('ended' if done(rec.g) else 'still running at the end of the capture')
+    rec.tick(120)
+
+
+RECIPES['story.route22_past'] = dict(id='story.route22_past', title='Route 22 Past: arrival by the time-travel warp, Lyra, Silver and Giovanni', map='ROUTE_22_PAST', run=_route22_past,
+                                     fixture='newgame_totodile', party='strong', staged=True, battle_ok=True, source=[], ledger=[], watch=[],
+                                     natural='the warp command is injected (Ilex Forest issues it); the scene and its battle play (strong test party; --assist)')
