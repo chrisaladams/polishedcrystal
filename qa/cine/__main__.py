@@ -42,6 +42,7 @@ def cmd_launch(a):
     if a.full:
         a.shot_every, a.audio = 1, True
     out = archive_existing(out, a.overwrite)
+    core.ASSIST = bool(getattr(a, 'assist', False))
     bundle, rows = core.run_recipe(rec, rom, out, cache, shot_every=a.shot_every, backend=a.backend, model=a.model, start=a.start, audio=a.audio)
     findings = detect.run(bundle, rows)
     review.write(out, bundle, rows, findings)
@@ -194,6 +195,7 @@ def main():
     p.add_argument('--start', choices=('state', 'save'), default=None, help="'state': cached PyBoy state (default for PyBoy); 'save': New Game save + Continue (default for SameBoy)")
     p.add_argument('--audio', action='store_true', help='capture audio.wav (slower)')
     p.add_argument('--full', action='store_true', help='every frame and audio: what export-av --full and the playable recording need')
+    p.add_argument('--assist', action='store_true', help='TEST-ONLY: keep foes at 1 HP and the lead at full HP during auto-battles (for foes above level 100); recorded in the bundle')
     p.add_argument('--overwrite', action='store_true', help='replace an existing bundle instead of archiving it')
     p.set_defaults(fn=cmd_launch)
     p = sub.add_parser('coverage', help='launch every scene through its staging and tabulate the checks (slow: use --only to narrow)')

@@ -50,13 +50,17 @@ def build_totodile(g):
 STRONG_MOVES = ('PSYCHIC_M', 'THUNDERBOLT', 'ICE_BEAM', 'FLAMETHROWER')
 
 
-def build_strong(g):
+STRONG_PARTIES = {'strong': ('MEWTWO', 'DRAGONITE', 'SNORLAX', 'BLISSEY', 'TYRANITAR', 'GENGAR'),
+                  'cup': ('VENUSAUR', 'CHARIZARD', 'BLASTOISE', 'MEWTWO', 'DRAGONITE', 'SNORLAX')}   # 'cup': one of each Rudy's types, in order
+
+
+def build_strong(g, kind='strong'):
     """INJECTED test party for reviewing battle-dependent scenes: six level-100 Pokemon with 999 HP and strong moves, so a scripted battle (and a cup's
     three-on-three, whose rules rescale levels) is won and the scene after it is reached. A fixture for the reviewer, not a change to the game: no trainer,
     level or rule is altered."""
     moves = [C[m] for m in STRONG_MOVES if C.get(m) is not None]
     stride = g.sym['wPartyMon2'][1] - g.sym['wPartyMon1'][1]
-    for n, sp in enumerate(('MEWTWO', 'DRAGONITE', 'SNORLAX', 'BLISSEY', 'TYRANITAR', 'GENGAR')):
+    for n, sp in enumerate(STRONG_PARTIES[kind]):
         F.give_mon(g, C[sp], 100)
         for i, mv in enumerate(moves):
             g.wr('wPartyMon1Moves', mv, n * stride + i)
@@ -76,9 +80,9 @@ def start_game(backend, rom, out_dir, cache, model, start, audio, party=None):
         g = make_game(backend, rom, out_dir, audio=audio)
         # a state built without sound emulation carries that setting with it: a run that records audio needs a state built with it
         name = 'newgame_' + (party or 'totodile')
-        builder = new_game_strong if party == 'strong' else new_game_totodile
+        builder = {'strong': new_game_strong, 'cup': new_game_cup}.get(party, new_game_totodile)
         return g, fixture_state(g, rom, name + ('_audio' if audio else ''), builder, cache)
-    path = saves.fixture('cine_newgame_' + (party or 'totodile'), build_strong if party == 'strong' else build_totodile, rom=rom)
+    path = saves.fixture('cine_newgame_' + (party or 'totodile'), (build_strong if party == 'strong' else (lambda g: build_strong(g, 'cup')) if party == 'cup' else build_totodile), rom=rom)
     meta = saves.fixture_meta(path)
     g = make_game(backend, rom, out_dir, model=model, sav=path, audio=audio)
     saves.boot_continue(g, meta['where'])
@@ -133,6 +137,9 @@ def git_info():
 
 
 # ---------------------------------------------------------------- recorder
+ASSIST = False   # test-only: `launch --assist` keeps the foe at 1 HP and the party's lead at full HP while the auto-battle plays; the battle still ends normally
+
+
 class Recorder:
     """What a recipe drives. Every method logs an op, so the run can be replayed from the log alone."""
 
@@ -181,15 +188,36 @@ class Recorder:
 
         class _Nav(Navigator):
             def press(self, button, hold=4, wait=6):
+                rec.assist_battle()
                 rec.press(button, hold, wait)
 
             def hold(self, button, frames):
+                rec.assist_battle()
                 rec.hold(button, frames)
         from qa.gb.nav import Softlock
         try:
-            play(_Nav(self.g), 12000)
+            play(_Nav(self.g), 40000 if ASSIST else 12000)
         except Softlock:
             self.marks.append((self.g.frame, 'the auto-battle did not finish the battle'))
+
+    def assist_battle(self):
+        """TEST-ONLY (--assist): a foe above level 100 cannot be beaten by the test party; leave the foe one hit from fainting and the lead unhurt.
+        Each change is a logged injection, so the run replays; faint, victory text, rewards, flags and the scripts after the battle are the game's own."""
+        g = self.g
+        if not ASSIST or not g.in_battle():
+            return
+        if not getattr(self, '_assist_marked', False):
+            self._assist_marked = True
+            self.marks.append((g.frame, 'TEST-ONLY battle assist on: foe kept at 1 HP, lead at full HP'))
+        hp = g.rd('wEnemyMonHP') << 8 | g.rd('wEnemyMonHP', 1)
+        if hp > 1:
+            self.write('wEnemyMonHP', 0, 0)
+            self.write('wEnemyMonHP', 1, 1)
+        mx = (g.rd('wBattleMonMaxHP'), g.rd('wBattleMonMaxHP', 1))
+        cur = (g.rd('wBattleMonHP'), g.rd('wBattleMonHP', 1))
+        if (cur[0] << 8 | cur[1]) and cur != mx:
+            self.write('wBattleMonHP', mx[0], 0)
+            self.write('wBattleMonHP', mx[1], 1)
 
     def face(self, direction):
         from qa.gb.sweep import set_facing
@@ -347,10 +375,14 @@ def fixture_state(g, rom, name, build, cache):
     return 'built'
 
 
-def new_game_strong(g):
+def new_game_strong(g, kind='strong'):
     """GAMEPLAY: New Game by input to the bedroom; INJECTED: the strong test party."""
     F.new_game_to_bedroom(g)
-    build_strong(g)
+    build_strong(g, kind)
+
+
+def new_game_cup(g):
+    new_game_strong(g, 'cup')
 
 
 def new_game_totodile(g):

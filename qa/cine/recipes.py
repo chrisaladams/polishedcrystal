@@ -238,3 +238,109 @@ def _heal(rec):
 
 RECIPES['engine.heal_machine'] = dict(id='engine.heal_machine', title='Pokemon Center: the healing machine (HealMachineAnim via the nurse script)', map='CHERRYGROVE_POKECENTER_1F', run=_heal,
                                       fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='position and the script injected; the nurse\'s own script and animation play')
+
+
+# ------------------------------------------------------------------ targeted story fixtures (Phase 1 closure): flags + position + the scene's own script
+def _story(title, map_, xy, face, on=(), off=(), script=None, party=None, frames=4000, battles=False, every=6, writes=()):
+    def run(rec):
+        for addr, val in writes:                         # scene ids go in before the map loads, or its arrival scene starts
+            rec.write(addr, val)
+        for name in on:
+            rec.event(name, True)
+        for name in off:
+            rec.event(name, False)
+        rec.teleport(map_, xy[0], xy[1], settle=150)
+        if face:
+            rec.face(face)
+        rec.mark('placed on %s at %s' % (map_, xy))
+        rec.begin_scene(title)
+        if script:
+            rec.script(script)
+        else:
+            rec.press('a', 4, 30)
+        started = [False]
+
+        def done(g):
+            started[0] = started[0] or bool(g.rd('wScriptRunning'))
+            return started[0] and not g.rd('wScriptRunning')
+        rec.mash(frames, until=done, every=every, battles=battles)
+        rec.mark('ended' if done(rec.g) else 'still running at the end of the capture')
+        rec.tick(90)
+    return run
+
+
+def _story_recipe(id_, title, map_, xy, face, strong=True, **kw):
+    RECIPES[id_] = dict(id=id_, title=title, map=map_, run=_story(title, map_, xy, face, **kw), fixture='newgame_totodile', staged=True,
+                        battle_ok=True, party='strong' if strong else None, source=[], ledger=[], watch=[],
+                        natural='story flags and the position are placed directly; the scene\'s own scripts and battles play (strong test party, test-only)')
+
+
+_story_recipe('story.elm_ticket', 'Elm\'s Lab: the S.S. Ticket and Lyra running in (after the Elite Four)', 'ELMS_LAB', (5, 3), 'up',
+              on=('EVENT_BEAT_ELITE_FOUR',), off=('EVENT_GOT_SS_TICKET_FROM_ELM',), strong=False, frames=3000, writes=(('wElmsLabSceneID', 2),))
+
+_story_recipe('story.tin_tower_suicune', 'Tin Tower 1F: the three beasts and the Suicune battle (arrival scene)', 'TIN_TOWER_1F', (7, 14), 'up',
+              on=(), off=('EVENT_FOUGHT_SUICUNE', 'EVENT_GOT_RAINBOW_WING'), script=None, frames=6000, battles=True, writes=(('wTinTower1FSceneID', 0),))
+_story_recipe('story.elm_awakening', 'Elm\'s Lab: Elm presents the Awakening album', 'ELMS_LAB', (5, 3), 'up', strong=False,
+              script='ElmAwakeningFar', frames=3000, writes=(('wElmsLabSceneID', 2),))
+
+
+def _lance(rec):
+    from qa.gb.consts import map_ids
+    hof = map_ids('HALL_OF_FAME')
+    rec.teleport('LANCES_ROOM', 6, 23, settle=200)
+    rec.mark('Lance\'s room entered; the door scene runs on arrival')
+    rec.begin_scene('walk up to Lance')
+    for _ in range(18):
+        rec.press('up', 14, 2)
+    rec.mash(14000, until=lambda g: (g.rd('wMapGroup'), g.rd('wMapNumber')) == tuple(hof), every=6, battles=True)
+    rec.mark('Lance scene ended (Hall of Fame reached)' if (rec.g.rd('wMapGroup'), rec.g.rd('wMapNumber')) == tuple(hof) else 'Lance scene did not reach the Hall of Fame')
+    rec.tick(120)
+
+
+RECIPES['story.lances_room'] = dict(id='story.lances_room', title='Lance\'s room: the door closes, Lance, the battle and what follows', map='LANCES_ROOM', run=_lance,
+                                    fixture='newgame_totodile', staged=True, battle_ok=True, party='strong', source=[], ledger=[], watch=[],
+                                    natural='the position is placed directly; walking, the scene and the battle play (strong test party; use --assist for the battle)')
+
+
+def _cup_crew(title, map_, xy, face, script, picks, done_event):
+    """Rudy or Luana's cup: the scene's own script and battles. `picks` is the party slot chosen at each team menu, in order (Rudy: Grass, Fire, Water
+    need the 'cup' party; Luana: two Pokemon). The menu is detected by a hook on SelectMonFromParty; the cursor moves are logged presses."""
+    def run(rec):
+        g = rec.g
+        rec.event('EVENT_GOT_MYSTICTICKET_FROM_RED', True)
+        rec.event(done_event, False)
+        rec.teleport(map_, xy[0], xy[1], settle=150)
+        rec.face(face)
+        rec.mark('placed on %s at %s' % (map_, xy))
+        rec.begin_scene(title)
+        rec.script(script)
+        menu = [0]
+        seq = list(picks)
+        g.hook('SelectMonFromParty', lambda _=None: menu.__setitem__(0, menu[0] + 1))
+        handled = [0]
+        started = [False]
+
+        def tick_menu(g):
+            started[0] = started[0] or bool(g.rd('wScriptRunning'))
+            if menu[0] > handled[0]:
+                handled[0] = menu[0]
+                g.tick(40)
+                slot = seq.pop(0) if seq else 0
+                for _ in range(slot):
+                    rec.press('down', 4, 14)
+                rec.press('a', 4, 30)
+            return started[0] and not g.rd('wScriptRunning')
+        rec.mash(30000, until=tick_menu, every=6, battles=True)
+        rec.mark('ended' if not g.rd('wScriptRunning') else 'still running at the end of the capture')
+        rec.tick(120)
+    return run
+
+
+RECIPES['story.cup_rudy'] = dict(id='story.cup_rudy', title='Orange Crew: Rudy\'s three rounds (Grass, Fire, Water)', map='BEAUTIFUL_BEACH',
+                                 run=_cup_crew('Rudy cup', 'BEAUTIFUL_BEACH', (16, 19), 'up', 'OrangeCrewRudyScript', (0, 1, 2), 'EVENT_BEAT_ORANGE_CREW_RUDY'),
+                                 fixture='newgame_totodile', staged=True, battle_ok=True, party='cup', source=[], ledger=[], watch=[],
+                                 natural='the Mystic Ticket flag and position placed directly; the cup menus, rounds and battles play (cup test party, --assist for battles)')
+RECIPES['story.cup_luana'] = dict(id='story.cup_luana', title='Orange Crew: Luana\'s two-on-two cup', map='VALENCIA_HOUSE',
+                                  run=_cup_crew('Luana cup', 'VALENCIA_HOUSE', (5, 3), 'right', 'OrangeCrewLuanaScript', (0, 1), 'EVENT_BEAT_ORANGE_CREW_LUANA'),
+                                  fixture='newgame_totodile', staged=True, battle_ok=True, party='strong', source=[], ledger=[], watch=[],
+                                  natural='the Mystic Ticket flag and position placed directly; the cup menus, rounds and battles play (strong test party, --assist for battles)')
