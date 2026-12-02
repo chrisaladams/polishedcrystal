@@ -236,3 +236,39 @@ Evidence level: emulator only (PyBoy; contact sheets every 0.75 s, `launch --ful
   * **Reviewed from frames, no defect:** Olivine Lighthouse Jasmine, Dark Cave Falkner (the cave is dark without Flash, as designed), Olivine rival, Rocket Base rival, Sprout Tower 3F rival, Dragon's Den Clair (TM59 gift). The "Aaaaaaa" player name is the fixture's.
   * **Launched and entered, not yet reviewed from frames:** Elm's ticket, Mr. Pokémon's/Oak, Mount Moon rival, Radio Tower 5F boss, Route 34 Lyra, Azalea rival 2, New Bark Lyra (intro and final), Elm's lab Lyra battle, Day Care grandma. Automatic checks passing does not make them reviewed.
 * **Remaining blockers:** Rudy/Luana cup loops, Lance's room, Tin Tower Suicune, awakening, the six whiteout battle scenes (foes above L100), Cable Club/trade, evolution, wild-battle intro.
+
+## Final closure of Phase 1
+
+Evidence is emulator-only (PyBoy 2.9; SameBoy cross-checks from earlier batches). Contact sheets every 0.75 s were read for every scene named "reviewed" below, with `launch --full` bundles (every frame, audio) behind them. Nothing here says how a scene looks or sounds on a physical Game Boy Color. A scene that merely launched is not counted as reviewed.
+
+### Test-only battle assistance
+`python3 -m qa.cine launch ID --assist` keeps the foe at 1 HP and the lead at full HP while the existing auto-battle plays. Every write is a logged injection, so the run replays. The first use is marked in the bundle ("TEST-ONLY battle assist on"). The game's own faint, victory text, rewards, flags and the scripts after the battle run unchanged; no trainer, level or rule is altered. The ROM is never touched.
+
+### Reviewed from frames in this closure (no defect found unless stated)
+| Scene | Fixture | What was seen |
+|---|---|---|
+| Elm's ticket (`story.elm_ticket`) | flags, scene id placed | Elm, the S.S. Ticket, Lyra running in and announcing her challenge. The earlier generated capture never entered the script; it was unusable and was replaced |
+| Mr. Pokémon's / Oak, Day Care grandma, Lyra intro, Elm's lab Lyra battle, Route 34 Lyra, Azalea rival 2 | existing captures | dialogue, entrances/exits and battle intros read. The black figure in Elm's lab is the lab scientist seen from behind, not a defect. The rival's name shows as "???" because the fixture never names the rival |
+| Mount Moon rival, Radio Tower 5F boss, New Bark Lyra farewell | `--assist` (foes L143 to L165) | complete post-battle sequences: rival's confession and walk away, the Director's talk and key item, Lyra's goodbye and leaving |
+| Giovanni's cave past (L160), Plateau rival Lyra (L171), Route 22 Past arrival (time travel, Silver, Giovanni), Moltres, Zapdos, Articuno | `--assist` where a battle occurs | whole sequences |
+| Lance's room (`story.lances_room`) | door scene skipped, walk-up played, `--assist` | Lance's challenge, battle, Oak and Mary, the interview interruption, Hall of Fame arrival |
+| Tin Tower 1F (`story.tin_tower_suicune`) | real warp from the Bellchime Trail, `--assist` | the three beasts, Suicune battle (L40), Eusine and the Sages |
+| Rudy cup, Luana cup (`story.cup_rudy`, `story.cup_luana`) | Mystic Ticket flag, cup party, menu picks by logged presses, `--assist` | title card, rules, party picker, round tints, badge, the next-lead text |
+| Elm's Awakening presentation (`story.elm_awakening`) | script injected | album speech, gold tint, white pulse, reward |
+| Wild battle introduction (`engine.wild_intro`) | injected `loadwildmon`/`startbattle` | transition, send-out, first turn |
+| Evolution (`engine.evolution_after_battle`) | experience placed, natural battle and level-up | readable text, silhouette, Croconaw reveal |
+| Trade animation (`engine.trade_animation`) | injected NPC trade (the link trade uses the same `TradeAnimation`) | cable animation, both Game Boys, Machop reveal |
+| Cable Club | `utils/linktest` with the repository's two-emulator cable and a v11 save on both sides | both sides reached the Trade Center through the real desk and cable: "Please come in", 0 setup errors. Only the end-state screenshot was kept; the desk was not frame-reviewed |
+
+### Fixture findings, not game defects
+* A `teleport` into a map does not start that map's arrival scene correctly: Tin Tower's and Route 22 Past's first player movement never completed. Entering by the real warp (`story.tin_tower_suicune`, `story.route22_past`) fixed both. The same stall appears on the build before Phase 1 (`5291713b8`), so it is not a regression.
+* The evolution routine called straight from the overworld draws a garbled text box (identical on the pre-Phase-1 build). Through the natural path (a battle level-up) the text box is correct. Not a game defect.
+* Elm's lab: the arrival scene must be disarmed before the map loads (the scene id goes in first).
+
+### Corrections made in Phase 1 closure
+None beyond the Fly follower fix recorded earlier: no new confirmed technical defect and no obvious basic presentation problem was found in the scenes above.
+
+### Remaining blockers and limits
+* Cable Club desk, trade desk and the live link battle were not frame-reviewed; the link harness only keeps an end-state screenshot (the uploaded v10 saves cannot boot on this build without the save upgrader's profiles).
+* The door-lock scene at the start of Lance's room was skipped by the fixture (an `earthquake` script stalled with the player on the entry tile); it was reviewed in earlier batches only as launched.
+* Not reviewed: evolution by stone/Hall of Fame variants, individual Pokémon, cosmetic variants, per-trainer battle intros.
