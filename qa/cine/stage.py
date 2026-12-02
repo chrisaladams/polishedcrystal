@@ -440,6 +440,10 @@ def _walk_tile(g, trig):
     return None
 
 
+# where a map-arrival scene has to start so its movement is not blocked (the default is the tile near the map's corner)
+ARRIVAL_XY = {'TinTower1FSuicuneBattleScript': (7, 14)}
+
+
 def make_recipe(label, entry_id=None, via=None, extra=(), title=None):
     """A recipe dict for `core.run_recipe` built from the plan. The run adapts to the loaded map (stand tiles come from its collision)."""
     pl = plan(label, via, extra)
@@ -498,7 +502,8 @@ def make_recipe(label, entry_id=None, via=None, extra=(), title=None):
                 rec.begin_scene('no walk tile')
         elif pl['tier'] == 'map-arrival':
             rec.mark('arrived with the scene armed')
-            rec.teleport(mp, max(tx, 5), max(ty, 5), settle=150)
+            ax, ay = ARRIVAL_XY.get(label, (max(tx, 5), max(ty, 5)))
+            rec.teleport(mp, ax, ay, settle=150)
             rec.begin_scene('the map loads and %s runs' % label)
         else:
             rec.mark('script injected: nothing in the game started it')

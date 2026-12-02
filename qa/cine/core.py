@@ -274,6 +274,11 @@ class Recorder:
         self._log('injected', op='callasm', label=label)
         _callasm(self.g, label)
 
+    def script_bytes(self, name, data):
+        """INJECTED: an arbitrary one-shot script (`name` says what it is in the log)."""
+        self._log('injected', op='script_bytes', name=name, data=list(data))
+        _script_bytes(self.g, list(data))
+
     def credits(self):
         """INJECTED: the `credits` script command."""
         self._log('injected', op='credits')
@@ -347,6 +352,8 @@ def apply_op(g, op):
         _inject_script(g, op['label'])
     elif k == 'callasm':
         _callasm(g, op['label'])
+    elif k == 'script_bytes':
+        _script_bytes(g, op['data'])
     elif k == 'credits':
         _script_bytes(g, [C['credits_command'], C['end_command']])
     elif k == 'give':

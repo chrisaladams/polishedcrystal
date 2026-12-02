@@ -241,7 +241,7 @@ RECIPES['engine.heal_machine'] = dict(id='engine.heal_machine', title='Pokemon C
 
 
 # ------------------------------------------------------------------ targeted story fixtures (Phase 1 closure): flags + position + the scene's own script
-def _story(title, map_, xy, face, on=(), off=(), script=None, party=None, frames=4000, battles=False, every=6, writes=()):
+def _story(title, map_, xy, face, on=(), off=(), script=None, party=None, frames=4000, battles=False, every=6, writes=(), arrive=False):
     def run(rec):
         for addr, val in writes:                         # scene ids go in before the map loads, or its arrival scene starts
             rec.write(addr, val)
@@ -250,6 +250,8 @@ def _story(title, map_, xy, face, on=(), off=(), script=None, party=None, frames
         for name in off:
             rec.event(name, False)
         rec.teleport(map_, xy[0], xy[1], settle=150)
+        if arrive:                                       # a map-arrival scene runs on the second load, as in the generated launcher
+            rec.teleport(map_, xy[0], xy[1], settle=150)
         if face:
             rec.face(face)
         rec.mark('placed on %s at %s' % (map_, xy))
@@ -278,8 +280,29 @@ def _story_recipe(id_, title, map_, xy, face, strong=True, **kw):
 _story_recipe('story.elm_ticket', 'Elm\'s Lab: the S.S. Ticket and Lyra running in (after the Elite Four)', 'ELMS_LAB', (5, 3), 'up',
               on=('EVENT_BEAT_ELITE_FOUR',), off=('EVENT_GOT_SS_TICKET_FROM_ELM',), strong=False, frames=3000, writes=(('wElmsLabSceneID', 2),))
 
-_story_recipe('story.tin_tower_suicune', 'Tin Tower 1F: the three beasts and the Suicune battle (arrival scene)', 'TIN_TOWER_1F', (7, 14), 'up',
-              on=(), off=('EVENT_FOUGHT_SUICUNE', 'EVENT_GOT_RAINBOW_WING'), script=None, frames=6000, battles=True, writes=(('wTinTower1FSceneID', 0),))
+def _tin_tower(rec):
+    """Tin Tower 1F's arrival scene needs the real warp (a teleport starts it with the player unable to move): walk in from the Bellchime Trail hole."""
+    g = rec.g
+    rec.write('wTinTower1FSceneID', 0)
+    rec.event('EVENT_FOUGHT_SUICUNE', False)
+    rec.event('EVENT_GOT_RAINBOW_WING', False)
+    rec.teleport('BELLCHIME_TRAIL', 21, 8, settle=150)
+    rec.mark('Bellchime Trail, next to the hole into Tin Tower')
+    rec.begin_scene('walking into Tin Tower 1F')
+    rec.press('down', 16, 4)
+    started = [False]
+
+    def done(g):
+        started[0] = started[0] or bool(g.rd('wScriptRunning')) and (g.rd('wMapGroup'), g.rd('wMapNumber')) == (3, 4)
+        return started[0] and not g.rd('wScriptRunning')
+    rec.mash(30000, until=done, every=6, battles=True)
+    rec.mark('ended' if done(g) else 'still running at the end of the capture')
+    rec.tick(120)
+
+
+RECIPES['story.tin_tower_suicune'] = dict(id='story.tin_tower_suicune', title='Tin Tower 1F: the three beasts, the Suicune battle and the Sages (arrival by the real warp)', map='TIN_TOWER_1F',
+                                          run=_tin_tower, fixture='newgame_totodile', staged=True, battle_ok=True, party='strong', source=[], ledger=[], watch=[],
+                                          natural='the position and flags are placed directly; the warp, the scene and the battle play (strong test party; --assist for the battle)')
 _story_recipe('story.elm_awakening', 'Elm\'s Lab: Elm presents the Awakening album', 'ELMS_LAB', (5, 3), 'up', strong=False,
               script='ElmAwakeningFar', frames=3000, writes=(('wElmsLabSceneID', 2),))
 
@@ -287,10 +310,12 @@ _story_recipe('story.elm_awakening', 'Elm\'s Lab: Elm presents the Awakening alb
 def _lance(rec):
     from qa.gb.consts import map_ids
     hof = map_ids('HALL_OF_FAME')
-    rec.teleport('LANCES_ROOM', 6, 23, settle=200)
-    rec.mark('Lance\'s room entered; the door scene runs on arrival')
+    rec.write('wLancesRoomSceneID', 1)                   # the door has closed behind the player (its scene is the one before this)
+    rec.event('EVENT_LANCES_ROOM_ENTRANCE_CLOSED', True)
+    rec.teleport('LANCES_ROOM', 6, 9, settle=200)
+    rec.mark('Lance\'s room, door closed, walking up to him')
     rec.begin_scene('walk up to Lance')
-    for _ in range(18):
+    for _ in range(6):
         rec.press('up', 14, 2)
     rec.mash(14000, until=lambda g: (g.rd('wMapGroup'), g.rd('wMapNumber')) == tuple(hof), every=6, battles=True)
     rec.mark('Lance scene ended (Hall of Fame reached)' if (rec.g.rd('wMapGroup'), rec.g.rd('wMapNumber')) == tuple(hof) else 'Lance scene did not reach the Hall of Fame')
@@ -344,3 +369,70 @@ RECIPES['story.cup_luana'] = dict(id='story.cup_luana', title='Orange Crew: Luan
                                   run=_cup_crew('Luana cup', 'VALENCIA_HOUSE', (5, 3), 'right', 'OrangeCrewLuanaScript', (0, 1), 'EVENT_BEAT_ORANGE_CREW_LUANA'),
                                   fixture='newgame_totodile', staged=True, battle_ok=True, party='strong', source=[], ledger=[], watch=[],
                                   natural='the Mystic Ticket flag and position placed directly; the cup menus, rounds and battles play (strong test party, --assist for battles)')
+
+
+# ------------------------------------------------------------------ engine animations, the rest of Phase 1: a wild battle, an evolution, a trade
+def _run_until_script_done(rec, frames, battles=False, every=6, press='a'):
+    started = [False]
+
+    def done(g):
+        started[0] = started[0] or bool(g.rd('wScriptRunning'))
+        return started[0] and not g.rd('wScriptRunning')
+    rec.mash(frames, until=done, every=every, button=press, battles=battles)
+    rec.mark('ended' if done(rec.g) else 'still running at the end of the capture')
+    rec.tick(90)
+
+
+def _wild_intro(rec):
+    rec.teleport('ROUTE_29', 55, 9, settle=150)
+    rec.mark('standing on Route 29')
+    rec.begin_scene('a wild Pidgey: the battle introduction')
+    rec.script_bytes('loadwildmon PIDGEY, 3; startbattle; reloadmapafterbattle',
+                     [C['loadwildmon_command'], C['PIDGEY'], C['PLAIN_FORM'], 3, C['startbattle_command'], C['reloadmapafterbattle_command'], C['end_command']])
+    _run_until_script_done(rec, 4000, battles=True)
+
+
+def _evolution(rec):
+    rec.teleport('ROUTE_29', 55, 9, settle=150)
+    rec.write('wPartyMon1Level', 18)                     # Totodile evolves at 18
+    rec.write('wEvolvableFlags', 1)
+    rec.mark('Totodile is level 18 and flagged as able to evolve')
+    rec.begin_scene('Totodile evolves (EvolveAfterBattle)')
+    rec.callasm('EvolveAfterBattle')
+    _run_until_script_done(rec, 3000)
+
+
+def _trade(rec):
+    rec.teleport('GOLDENROD_CITY', 20, 20, settle=150)
+    rec.write('wPartyCount', C['ABRA'], 1)             # the lead is an Abra: Mike of Goldenrod wants one
+    rec.write('wPartyMon1Species', C['ABRA'])
+    rec.write('wPartyMon1Form', 0)
+    rec.mark('the lead is an Abra')
+    rec.begin_scene('an NPC trade: the trade animation (NPCTrade, TradeAnimation)')
+    rec.script_bytes('trade NPC_TRADE_MIKE', [C['trade_command'], 0, C['end_command']])
+    _run_until_script_done(rec, 5000)
+
+
+for _id, _title, _run, _party in [('engine.wild_intro', 'A wild battle: introduction and first turn (loadwildmon, startbattle)', _wild_intro, 'strong'),
+                                  ('engine.evolution', 'Evolution: Totodile to Croconaw (EvolveAfterBattle)', _evolution, None),
+                                  ('engine.trade_animation', 'Trade animation via an NPC trade (the link trade uses the same TradeAnimation)', _trade, None)]:
+    RECIPES[_id] = dict(id=_id, title=_title, map='ROUTE_29', run=_run, fixture='newgame_totodile', party=_party, staged=True, battle_ok=True, source=[], ledger=[], watch=[],
+                        natural='the script is injected; what it draws is the engine\'s own animation')
+
+
+def _evolution_after_battle(rec):
+    """The natural path: a level-up in a battle flags the evolution, the game's own after-battle code plays it."""
+    rec.teleport('ROUTE_29', 55, 9, settle=150)
+    rec.write('wPartyMon1Level', 17)
+    for k, v in enumerate((0x00, 0x0e, 0xd5)):           # 3797 experience: Totodile (medium slow) reaches level 18 at 3798
+        rec.write('wPartyMon1Exp', v, k)
+    rec.mark('Totodile is level 17, a few points from level 18')
+    rec.begin_scene('a wild Pidgey is beaten; Totodile levels up and evolves')
+    rec.script_bytes('loadwildmon PIDGEY, 3; startbattle; reloadmapafterbattle',
+                     [C['loadwildmon_command'], C['PIDGEY'], C['PLAIN_FORM'], 3, C['startbattle_command'], C['reloadmapafterbattle_command'], C['end_command']])
+    _run_until_script_done(rec, 6000, battles=True)
+
+
+RECIPES['engine.evolution_after_battle'] = dict(id='engine.evolution_after_battle', title='Evolution through the real path: level-up after a battle', map='ROUTE_29', run=_evolution_after_battle,
+                                                fixture='newgame_totodile', party=None, staged=True, battle_ok=True, source=[], ledger=[], watch=[],
+                                                natural='experience and level placed directly; the battle, level-up and evolution are the game\'s own')
