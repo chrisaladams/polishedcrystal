@@ -1,17 +1,23 @@
 #!/usr/bin/env python3
-"""Convert a large atlas entry to a native-size overlay (private output, git-ignored).
+"""Convert large atlas entries to native-size overlay data (private output, git-ignored).
 
 usage: make_large.py NAME [NAME ...]   (needs the private art; run from anywhere)
 
-For each NAME it writes
-  gfx/followers_large_private/<name>.png   8 px wide tile strip: STAND_TILES standing tiles then
-                                           STAND_TILES walking tiles, transparent tiles dropped
-  data/sprites/large_private.asm           FacingLarge0..15 (generated from the occupied tiles) and
-                                           the INCBIN of the strip
-Both paths are in .gitignore. The frame order follows the game's facings: for each direction
-(down, up, left, right) frames 0-3 = stand, walk, stand, walk. Right is the left art mirrored.
+Writes, for the given NAMEs together:
+  gfx/followers_large_private/<name>.png   8 px wide tile strip: the species' tile pool
+  data/sprites/large_private.asm           LargeSpeciesTable (one 8-byte record per species)
+  data/sprites/large_gfx_private.asm       per-species sections: the six facing blocks
+                                           (down, up, left; two frames each) and the pool
+All of these paths are in .gitignore.
+
+Frame order follows the game's facings: down, up, left, right with frames 0 and 2 standing and
+1 and 3 walking. Right is the left art mirrored; the engine mirrors the entries when drawing.
 Frames are anchored bottom-centre on the one logical 16x16 cell: art taller than 16 rises above
-it, wider than 16 spreads equally to both sides. Nothing is scaled or redrawn.
+it, wider than 16 spreads equally to both sides (x -> 8 - x mirrors a frame). Nothing is scaled.
+
+The pool is deduplicated, treating a tile and its horizontal/vertical mirror images as one. Pool
+tile p < 12k is addressed as standing tile p of the span and p >= 12k as walking tile p - 12k, so
+any frame can use any tile; k = ceil(pool / 24) structs.
 Colours: outline = darkest, the lighter of the two body colours = light shade, the other = dark.
 """
 import json, os, sys
@@ -21,9 +27,11 @@ import blocks as B
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-STAND_TILES = 36            # three 12-tile object slots
+MAX_K = 4                   # structs 8-11 (struct 12 keeps the big NPC sprites' tiles)
+MAX_ENTRIES = 36
 atlas = json.load(open(os.path.join(HERE, 'atlas.json')))
 DIRS = ['down', 'up', 'left']
+FORMMAX = {}                # species name -> highest form with this art (default: the plain form)
 
 
 def shade_map(cols):
@@ -37,12 +45,15 @@ def shade_map(cols):
     return m
 
 
+def variants(g):
+    """(array, xflip, yflip) for the four mirror images of a tile."""
+    return [(g, 0, 0), (g[:, ::-1], 1, 0), (g[::-1, :], 0, 1), (g[::-1, ::-1], 1, 1)]
+
+
 def build(name):
     e = atlas[name]
     im = B.load(e['gen'], 2)
     a = np.array(im)
-    cols = {tuple(p[:3]) for p in a.reshape(-1, 4) if p[3]}
-    # only the colours of this entry's frames
     ecols = set()
     for d in DIRS:
         for r, c, w, h in e['dirs'][d][:2]:
@@ -50,12 +61,12 @@ def build(name):
             ecols |= {tuple(p[:3]) for p in sub if p[3]}
     assert len(ecols) <= 3, ('more than 3 colours', ecols)
     sm = shade_map(ecols)
-    strips = {'stand': [], 'walk': []}
-    frames = {}   # (dir, frame 0/1) -> (w, h, [(tx, ty, tile index in its strip)])
+    pool = []                  # unique tiles (shade arrays, 255 = transparent)
+    index = {}                 # bytes of any mirror image -> (pool index, xflip, yflip) that gives it
+    frames = {}                # (dir, frame) -> (w, h, [(tx, ty, pool index, xflip, yflip)])
     for d in DIRS:
         for f in (0, 1):
             r, c, w, h = e['dirs'][d][f]
-            kind = 'stand' if f == 0 else 'walk'
             ents = []
             for ty in range(h * 2):
                 for tx in range(w * 2):
@@ -67,47 +78,75 @@ def build(name):
                         for x in range(8):
                             if t[y, x, 3]:
                                 g[y, x] = sm[tuple(t[y, x, :3])]
-                    ents.append((tx, ty, len(strips[kind])))
-                    strips[kind].append(g)
+                    key = g.tobytes()
+                    if key not in index:
+                        pool.append(g)
+                        for v, xf, yf in variants(g):
+                            # drawing pool tile p with these flips gives variant v
+                            index.setdefault(v.tobytes(), (len(pool) - 1, xf, yf))
+                    p, xf, yf = index[key]
+                    ents.append((tx, ty, p, xf, yf))
             frames[(d, f)] = (w * 2, h * 2, ents)
-    for k in strips:
-        assert len(strips[k]) <= STAND_TILES, (k, len(strips[k]))
-        strips[k] += [np.full((8, 8), 255, np.uint8)] * (STAND_TILES - len(strips[k]))
-    sheet = np.concatenate(strips['stand'] + strips['walk'], axis=0)
+    return e, pool, frames
+
+
+def emit(name, pool, frames):
+    npool = len(pool)
+    k = -(-npool // 24)
+    assert 1 <= k <= MAX_K, (name, 'pool', npool, 'needs', k, 'structs')
+    stand = 12 * k
+    pad = [np.full((8, 8), 255, np.uint8)] * ((k * 24) - npool)
+    sheet = np.concatenate(pool + pad, axis=0) if pool else np.zeros((0, 8), np.uint8)
     out = os.path.join(ROOT, 'gfx', 'followers_large_private')
     os.makedirs(out, exist_ok=True)
     Image.fromarray(sheet, 'L').save(os.path.join(out, name + '.png'))
-    # facings
-    lab = name.capitalize()
-    lines = []
-    for di, d in enumerate(['down', 'up', 'left', 'right']):
-        for step in range(4):
-            f = step & 1
-            src = 'left' if d == 'right' else d
-            w, h, ents = frames[(src, f)]
-            x0 = -((w * 8 - 16) // 2)
-            y0 = 16 - h * 8
-            lines.append('FacingLarge%d:: ; %s frame %d: %d tiles, %dx%d px' % (di * 4 + step, d, step, len(ents), w * 8, h * 8))
-            lines.append('\tdb %d' % len(ents))
-            for tx, ty, ti in ents:
-                x = x0 + (tx * 8 if d != 'right' else (w - 1 - tx) * 8)
-                attr = ['0', 'RELATIVE_ATTRIBUTES'][ty == h - 1]
-                if d == 'right':
-                    attr = (attr + ' | ' if attr != '0' else '') + 'OAM_XFLIP'
-                tile = ti | (0x80 if f else 0)
-                lines.append('\tdb %d, %d, %s, $%02x' % (y0 + ty * 8, x, attr, tile))
-    return lab, lines, {k: sum(1 for t in v if (t != 255).any()) for k, v in strips.items()}, frames
+    maxents = 0
+    lab = name
+    lines = ['SECTION "Large %s", ROMX' % name.capitalize(), 'LargeData_%s::' % lab,
+             '\tdw LargeGFX_%s' % lab]
+    order = [(d, f) for d in DIRS for f in (0, 1)]
+    for d, f in order:
+        lines.append('\tdw .%s%d' % (d, f))
+    for d, f in order:
+        w, h, ents = frames[(d, f)]
+        assert len(ents) <= MAX_ENTRIES, (name, d, f, len(ents))
+        maxents = max(maxents, len(ents))
+        x0 = -((w * 8 - 16) // 2)
+        y0 = 16 - h * 8
+        lines.append('.%s%d: ; %d tiles, %dx%d px' % (d, f, len(ents), w * 8, h * 8))
+        lines.append('\tdb %d' % len(ents))
+        for tx, ty, p, xf, yf in ents:
+            attrs = []
+            if ty == h - 1:
+                attrs.append('RELATIVE_ATTRIBUTES')
+            if xf:
+                attrs.append('OAM_XFLIP')
+            if yf:
+                attrs.append('OAM_YFLIP')
+            tile = p if p < stand else 0x80 | (p - stand)
+            lines.append('\tdb %d, %d, %s, $%02x' % (y0 + ty * 8, x0 + tx * 8, ' | '.join(attrs) or '0', tile))
+    lines.append('LargeGFX_%s:' % lab)
+    lines.append('\tINCBIN "gfx/followers_large_private/%s.2bpp.lzp"' % name)
+    lines.append('')
+    return lines, (name.upper(), FORMMAX.get(name, 'PLAIN_FORM'), k, maxents, npool, lab)
 
 
 def main():
-    # Prototype: one native-size species (the facings are generic FacingLarge0..15).
-    name = sys.argv[1]
-    lab, lines, used, frames = build(name)
-    asm = ['; Generated by utils/followers/anima/make_large.py from private art. Do not commit.', ''] + lines + ['']
-    gfx = ['; Generated by utils/followers/anima/make_large.py from private art. Do not commit.', '',
-           'SECTION "Large Actor GFX", ROMX', 'LargeActorGFX:: INCBIN "gfx/followers_large_private/%s.2bpp.lzp"' % name, '']
-    print(name, 'tiles used', used, {k: (v[0] * 8, v[1] * 8, len(v[2])) for k, v in frames.items()})
-    open(os.path.join(ROOT, 'data', 'sprites', 'large_private.asm'), 'w').write('\n'.join(asm))
+    names = sys.argv[1:]
+    assert names, __doc__
+    hdr = '; Generated by utils/followers/anima/make_large.py from private art. Do not commit.'
+    gfx, table = [hdr, ''], [hdr, '', 'LargeSpeciesTable::']
+    for name in names:
+        e, pool, frames = build(name)
+        lines, (sp, fm, k, maxents, npool, lab) = emit(name, pool, frames)
+        gfx += lines
+        table.append('\tdb %s, %s, %d, %d, %d, BANK(LargeData_%s)' % (sp, fm, k, maxents, npool, lab))
+        table.append('\tdw LargeData_%s' % lab)
+        raw = sum(len(v[2]) for v in frames.values())
+        print('%-12s pool %3d (of %3d tiles drawn), k=%d, widest facing %d entries'
+              % (name, npool, raw, k, maxents))
+    table += ['\tdb 0 ; end', '']
+    open(os.path.join(ROOT, 'data', 'sprites', 'large_private.asm'), 'w').write('\n'.join(table))
     open(os.path.join(ROOT, 'data', 'sprites', 'large_gfx_private.asm'), 'w').write('\n'.join(gfx))
 
 

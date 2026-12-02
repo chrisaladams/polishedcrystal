@@ -1,5 +1,4 @@
 INCLUDE "data/sprites/facings.asm"
-INCLUDE "data/sprites/large.asm"
 
 DeleteMapObject::
 	push bc
@@ -3170,9 +3169,14 @@ InitSprites:
 	ldh a, [hCurSpriteYPixel]
 	cp SCREEN_HEIGHT_PX + 48
 	jr nc, .culled
+	; the facing's entries come from the species' own data, via a WRAM buffer
+	push de
+	push bc
 	ld a, e
-	add FACING_LARGE_0
-	jr .draw
+	farcall LargeLoadFacing ; a = entries, hl = them, in WRAM bank BANK(wLargeFacingBuf)
+	pop bc
+	pop de
+	jr .have_count
 .not_large
 	cp NUM_FACINGS
 	jr nc, .culled
@@ -3214,6 +3218,7 @@ InitSprites:
 	ld h, [hl]
 	ld l, a
 	ld a, [hli]
+.have_count
 	and a
 	ret z
 	ldh [hUsedSpriteTile], a
@@ -3225,9 +3230,9 @@ InitSprites:
 	ld e, a
 	ldh a, [hUsedOAMIndex]
 	add e
-	jr c, .full
+	jp c, .full
 	cp OAM_COUNT * OBJ_SIZE + 1
-	jr nc, .full
+	jp nc, .full
 	; Keep room for the player until their priority pass. Ordinary walking
 	; needs four body tiles. Retain the five-entry margin for other facings.
 	cp (OAM_COUNT - 5) * OBJ_SIZE + 1
@@ -3252,6 +3257,12 @@ InitSprites:
 	add OBJ_SIZE * (OAM_COUNT - 1) + 1
 	ld c, a
 	ld b, HIGH(wShadowOAM)
+	; a native-size facing is read from its buffer's WRAM bank
+	ld a, h
+	cp HIGH(STARTOF(WRAMX))
+	jr c, .addsprite
+	ld a, BANK(wLargeFacingBuf)
+	ldh [rWBK], a
 .addsprite
 	ldh a, [hCurSpriteYPixel]
 	add [hl]
@@ -3309,6 +3320,11 @@ InitSprites:
 	sub c
 	ld c, a
 	ldh [hUsedOAMIndex], a
+	ld a, h
+	cp HIGH(STARTOF(WRAMX))
+	jr c, .done
+	ld a, 1
+	ldh [rWBK], a
 .done
 	xor a
 	ret

@@ -137,51 +137,24 @@ CopyObjectStruct::
 	and a
 	ret nz ; masked
 .unmasked
-	; Link Edition: a native-size Pokemon takes structs 10-12 together, and
-	; while one is out ordinary objects stay in structs 1-9.
+	; Link Edition: a native-size Pokemon takes a span of adjacent structs, and a
+	; large lead's span is held for its follower (engine/overworld/large_actor.asm).
 	push bc
-	farcall LargeObjectPlan
+	farcall AllocateObjectStruct
 	pop bc
-	ld a, [wLargePlan]
-	cp LARGE_PLAN_REFUSE
-	jr nz, .plan_ok
-	xor a
-	ld [wLargePlan], a
-	scf
-	ret
-.plan_ok
-	ld hl, wObjectStructs + OBJECT_LENGTH + OBJECT_MAP_OBJECT_INDEX
-	ld a, [wLargePlan]
-	cp LARGE_PLAN_LARGE
-	ld a, 1
-	jr nz, .start
-	ld hl, wObject10Struct + OBJECT_MAP_OBJECT_INDEX
-	ld a, FIRST_LARGE_STRUCT
-.start
-	ld de, OBJECT_LENGTH
-.loop
+	ret c ; none free (a = the struct otherwise)
 	ldh [hObjectStructIndexBuffer], a
-	ld a, [hl]
-	inc a
-	assert UNASSOCIATED_OBJECT == -1
-	jr z, .done
+	ld hl, wObjectStructs
+	ld de, OBJECT_LENGTH
+.struct_addr
+	and a
+	jr z, .at_struct
 	add hl, de
-	ldh a, [hObjectStructIndexBuffer]
-	inc a
-	push hl
-	ld hl, wLargeSearchLimit
-	cp [hl]
-	pop hl
-	jr nz, .loop
-	xor a
-	ld [wLargePlan], a
-	scf
-	ret ; overflow
-
-.done
+	dec a
+	jr .struct_addr
+.at_struct
 	ld d, h
 	ld e, l
-	dec de
 	call CopyMapObjectToObjectStruct
 	ld a, [wLargePlan]
 	cp LARGE_PLAN_LARGE
@@ -192,7 +165,7 @@ CopyObjectStruct::
 	xor a
 	ld [wLargePlan], a
 .not_large
-	and a ; (a success is no carry: the plan check above left it set)
+	and a ; (a success is no carry)
 	ld hl, wStateFlags
 	bit SCRIPTED_MOVEMENT_STATE_F, [hl]
 	ret z

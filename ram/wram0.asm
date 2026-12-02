@@ -1634,10 +1634,6 @@ wFollowerFacingRight:: db
 wFollowerHasSprite:: db
 wFollowerSpriteBank:: db
 wFollowerSpriteAddr:: dw
-; Native-size actors (engine/overworld/large_actor.asm): what the object being
-; copied needs, and the first object struct ordinary objects may not use.
-wLargePlan:: db
-wLargeSearchLimit:: db
 
 
 SECTION "Wild Mon RAM", WRAM0

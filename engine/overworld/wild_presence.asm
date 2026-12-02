@@ -10,7 +10,6 @@ DEF WILD_VISIBLE_COLUMNS EQU SCREEN_WIDTH_PX / WILD_TILE_PX
 DEF WILD_VISIBLE_ROWS EQU (SCREEN_HEIGHT_PX + WILD_SPRITE_Y_OFFSET + WILD_TILE_PX - 1) / WILD_TILE_PX
 DEF WILD_FACING_OAM EQU 4 * OBJ_SIZE
 DEF WILD_OAM_RESERVE EQU 8 * OBJ_SIZE ; room for approaching objects and effects
-DEF WILD_LARGE_OAM EQU 16 * OBJ_SIZE ; a native-size Pokemon's widest facing
 
 ClearWildResidents:
 	ld a, BANK(wWildMons)
@@ -969,30 +968,18 @@ CanActivateWildMon:
 AdjustForLarge:
 ; In: e = OAM bytes committed (as last drawn). Out: e = what to compare against the
 ; room, carry on overflow. Unchanged unless a large actor is out, or due (the lead
-; is one and will follow). Its room is its widest facing, not the pose it shows now,
+; is one and will follow). Each counts at its widest facing, not the pose it shows now,
 ; and the wild residents count as full bodies: those admitted together at map entry
 ; have not been drawn yet, so the committed figure is still short.
-	ld a, [wObject10Struct + OBJECT_FLAGS2]
-	bit LARGE_ACTOR_F, a
-	jr z, .not_out
 	push bc
 	push de
-	farcall LargeActorOAMBytes
+	farcall LargeReserveBytes ; a = what the large actors may still add; wLargeMaxSum
 	pop de
 	pop bc
-	cpl
-	add WILD_LARGE_OAM + 1 ; WILD_LARGE_OAM - current
-	jr .reserve
-
-.not_out
-	push bc
-	push de
-	farcall LeadIsLarge
-	pop de
-	pop bc
-	ret nc
-	ld a, WILD_LARGE_OAM
-.reserve
+	ld a, [wLargeMaxSum]
+	and a
+	ret z
+	ld a, [wLargeTmp]
 	add e
 	ret c
 	ld e, a
@@ -1002,7 +989,8 @@ AdjustForLarge:
 	pop de
 	pop bc
 	swap a
-	add WILD_LARGE_OAM
+	ld hl, wLargeMaxSum
+	add [hl]
 	ret c
 	cp e
 	jr c, .keep
@@ -1029,26 +1017,15 @@ CheckWildGraphicalRoom:
 	cp e
 	jr c, .no
 	; Match CopyObjectStruct's availability check without requesting graphics.
-	ld hl, wObjectStructs + OBJECT_LENGTH + OBJECT_MAP_OBJECT_INDEX
-	ld de, OBJECT_LENGTH
-	ld b, NUM_OBJECT_STRUCTS - 1
-.check_struct
-	ld a, [hl]
-	inc a
-	jr z, .available
-	add hl, de
-	dec b
-	jr nz, .check_struct
+	farcall LargeOrdinaryRoom
+	ret
 .no
 	and a
 	ret
-.available
-	scf
-	ret
 
 LargeWildOAMRoom::
-; Carry if the last frame left room for a native-size body (the widest facing is
-; sixteen entries, not the four CheckWildGraphicalRoom assumes) plus the reserve.
+; d = the OAM bytes of the native-size body to place (its widest facing). Carry if the
+; last frame left room for it plus the reserve.
 	ldh a, [hUsedOAMIndex]
 	ld e, a
 	call AdjustForLarge
@@ -1056,10 +1033,11 @@ LargeWildOAMRoom::
 	ld a, [wCurWeather]
 	ld hl, wOverworldWeatherCooldown
 	or [hl]
-	ld a, OAM_SIZE - WILD_LARGE_OAM - WILD_OAM_RESERVE
+	ld a, OAM_SIZE - WILD_OAM_RESERVE
 	jr z, .compare
 	sub WILD_FACING_OAM
 .compare
+	sub d
 	cp e
 	ccf
 	ret

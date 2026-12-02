@@ -10,10 +10,12 @@ Emulator-only evidence (PyBoy); nothing here proves behaviour on hardware.
 Scenarios: small follower (baseline), Charizard follower, Charizard follower + wild Charizards offered
 (each is planted as a dormant record 6-8 tiles out, as the dormant cache would hold it).
 """
+import os
 import json
 import random
 import sys
 
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 from qa.gb import fixtures as F, wildpop
 from qa.gb.budget import LagMeter, oam_budget
 from qa.gb.consts import C, map_ids
@@ -50,13 +52,30 @@ def structs(g):
     return out
 
 
+def large_k():
+    """Structs per record, from the private species table (record order)."""
+    import re
+    path = os.path.join(ROOT, 'data', 'sprites', 'large_private.asm')
+    if not os.path.exists(path):
+        return []
+    return [int(m.group(1)) for m in re.finditer(r'^\tdb \w+, \w+, (\d+), ', open(path).read(), re.M)]
+
+
+def heads(g):
+    """Object structs heading a large actor's span: (struct, sprite, record, k)."""
+    ks = large_k()
+    out = []
+    for s in structs(g):
+        if 1 <= s[0] <= 11 and s[3] & FLAG_LARGE:
+            rec = g.rd('wLargeRec', s[0])
+            out.append((s[0], s[1], rec, ks[rec] if rec < len(ks) else 0))
+    return out
+
+
 def large_state(g):
-    """(large struct present, it is the follower, it is a wild one)"""
-    s10 = [s for s in structs(g) if s[0] == 10 and s[3] & FLAG_LARGE]
-    if not s10:
-        return 0, 0, 0
-    sprite = s10[0][1]
-    return 1, int(sprite == 0xed), int(sprite == WILD_SPRITE)
+    """(a large actor is out, one is the follower, one is a wild one) - counts of each in the last two."""
+    hs = heads(g)
+    return (len(hs), sum(1 for h in hs if h[1] == 0xed), sum(1 for h in hs if h[1] == WILD_SPRITE))
 
 
 class Planter:
@@ -145,7 +164,7 @@ def run_turns(lead, cycles=12):
     steps = 0
     for c in range(cycles):
         for d in headings:
-            before = g.rd('wObjectStructs', OBJECT_LENGTH * 10 + 13)
+            before = None
             t0 = g.frame
             g.hold(d, 16)
             steps += 1
@@ -288,12 +307,17 @@ def run_sameboy(lead, plant, model='CGB-E', out=None):
 
 
 def invariant_ok(g):
-    """Struct 10 carries LARGE_ACTOR only for a following or wild Pokemon that owns it."""
-    s10 = [x for x in structs(g) if x[0] == 10]
-    if not s10:
-        return True
-    _, sprite, mapobj, flags = s10[0]
-    return not (flags & FLAG_LARGE) or sprite in (0xed, WILD_SPRITE)
+    """LARGE_ACTOR marks only a following or wild Pokemon; each span stays inside one VRAM bank below struct 12,
+    and no other object sits in a span's later structs."""
+    live = {s[0]: s for s in structs(g)}
+    for h, sprite, rec, k in heads(g):
+        if sprite not in (0xed, WILD_SPRITE) or k < 1:
+            return False
+        if h + k - 1 > 11 or (h < 8 <= h + k - 1):
+            return False
+        if any(i in live for i in range(h + 1, h + k)):
+            return False
+    return True
 
 
 def run_battle(lead, wild):

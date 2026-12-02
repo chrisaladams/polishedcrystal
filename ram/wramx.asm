@@ -510,12 +510,25 @@ wOptionsMenuDescriptionState:: db
 wOptionsMenuLastSelection:: db
 wOptionsMenuIsInitial:: db
 
-	ds 22 ; unused
+	; Link Edition: native-size actors (engine/overworld/large_actor.asm), in what was unused
+wLargeRec:: ds NUM_OBJECT_STRUCTS ; record index of the span headed by each struct
+wLargePlan:: db ; LARGE_PLAN_*, while the object being copied takes a span
+wLargeRecPending:: db ; ... of this record
+wLargeLoadRec:: db ; the record whose pool is being loaded
+wLargeFollowerOut:: db
+wLargeTmp:: db
+wLargeMaxSum:: db
+wLargeFreeMask:: dw ; bit n = object struct n can take an object
+	ds 1 ; unused
 
 wResurrectFossilScriptBank:: db
 wResurrectFossilScript:: dw
 
-	ds 5 ; unused
+wLargeStandN:: db
+wLargeWalkN:: db
+wLargeStandTile:: db
+wLargeWalkOfs:: db
+wLargeVBK:: db
 
 wMapTileset:: db
 wEnvironment:: db
@@ -2065,3 +2078,12 @@ wBeastLastRead:: ds 4 ; the map (group, number) Raikou's and Entei's tracks were
 wBeastTrail:: ds 6   ; the map (group, number) each beast was on before its last move (Raikou, Entei, Suicune), $ff if none: the tracks it left
 wMirrorLit:: db        ; what the last turned mirror did: 0 plain, 1 it caught the light, 2 all three do
 wTheatreSlots:: ds 5   ; the Ecruteak dance stage: the slot (0 to 4, left to right) each of the five sisters stands in (reset when the stage loads)
+
+
+
+SECTION "Large Actor Facing", WRAMX, BANK[2]
+
+; The facing a native-size actor is drawing (count, then y/x/attr/tile entries),
+; copied from its species' data by LargeLoadFacing. InitSprite maps this bank only
+; around the loop that writes the OAM entries.
+wLargeFacingBuf:: ds 1 + LARGE_MAX_ENTRIES * 4
