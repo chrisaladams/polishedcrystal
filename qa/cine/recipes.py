@@ -220,3 +220,21 @@ for _id, _title, _routine, _kw in [
                        fixture='newgame_totodile', party=_kw.get('party'), staged=True, battle_ok=True, source=[], ledger=[], watch=[],
                        natural='the routine is called directly as a script command (injected); what it draws is the engine\'s own animation')
 RECIPES.update(ENGINE)
+
+
+def _heal(rec):
+    rec.teleport('CHERRYGROVE_POKECENTER_1F', 5, 4, settle=150)
+    rec.face('up')
+    rec.begin_scene('the nurse heals the party')
+    rec.script('PokeCenterNurseScript')
+    started = [False]
+
+    def done(g):
+        started[0] = started[0] or bool(g.rd('wScriptRunning'))
+        return started[0] and not g.rd('wScriptRunning')
+    rec.mash(3000, until=done, every=6)
+    rec.tick(60)
+
+
+RECIPES['engine.heal_machine'] = dict(id='engine.heal_machine', title='Pokemon Center: the healing machine (HealMachineAnim via the nurse script)', map='CHERRYGROVE_POKECENTER_1F', run=_heal,
+                                      fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='position and the script injected; the nurse\'s own script and animation play')

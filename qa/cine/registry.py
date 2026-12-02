@@ -11,6 +11,11 @@ from . import recipes, stage
 
 SCENE = re.compile(r'^\s*(scene_begin|scene_title|scene_pan|scene_enter|scene_shadow|scene_silhouette|scene_tint|scene_weather)\b')
 LABEL = re.compile(r'^([A-Za-z_][A-Za-z0-9_]*)::?\s*(;.*)?$')
+# short movement scripts picked by hand after screening 45 candidates: real set pieces (a rival, Lyra, a leader, the Professor), not ordinary NPC movement
+CURATED = {'DarkCaveVioletEntranceFalknerTrigger', 'MrPokemonsHouse_OakScript', 'OlivineLighthouseJasmine', 'MountMoon1FRivalBattleScene', 'ElmGiveTicketScript',
+           'RocketBaseRival', 'RadioTower5FRocketBossTrigger', 'NewBarkTown_LyraFinalTrigger', 'NewBarkTown_LyraIntroTrigger', 'Route34LyraTrigger2',
+           'SproutTower3FRivalScene', 'DragonsDenB1FClairTrigger', 'AzaleaTownRivalBattleTrigger2', 'DayCare_MeetGrandma', 'LyraBattleScript',
+           'OlivineCityRivalLighthouseScript'}
 SOURCES = ('maps', os.path.join('data', 'events'))
 
 
@@ -30,6 +35,8 @@ def discover():
                     if label and cmds:
                         out.append(dict(label=label, file=path, line=start, commands=sorted(cmds)))
                     label, start, cmds, moves = m.group(1), n, set(), 0
+                    if label in CURATED:
+                        cmds.add('curated')
                     continue
                 s = SCENE.match(line)
                 if s:
