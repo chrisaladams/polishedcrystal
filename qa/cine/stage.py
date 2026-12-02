@@ -343,6 +343,24 @@ def plan(label, via=None, extra=()):
             (p['conditions'] if c[0] in ('event', 'advflag', 'time', 'item') else p['unresolved']).append(c)
         if trig.get('hide') not in (None, '-1', '0'):
             p['conditions'].append(('event', trig['hide'], False))   # the object is hidden while its flag is set
+            # the map's own callback sets and clears that flag when the map loads (and runs again at the staging teleport), so what it checks has to hold too
+            for lab, ts in src.triggers.items():
+                if any(t['source'] == 'callback' and t['map'] == trig['map'] for t in ts) and lab in src.bodies:
+                    cs = src.conditions(lab, goal=r'^\s*clearevent\s+%s\b' % re.escape(trig['hide']))
+                    for c in cs or []:
+                        if c[0] in ('event', 'advflag', 'time', 'item'):
+                            p['conditions'].append(c)
+            # a callback that shows the object with `appear` (by number or by constant) rather than by clearing the flag
+            names = (src.maps.get(trig['map']) or {}).get('consts', [])
+            idx = trig.get('index')
+            if idx:
+                ids = [str(idx)] + ([names[idx - 1]] if idx - 1 < len(names) and names[idx - 1] else [])
+                for lab, ts in src.triggers.items():
+                    if any(t['source'] == 'callback' and t['map'] == trig['map'] for t in ts) and lab in src.bodies:
+                        cs = src.conditions(lab, goal=r'^\s*appear\s+(%s)\b' % '|'.join(re.escape(i) for i in ids))
+                        for c in cs or []:
+                            if c[0] in ('event', 'advflag', 'time', 'item'):
+                                p['conditions'].append(c)
     p['map'] = (src.maps.get(p['map_label']) or {}).get('const')
     if p['map'] is None:
         p['problems'].append('the map of this script is unknown')

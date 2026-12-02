@@ -8,10 +8,10 @@ Branch `claude/sleepy-ramanujan-kc278b`. **Emulator evidence** (PyBoy for captur
 |---|---|
 | Discovered (registry: 105 scripts using scene commands, 7 authored, plus the Shamouti authored entry = 112 rows) | 112 |
 | Launched (a capture was produced) | 112 |
-| Automatic checks: validated | 51 |
+| Automatic checks: validated | 52 |
 | Automatic checks: validated as an injected script (nothing in the game starts it) | 7 |
-| Automatic checks: entered, a check failed | 34 |
-| Automatic checks: not entered (staging blocker) | 12 |
+| Automatic checks: entered, a check failed | 37 |
+| Automatic checks: not entered (staging blocker) | 8 |
 | Authored recipes without automatic checks | 8 |
 | Rendered review done (every launched scene: a keyframe strip) | 112 |
 | Corrected | 10 (table below) |
@@ -19,6 +19,8 @@ Branch `claude/sleepy-ramanujan-kc278b`. **Emulator evidence** (PyBoy for captur
 | Awaiting a real review | the 12 not entered and the 34 entered scenes whose scene commands did not run: only text or the outcome of an unmet condition was seen (blockers named below) |
 
 The 112 entries are what the source scan finds. Scripted visuals that use no `scene_*` command (plain `applymovement` sequences, battle intros, the Cable Club, ending credits) are **not** in the registry; they are listed under "Not in the registry" and are the largest remaining gap.
+
+> The per-scene batch tables below were generated from the run before the callback-aware staging; `docs/cine-evidence/coverage.md` is the current run (52 validated, 37 entered, 8 not entered).
 
 ## Corrections made
 
@@ -177,8 +179,8 @@ The registry finds scripts that use the `scene_*` commands. Scripted visuals wri
 
 ## Blockers on the registered scenes
 
-* **12 not entered**: `awakening.ElmAwakeningFar`, `beast_ends.EnteiEndFar`, `bottles.CoveOldBottleFar`, `eusine_cove.EusineCoveFar`, `field_notes.FieldBookFeather`, `tide_run.TideLugiaFar`, `tower.TowerLanceFar`, `wreck.WreckFreedCheck`, `IlexForest.IlexForestIronMaskScript`, `IlexForest.IlexForestSammyScene`, `PalletTown.CameoAshScript`, `RockyPeak.RockyPeakSummitScript`. The staging reached the map but a condition decided by a menu, a returned value or a multi-stage story state kept the scene commands from running. Each bundle names the script path that ran (`script path taken`).
-* **34 entered, scene commands did not run**: the same causes. For these only text or an early branch was seen, so they are **not** counted as reviewed scenes.
+* **8 not entered** (was 12; staging now also meets the map callback's own conditions for objects it hides): `awakening.ElmAwakeningFar`, `beast_ends.EnteiEndFar`, `bottles.CoveOldBottleFar`, `field_notes.FieldBookFeather`, `tide_run.TideLugiaFar`, `tower.TowerLanceFar`, `wreck.WreckFreedCheck`, `RockyPeak.RockyPeakSummitScript`. Earlier list, for the record: `awakening.ElmAwakeningFar`, `beast_ends.EnteiEndFar`, `bottles.CoveOldBottleFar`, `eusine_cove.EusineCoveFar`, `field_notes.FieldBookFeather`, `tide_run.TideLugiaFar`, `tower.TowerLanceFar`, `wreck.WreckFreedCheck`, `IlexForest.IlexForestIronMaskScript`, `IlexForest.IlexForestSammyScene`, `PalletTown.CameoAshScript`, `RockyPeak.RockyPeakSummitScript`. The staging reached the map but a condition decided by a menu, a returned value or a multi-stage story state kept the scene commands from running. Each bundle names the script path that ran (`script path taken`).
+* **37 entered, scene commands did not run or a check failed** (the three newly entered, Pallet's Ash cameo among them, still miss their final branch): the same causes. For these only text or an early branch was seen, so they are **not** counted as reviewed scenes.
 * **Battle-ending scenes** (Orange Crew, Molly, Lawrence, Drake): the fixture's level-10 Totodile loses and whites out, so the part after the battle is the white-out, not the story ending. A stronger fixture party is needed to review what follows.
 * The player-hidden spans of 8 to 26 frames in menu-driven scenes (cup picks) are battle transitions.
 

@@ -1,7 +1,7 @@
 [
  {
   "id": "cherrygrove.bottle3",
-  "seconds": 4.2,
+  "seconds": 5.1,
   "error": null,
   "status": "reviewed",
   "tier": null,
@@ -31,7 +31,7 @@
  },
  {
   "id": "route29.dawn",
-  "seconds": 7.1,
+  "seconds": 7.9,
   "error": null,
   "status": "reviewed",
   "tier": null,
@@ -71,7 +71,7 @@
  },
  {
   "id": "route29.dawn.morning",
-  "seconds": 6.9,
+  "seconds": 8.0,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -111,7 +111,7 @@
  },
  {
   "id": "route29.feather",
-  "seconds": 4.1,
+  "seconds": 4.8,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -139,7 +139,7 @@
  },
  {
   "id": "follower.connection",
-  "seconds": 3.9,
+  "seconds": 4.8,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -163,7 +163,7 @@
  },
  {
   "id": "follower.door",
-  "seconds": 3.3,
+  "seconds": 4.7,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -189,7 +189,7 @@
  },
  {
   "id": "follower.interaction",
-  "seconds": 7.0,
+  "seconds": 7.8,
   "error": null,
   "status": "authored (no automatic checks)",
   "tier": null,
@@ -222,7 +222,7 @@
  },
  {
   "id": "shamouti.power_of_one",
-  "seconds": 6.1,
+  "seconds": 7.6,
   "error": null,
   "status": "reviewed",
   "tier": "interaction",
@@ -275,7 +275,7 @@
  },
  {
   "id": "src.alph.AlphGlyphWallScriptFar",
-  "seconds": 4.2,
+  "seconds": 4.9,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -316,7 +316,7 @@
  },
  {
   "id": "src.alph.AlphHumSpotScriptFar",
-  "seconds": 4.1,
+  "seconds": 5.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -355,7 +355,7 @@
  },
  {
   "id": "src.archive.AnnexTableFar",
-  "seconds": 4.6,
+  "seconds": 5.7,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -397,7 +397,7 @@
  },
  {
   "id": "src.archive.ArchiveAnswerFar",
-  "seconds": 4.4,
+  "seconds": 5.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -438,7 +438,7 @@
  },
  {
   "id": "src.archive.ArchiveHumStoneFar",
-  "seconds": 4.2,
+  "seconds": 4.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -477,7 +477,7 @@
  },
  {
   "id": "src.archive.ArchivePedestalFar",
-  "seconds": 3.7,
+  "seconds": 4.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -515,7 +515,7 @@
  },
  {
   "id": "src.archive.ArchiveRoadFar",
-  "seconds": 4.3,
+  "seconds": 4.7,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -551,7 +551,7 @@
  },
  {
   "id": "src.awakening.ElmAwakeningFar",
-  "seconds": 15.8,
+  "seconds": 21.5,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -595,7 +595,7 @@
  },
  {
   "id": "src.beast_ends.EnteiEndFar",
-  "seconds": 5.0,
+  "seconds": 6.2,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -641,7 +641,7 @@
  },
  {
   "id": "src.beast_ends.RaikouEndFar",
-  "seconds": 3.8,
+  "seconds": 4.7,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -682,7 +682,7 @@
  },
  {
   "id": "src.bottles.CoveOldBottleFar",
-  "seconds": 14.0,
+  "seconds": 16.7,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -723,7 +723,7 @@
  },
  {
   "id": "src.bottles.CoveOldSeeFar",
-  "seconds": 4.8,
+  "seconds": 5.6,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -761,7 +761,7 @@
  },
  {
   "id": "src.echoes.EchoesShrineCheck",
-  "seconds": 4.8,
+  "seconds": 5.5,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -805,7 +805,7 @@
  },
  {
   "id": "src.echoes.FirePastEntryFar",
-  "seconds": 4.2,
+  "seconds": 6.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -849,7 +849,7 @@
  },
  {
   "id": "src.echoes.WellPastEntryFar",
-  "seconds": 4.2,
+  "seconds": 6.5,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -894,7 +894,7 @@
  },
  {
   "id": "src.echoes_fire.FireRescueCheckAllOut",
-  "seconds": 15.0,
+  "seconds": 20.7,
   "error": null,
   "status": "entered",
   "tier": "injected-script",
@@ -938,7 +938,7 @@
  },
  {
   "id": "src.echoes_ilex.EchoIlexBellFar",
-  "seconds": 4.2,
+  "seconds": 5.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -974,7 +974,7 @@
  },
  {
   "id": "src.echoes_ilex.EchoIlexKilnFar",
-  "seconds": 4.3,
+  "seconds": 5.9,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1013,7 +1013,7 @@
  },
  {
   "id": "src.echoes_scale.EchoScaleRinFar",
-  "seconds": 8.4,
+  "seconds": 10.3,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1052,7 +1052,7 @@
  },
  {
   "id": "src.echoes_well.EchoWellPushed",
-  "seconds": 4.0,
+  "seconds": 6.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1092,7 +1092,7 @@
  },
  {
   "id": "src.echoes_well.EchoWellShaftFar",
-  "seconds": 4.0,
+  "seconds": 6.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1128,7 +1128,7 @@
  },
  {
   "id": "src.ember_hollow.EmberCheckAllLit",
-  "seconds": 3.8,
+  "seconds": 5.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1174,7 +1174,7 @@
  },
  {
   "id": "src.ember_hollow.EmberSourceFar",
-  "seconds": 3.8,
+  "seconds": 5.4,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1217,33 +1217,30 @@
  },
  {
   "id": "src.eusine_cove.EusineCoveFar",
-  "seconds": 14.5,
+  "seconds": 6.4,
   "error": null,
-  "status": "not entered",
+  "status": "validated",
   "tier": "interaction",
   "checks": {
-   "entered": false,
-   "target-label": false,
-   "scene-commands": false,
-   "completed": false,
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
    "expected-actors": true,
    "no-battle": true,
    "prerequisites": true
   },
-  "failed": [
-   "entered: script labels seen: none",
-   "target-label: EusineCoveFar did not run (a trigger earlier in the chain did, or nothing did)",
-   "scene-commands: ran: none; not run: scene_begin, scene_tint, scene_pulse, scene_end",
-   "completed: the script was still running or never began before the capture ended"
+  "failed": [],
+  "attempts": 1,
+  "frames": 1556,
+  "findings": [
+   "player-not-visible"
   ],
-  "attempts": 2,
-  "frames": 6359,
-  "findings": [],
   "explained": [],
   "unresolved": [],
-  "conditions": 2,
-  "injected": 6,
-  "gameplay_inputs": 335,
+  "conditions": 3,
+  "injected": 7,
+  "gameplay_inputs": 69,
   "label": "EusineCoveFar",
   "file": "data/events/eusine_cove.asm",
   "priority": {
@@ -1260,7 +1257,7 @@
  },
  {
   "id": "src.field_notes.FieldBookFeather",
-  "seconds": 15.9,
+  "seconds": 17.5,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -1304,7 +1301,7 @@
  },
  {
   "id": "src.kurt.KurtOvenFar",
-  "seconds": 4.7,
+  "seconds": 5.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1342,7 +1339,7 @@
  },
  {
   "id": "src.kurt.WellEchoFar",
-  "seconds": 4.1,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -1380,7 +1377,7 @@
  },
  {
   "id": "src.legacy.LegacyClairFar",
-  "seconds": 5.3,
+  "seconds": 6.0,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1424,7 +1421,7 @@
  },
  {
   "id": "src.legacy.LegacyDemoRite",
-  "seconds": 4.5,
+  "seconds": 4.9,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1462,7 +1459,7 @@
  },
  {
   "id": "src.legacy.LegacyTorchRight",
-  "seconds": 4.6,
+  "seconds": 4.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1505,7 +1502,7 @@
  },
  {
   "id": "src.legacy.LegacyTorchSolved",
-  "seconds": 4.5,
+  "seconds": 4.6,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1548,7 +1545,7 @@
  },
  {
   "id": "src.legacy.LegacyTorchWrong",
-  "seconds": 4.5,
+  "seconds": 4.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1630,7 +1627,7 @@
  },
  {
   "id": "src.mortar.MortarSignFar",
-  "seconds": 5.2,
+  "seconds": 5.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1673,7 +1670,7 @@
  },
  {
   "id": "src.park.ParkCartographerFar",
-  "seconds": 5.2,
+  "seconds": 5.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1709,7 +1706,7 @@
  },
  {
   "id": "src.presence.EnteiSightingScript",
-  "seconds": 4.8,
+  "seconds": 5.2,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -1751,7 +1748,7 @@
  },
  {
   "id": "src.presence.RaikouSightingScript",
-  "seconds": 4.8,
+  "seconds": 5.7,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -1796,7 +1793,7 @@
  },
  {
   "id": "src.presence.SuicuneSightingScript",
-  "seconds": 4.8,
+  "seconds": 5.0,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -1836,7 +1833,7 @@
  },
  {
   "id": "src.quiet_water.QuietWaterFar",
-  "seconds": 8.9,
+  "seconds": 9.5,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1880,7 +1877,7 @@
  },
  {
   "id": "src.rescue.OutletSeeFar",
-  "seconds": 4.7,
+  "seconds": 5.1,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -1916,7 +1913,7 @@
  },
  {
   "id": "src.rescue.RescueOpened",
-  "seconds": 4.6,
+  "seconds": 4.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -1956,7 +1953,7 @@
  },
  {
   "id": "src.rescue.RescueTank2Far",
-  "seconds": 4.3,
+  "seconds": 4.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -1997,7 +1994,7 @@
  },
  {
   "id": "src.rescue.RescueTank3Far",
-  "seconds": 4.3,
+  "seconds": 4.7,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2036,7 +2033,7 @@
  },
  {
   "id": "src.rite.DragonLakeFar",
-  "seconds": 4.4,
+  "seconds": 5.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2077,7 +2074,7 @@
  },
  {
   "id": "src.route.RouteLamp1Far",
-  "seconds": 4.4,
+  "seconds": 4.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2118,7 +2115,7 @@
  },
  {
   "id": "src.route.RouteLamp2Far",
-  "seconds": 4.6,
+  "seconds": 4.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2159,7 +2156,7 @@
  },
  {
   "id": "src.sea.LighthouseWindowFar",
-  "seconds": 4.2,
+  "seconds": 4.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2197,7 +2194,7 @@
  },
  {
   "id": "src.sea.LookoutFar",
-  "seconds": 4.6,
+  "seconds": 4.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2235,7 +2232,7 @@
  },
  {
   "id": "src.sea.MirrorCommon",
-  "seconds": 3.9,
+  "seconds": 4.1,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2320,7 +2317,7 @@
  },
  {
   "id": "src.sprout_bells.SproutTower3FPaintingScriptFar",
-  "seconds": 4.6,
+  "seconds": 4.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2350,7 +2347,7 @@
    "legendary": [],
    "scene_commands": 3,
    "spectacle": [],
-   "ledger_mentions": 0,
+   "ledger_mentions": 1,
    "lines": 20
   },
   "authored": false,
@@ -2358,7 +2355,7 @@
  },
  {
   "id": "src.station.StationEntryFar",
-  "seconds": 8.1,
+  "seconds": 10.0,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2399,7 +2396,7 @@
  },
  {
   "id": "src.station.StationSwitchCommon",
-  "seconds": 4.2,
+  "seconds": 5.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2442,7 +2439,7 @@
  },
  {
   "id": "src.station.StationTankOpened",
-  "seconds": 4.3,
+  "seconds": 5.6,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -2480,7 +2477,7 @@
  },
  {
   "id": "src.storm_hollow.StormPad4Far",
-  "seconds": 4.5,
+  "seconds": 5.5,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -2526,7 +2523,7 @@
  },
  {
   "id": "src.storm_hollow.StormSeeFar",
-  "seconds": 4.4,
+  "seconds": 4.9,
   "error": null,
   "status": "validated",
   "tier": "step-on",
@@ -2567,7 +2564,7 @@
  },
  {
   "id": "src.suicune_cove.CoveSuicuneFar",
-  "seconds": 4.8,
+  "seconds": 5.7,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2607,7 +2604,7 @@
  },
  {
   "id": "src.theatre.TheatrePerformance",
-  "seconds": 5.9,
+  "seconds": 6.6,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -2645,7 +2642,7 @@
  },
  {
   "id": "src.theatre.TheatrePerformanceBody",
-  "seconds": 4.8,
+  "seconds": 5.1,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -2689,7 +2686,7 @@
  },
  {
   "id": "src.theatre.TheatreSolvedScene",
-  "seconds": 5.0,
+  "seconds": 5.4,
   "error": null,
   "status": "validated (injected script)",
   "tier": "injected-script",
@@ -2727,7 +2724,7 @@
  },
  {
   "id": "src.tide_run.TideLugiaFar",
-  "seconds": 15.7,
+  "seconds": 17.4,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -2772,7 +2769,7 @@
  },
  {
   "id": "src.tower.TowerLanceFar",
-  "seconds": 13.7,
+  "seconds": 16.1,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -2813,7 +2810,7 @@
  },
  {
   "id": "src.tower.TowerLeverFar",
-  "seconds": 4.3,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2851,7 +2848,7 @@
  },
  {
   "id": "src.vigil.TinTowerDawnVigilFar",
-  "seconds": 13.4,
+  "seconds": 16.5,
   "error": null,
   "status": "entered",
   "tier": "step-on",
@@ -2894,7 +2891,7 @@
  },
  {
   "id": "src.whirl.WhirlGapFar",
-  "seconds": 4.3,
+  "seconds": 4.6,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -2932,7 +2929,7 @@
  },
  {
   "id": "src.whirl.WhirlHallDoorFar",
-  "seconds": 3.8,
+  "seconds": 4.0,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -2974,7 +2971,7 @@
  },
  {
   "id": "src.whirl.WhirlHallPoolFar",
-  "seconds": 5.0,
+  "seconds": 5.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3026,7 +3023,7 @@
  },
  {
   "id": "src.wreck.WreckFreedCheck",
-  "seconds": 13.6,
+  "seconds": 15.7,
   "error": null,
   "status": "not entered",
   "tier": "interaction",
@@ -3067,7 +3064,7 @@
  },
  {
   "id": "src.wreck.WreckLanturnFar",
-  "seconds": 4.0,
+  "seconds": 4.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3103,7 +3100,7 @@
  },
  {
   "id": "src.wreck.WreckRustedPlateFar",
-  "seconds": 3.9,
+  "seconds": 5.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3142,7 +3139,7 @@
  },
  {
   "id": "src.wreck.WreckShellderFar",
-  "seconds": 3.8,
+  "seconds": 4.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3178,7 +3175,7 @@
  },
  {
   "id": "src.wreck.WreckSparkOne",
-  "seconds": 4.5,
+  "seconds": 4.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -3218,7 +3215,7 @@
  },
  {
   "id": "src.wreck.WreckSparkTwo",
-  "seconds": 4.5,
+  "seconds": 5.0,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -3258,7 +3255,7 @@
  },
  {
   "id": "src.wreck.WreckStaryuFar",
-  "seconds": 4.0,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3294,7 +3291,7 @@
  },
  {
   "id": "src.BeautifulBeach.OrangeCrewRudyScript",
-  "seconds": 8.7,
+  "seconds": 10.2,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -3337,7 +3334,7 @@
  },
  {
   "id": "src.BurnedTowerPast.FirePastBoyScript",
-  "seconds": 4.2,
+  "seconds": 4.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3375,7 +3372,7 @@
  },
  {
   "id": "src.BurnedTowerPast.FirePastCelebiScript",
-  "seconds": 3.9,
+  "seconds": 4.1,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3415,7 +3412,7 @@
  },
  {
   "id": "src.BurnedTowerPast.FirePastSageScript",
-  "seconds": 4.4,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3456,7 +3453,7 @@
  },
  {
   "id": "src.BurnedTowerPast.FirePastTrainerScript",
-  "seconds": 4.0,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3496,7 +3493,7 @@
  },
  {
   "id": "src.CeruleanCaveB1F.CeruleanCaveCloneBattle",
-  "seconds": 8.0,
+  "seconds": 9.9,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3545,7 +3542,7 @@
  },
  {
   "id": "src.DragonsDenPast.DragonsDenPastCelebiScript",
-  "seconds": 4.0,
+  "seconds": 4.2,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3585,7 +3582,7 @@
  },
  {
   "id": "src.FireIslandRoof.FireIslandBeacon",
-  "seconds": 4.1,
+  "seconds": 5.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3623,7 +3620,7 @@
  },
  {
   "id": "src.FireTowerPast.FireRescueCelebiScript",
-  "seconds": 4.0,
+  "seconds": 4.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3663,7 +3660,7 @@
  },
  {
   "id": "src.IceIslandRoof.IceIslandBeacon",
-  "seconds": 4.0,
+  "seconds": 4.6,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3701,7 +3698,7 @@
  },
  {
   "id": "src.IlexClearingPast.IlexClearingCelebiScript",
-  "seconds": 4.1,
+  "seconds": 4.5,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3739,34 +3736,32 @@
  },
  {
   "id": "src.IlexForest.IlexForestIronMaskScript",
-  "seconds": 14.5,
+  "seconds": 6.5,
   "error": null,
-  "status": "not entered",
+  "status": "validated",
   "tier": "interaction",
   "checks": {
-   "entered": false,
-   "target-label": false,
-   "scene-commands": false,
-   "completed": false,
-   "expected-actors": false,
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
+   "expected-actors": true,
    "no-battle": true,
    "prerequisites": true
   },
-  "failed": [
-   "entered: script labels seen: IlexForestMarauderPrizeScript, IlexForestMarauderPrizeScript.Done",
-   "target-label: IlexForestIronMaskScript did not run (a trigger earlier in the chain did, or nothing did)",
-   "scene-commands: ran: scene_end; not run: scene_title, scene_begin, scene_tint, scene_flash | script path taken: IlexForestMarauderPrizeScript > IlexForestMarauderPrizeScript.Done",
-   "completed: the script was still running or never began before the capture ended",
-   "expected-actors: not seen: ILEXFOREST_IRON_MASK (SPRITE_IRON_MASK)"
-  ],
-  "attempts": 2,
-  "frames": 6358,
+  "failed": [],
+  "attempts": 1,
+  "frames": 2468,
   "findings": [],
-  "explained": [],
+  "explained": [
+   "player-not-visible",
+   "screen-flash",
+   "sprite-drawn-white"
+  ],
   "unresolved": [],
-  "conditions": 2,
-  "injected": 6,
-  "gameplay_inputs": 335,
+  "conditions": 5,
+  "injected": 9,
+  "gameplay_inputs": 120,
   "label": "IlexForestIronMaskScript",
   "file": "maps/IlexForest.asm",
   "priority": {
@@ -3783,34 +3778,35 @@
  },
  {
   "id": "src.IlexForest.IlexForestSammyScene",
-  "seconds": 14.8,
+  "seconds": 7.0,
   "error": null,
-  "status": "not entered",
+  "status": "entered",
   "tier": "interaction",
   "checks": {
-   "entered": false,
+   "entered": true,
    "target-label": false,
-   "scene-commands": false,
-   "completed": false,
+   "scene-commands": true,
+   "completed": true,
    "expected-actors": false,
    "no-battle": true,
    "prerequisites": true
   },
   "failed": [
-   "entered: script labels seen: IlexForestMarauderPrizeScript, IlexForestMarauderPrizeScript.Done",
    "target-label: IlexForestSammyScene did not run (a trigger earlier in the chain did, or nothing did)",
-   "scene-commands: ran: scene_end; not run: scene_begin, scene_shadow, scene_tint, scene_reload_map, scene_restore, scene_pulse, scene_unshadow, scene_weather, scene_flash, scene_pan, scene_pan_back | script path taken: IlexForestMarauderPrizeScript > IlexForestMarauderPrizeScript.Done",
-   "completed: the script was still running or never began before the capture ended",
-   "expected-actors: not seen: ILEXFOREST_IRON_MASK (SPRITE_IRON_MASK), ILEXFOREST_CELEBI (SPRITE_CELEBI), ILEXFOREST_SAMMY (SPRITE_SAMMY)"
+   "expected-actors: not seen: ILEXFOREST_CELEBI (SPRITE_CELEBI), ILEXFOREST_SAMMY (SPRITE_SAMMY)"
   ],
-  "attempts": 2,
-  "frames": 6358,
+  "attempts": 1,
+  "frames": 2468,
   "findings": [],
-  "explained": [],
+  "explained": [
+   "player-not-visible",
+   "screen-flash",
+   "sprite-drawn-white"
+  ],
   "unresolved": [],
-  "conditions": 2,
-  "injected": 6,
-  "gameplay_inputs": 335,
+  "conditions": 5,
+  "injected": 9,
+  "gameplay_inputs": 120,
   "label": "IlexForestSammyScene",
   "file": "maps/IlexForest.asm",
   "priority": {
@@ -3832,7 +3828,7 @@
  },
  {
   "id": "src.IlexForestPast.IlexPastCelebiScript",
-  "seconds": 3.7,
+  "seconds": 4.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3870,7 +3866,7 @@
  },
  {
   "id": "src.LightningIslandRoof.LightningIslandBeacon",
-  "seconds": 4.1,
+  "seconds": 4.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3908,7 +3904,7 @@
  },
  {
   "id": "src.OaksLab.Oak",
-  "seconds": 4.8,
+  "seconds": 6.0,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -3946,34 +3942,36 @@
  },
  {
   "id": "src.PalletTown.CameoAshScript",
-  "seconds": 15.0,
+  "seconds": 8.2,
   "error": null,
-  "status": "not entered",
+  "status": "entered",
   "tier": "interaction",
   "checks": {
-   "entered": false,
-   "target-label": false,
-   "scene-commands": false,
-   "completed": false,
+   "entered": true,
+   "target-label": true,
+   "scene-commands": true,
+   "completed": true,
    "expected-actors": false,
    "no-battle": true,
    "prerequisites": true
   },
   "failed": [
-   "entered: script labels seen: none",
-   "target-label: CameoAshScript did not run (a trigger earlier in the chain did, or nothing did)",
-   "scene-commands: ran: none; not run: scene_title, scene_begin, scene_pan, scene_pan_back, scene_end_keep_music, scene_place, scene_flash, scene_end, scene_enter, scene_tint",
-   "completed: the script was still running or never began before the capture ended",
    "expected-actors: not seen: PALLETTOWN_PIKACHU (SPRITE_PIKACHU), PALLETTOWN_TRACEY (SPRITE_ARTIST)"
   ],
-  "attempts": 2,
-  "frames": 6365,
-  "findings": [],
-  "explained": [],
+  "attempts": 1,
+  "frames": 3433,
+  "findings": [
+   "follower-absent"
+  ],
+  "explained": [
+   "player-not-visible",
+   "screen-flash",
+   "sprite-drawn-white"
+  ],
   "unresolved": [],
-  "conditions": 7,
-  "injected": 11,
-  "gameplay_inputs": 335,
+  "conditions": 9,
+  "injected": 13,
+  "gameplay_inputs": 173,
   "label": "CameoAshScript",
   "file": "maps/PalletTown.asm",
   "priority": {
@@ -3991,7 +3989,7 @@
  },
  {
   "id": "src.PokemonMansionB1F.PokemonMansionDiary",
-  "seconds": 4.3,
+  "seconds": 4.9,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -4038,7 +4036,7 @@
  },
  {
   "id": "src.RockyBeach.OrangeCrewDannyScript",
-  "seconds": 5.6,
+  "seconds": 7.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4079,7 +4077,7 @@
  },
  {
   "id": "src.RockyPeak.RockyPeakSummitScript",
-  "seconds": 14.4,
+  "seconds": 15.9,
   "error": null,
   "status": "not entered",
   "tier": "step-on",
@@ -4122,7 +4120,7 @@
  },
  {
   "id": "src.RuinsOfAlphInnerChamber.HaleStatueScript",
-  "seconds": 5.3,
+  "seconds": 6.2,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4167,7 +4165,7 @@
  },
  {
   "id": "src.RuinsOfAlphResearchCenter.RuinsOfAlphResearchCenterMollyScript",
-  "seconds": 6.1,
+  "seconds": 7.2,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4214,7 +4212,7 @@
  },
  {
   "id": "src.ShamoutiHouse.OrangeLeagueDrakeScript",
-  "seconds": 6.4,
+  "seconds": 7.7,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4258,7 +4256,7 @@
  },
  {
   "id": "src.ShamoutiShrineRuins.ShamoutiShrineKeeper",
-  "seconds": 3.8,
+  "seconds": 4.7,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4298,33 +4296,31 @@
  },
  {
   "id": "src.ShamoutiShrineRuins.ShamoutiShrineRuinsLawrenceScript",
-  "seconds": 5.4,
+  "seconds": 5.2,
   "error": null,
-  "status": "validated",
+  "status": "entered",
   "tier": "interaction",
   "checks": {
    "entered": true,
    "target-label": true,
-   "scene-commands": true,
+   "scene-commands": false,
    "completed": true,
    "expected-actors": true,
    "no-battle": true,
-   "prerequisites": true
+   "prerequisites": false
   },
-  "failed": [],
-  "attempts": 1,
-  "frames": 2504,
-  "findings": [
-   "player-not-visible"
+  "failed": [
+   "scene-commands: ran: none; not run: scene_begin, scene_tint, scene_flash, scene_end_keep_music | script path taken: ShamoutiShrineRuinsLawrenceScript > ShamoutiCheckBeacons > ObjectEvent > JumpTextFacePlayerScript > JumpTextScript > JumpOpenedTextScript",
+   "prerequisites: the chain needs EVENT_GOT_MYSTICTICKET_FROM_RED both set and clear"
   ],
-  "explained": [
-   "screen-flash",
-   "sprite-drawn-white"
-  ],
+  "attempts": 2,
+  "frames": 480,
+  "findings": [],
+  "explained": [],
   "unresolved": [],
-  "conditions": 3,
-  "injected": 7,
-  "gameplay_inputs": 122,
+  "conditions": 5,
+  "injected": 9,
+  "gameplay_inputs": 8,
   "label": "ShamoutiShrineRuinsLawrenceScript",
   "file": "maps/ShamoutiShrineRuins.asm",
   "priority": {
@@ -4339,7 +4335,7 @@
  },
  {
   "id": "src.SlowpokeWellPast.WellPastCelebiScript",
-  "seconds": 3.9,
+  "seconds": 4.3,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4377,7 +4373,7 @@
  },
  {
   "id": "src.SlowpokeWellPast.WellPastShaftScript",
-  "seconds": 3.9,
+  "seconds": 4.4,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4413,7 +4409,7 @@
  },
  {
   "id": "src.ValenciaHouse.OrangeCrewLuanaScript",
-  "seconds": 8.4,
+  "seconds": 8.8,
   "error": null,
   "status": "entered",
   "tier": "interaction",
@@ -4455,7 +4451,7 @@
  },
  {
   "id": "src.WarmBeach.OrangeCrewCissyScript",
-  "seconds": 6.2,
+  "seconds": 6.8,
   "error": null,
   "status": "validated",
   "tier": "interaction",
@@ -4496,7 +4492,7 @@
  },
  {
   "id": "src.WellHillPast.WellHillCelebiScript",
-  "seconds": 3.6,
+  "seconds": 4.7,
   "error": null,
   "status": "validated",
   "tier": "interaction",
