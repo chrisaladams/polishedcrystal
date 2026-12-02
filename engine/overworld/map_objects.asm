@@ -2987,9 +2987,51 @@ InitSprites:
 	ld c, PRIORITY_NORM
 	call .InitSpritesByPriority
 	ld c, PRIORITY_HIGH
+IF DEF(OBJ16)
+	call .InitSpritesByPriority
+	; the OBJ size changes in VBlank, together with the OAM just written
+	ldh a, [hOBJ16Work]
+	and 1
+	add a
+	or 1
+	ldh [hOBJ16], a
+	ret
+ELSE
 	jr .InitSpritesByPriority
+ENDC
 
 .DeterminePriorities:
+IF DEF(OBJ16)
+	; hOBJ16Work bit 0: this frame is drawn with 8x16 OBJs. Sprite animations (field moves, effects)
+	; write 8x8 OAM of their own, so a frame with one live keeps 8x8 OBJs.
+	ld a, 1
+	ldh [hOBJ16Work], a
+	xor a
+	ldh [hOBJ16Cnt], a
+	ld hl, wSpriteAnimationStructs
+	ld de, $10
+	ld b, 10
+.obj16_anim
+	ld a, [hl]
+	and a
+	jr nz, .obj16_anim_live
+	add hl, de
+	dec b
+	jr nz, .obj16_anim
+	jr .obj16_anim_done
+.obj16_anim_live
+	xor a
+	ldh [hOBJ16Work], a
+.obj16_anim_done
+	; weather particles are 8x8 OBJs placed in free OAM after the objects (engine/overworld/weather.asm)
+	ld a, [wCurWeather]
+	ld hl, wOverworldWeatherCooldown
+	or [hl]
+	jr z, .obj16_no_weather
+	xor a
+	ldh [hOBJ16Work], a
+.obj16_no_weather
+ENDC
 	xor a
 	ld hl, wObjectPriorities
 	ld bc, NUM_OBJECT_STRUCTS
@@ -3006,6 +3048,36 @@ InitSprites:
 	ld a, [hl]
 	cp STANDING
 	jr z, .skip
+IF DEF(OBJ16)
+	; Only the standard 16x16 facings (and native-size actors, which use them) have 8x16 forms.
+	; e = the OAM entries the object may need with 8x8 OBJs, summed in hOBJ16Cnt.
+	ld e, 4
+	cp FACING_STEP_RIGHT_3 + 1
+	jr nc, .obj16_effect
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	bit LARGE_ACTOR_F, [hl]
+	jr z, .obj16_count
+	ld e, 16
+	jr .obj16_count
+.obj16_effect
+	ldh a, [hOBJ16Work]
+	or 8
+	ldh [hOBJ16Work], a
+.obj16_count
+	ldh a, [hOBJ16Cnt]
+	add e
+	ldh [hOBJ16Cnt], a
+	; feet-only BG priority (tall grass) needs 8x8 OBJs
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	bit IN_GRASS_F, [hl]
+	jr z, .obj16_not_in_grass
+	ldh a, [hOBJ16Work]
+	or 4
+	ldh [hOBJ16Work], a
+.obj16_not_in_grass
+ENDC
 ; Define the sprite priority.
 	ld e, PRIORITY_LOW
 	ld hl, OBJECT_FLAGS2
@@ -3040,6 +3112,43 @@ InitSprites:
 	ld a, d
 	cp NUM_OBJECT_STRUCTS
 	jr nz, .loop
+IF DEF(OBJ16)
+	; Work: bit 0 = 8x16 (cleared by live sprite animations), bit 2 = a feet-in-grass actor, bit 3 = an
+	; object with no 8x16 form. With room for every OBJ of an 8x8 frame, anything that needs 8x8 gets it:
+	; the frame is exact. Otherwise it stays 8x16 and, as dropping an OBJ would cost more, objects
+	; with no 8x16 form are skipped (bit 4). In-grass actors then lose their feet-only priority.
+	ldh a, [hOBJ16Work]
+	ld b, a
+	ldh a, [hOBJ16Cnt]
+	cp OBJ16_EXACT_MAX + 1
+	jr nc, .obj16_tight
+	ld a, b
+	and 4 | 8
+	jr z, .obj16_decided
+	res 0, b
+	jr .obj16_decided
+.obj16_tight
+	bit 0, b
+	jr z, .obj16_decided
+	bit 3, b
+	jr z, .obj16_decided
+	set 4, b
+.obj16_decided
+	ld a, b
+	and $11
+	ldh [hOBJ16Work], a
+	; native-size actors' buffered facing is for one mode: drop it when the mode changes
+	and 1
+	add a
+	ld b, a
+	ldh a, [hOBJ16]
+	and 2
+	cp b
+	jr z, .obj16_cache_ok
+	ld a, $ff
+	ld [wLargeCacheKey], a
+.obj16_cache_ok
+ENDC
 	ret
 
 .InitSpritesByPriority:
@@ -3070,6 +3179,11 @@ InitSprites:
 	jr .next_sprite
 
 .InitSprite:
+IF DEF(OBJ16)
+	ldh a, [hOBJ16Work]
+	and $11 ; the remap bit is set for the facings that need it
+	ldh [hOBJ16Work], a
+ENDC
 	call .StorePlayerOAMLocation
 	; Link Edition: a sprite over an open text box is not drawn, whatever the
 	; object update did to its facing (a wild resident's own step rewrites it
@@ -3178,6 +3292,18 @@ InitSprites:
 	pop de
 	jr .have_count
 .not_large
+IF DEF(OBJ16)
+	; a tight 8x16 frame has no room for objects that only have 8x8 forms
+	cp FACING_STEP_RIGHT_3 + 1
+	jr c, .obj16_not_skipped
+	ld e, a
+	ldh a, [hOBJ16Work]
+	and $11
+	cp $11
+	ld a, e
+	jr z, .culled
+.obj16_not_skipped
+ENDC
 	cp NUM_FACINGS
 	jr nc, .culled
 	; Walking facings use the same 16x16 extent for every object, including
@@ -3209,6 +3335,43 @@ InitSprites:
 	ld [wPlayerCurrentOAMSlot], a
 	ret
 .draw
+IF DEF(OBJ16)
+	; The standard 16x16 graphics are stored in column pairs (top tile, bottom tile), so an 8x16 OBJ
+	; can show half of one. 8x16 frames use the two-OBJ Facings16 tables; 8x8 frames use the usual
+	; tables with the relative tiles remapped from row order to column order as they are drawn.
+	ld e, a
+	ldh a, [hOBJ16Work]
+	ld c, a
+	ld a, e
+	cp FACING_STEP_RIGHT_3 + 1
+	jr c, .obj16_standard
+	cp FACING_FISH_RIGHT + 1
+	jr c, .obj16_remap
+	cp FACING_STEP_DOWN_FLIP
+	jr c, .obj16_tables
+	cp FACING_STEP_UP_FLIP + 1
+	jr nc, .obj16_tables
+	jr .obj16_remap
+.obj16_standard
+	bit 0, c
+	jr z, .obj16_remap
+	ld l, a
+	ld h, 0
+	add hl, hl
+	ld bc, Facings16
+	add hl, bc
+	ld a, [hli]
+	ld h, [hl]
+	ld l, a
+	ld a, [hli]
+	jr .have_count
+.obj16_remap
+	set 1, c
+	ld a, c
+	ldh [hOBJ16Work], a
+	ld a, e
+.obj16_tables
+ENDC
 	ld l, a
 	ld h, 0
 	add hl, hl
@@ -3245,11 +3408,19 @@ InitSprites:
 	jr nz, .have_room
 	ld a, [wPlayerStruct + OBJECT_FACING]
 	cp FACING_FISH_DOWN
+IF DEF(OBJ16)
+	jp nc, .full ; (the OBJ16 code in between pushes .full out of jr range)
+ELSE
 	jr nc, .full
+ENDC
 	ldh a, [hUsedOAMIndex]
 	add e
 	cp (OAM_COUNT - 4) * OBJ_SIZE + 1
+IF DEF(OBJ16)
+	jp nc, .full
+ELSE
 	jr nc, .full
+ENDC
 .have_room
 	ldh a, [hUsedOAMIndex]
 	; a = (OAM_COUNT - 1) * OBJ_SIZE - a
@@ -3283,6 +3454,26 @@ InitSprites:
 .nope1
 	add [hl]
 	inc hl
+IF DEF(OBJ16)
+	bit ABSOLUTE_TILE_ID_F, e
+	jr nz, .obj16_keep
+	ldh [hOBJ16Tmp], a
+	ldh a, [hOBJ16Work]
+	and 2
+	jr z, .obj16_restore
+	; row order (TL, TR, BL, BR) -> column order (TL, BL, TR, BR): swap tiles 1 and 2 of each four
+	ldh a, [hOBJ16Tmp]
+	and 3
+	jr z, .obj16_restore
+	cp 3
+	jr z, .obj16_restore
+	ldh a, [hOBJ16Tmp]
+	xor 3
+	jr .obj16_keep
+.obj16_restore
+	ldh a, [hOBJ16Tmp]
+.obj16_keep
+ENDC
 	ld [bc], a
 	ld a, d
 	and OAM_BANK1
@@ -3350,6 +3541,15 @@ endr
 	; a = (OAM_COUNT - 4) * OBJ_SIZE - a
 	cpl
 	add (OAM_COUNT - 4) * OBJ_SIZE + 1
+IF DEF(OBJ16)
+	ld l, a
+	ldh a, [hOBJ16Work]
+	rra
+	ld a, l
+	jr nc, .obj16_slot_ok
+	add 2 * OBJ_SIZE ; a 16x16 body is two OBJs
+.obj16_slot_ok
+ENDC
 	ld [wPlayerCurrentOAMSlot], a
 	ret
 

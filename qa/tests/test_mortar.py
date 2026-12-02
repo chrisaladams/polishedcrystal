@@ -37,14 +37,17 @@ def mortar_rock_run_preserves_player_sprite(ctx):
     size = g.sym['wShadowOAMEnd'][1] - g.sym['wShadowOAM'][1]
     used = g.rd('hUsedOAMIndex')
     player = g.rd('wPlayerCurrentOAMSlot')
+    # the OBJ16 build draws a standard actor as two 8x16 entries in frames it chose 8x16 for (hOBJ16 bit 1)
+    tall = 'hOBJ16' in g.sym and bool(g.rd('hOBJ16') & 2)
+    n = 2 if tall else 4
     ctx.expect(used <= size, f'overworld OAM allocation used {used} bytes of {size}')
-    ctx.expect(player <= size - 16, f'player metasprite outside the shadow OAM at offset {player}')
-    if player <= size - 16:
+    ctx.expect(player <= size - 4 * n, f'player metasprite outside the shadow OAM at offset {player}')
+    if player <= size - 4 * n:
         tile = g.rd('wPlayerStruct', C['OBJECT_SPRITE_TILE']) & 0x7f
         base = 0xfe00 + player
-        entries = [(g.read(base + i), g.read(base + i + 2)) for i in range(0, 16, 4)]
+        entries = [(g.read(base + i), g.read(base + i + 2)) for i in range(0, 4 * n, 4)]
         ctx.expect(all(0 < y < 160 and tile <= t < tile + 12 for y, t in entries),
-                   f'expected the four player tiles in hardware OAM, got {entries}')
+                   f'expected the {n} player tiles in hardware OAM, got {entries}')
 
 
 @qa_test(suites=('regression', 'full'), covers=('story.mortar', 'hw.oam_lines'),

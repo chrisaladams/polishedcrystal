@@ -10,7 +10,7 @@ Start with the [current handoff](claude-handoff.md). The latest explicit owner d
 | Which defects and validation gaps remain? | [Issue ledger](issue-ledger.md), [release readiness](v1-release-readiness.md), [hardware plan](hardware-validation-plan.md) |
 | What tools already exist? | [QA and development tooling](../qa/README.md), [AV interpretation and evidence](qa-av.md), [virtual cable](../utils/linktest/README.md), [save tools](../utils/save_upgrade/README.md) |
 | What should the cinematic tooling deliver? | [Milestone specification](cinematic-workbench.md), [scene engine](cinematics.md), [off-screen movement](offscreen-movement.md) |
-| Where are the technical references? | [4 MiB banking](rom-banking-4mib.md), [SRAM](sram-allocation.md), [adventure state](adventure-state.md), [link rules](rules-matrix.md), [Story Atlas](story-atlas.md), [wild density](wild-density.md) |
+| Where are the technical references? | [4 MiB banking](rom-banking-4mib.md), [SRAM](sram-allocation.md), [adventure state](adventure-state.md), [link rules](rules-matrix.md), [Story Atlas](story-atlas.md), [wild density](wild-density.md), [8x16 OBJ feasibility](obj16-feasibility.md) |
 
 ## Historical archive
 

@@ -551,6 +551,15 @@ LargeFacingBlock:
 	add c
 	add a
 	add 2 ; past the gfx pointer
+IF DEF(OBJ16)
+	ld c, a
+	ldh a, [hOBJ16Work]
+	rra
+	ld a, c
+	jr nc, .block8
+	add 2 * 6 ; this frame is drawn with 8x16 OBJs: the species' second set of six blocks
+.block8
+ENDC
 	ld c, a
 	ld b, 0
 	ld a, LARGE_REC_BANK

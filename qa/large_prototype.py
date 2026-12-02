@@ -144,6 +144,8 @@ def run_walk(label, lead, planted, const, steps):
     out['visible_mean_all'] = round(sum(x['visible'] for x in samp.samples) / len(samp.samples), 3)
     out['active_mean_all'] = round(sum(x['active'] for x in samp.samples) / len(samp.samples), 3)
     out['samples_n'] = len(samp.samples)
+    out['oam_mean'] = round(sum(x['sprites'] for x in samp.samples) / len(samp.samples), 2)
+    out['line_mean'] = round(sum(x['line'] for x in samp.samples) / len(samp.samples), 2)
     g.close()
     return out
 

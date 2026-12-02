@@ -8,7 +8,11 @@ DEF WILD_RETENTION_MARGIN EQU 3 ; hysteresis when turning around
 DEF WILD_SPRITE_Y_OFFSET EQU 4
 DEF WILD_VISIBLE_COLUMNS EQU SCREEN_WIDTH_PX / WILD_TILE_PX
 DEF WILD_VISIBLE_ROWS EQU (SCREEN_HEIGHT_PX + WILD_SPRITE_Y_OFFSET + WILD_TILE_PX - 1) / WILD_TILE_PX
+IF DEF(OBJ16)
+DEF WILD_FACING_OAM EQU 2 * OBJ_SIZE ; 8x16 OBJs: a 16x16 body is two entries
+ELSE
 DEF WILD_FACING_OAM EQU 4 * OBJ_SIZE
+ENDC
 DEF WILD_OAM_RESERVE EQU 8 * OBJ_SIZE ; room for approaching objects and effects
 
 ClearWildResidents:
@@ -988,7 +992,13 @@ AdjustForLarge:
 	call CountWildMons
 	pop de
 	pop bc
+IF DEF(OBJ16)
+	add a
+	add a
+	add a ; 8 bytes: two entries per wild resident
+ELSE
 	swap a
+ENDC
 	ld hl, wLargeMaxSum
 	add [hl]
 	ret c

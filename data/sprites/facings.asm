@@ -149,6 +149,43 @@ FacingStepRight3:
 	db  8,  8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $8a
 	db  8,  0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $8b
 
+IF DEF(OBJ16)
+; 8x16 OBJ forms of the 16 standard facings: one OBJ per column (top tile of a column pair), the
+; right column's tile is the table's second tile + 1. RELATIVE_ATTRIBUTES: the BG-priority bit
+; (feet in tall grass) applies to the whole OBJ, which is the one visual difference from 8x8 frames.
+Facings16:
+	table_width 2
+	dw Facing16Down0, Facing16Down1, Facing16Down0, Facing16Down3
+	dw Facing16Up0, Facing16Up1, Facing16Up0, Facing16Up3
+	dw Facing16Left0, Facing16Left1, Facing16Left0, Facing16Left1
+	dw Facing16Right0, Facing16Right1, Facing16Right0, Facing16Right1
+	assert_table_length 16
+
+MACRO facing16
+; \1 name, \2 tile of the left/top-left column, \3 xflip attribute
+	REDEF _l EQU 0
+	REDEF _r EQU 8
+	IF \3
+		REDEF _l EQU 8
+		REDEF _r EQU 0
+	ENDC
+Facing16\1:
+	db 2 ; #
+	db 0, _l, RELATIVE_ATTRIBUTES | \3, \2
+	db 0, _r, RELATIVE_ATTRIBUTES | \3, \2 + 2
+ENDM
+	facing16 Down0,  $00, 0
+	facing16 Down1,  $80, 0
+	facing16 Down3,  $80, OAM_XFLIP
+	facing16 Up0,    $04, 0
+	facing16 Up1,    $84, 0
+	facing16 Up3,    $84, OAM_XFLIP
+	facing16 Left0,  $08, 0
+	facing16 Left1,  $88, 0
+	facing16 Right0, $08, OAM_XFLIP
+	facing16 Right1, $88, OAM_XFLIP
+ENDC
+
 FacingFishDown:
 	db 5 ; #
 	db  0,  0, 0, $00

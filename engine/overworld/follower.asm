@@ -305,6 +305,104 @@ GetFollowerFlags:
 	and a
 	ret
 
+IF DEF(OBJ16)
+RepackColumns::
+; Overworld frames are drawn with 8x16 OBJs, which take a column of two tiles, so the standard 16x16
+; frames (four tiles each) are stored as columns - top left, bottom left, top right, bottom right -
+; instead of rows. Reorders the c tiles (a multiple of four) at de in wDecompressScratch's bank.
+; Sprites whose facings are not the standard ones (hUsedSpriteIndex) keep their row order.
+; Keeps every register.
+	push af
+	push bc
+	push de
+	push hl
+	ld a, c
+	and 3
+	jr nz, .done
+	ldh a, [hUsedSpriteIndex]
+	cp SPRITE_VARS
+	jr c, .have_sprite
+	sub SPRITE_VARS
+	ld hl, wVariableSprites
+	add l
+	ld l, a
+	adc h
+	sub l
+	ld h, a
+	ld a, [hl]
+.have_sprite
+	assert SPRITE_BIG_GYARADOS == SPRITE_BIG_SNORLAX + 3
+	cp SPRITE_BIG_SNORLAX
+	jr c, .not_big
+	cp SPRITE_BIG_GYARADOS + 1
+	jr c, .done
+.not_big
+	assert SPRITE_BALL_CUT_TREE == SPRITE_RATTATA_BACK + 3
+	cp SPRITE_RATTATA_BACK
+	jr c, .not_rattata_back
+	cp SPRITE_BALL_CUT_TREE + 1
+	jr c, .done
+.not_rattata_back
+	cp SPRITE_SAILBOAT
+	jr z, .done
+	cp SPRITE_ALOLAN_EXEGGUTOR
+	jr z, .done
+	assert SPRITE_BIG_LUGIA == SPRITE_BLANK_FRUIT + 2
+	cp SPRITE_BLANK_FRUIT
+	jr c, .not_fruit
+	cp SPRITE_BIG_LUGIA + 1
+	jr c, .done
+.not_fruit
+	assert SPRITE_CAMPFIRE == SPRITE_PEARL + 2
+	cp SPRITE_PEARL
+	jr c, .repack
+	cp SPRITE_CAMPFIRE + 1
+	jr c, .done
+.repack
+	ldh a, [rWBK]
+	push af
+	ld a, BANK(wDecompressScratch)
+	ldh [rWBK], a
+	srl c
+	srl c
+.group
+	push bc
+	push de
+	ld hl, $10
+	add hl, de
+	ld d, h
+	ld e, l ; de = tile 1
+	ld hl, $10
+	add hl, de ; hl = tile 2
+	ld c, $10
+.swap
+	ld a, [de]
+	ld b, [hl]
+	ld [hl], a
+	ld a, b
+	ld [de], a
+	inc de
+	inc hl
+	dec c
+	jr nz, .swap
+	pop de
+	ld hl, $40
+	add hl, de
+	ld d, h
+	ld e, l
+	pop bc
+	dec c
+	jr nz, .group
+	pop af
+	ldh [rWBK], a
+.done
+	pop hl
+	pop de
+	pop bc
+	pop af
+	ret
+ENDC
+
 LoadFollowerSpriteGFX::
 ; Called by GetUsedSprite for SPRITE_FOLLOWER_MON. If the lead has a walking
 ; sprite (gfx/followers.asm), put its standing and walking frames in its tiles
@@ -370,6 +468,9 @@ LoadWalkingSpriteGFX:
 	ret
 
 .ToVram:
+IF DEF(OBJ16)
+	farcall RepackColumns
+ENDC
 	ldh a, [rVBK]
 	push af
 	ld a, [wSpriteFlags]

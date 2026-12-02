@@ -1,5 +1,17 @@
 ClearSprites::
 ; Erase OAM data
+IF DEF(OBJ16)
+	; whatever draws next is 8x8 unless it says otherwise (the overworld says so every frame)
+	ldh a, [hOBJ16]
+	and a
+	jr z, .obj16_off
+	xor a
+	ldh [hOBJ16], a
+	ldh a, [rLCDC]
+	res B_LCDC_OBJ_SIZE, a
+	ldh [rLCDC], a
+.obj16_off
+ENDC
 	ld hl, wShadowOAM
 	ld bc, wShadowOAMEnd - wShadowOAM
 	xor a
@@ -42,6 +54,13 @@ HidePlayerSprite::
 	ld l, a
 	ld de, OBJ_SIZE
 	ld b, 4
+IF DEF(OBJ16)
+	ldh a, [hOBJ16]
+	bit 1, a
+	jr z, .obj16_body
+	ld b, 2 ; an 8x16 frame draws the player in two OBJs
+.obj16_body
+ENDC
 	ld a, OAM_YCOORD_HIDDEN
 .loop
 	ld [hl], a

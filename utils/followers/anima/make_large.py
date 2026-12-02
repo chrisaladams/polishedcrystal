@@ -18,6 +18,11 @@ it, wider than 16 spreads equally to both sides (x -> 8 - x mirrors a frame). No
 The pool is deduplicated, treating a tile and its horizontal/vertical mirror images as one. Pool
 tile p < 12k is addressed as standing tile p of the span and p >= 12k as walking tile p - 12k, so
 any frame can use any tile; k = ceil(pool / 24) structs.
+With the OBJ16 build flag (8x16 overworld OBJs, docs/obj16-feasibility.md) every species is also packed into
+vertical tile pairs: per 8-px column each run of non-blank tiles is cut into pairs (an odd run leaves one blank
+half), pairs are deduplicated under h/v mirroring (a flipped pair swaps its halves), and the file carries both
+flavours behind IF DEF(OBJ16): the 8x16 blocks the game draws in 8x16 frames, and 8x8 blocks for the same pool
+(used when a frame has to be drawn with 8x8 OBJs).
 Colours: outline = darkest, the lighter of the two body colours = light shade, the other = dark.
 """
 import json, os, sys
@@ -90,6 +95,72 @@ def build(name):
     return e, pool, frames
 
 
+BLANK = np.full((8, 8), 255, np.uint8)
+
+
+def tile_img(pool, p, xf, yf):
+    g = pool[p]
+    if xf:
+        g = g[:, ::-1]
+    if yf:
+        g = g[::-1, :]
+    return g
+
+
+def pair_variants(a, b):
+    """(key, xflip, yflip) of the four images the pair (top a, bottom b) can be drawn as from a stored pair;
+    flipping vertically swaps the halves."""
+    h = lambda t: t[:, ::-1]
+    v = lambda t: t[::-1, :]
+    return [((a.tobytes(), b.tobytes()), 0, 0), ((h(a).tobytes(), h(b).tobytes()), 1, 0),
+            ((v(b).tobytes(), v(a).tobytes()), 0, 1), ((h(v(b)).tobytes(), h(v(a)).tobytes()), 1, 1)]
+
+
+def build16(pool, frames):
+    """Pair-pack a species: -> (stored pairs [(top, bottom)], cuts) with cuts[(dir, f)] = list of
+    (tx, ty, has_top, has_bottom, stored index, xflip, yflip), ty = the pair's first tile row."""
+    stored, index, cuts = [], {}, {}
+    for key, (w, h, ents) in frames.items():
+        grid = {(tx, ty): tile_img(pool, p, xf, yf) for tx, ty, p, xf, yf in ents}
+        out = []
+        for tx in range(w):
+            ty = 0
+            while ty < h:
+                if (tx, ty) not in grid:
+                    ty += 1
+                    continue
+                run = 0
+                while (tx, ty + run) in grid:
+                    run += 1
+                y, left = ty, run
+                while left:
+                    if left >= 2:
+                        a, b, used, ht, hb = grid[(tx, y)], grid[(tx, y + 1)], 2, True, True
+                    else:
+                        a, b, used, ht, hb = grid[(tx, y)], BLANK, 1, True, False
+                        hit_bot = any(v[0] in index for v in pair_variants(a, BLANK))
+                        hit_top = any(v[0] in index for v in pair_variants(BLANK, a))
+                        if hit_top and not hit_bot:
+                            a, b, ht, hb = BLANK, grid[(tx, y)], False, True
+                            y -= 1  # the pair starts a row higher; its top half is blank
+                    hit = None
+                    for vk, xf, yf in pair_variants(a, b):
+                        if vk in index:
+                            hit = (index[vk], xf, yf)
+                            break
+                    if hit is None:
+                        stored.append((a, b))
+                        for vk, xf, yf in pair_variants(a, b):
+                            index.setdefault(vk, len(stored) - 1)
+                        hit = (len(stored) - 1, 0, 0)
+                    out.append((tx, y, ht, hb) + hit)
+                    y += used + (1 if not ht else 0)
+                    left -= used
+                ty = y
+        cuts[key] = out
+    return stored, cuts
+
+
 def emit(name, pool, frames):
     npool = len(pool)
     k = -(-npool // 24)
@@ -131,6 +202,60 @@ def emit(name, pool, frames):
     return lines, (name.upper(), FORMMAX.get(name, 'PLAIN_FORM'), k, maxents, npool, lab)
 
 
+def emit16(name, stored, cuts, frames):
+    """The OBJ16 flavour of a species section's body, and its table numbers (k, widest 8x16 entries, pool tiles)."""
+    npool = len(stored) * 2
+    k = -(-npool // 24)
+    assert 1 <= k <= MAX_K, (name, 'pair pool', npool, 'needs', k, 'structs')
+    stand = 12 * k
+    tile = lambda q: q if q < stand else 0x80 | (q - stand)
+    tiles = []
+    for a, b in stored:
+        tiles += [a, b]
+    tiles += [BLANK] * (k * 24 - npool)
+    out = os.path.join(ROOT, 'gfx', 'followers_large_private')
+    Image.fromarray(np.concatenate(tiles, axis=0), 'L').save(os.path.join(out, name + '_p16.png'))
+    order = [(d, f) for d in DIRS for f in (0, 1)]
+    lab = name
+    lines = ['LargeData_%s::' % lab, '\tdw LargeGFX_%s_p16' % lab]
+    for d, f in order:
+        lines.append('\tdw .%s%d' % (d, f))
+    for d, f in order:
+        lines.append('\tdw .p%s%d' % (d, f))
+    maxents = 0
+    for d, f in order:
+        w, h, _ = frames[(d, f)]
+        x0 = -((w * 8 - 16) // 2)
+        y0 = 16 - h * 8
+        fl = lambda xf, yf: ' | '.join(['RELATIVE_ATTRIBUTES'] + (['OAM_XFLIP'] if xf else []) + (['OAM_YFLIP'] if yf else []))
+        e8 = []
+        for tx, ty, ht, hb, idx, xf, yf in cuts[(d, f)]:
+            if ht:
+                e8.append((ty, tx, 2 * idx + (1 if yf else 0), xf, yf))
+            if hb:
+                e8.append((ty + 1, tx, 2 * idx + (0 if yf else 1), xf, yf))
+        assert len(e8) <= MAX_ENTRIES, (name, d, f, len(e8))
+        lines.append('.%s%d: ; 8x8 forms of the pairs: %d tiles' % (d, f, len(e8)))
+        lines.append('\tdb %d' % len(e8))
+        for ty, tx, q, xf, yf in e8:
+            attrs = ([] if ty != h - 1 else ['RELATIVE_ATTRIBUTES']) + (['OAM_XFLIP'] if xf else []) + (['OAM_YFLIP'] if yf else [])
+            lines.append('\tdb %d, %d, %s, $%02x' % (y0 + ty * 8, x0 + tx * 8, ' | '.join(attrs) or '0', tile(q)))
+    for d, f in order:
+        cs = cuts[(d, f)]
+        maxents = max(maxents, len(cs))
+        w, h, _ = frames[(d, f)]
+        x0 = -((w * 8 - 16) // 2)
+        y0 = 16 - h * 8
+        lines.append('.p%s%d: ; %d 8x16 OBJs' % (d, f, len(cs)))
+        lines.append('\tdb %d' % len(cs))
+        for tx, ty, ht, hb, idx, xf, yf in cs:
+            attrs = ['RELATIVE_ATTRIBUTES'] + (['OAM_XFLIP'] if xf else []) + (['OAM_YFLIP'] if yf else [])
+            lines.append('\tdb %d, %d, %s, $%02x' % (y0 + ty * 8, x0 + tx * 8, ' | '.join(attrs), tile(2 * idx)))
+    lines.append('LargeGFX_%s_p16:' % lab)
+    lines.append('\tINCBIN "gfx/followers_large_private/%s_p16.2bpp.lzp"' % name)
+    return lines, (k, maxents, npool)
+
+
 def main():
     names = sys.argv[1:]
     assert names, __doc__
@@ -139,15 +264,22 @@ def main():
     for name in names:
         e, pool, frames = build(name)
         lines, (sp, fm, k, maxents, npool, lab) = emit(name, pool, frames)
-        gfx += lines
-        table.append('\tdb %s, %s, %d, %d, %d, BANK(LargeData_%s)' % (sp, fm, k, maxents, npool, lab))
-        table.append('\tdw LargeData_%s' % lab)
+        stored, cuts = build16(pool, frames)
+        lines16, (k16, max16, npool16) = emit16(name, stored, cuts, frames)
+        # the first line of `lines` is the SECTION; the flavours share it
+        gfx += [lines[0], 'IF DEF(OBJ16)'] + lines16 + ['ELSE'] + lines[1:] + ['ENDC', '']
+        table += ['IF DEF(OBJ16)',
+                  '\tdb %s, %s, %d, %d, %d, BANK(LargeData_%s)' % (sp, fm, k16, max16, npool16, lab),
+                  'ELSE',
+                  '\tdb %s, %s, %d, %d, %d, BANK(LargeData_%s)' % (sp, fm, k, maxents, npool, lab),
+                  'ENDC', '\tdw LargeData_%s' % lab]
         raw = sum(len(v[2]) for v in frames.values())
-        print('%-12s pool %3d (of %3d tiles drawn), k=%d, widest facing %d entries'
-              % (name, npool, raw, k, maxents))
+        print('%-12s 8x8: pool %3d (of %3d drawn) k=%d widest %2d | 8x16: %2d pairs (%3d tiles) k=%d widest %2d OBJs'
+              % (name, npool, raw, k, maxents, len(stored), npool16, k16, max16))
     table += ['\tdb 0 ; end', '']
     open(os.path.join(ROOT, 'data', 'sprites', 'large_private.asm'), 'w').write('\n'.join(table))
     open(os.path.join(ROOT, 'data', 'sprites', 'large_gfx_private.asm'), 'w').write('\n'.join(gfx))
 
 
-main()
+if __name__ == "__main__":
+    main()

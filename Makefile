@@ -62,6 +62,11 @@ ifeq ($(filter hgss,$(MAKECMDGOALS)),hgss)
 MODIFIERS := $(MODIFIERS)-hgss
 RGBASMFLAGS += -DHGSS
 endif
+# Experimental: 8x16 OBJ mode for overworld frames (docs/obj16-feasibility.md). Reversible: plain `make` is unchanged.
+ifeq ($(filter obj16,$(MAKECMDGOALS)),obj16)
+MODIFIERS := $(MODIFIERS)-obj16
+RGBASMFLAGS += -DOBJ16
+endif
 ifeq ($(filter debug,$(MAKECMDGOALS)),debug)
 MODIFIERS := $(MODIFIERS)-debug
 RGBASMFLAGS += -DDEBUG
@@ -107,7 +112,7 @@ crystal_obj    := $(rom_obj:.o=.o)
 crystal_vc_obj := $(rom_obj:.o=_vc.o)
 
 .SUFFIXES:
-.PHONY: clean tidy crystal faithful pocket debug monochrome freespace tools bsp huffman vc test \
+.PHONY: clean tidy crystal faithful obj16 pocket debug monochrome freespace tools bsp huffman vc test \
 	qa qa-setup qa-general qa-map qa-battle qa-hardware qa-regression qa-av qa-full qa-list
 .PRECIOUS: %.2bpp %.1bpp
 .SECONDARY:
@@ -115,6 +120,7 @@ crystal_vc_obj := $(rom_obj:.o=_vc.o)
 
 crystal: $$(ROM_NAME).$$(EXTENSION)
 faithful: crystal
+obj16: crystal
 monochrome: crystal
 noir: crystal
 hgss: crystal

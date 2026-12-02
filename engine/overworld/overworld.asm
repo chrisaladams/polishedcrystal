@@ -361,6 +361,9 @@ endr
 	ld h, a
 
 .CopyToVram:
+IF DEF(OBJ16)
+	farcall RepackColumns
+ENDC
 	ldh a, [rVBK]
 	push af
 	ld a, [wSpriteFlags]

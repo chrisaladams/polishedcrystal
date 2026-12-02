@@ -475,3 +475,9 @@ DEF LARGE_LAST_STRUCT  EQU 11
 DEF LARGE_MAX_ENTRIES  EQU 36 ; OAM entries of one facing
 DEF LARGE_PLAN_NORMAL  EQU 0
 DEF LARGE_PLAN_LARGE   EQU 1
+
+IF DEF(OBJ16)
+; An 8x16 overworld frame draws feet-in-grass actors with one BG-priority bit for the whole OBJ. Frames that
+; would need at most this many 8x8 OBJs use 8x8 instead, which is exact.
+DEF OBJ16_EXACT_MAX EQU 32
+ENDC
