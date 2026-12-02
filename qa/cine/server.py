@@ -52,7 +52,7 @@ const bm={};B.forEach(b=>{(bm[b.id]=bm[b.id]||[]).push(b.name)});
 const rows=S.filter(x=>(!q||(x.id+' '+x.title+' '+(x.map||'')+' '+x.label).toLowerCase().includes(q))&&(!st||(x.status||'').startsWith(st))&&(!tr||x.tier===tr)&&(!fo||bm[x.id]));
 $('#n').textContent=rows.length+' of '+S.length;
 $('#t').innerHTML='<tr><th><th>scene<th>map<th>tier<th>status<th>findings<th>facts<th></tr>'+rows.map(x=>'<tr><td><td><b>'+esc(x.id.replace('src.',''))+'</b><br><small>'+esc(x.title)+'</small><td>'+esc(x.map||'-')+'<td>'+esc(x.tier||'authored')+'<td class="s-'+((x.status||'not').split(' ')[0])+'">'+esc(x.status||'not run')+(x.why?'<br><small>'+esc(x.why)+'</small>':'')+'<td><small>'+esc((x.findings||[]).join(', '))+'</small><td><small>'+esc(x.facts||'')+'</small><td>'+(bm[x.id]?bm[x.id].map(n=>'<a href="/b/'+n+'/review.html">'+n+'</a>').join('<br>'):'')+'<br><button onclick="launch(\''+x.id+'\')">launch</button>').join('');
-$('#b').innerHTML='<tr><th><th>bundle<th>scene<th>ROM / commit<th>backend<th>status</tr>'+B.map(b=>'<tr><td><input type="checkbox" class="cb" value="'+b.name+'"><td><a href="/b/'+b.name+'/review.html">'+b.name+'</a> <a href="/api/package/'+b.name+'">package</a><td>'+esc(b.id)+'<td><small>'+esc(b.rom)+' '+esc(b.commit)+'</small><td>'+esc(b.backend)+'<td>'+esc(b.status||'')).join('')}
+$('#b').innerHTML='<tr><th><th>bundle<th>scene<th>ROM / commit<th>backend<th>status</tr>'+B.map(b=>'<tr><td><input type="checkbox" class="cb" value="'+b.name+'"><td><a href="/b/'+b.name+'/review.html">'+b.name+'</a> <a href="/api/package/'+b.name+'">AI package</a> <a href="/api/package/'+b.name+'?full=1">full package</a><td>'+esc(b.id)+'<td><small>'+esc(b.rom)+' '+esc(b.commit)+'</small><td>'+esc(b.backend)+'<td>'+esc(b.status||'')).join('')}
 async function launch(id){const r=await (await fetch('/api/launch',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({id:id,audio:true})})).json();$('#log').hidden=false;poll(r.job)}
 async function poll(j){const r=await (await fetch('/api/job/'+j)).json();$('#log').textContent=r.log;if(r.state==='running')setTimeout(()=>poll(j),1500);else load()}
 function cmp(){const c=[...document.querySelectorAll('.cb:checked')].map(x=>x.value);if(c.length!==2){alert('tick exactly two bundles');return}location.href='/compare?a='+c[0]+'&b='+c[1]}
@@ -64,16 +64,24 @@ COMPARE = r"""<!doctype html><meta charset="utf-8"><title>Side by side</title>
 img{width:100%%;image-rendering:pixelated;border:1px solid #333;background:#000}.row{display:flex;gap:16px}.row>div{flex:1}small{color:var(--mut)}button,select{background:var(--box);color:var(--fg);border:1px solid #444;border-radius:4px;padding:4px 8px}input[type=range]{width:100%%}</style>
 <h2>%(a)s &nbsp;|&nbsp; %(b)s</h2><p><small>Aligned by scene time from each run's scene start (shift B with the offset box). A: the left bundle. B: the right.</small></p>
 <div class="row"><div><img id="ia"><br><small id="ta"></small></div><div><img id="ib"><br><small id="tb"></small></div></div>
-<input id="sl" type="range" min="0" value="0"><p><button id="pl">play</button> speed <select id="sp"><option>0.25<option>0.5<option selected>1<option>2</select> offset of B (frames) <input id="off" value="0" size=5> <small id="t"></small></p>
+<input id="sl" type="range" min="0" value="0"><p><button id="pl">play</button> speed <select id="sp"><option>0.25<option>0.5<option selected>1<option>2</select>
+<label><input type="checkbox" id="ind"> play A and B independently (each at its own length)</label>
+align at <select id="al"></select> offset of B (frames) <input id="off" value="0" size=5> sound <select id="snd"><option value="">off<option value="a">A<option value="b">B</select> <small id="t"></small></p>
+<audio id="au"></audio>
 <script>
-const A=%(da)s,B=%(db)s;let t=0,timer=null,last=0;const $=s=>document.querySelector(s);
+const A=%(da)s,B=%(db)s;let t=0,tb=0,timer=null,last=0;const $=s=>document.querySelector(s);
 function near(D,f){let lo=0,hi=D.shots.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(D.shots[m][0]<=f)lo=m;else hi=m-1}return D.shots[lo]}
 function beat(D,f){let b='';D.beats.forEach(x=>{if(x.start<=f)b=x.label});return b}
-function show(){const fa=A.window+t,fb=B.window+t+(+$('#off').value||0);const a=near(A,fa),b=near(B,fb);$('#ia').src='/b/'+A.name+'/frames/'+a[1];$('#ib').src='/b/'+B.name+'/frames/'+b[1];
-$('#ta').textContent='frame '+a[0]+' | '+beat(A,fa);$('#tb').textContent='frame '+b[0]+' | '+beat(B,fb);$('#t').textContent='scene time '+(t/59.73).toFixed(2)+' s';$('#sl').value=t}
-const len=Math.max(A.length,B.length);$('#sl').max=len;$('#sl').oninput=e=>{t=+e.target.value;show()};
-function tick(ts){if(!timer)return;t+=(ts-last)/1000*59.73*(+$('#sp').value);last=ts;if(t>=len){t=len;$('#pl').click();show();return}show();timer=requestAnimationFrame(tick)}
-$('#pl').onclick=()=>{if(timer){cancelAnimationFrame(timer);timer=null;$('#pl').textContent='play'}else{$('#pl').textContent='pause';last=performance.now();timer=requestAnimationFrame(tick)}};show();
+const shared=A.events.filter(e=>B.events.some(x=>x[0]===e[0]));
+$('#al').innerHTML='<option value="">start of scene</option>'+shared.map(e=>'<option>'+e[0]+'</option>').join('');
+function shift(){const k=$('#al').value;if(!k)return 0;const a=A.events.find(e=>e[0]===k)[1]-A.window,b=B.events.find(e=>e[0]===k)[1]-B.window;return a-b}
+function show(){const ind=$('#ind').checked;const fa=A.window+t,fb=B.window+(ind?tb:t+shift())+(+$('#off').value||0);const a=near(A,fa),b=near(B,fb);$('#ia').src='/b/'+A.name+'/frames/'+a[1];$('#ib').src='/b/'+B.name+'/frames/'+b[1];
+$('#ta').textContent='frame '+a[0]+' | '+beat(A,fa);$('#tb').textContent='frame '+b[0]+' | '+beat(B,fb);$('#t').textContent='A '+(t/59.73).toFixed(2)+' s'+(ind?' | B '+(tb/59.73).toFixed(2)+' s':'');$('#sl').value=t}
+const len=Math.max(A.length,B.length);$('#sl').max=len;$('#sl').oninput=e=>{t=+e.target.value;tb=t;show();seek()};
+function seek(){const s=$('#snd').value,au=$('#au');if(!s)return;const D=s==='a'?A:B;au.src='/b/'+D.name+'/audio.wav';const f=(s==='a'?t:(($('#ind').checked?tb:t+shift())))+D.window-D.audio_start;try{au.currentTime=Math.max(0,f/59.73)}catch(e){}}
+$('#snd').onchange=()=>{$('#au').pause();seek();if(timer)$('#au').play().catch(()=>{})};
+function tick(ts){if(!timer)return;const d=(ts-last)/1000*59.73*(+$('#sp').value);last=ts;t+=d;tb+=d;if(($('#ind').checked&&t>=A.length&&tb>=B.length)||(!$('#ind').checked&&t>=len)){$('#pl').click();return}show();timer=requestAnimationFrame(tick)}
+$('#pl').onclick=()=>{const au=$('#au');if(timer){cancelAnimationFrame(timer);timer=null;$('#pl').textContent='play';au.pause()}else{$('#pl').textContent='pause';last=performance.now();timer=requestAnimationFrame(tick);seek();au.playbackRate=+$('#sp').value;if($('#snd').value)au.play().catch(()=>{})}};show();
 </script>"""
 
 
@@ -136,36 +144,30 @@ def _add_note(scene, data):
     return note
 
 
-def _package(name):
-    """A zip for Claude or Codex: the report, findings, trace (without frames), ops, notes, a strip per finding kind and a README that says how to read it."""
+def _package(name, full=False):
+    """A zip for Claude or Codex built by export_av: `ai/` always (whole-scene contact sheets, timeline, traces, report, notes); `full/` too when asked (every frame, mp4 with sound)."""
+    import shutil
+    import tempfile
+    from . import export_av
     d = os.path.join(OUT, name)
-    buf = io.BytesIO()
-    with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
-        for fn in ('report.md', 'findings.json', 'trace.json', 'ops.json'):
-            if os.path.isfile(os.path.join(d, fn)):
-                z.write(os.path.join(d, fn), fn)
-        summary = json.load(open(os.path.join(d, 'findings.json')))
-        notes = os.path.join(NOTES, summary['bundle']['id'] + '.json')
-        if os.path.isfile(notes):
-            z.write(notes, 'notes.json')
-        tmp = os.path.join(d, '_package')
-        os.makedirs(tmp, exist_ok=True)
-        try:
-            if os.path.isdir(os.path.join(d, 'frames')):
-                review.export(d, tmp)
-            for fn in sorted(os.listdir(tmp)):
-                if fn.endswith('.png'):
-                    z.write(os.path.join(tmp, fn), 'strips/' + fn)
-        finally:
-            import shutil
-            shutil.rmtree(tmp, ignore_errors=True)
-        z.writestr('README.md', 'Review package for `%s` (%s).\n\n'
-                   '* `report.md` is the readable summary; `findings.json` the same, machine-readable. Findings are review candidates, not verdicts.\n'
-                   '* `trace.json` has one row per frame (map, script label, camera, palettes, every actor); `ops.json` is the input log that replays the run.\n'
-                   '* `notes.json` keeps owner notes, artistic direction and AI proposals apart from the detector findings.\n'
-                   '* `strips/` has contact sheets of the frames around each kind of candidate.\n'
-                   'All of it is emulator evidence; none says how the scene looks on a physical Game Boy Color.\n' % (summary['bundle']['id'], summary['bundle']['rom']))
-    return buf.getvalue()
+    tmp = tempfile.mkdtemp(prefix='cine-pkg-')
+    try:
+        if os.path.isdir(os.path.join(d, 'frames')):
+            export_av.export_av(d, tmp, full=full)
+        else:
+            os.makedirs(os.path.join(tmp, 'ai'))
+            for fn in ('report.md', 'findings.json'):
+                shutil.copy(os.path.join(d, fn), os.path.join(tmp, 'ai', fn))
+            open(os.path.join(tmp, 'ai', 'README.md'), 'w').write('This bundle has no frames on disk; only the report and findings are included.\n')
+        buf = io.BytesIO()
+        with zipfile.ZipFile(buf, 'w', zipfile.ZIP_DEFLATED) as z:
+            for root, _dirs, files in os.walk(tmp):
+                for fn in files:
+                    full_path = os.path.join(root, fn)
+                    z.write(full_path, os.path.relpath(full_path, tmp))
+        return buf.getvalue()
+    finally:
+        shutil.rmtree(tmp, ignore_errors=True)
 
 
 def _compare_page(a, b):
@@ -174,7 +176,9 @@ def _compare_page(a, b):
         tr = json.load(open(os.path.join(OUT, n, 'trace.json')))
         shots = sorted((int(k), v) for k, v in d['bundle']['shots'].items())
         w = d['bundle'].get('window', 0)
-        return dict(name=n, window=w, shots=shots, beats=[dict(start=x['start'], label=x['label']) for x in d['beats']], length=tr['rows'][-1]['f'] - w if tr['rows'] else 0)
+        from . import compare
+        return dict(name=n, window=w, shots=shots, beats=[dict(start=x['start'], label=x['label']) for x in d['beats']], length=tr['rows'][-1]['f'] - w if tr['rows'] else 0,
+                    events=sorted(compare._events(d['bundle']).items(), key=lambda kv: kv[1]), audio_start=tr['rows'][0]['f'] if tr['rows'] else 0)
     return (COMPARE % dict(a=html.escape(a), b=html.escape(b), da=json.dumps(view(a)), db=json.dumps(view(b)))).encode()
 
 
@@ -220,7 +224,7 @@ class Handler(BaseHTTPRequestHandler):
                 name = path.split('/')[-1]
                 if not SAFE.match(name) or not os.path.isdir(os.path.join(OUT, name)):
                     return self._send(404, 'no such bundle')
-                return self._send(200, _package(name), 'application/zip', {'Content-Disposition': 'attachment; filename="%s-review.zip"' % name})
+                return self._send(200, _package(name, q.get('full', [''])[0] == '1'), 'application/zip', {'Content-Disposition': 'attachment; filename="%s-review.zip"' % name})
             if path == '/compare':
                 a, b = q.get('a', [''])[0], q.get('b', [''])[0]
                 if not (SAFE.match(a) and SAFE.match(b)) or not all(os.path.isdir(os.path.join(OUT, n)) for n in (a, b)):

@@ -7,6 +7,29 @@ import sys
 from qa.gb.emu import ROOT, default_rom
 
 
+def archive_existing(out, overwrite=False):
+    """Never silently overwrite evidence: an existing bundle at `out` is moved to `<out>.archived-<its creation time>` first (`--overwrite` replaces it)."""
+    import shutil
+    import time
+    if not os.path.isdir(out) or not os.listdir(out):
+        return out
+    if overwrite:
+        shutil.rmtree(out)
+        return out
+    try:
+        stamp = json.load(open(os.path.join(out, 'findings.json')))['bundle']['created'].replace(':', '').replace('-', '')
+    except (OSError, ValueError, KeyError):
+        stamp = time.strftime('%Y%m%dT%H%M%S')
+    dest = out.rstrip('/') + '.archived-' + stamp
+    n = 1
+    while os.path.exists(dest):
+        n += 1
+        dest = out.rstrip('/') + '.archived-%s-%d' % (stamp, n)
+    os.rename(out, dest)
+    print('kept the existing bundle as', dest)
+    return out
+
+
 def cmd_launch(a):
     from . import core, detect, registry, review
     rec = registry.find(a.id)
@@ -16,6 +39,9 @@ def cmd_launch(a):
     a.start = a.start or ('state' if a.backend == 'pyboy' else 'save')
     out = os.path.abspath(a.out or os.path.join(ROOT, 'qa', 'cine', 'out', a.id.replace('.', '_') + ('' if a.backend == 'pyboy' and a.start == 'state' else '-%s-%s' % (a.backend, a.start))))
     cache = os.path.abspath(a.cache)
+    if a.full:
+        a.shot_every, a.audio = 1, True
+    out = archive_existing(out, a.overwrite)
     bundle, rows = core.run_recipe(rec, rom, out, cache, shot_every=a.shot_every, backend=a.backend, model=a.model, start=a.start, audio=a.audio)
     findings = detect.run(bundle, rows)
     review.write(out, bundle, rows, findings)
@@ -69,6 +95,13 @@ def cmd_validate(a):
     faults, history, replays = validate.run(old_rom=os.path.abspath(a.old_rom) if a.old_rom else None, new_rom=os.path.abspath(a.rom) if a.rom else None,
                                    dest=os.path.abspath(a.dest) if a.dest else None)
     print(validate.md(faults, history, replays))
+    return 0
+
+
+def cmd_export_av(a):
+    from . import export_av
+    r = export_av.export_av(os.path.abspath(a.bundle), os.path.abspath(a.dest), full=a.full)
+    print(json.dumps(r, indent=1))
     return 0
 
 
@@ -160,6 +193,8 @@ def main():
     p.add_argument('--model', default='CGB-E', help='SameBoy hardware model: CGB-0, CGB-B, CGB-C, CGB-D, CGB-E or AGB')
     p.add_argument('--start', choices=('state', 'save'), default=None, help="'state': cached PyBoy state (default for PyBoy); 'save': New Game save + Continue (default for SameBoy)")
     p.add_argument('--audio', action='store_true', help='capture audio.wav (slower)')
+    p.add_argument('--full', action='store_true', help='every frame and audio: what export-av --full and the playable recording need')
+    p.add_argument('--overwrite', action='store_true', help='replace an existing bundle instead of archiving it')
     p.set_defaults(fn=cmd_launch)
     p = sub.add_parser('coverage', help='launch every scene through its staging and tabulate the checks (slow: use --only to narrow)')
     p.add_argument('--only', help='substring of the scene id')
@@ -173,6 +208,11 @@ def main():
     p.add_argument('--old-rom', help='a build from before the L28 fix (the .sym must sit beside it)')
     p.add_argument('--dest', help='path stem for validation.json and validation.md')
     p.set_defaults(fn=cmd_validate)
+    p = sub.add_parser('export-av', help='audiovisual review package: whole-scene contact sheets, timeline, traces (ai/); with --full every frame and a playable mp4 with sound')
+    p.add_argument('bundle')
+    p.add_argument('dest')
+    p.add_argument('--full', action='store_true')
+    p.set_defaults(fn=cmd_export_av)
     p = sub.add_parser('serve', help='the local workbench interface on 127.0.0.1')
     p.add_argument('--port', type=int, default=8765)
     p.set_defaults(fn=cmd_serve)
