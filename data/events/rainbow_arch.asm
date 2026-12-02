@@ -7,27 +7,27 @@ DEF RAINBOW_META_COUNT EQU 10
 DEF RAINBOW_CELL_COUNT EQU 47
 DEF RAINBOW_CANVAS_ROW0 EQU 2 ; the canvas row shown at the top of the screen at the dawn spot
 
-RainbowBlocks: ; wOverworldMapBlocks offset (dw), variant metatile id (db)
+RainbowBlocks: ; wOverworldMapBlocks offset (dw), variant metatile id (db), the original block (db)
 	dw 243
-	db 253
+	db 253, 60
 	dw 244
-	db 252
+	db 252, 71
 	dw 245
-	db 251
+	db 251, 2
 	dw 278
-	db 250
+	db 250, 4
 	dw 279
-	db 249
+	db 249, 2
 	dw 280
-	db 248
+	db 248, 1
 	dw 281
-	db 247
+	db 247, 1
 	dw 282
-	db 246
+	db 246, 1
 	dw 314
-	db 245
+	db 245, 3
 	dw 318
-	db 244
+	db 244, 0
 
 RainbowMetatiles: ; id, 16 tiles, 16 attributes, 4 collision bytes
 	db 253
@@ -36,7 +36,7 @@ RainbowMetatiles: ; id, 16 tiles, 16 attributes, 4 collision bytes
 	db 21, 0, 0, 0
 	db 252
 	db 2, 2, 2, 2, 2, 2, 2, 2, 177, 178, 179, 180, 185, 186, 86, 87
-	db 2, 2, 2, 2, 2, 2, 2, 2, 11, 11, 14, 14, 11, 12, 0, 0
+	db 2, 2, 2, 2, 2, 2, 2, 2, 11, 11, 14, 14, 12, 12, 0, 0
 	db 0, 0, 0, 7
 	db 251
 	db 2, 2, 2, 2, 2, 2, 2, 2, 181, 2, 2, 2, 187, 188, 189, 2
@@ -44,7 +44,7 @@ RainbowMetatiles: ; id, 16 tiles, 16 attributes, 4 collision bytes
 	db 0, 0, 0, 0
 	db 250
 	db 2, 2, 2, 2, 2, 3, 2, 3, 3, 2, 3, 205, 2, 2, 210, 211
-	db 2, 2, 2, 2, 2, 1, 2, 1, 1, 2, 1, 11, 2, 2, 11, 11
+	db 2, 2, 2, 2, 2, 1, 2, 1, 1, 2, 1, 11, 2, 2, 11, 12
 	db 0, 0, 0, 0
 	db 249
 	db 190, 191, 192, 193, 200, 201, 2, 2, 206, 2, 2, 2, 212, 2, 2, 2
@@ -72,53 +72,53 @@ RainbowMetatiles: ; id, 16 tiles, 16 attributes, 4 collision bytes
 	db 7, 7, 7, 7
 
 RainbowTileGFX: ; 2bpp
-	db $a8, $00, $75, $00, $aa, $00, $14, $00, $a8, $02, $52, $05, $00, $ab, $01, $55
-	db $a8, $00, $75, $00, $aa, $00, $14, $01, $01, $af, $02, $55, $55, $ff, $37, $77
-	db $a8, $00, $75, $00, $88, $22, $00, $55, $11, $ff, $8a, $dd, $55, $ff, $7f, $7f
-	db $ff, $00, $ff, $00, $80, $2a, $aa, $55, $d1, $7f, $aa, $5d, $df, $60, $ff, $6e
-	db $ff, $00, $ff, $00, $01, $00, $af, $50, $01, $ee, $a9, $d4, $fd, $06, $77, $66
-	db $a8, $00, $75, $00, $aa, $00, $14, $00, $2a, $80, $07, $50, $00, $fa, $00, $55
-	db $a8, $00, $75, $00, $aa, $00, $14, $01, $a0, $0b, $52, $05, $05, $3f, $03, $57
-	db $a0, $0b, $60, $15, $0d, $b7, $03, $57, $57, $ff, $bf, $fd, $5f, $ff, $7f, $7f
-	db $15, $ff, $af, $df, $5d, $f7, $7f, $7f, $ff, $ff, $ff, $fd, $ff, $ff, $f7, $f7
-	db $77, $ff, $ff, $df, $ff, $f7, $ff, $ff, $ff, $ff, $ff, $fd, $ff, $ff, $55, $55
-	db $00, $ff, $aa, $df, $0c, $f7, $33, $77, $55, $ff, $df, $dd, $bb, $bb, $55, $51
-	db $55, $ff, $ec, $dd, $dd, $f7, $ff, $ff, $ff, $ff, $ff, $fd, $ff, $ff, $77, $77
-	db $00, $e8, $a1, $d4, $48, $f2, $60, $75, $55, $ff, $fe, $fd, $fd, $ff, $ff, $ff
-	db $a8, $00, $75, $00, $aa, $00, $14, $00, $0a, $e0, $87, $d0, $40, $fa, $20, $74
-	db $a8, $00, $74, $01, $a8, $03, $10, $05, $81, $2f, $02, $55, $05, $bf, $07, $57
-	db $15, $ff, $2f, $5f, $5f, $f7, $7f, $7f, $7f, $ff, $ff, $fd, $ff, $ff, $f7, $f7
-	db $01, $ff, $2a, $df, $0d, $f7, $b5, $f5, $56, $fe, $d7, $d5, $5a, $fa, $54, $50
-	db $57, $ff, $f5, $d5, $7a, $f2, $54, $50, $aa, $a0, $57, $00, $0a, $00, $14, $00
+	db $a8, $00, $75, $00, $aa, $00, $14, $00, $a8, $02, $52, $05, $00, $bf, $03, $57
+	db $a8, $00, $75, $00, $aa, $00, $00, $15, $00, $ff, $0a, $5d, $55, $ff, $ff, $ff
+	db $a8, $00, $75, $00, $08, $a2, $00, $55, $00, $ff, $ae, $fd, $ff, $ff, $ff, $ff
+	db $ff, $00, $ff, $00, $80, $2a, $aa, $55, $80, $7f, $ea, $7f, $ff, $60, $ff, $6e
+	db $ff, $00, $ff, $00, $01, $00, $af, $50, $01, $fe, $a9, $fc, $fd, $06, $ff, $ee
+	db $a8, $00, $75, $00, $aa, $00, $14, $00, $2a, $80, $07, $50, $00, $fa, $a0, $f5
+	db $a8, $00, $75, $00, $aa, $00, $14, $01, $a0, $0f, $42, $15, $01, $3f, $03, $57
+	db $a0, $0f, $60, $15, $0d, $b7, $2f, $7f, $1f, $ff, $ff, $fd, $ff, $ff, $ff, $ff
+	db $17, $ff, $ff, $df, $ff, $f7, $ff, $ff, $ff, $ff, $ff, $fd, $ff, $ff, $ff, $ff
+	db $00, $ff, $20, $df, $08, $f7, $0a, $ff, $15, $ff, $ff, $fd, $ff, $ff, $75, $75
+	db $00, $ff, $20, $df, $08, $f7, $bb, $ff, $7f, $ff, $ff, $fd, $ff, $ff, $55, $55
+	db $d0, $ff, $fe, $df, $ff, $f7, $ff, $ff, $ff, $ff, $ff, $fd, $ff, $ff, $7f, $7f
+	db $00, $e8, $a1, $d4, $48, $f6, $f0, $f5, $f4, $ff, $fe, $fd, $ff, $ff, $ff, $ff
+	db $a8, $00, $75, $00, $aa, $00, $14, $00, $0a, $e0, $87, $d0, $40, $fa, $e0, $f5
+	db $a8, $00, $74, $01, $a8, $03, $12, $07, $81, $2f, $0b, $5d, $07, $bf, $2f, $7f
+	db $17, $ff, $3f, $df, $5f, $f7, $ff, $ff, $ff, $ff, $ff, $fd, $ff, $ff, $ff, $ff
+	db $01, $ff, $2b, $df, $0f, $f7, $3f, $ff, $7f, $ff, $ff, $fd, $fa, $fa, $54, $50
+	db $7f, $ff, $fd, $dd, $fa, $f2, $54, $50, $aa, $a0, $57, $00, $0a, $00, $14, $00
 	db $ea, $ea, $41, $40, $08, $00, $00, $00, $80, $00, $01, $00, $00, $00, $40, $00
 	db $af, $af, $45, $05, $08, $00, $00, $00, $80, $00, $01, $00, $00, $00, $40, $00
-	db $ff, $ff, $55, $55, $ab, $ab, $05, $05, $82, $02, $01, $00, $00, $00, $40, $00
-	db $ff, $ff, $ff, $ff, $ff, $ff, $77, $77, $ff, $ff, $55, $55, $2f, $2f, $55, $15
-	db $50, $fe, $e8, $fd, $d4, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $7f, $7f
-	db $00, $80, $01, $40, $08, $a0, $00, $50, $40, $f8, $c1, $d4, $50, $fa, $f0, $f5
-	db $17, $ff, $3f, $5f, $5f, $f7, $7f, $7f, $7f, $ff, $ff, $fd, $ff, $ff, $f7, $f7
-	db $17, $ff, $ad, $dd, $5a, $f2, $74, $74, $7a, $f8, $d7, $d0, $aa, $a0, $54, $40
-	db $ff, $ff, $5f, $5f, $bf, $bf, $17, $17, $af, $2f, $05, $05, $0b, $0b, $41, $01
-	db $f4, $ff, $fc, $fd, $fd, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $7f, $7f
-	db $00, $80, $01, $40, $08, $a0, $00, $50, $40, $e8, $81, $d0, $40, $f8, $e0, $f4
-	db $17, $ff, $2f, $5f, $1f, $f7, $37, $77, $5f, $ff, $bf, $fd, $5f, $ff, $7f, $7f
-	db $17, $ff, $ad, $dd, $5e, $f6, $b4, $f4, $5a, $fa, $d7, $d4, $5a, $f8, $54, $50
-	db $ff, $ff, $5f, $5f, $bf, $bf, $57, $57, $bf, $3f, $15, $15, $0f, $0f, $45, $05
-	db $d0, $fe, $e8, $fd, $d4, $fe, $f0, $f5, $f5, $ff, $fc, $fd, $fd, $ff, $7f, $7f
-	db $00, $00, $41, $00, $08, $80, $00, $00, $00, $80, $01, $40, $00, $a0, $00, $40
-	db $a1, $0f, $70, $05, $ad, $07, $03, $17, $85, $2f, $43, $15, $05, $3f, $07, $17
-	db $7f, $ff, $ff, $df, $7f, $f7, $f7, $f7, $ff, $ff, $ff, $fd, $fe, $fe, $75, $75
-	db $68, $e0, $75, $40, $aa, $a0, $14, $00, $aa, $80, $57, $00, $8a, $80, $14, $00
+	db $ff, $ff, $5f, $5f, $bf, $bf, $15, $15, $82, $02, $01, $00, $00, $00, $40, $00
+	db $ff, $ff, $ff, $ff, $ff, $ff, $7f, $7f, $ff, $ff, $5f, $5f, $3f, $3f, $55, $15
+	db $f0, $ff, $f8, $fd, $fc, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff
+	db $00, $80, $01, $40, $08, $e0, $00, $50, $40, $f8, $e1, $f4, $d0, $fe, $f0, $f5
+	db $1f, $ff, $bf, $df, $7f, $f7, $ff, $ff, $ff, $ff, $ff, $fd, $ff, $ff, $ff, $ff
+	db $17, $ff, $3d, $dd, $5e, $f6, $f4, $f4, $fa, $f8, $d7, $d0, $ea, $e0, $54, $40
+	db $ff, $ff, $7f, $7f, $ff, $ff, $57, $57, $bf, $3f, $15, $15, $0b, $0b, $41, $01
+	db $f4, $ff, $fe, $ff, $fc, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $ff, $7f, $7f
+	db $00, $80, $01, $40, $08, $e0, $00, $50, $00, $f8, $c1, $d0, $c0, $f8, $e0, $f4
+	db $17, $ff, $2f, $5f, $1f, $f7, $3f, $7f, $7f, $ff, $ff, $fd, $7f, $ff, $ff, $ff
+	db $17, $ff, $3d, $dd, $1e, $f6, $b4, $f4, $7e, $fe, $f7, $f4, $fa, $f8, $d4, $d0
+	db $ff, $ff, $7f, $7f, $ff, $ff, $5f, $5f, $bf, $3f, $1f, $1f, $0f, $0f, $47, $07
+	db $f0, $fe, $f8, $fd, $f4, $ff, $fa, $ff, $fc, $ff, $fe, $ff, $fd, $ff, $ff, $ff
+	db $00, $00, $41, $00, $08, $80, $00, $00, $00, $80, $01, $c0, $00, $e0, $00, $40
+	db $a1, $0f, $73, $07, $a9, $07, $03, $17, $87, $3f, $4f, $1d, $07, $3f, $07, $17
+	db $01, $ff, $23, $df, $0f, $f7, $0f, $ff, $07, $ff, $0f, $fd, $1f, $ff, $35, $75
+	db $e8, $e0, $f5, $c0, $aa, $a0, $54, $40, $aa, $80, $57, $00, $8a, $80, $14, $00
 	db $0f, $0f, $45, $05, $0b, $03, $01, $01, $82, $02, $01, $01, $00, $00, $40, $00
-	db $ff, $ff, $ff, $ff, $fd, $ff, $7f, $7f, $ff, $ff, $5f, $5f, $bf, $bf, $57, $57
-	db $00, $e0, $81, $d0, $40, $f8, $00, $50, $50, $f8, $c1, $d4, $c0, $f8, $60, $74
-	db $17, $3f, $4d, $19, $bf, $15, $bf, $45, $57, $ab, $6d, $11, $7f, $87, $3d, $45
-	db $16, $fe, $c4, $90, $fa, $50, $be, $44, $5c, $a8, $7c, $10, $7e, $80, $7c, $40
-	db $f5, $fe, $7a, $5d, $be, $35, $16, $11, $bd, $22, $7f, $14, $3f, $00, $3f, $10
-	db $17, $ff, $55, $11, $bb, $11, $bf, $45, $5e, $aa, $7d, $11, $7e, $82, $3d, $45
-	db $68, $e8, $54, $10, $aa, $00, $fe, $40, $7c, $a8, $7c, $00, $7e, $80, $7c, $00
-	db $0e, $ae, $55, $11, $aa, $00, $ff, $05, $5e, $aa, $7c, $10, $7e, $82, $7d, $01
-	db $0a, $aa, $44, $00, $aa, $00, $fe, $00, $5e, $aa, $7c, $00, $fe, $02, $7c, $00
+	db $ff, $ff, $ff, $ff, $ff, $ff, $7f, $7f, $ff, $ff, $7f, $7f, $ff, $ff, $57, $57
+	db $00, $e0, $81, $d0, $c0, $f8, $e0, $f0, $c0, $f8, $e1, $f4, $c0, $f8, $60, $74
+	db $07, $3f, $4d, $19, $bf, $15, $bf, $45, $5f, $ab, $7d, $11, $7f, $87, $3d, $45
+	db $1e, $fe, $5c, $98, $fa, $50, $be, $44, $7c, $a8, $fc, $90, $7e, $c0, $7c, $40
+	db $f5, $fe, $7e, $5d, $be, $35, $16, $11, $bd, $22, $7f, $14, $3f, $00, $3f, $10
+	db $1f, $ff, $55, $11, $bb, $11, $bf, $45, $7e, $aa, $7d, $11, $7e, $82, $3d, $45
+	db $68, $e8, $54, $10, $aa, $00, $fe, $40, $7c, $a8, $7c, $00, $fe, $80, $7c, $40
+	db $6e, $ee, $55, $11, $aa, $00, $ff, $45, $7e, $aa, $7d, $11, $7e, $82, $7d, $01
+	db $2a, $aa, $44, $00, $aa, $00, $fe, $00, $7e, $aa, $7c, $00, $fe, $02, $7c, $00
 
 RainbowCells: ; sorted by column, the rightmost first: column, canvas row, tile id, BG attributes (the flight forms the same arch on the screen)
 	db 17, 6, $d1, $0e
@@ -145,7 +145,7 @@ RainbowCells: ; sorted by column, the rightmost first: column, canvas row, tile 
 	db 9, 2, $b2, $0b
 	db 9, 3, $ba, $0c
 	db 8, 2, $b1, $0b
-	db 8, 3, $b9, $0b
+	db 8, 3, $b9, $0c
 	db 8, 4, $c2, $0e
 	db 7, 2, $b0, $0b
 	db 7, 3, $b8, $0b
@@ -160,7 +160,7 @@ RainbowCells: ; sorted by column, the rightmost first: column, canvas row, tile 
 	db 4, 6, $ce, $0c
 	db 4, 7, $d4, $0c
 	db 3, 6, $cd, $0b
-	db 3, 7, $d3, $0b
+	db 3, 7, $d3, $0c
 	db 3, 8, $d9, $0c
 	db 3, 9, $dc, $0c
 	db 2, 7, $d2, $0b

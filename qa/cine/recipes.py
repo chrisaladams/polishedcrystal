@@ -572,14 +572,13 @@ RECIPES['route29.rainbow.static'] = dict(id='route29.rainbow.static', title='Rou
 
 # ------------------------------------------------------------------ Phase 2: the rainbow day, validated (leave, return, save/reload, the clock's own midnight)
 def _rainbow_pixels(img):
-    """How many pixels of a frame are the arch's saturated stripe colors (red, orange, blue, violet): a rainbow on screen or not."""
+    """How many pixels of a frame are the arch's saturated yellow or periwinkle (grass, road, trees and sprites have neither): a rainbow on screen or not."""
     px = img.convert('RGB').load()
-    want = [(248, 112, 96), (96, 144, 248)]   # the soft arch's rose and periwinkle (the lime is too near the grass to count)
     n = 0
     for y in range(144):
         for x in range(160):
             r, g, b = px[x, y]
-            if any(abs(r - a) + abs(g - c) + abs(b - d) < 40 for a, c, d in want):
+            if (r > 215 and g > 170 and b < 110) or (b > 210 and r < 130 and g < 170):
                 n += 1
     return n
 
@@ -609,8 +608,10 @@ def rainbow_validate(rec):
     check('arch on screen after the dawn', n > 40, 'stripe pixels %d' % n)
     # leaving and returning (injected teleports; the map setups are the game's own)
     rec.teleport('CHERRYGROVE_CITY', 20, 6, settle=200)
-    n = shot(g, '2_cherrygrove')
-    check('no arch in Cherrygrove', n < 12, 'stripe pixels %d' % n)
+    shot(g, '2_cherrygrove')
+    orig = open(os.path.join(os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__)))), 'data/tilesets/johto_traditional_metatiles.bin'), 'rb').read()
+    table = bytes(g.rd('wDecompressedMetatiles', 253 * 16 + k) for k in range(16))
+    check('no variant metatile left in the table in Cherrygrove (id 253 is the tileset\'s own)', table == orig[253 * 16:253 * 16 + 16])
     rec.teleport('ROUTE_29', 50, 11, settle=200)
     n = shot(g, '3_returned')
     check('arch back on returning to Route 29', n > 40, 'stripe pixels %d' % n)
@@ -679,3 +680,29 @@ for _name, _hour in (('morning', 7), ('noon', 12), ('dusk', 16), ('night', 22)):
     RECIPES['route29.rainbow.' + _name] = dict(id='route29.rainbow.' + _name, title='Route 29: the persistent rainbow at %02d:00' % _hour, map='ROUTE_29', run=_rainbow_at(_hour),
                                                fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[],
                                                natural='the flag and the hour are placed directly')
+
+
+def rainbow_nightfall(rec):
+    """The arch up at 17:55; the game's own clock carries it into night: the arch must leave the map completely (compare with the same place loaded at night)."""
+    import os
+    from qa.cine.core import frame_image
+    g = rec.g
+    rec.write('wRTCHours', 17)
+    rec.write('wRTCMinutes', 55)
+    rainbow_static(rec)
+    frame_image(g).save(os.path.join(g.workdir, 'nightfall_0_dusk.png'))
+    for _ in range(40):
+        rec.tick(120)
+        if g.rd('wTimeOfDay') == 2:
+            break
+    rec.tick(240)
+    print('NIGHTFALL tod', g.rd('wTimeOfDay'), 'hour', g.rd('wRTCHours'))
+    frame_image(g).save(os.path.join(g.workdir, 'nightfall_1_night.png'))
+    # the same place loaded afresh at night (never patched): the two must match wherever no creature stands
+    rec.teleport('CHERRYGROVE_CITY', 20, 6, settle=150)
+    rec.teleport('ROUTE_29', 54, 11, settle=200)
+    frame_image(g).save(os.path.join(g.workdir, 'nightfall_2_loaded_at_night.png'))
+
+
+RECIPES['route29.rainbow.nightfall'] = dict(id='route29.rainbow.nightfall', title='Route 29: the arch up at dusk, then night falls by the game clock', map='ROUTE_29', run=rainbow_nightfall,
+                                            fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the flag and the starting time are placed directly; night falls by the clock')

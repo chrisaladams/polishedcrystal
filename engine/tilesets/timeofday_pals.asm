@@ -97,6 +97,7 @@ _TimeOfDayPals::
 	farcall LoadMapPalettes
 	farcall EnableDynPalUpdatesNoApply
 	farcall OWFadePalettesInit
+	farcall RainbowTimeOfDayChanged ; Link Edition: the Route 29 rainbow leaves the map at nightfall
 
 ; successful change
 	scf

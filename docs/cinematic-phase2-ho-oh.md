@@ -120,9 +120,9 @@ contact sheet, keyframes); earlier versions in `docs/cine-evidence/reviews/ho-oh
 A drawn alternative (40x32, four wing poses, crest, long neck, tail plumes) was made on request and shown side by side; the owner chose the follower frames.
 It is kept, unused, in `utils/cinematic/ho_oh_flight_art.py` (its shadow generator is used). The shadow, sparkles and rainbow are separate effects; the feather is the existing prop sprite.
 
-**The persistent rainbow (owner-approved metatile route; refined to a soft veil).** `utils/cinematic/make_rainbow_arch.py` cuts a thin (14 px) arch into 8x8 tiles over a 5x3-block canvas of
+**The persistent rainbow (owner-approved metatile route; a soft veil, final tuning: stronger and crisper, gone at night by removing its tiles).** `utils/cinematic/make_rainbow_arch.py` cuts a thin (14 px) arch into 8x8 tiles over a 5x3-block canvas of
 Route 29 (blocks 23-27, 3-5: the view from the dawn spot). It is not a solid object but a see-through veil: each band pixel is an *ordered dither* (4x4 Bayer) of three pastel hues
-(rose, lime, periwinkle; the dither also mixes neighbouring hues into orange-yellow and teal), its opacity highest mid-width, thin at both edges, and falling to nothing down the lower third
+(rose, golden yellow, periwinkle, moderately saturated; the dither mixes neighbouring hues only across the middle of each step, so the bands read distinctly), its opacity highest mid-width, thin at both edges, and falling to nothing down the lower third
 of the arch so the ends dissolve into the land. A rainbow tile keeps the tileset's own pixels: the arch replaces only the land's light and mid shades, the darker detail stays, so
 grass tufts and road speckle show through (the land is reduced to two shades inside these tiles: palette 3 grass + rose/lime, 4 grass + lime/periwinkle, 6 road + rose/lime; BG palettes
 3, 4 and 6 are unused by Route 29). Tiles dominated by dark detail (trees) are left alone, and tiles with under six band pixels stay plain land. Tile pixels are read from the tileset graphics
@@ -131,7 +131,10 @@ metatile the arch touches becomes a *variant* of its base (same tiles elsewhere,
 **ROM tilesets, map data and collision are unchanged**: the variants exist only in WRAM while `ENGINE_RAINBOW_DAY` is set on Route 29 (`engine/events/rainbow.asm`): the map callback switches the
 blocks, `DecompressMetatiles` patches the decompressed tables (a marker in the unused last metatile makes the next map setup of any other map decompress the tileset afresh, so no other map ever sees
 a variant), `LoadTilesetGFX` loads the tiles. The subtle one-eighth palette wash (`ApplyRainbowWash`) stays. **Time of day:** `RainbowSetPalettes` blends the hues toward the mean of the land's own two
-colors by the time of day: morning a quarter, midday none, dusk (15:00-18:00) half, night wholly, so it is gone at night rather than glowing; the game's own palette fade carries the change. Rendered
+colors: morning a quarter, midday none, dusk (15:00-18:00) half. **At night (18:00 on) the arch is not drawn at all**: `RainbowActive` is false at night, so a map loaded at night is never patched, and when night falls
+while the player is on Route 29 `RainbowTimeOfDayChanged` (called from `_TimeOfDayPals`) puts the original blocks back and redraws the screen from them, so the original terrain tiles return completely and no ghost
+remains (`route29.rainbow.nightfall`: after nightfall by the game clock the top of the screen matches the same place loaded fresh at night, 0 differing pixels outside creature sprites). The flag clears at midnight,
+so a night after midnight has no arch anyway. Rendered
 comparison: `docs/cine-evidence/reviews/ho-oh-inworld/rainbow-times-of-day.png` (the previous solid arch, then 07:00, 12:00, 16:00, 22:00). The dawn scene commits the arch into this data at its
 end (`RainbowCommit`), so what the flight drew stays and the map scrolls on with it. The flag is the existing unused daily flag (bit 6 of `wDailyFlags4`), saved with the daily flags and cleared by the
 game's daily reset.
@@ -154,8 +157,8 @@ loaded (the emote's) was never applied to the displayed palette and drew white. 
 3. DelayFrame returns at the top of the frame, where VRAM is not writable: the arch's BG writes now wait for VBlank, are capped at six cells a frame, and are flushed at the end.
 4. A palette save routine copied onto itself (the borrowed sprite palettes were never really saved); fixed.
 
-**Known limits and open points.** (1) Inside rainbow tiles the land has two shades, not four (the darkest tufts are lost under the arch), and where the arch has faded out at night a faint paler ghost of those flattened tiles remains. (2) The persistent arch is
-at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Dusk and night: the arch fades with the time of day in steps (morning, day, dusk, night) smoothed by the game's palette fade, not hour by hour; the flag lasts to the day's end, up to 3 hours of play. Over the road the periwinkle is missing (palette 6 carries rose and lime). (4) The wild/follower hiding is staggered
+**Known limits and open points.** (1) Inside rainbow tiles the land has two shades, not four (the darkest tufts are lost under the arch) while it is up; nothing of this remains at night. (2) The persistent arch is
+at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Dusk and night: the arch fades with the time of day in steps (morning, day, dusk) smoothed by the game's palette fade, not hour by hour, and leaves the map at nightfall in one redraw (a half-faded veil at dusk, then gone); the flag lasts to the day's end, up to 3 hours of play. Over the road the periwinkle is missing (palette 6 carries rose and yellow). (4) The wild/follower hiding is staggered
 and covered by the gold light, but they still leave and return without an animation of their own. (5) The Ho-Oh follower art reads chunky; the drawn alternative is available. (6) No hardware validation; SameBoy and PyBoy only.
 
 ## 9. Build record

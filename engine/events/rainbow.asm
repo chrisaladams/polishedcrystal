@@ -9,7 +9,10 @@ INCLUDE "data/events/rainbow_arch.asm"
 DEF RAINBOW_MARKER EQU $a5
 
 RainbowActive::
-; carry set if Route 29 is the current map and the rainbow's day flag is set
+; carry set if Route 29 is the current map, the rainbow's day flag is set and it is not night (by night the arch's tiles are out of the map altogether)
+	ld a, [wTimeOfDay]
+	cp NITE
+	jr z, .no
 	ld a, [wDailyFlags4]
 	bit DAILYFLAGS4_RAINBOW_DAY_F, a
 	jr z, .no
@@ -37,6 +40,7 @@ ApplyRainbowBlocks::
 	ld a, [hli]
 	ld d, a
 	ld a, [hli]
+	inc hl ; (the original block, for RainbowTimeOfDayChanged)
 	push hl
 	ld hl, wOverworldMapBlocks
 	add hl, de
@@ -45,6 +49,43 @@ ApplyRainbowBlocks::
 	dec c
 	jr nz, .loop
 	ret
+
+RainbowTimeOfDayChanged::
+; after the time-of-day palettes changed (engine/tilesets/timeofday_pals.asm): when night falls on Route 29 with the rainbow up, the original blocks go back and
+; the screen is redrawn from them, so the arch's tiles leave the map completely and no trace of them stays
+	ld a, [wTimeOfDay]
+	cp NITE
+	ret nz
+	ld a, [wDailyFlags4]
+	bit DAILYFLAGS4_RAINBOW_DAY_F, a
+	ret z
+	ld a, [wMapGroup]
+	cp GROUP_ROUTE_29
+	ret nz
+	ld a, [wMapNumber]
+	cp MAP_ROUTE_29
+	ret nz
+	ld hl, RainbowBlocks
+	ld c, RAINBOW_BLOCK_COUNT
+.loop
+	ld a, [hli]
+	ld e, a
+	ld a, [hli]
+	ld d, a
+	inc hl ; (the variant)
+	ld a, [hli] ; the original block
+	push hl
+	ld hl, wOverworldMapBlocks
+	add hl, de
+	ld [hl], a
+	pop hl
+	dec c
+	jr nz, .loop
+	xor a
+	assert NO_BG_MAP_TRANSFER == 0
+	ldh [hBGMapMode], a
+	call LoadMapPart
+	farjp ReloadMapPart
 
 RainbowCommit::
 ; the dawn scene, with the flag just set and the map on screen: the world's data takes the arch (its blocks, the metatile table, the tile graphics) so that
@@ -342,6 +383,6 @@ RainbowSetPalettes::
 
 ; rose, lime, periwinkle (pastel)
 RainbowPalColors:
-	RGB 31, 14, 12
-	RGB 25, 31, 8
-	RGB 12, 18, 31
+	RGB 31, 10, 8
+	RGB 31, 27, 3
+	RGB 7, 14, 31
