@@ -215,7 +215,7 @@ LoadRainbowGFX::
 
 RainbowSetPalettes::
 ; BG palettes 3, 4 and 6: the land's own two colors (the grass's, palette 2's, in 3 and 4; the road's, palette 0's, in 6) and two of the arch's three pastel hues
-; (rose and lime in 3 and 6, lime and periwinkle in 4); the arch's tiles keep the land's pixels and replace only its light ones, so the land shows through; wBGPals1 and wBGPals2. The hues are blended toward that flat color by the time of day, so the dithered arch
+; (rose and yellow in 3, yellow and periwinkle in 4; the road's 6 has one land color and all three hues); the arch's tiles keep the land's pixels and replace only its light ones, so the land shows through; wBGPals1 and wBGPals2. The hues are blended toward that flat color by the time of day, so the dithered arch
 ; (a see-through veil by its pixels) also thins with the light: morning slightly, noon not at all, dusk by half, and at night it is gone, not glowing.
 	ld a, [wTimeOfDay] ; (before the WRAM bank changes)
 	ld hl, .Levels
@@ -244,12 +244,17 @@ RainbowSetPalettes::
 	call .Palette
 	ld hl, wBGPals1 palette 0
 	call .FlatColors
+	; the road's palette carries one land color and all three hues (the blend target is then that color itself)
+	ldh a, [hMathBuffer]
+	ldh [hMathBuffer + 2], a
+	ldh a, [hMathBuffer + 1]
+	ldh [hMathBuffer + 4], a
 	ld hl, RainbowPalColors
 	ld de, wBGPals1 palette 6
-	call .Palette
+	call .Road
 	ld hl, RainbowPalColors
 	ld de, wBGPals2 palette 6
-	call .Palette
+	call .Road
 	pop af
 	ldh [rWBK], a
 	ld a, 1
@@ -270,6 +275,18 @@ RainbowSetPalettes::
 	ld a, [hl]
 	ldh [hMathBuffer + 4], a
 	ret
+
+.Road
+; hl = the hues, de = the palette: the land's color, then three hues
+	ldh a, [hMathBuffer]
+	ld [de], a
+	inc de
+	ldh a, [hMathBuffer + 1]
+	ld [de], a
+	inc de
+	call .Blend
+	call .Blend
+	jr .Blend
 
 .Palette
 ; hl = the first of two hues, de = the palette: the land's two colors, then the two hues

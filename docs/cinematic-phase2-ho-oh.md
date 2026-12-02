@@ -124,7 +124,7 @@ It is kept, unused, in `utils/cinematic/ho_oh_flight_art.py` (its shadow generat
 Route 29 (blocks 23-27, 3-5: the view from the dawn spot). It is not a solid object but a see-through veil: each band pixel is an *ordered dither* (4x4 Bayer) of three pastel hues
 (rose, golden yellow, periwinkle, moderately saturated; the dither mixes neighbouring hues only across the middle of each step, so the bands read distinctly), its opacity highest mid-width, thin at both edges, and falling to nothing down the lower third
 of the arch so the ends dissolve into the land. A rainbow tile keeps the tileset's own pixels: the arch replaces only the land's light and mid shades, the darker detail stays, so
-grass tufts and road speckle show through (the land is reduced to two shades inside these tiles: palette 3 grass + rose/lime, 4 grass + lime/periwinkle, 6 road + rose/lime; BG palettes
+grass tufts and road speckle show through (the land is reduced to two shades inside these tiles: palette 3 grass + rose/yellow, 4 grass + yellow/periwinkle, 6 road with ONE land color and all three hues (so the right side of the arch, which crosses the road, has the same rose, yellow, periwinkle as the left; the road's speckle is dropped inside those tiles); BG palettes
 3, 4 and 6 are unused by Route 29). Tiles dominated by dark detail (trees) are left alone, and tiles with under six band pixels stay plain land. Tile pixels are read from the tileset graphics
 (`gfx/tilesets/johto_common.2bpp`, `johto_traditional.johto_common.2bpp.vram0/vram1`). 47 BG tiles in VRAM bank 1 slots $B0-$DE (free for Route 29 and its neighbours, checked). Each 4x4-tile
 metatile the arch touches becomes a *variant* of its base (same tiles elsewhere, same collision bytes) under a metatile id that Route 29 and its three connected maps do not use.
@@ -158,7 +158,7 @@ loaded (the emote's) was never applied to the displayed palette and drew white. 
 4. A palette save routine copied onto itself (the borrowed sprite palettes were never really saved); fixed.
 
 **Known limits and open points.** (1) Inside rainbow tiles the land has two shades, not four (the darkest tufts are lost under the arch) while it is up; nothing of this remains at night. (2) The persistent arch is
-at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Dusk and night: the arch fades with the time of day in steps (morning, day, dusk) smoothed by the game's palette fade, not hour by hour, and leaves the map at nightfall in one redraw (a half-faded veil at dusk, then gone); the flag lasts to the day's end, up to 3 hours of play. Over the road the periwinkle is missing (palette 6 carries rose and yellow). (4) The wild/follower hiding is staggered
+at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Dusk and night: the arch fades with the time of day in steps (morning, day, dusk) smoothed by the game's palette fade, not hour by hour, and leaves the map at nightfall in one redraw (a half-faded veil at dusk, then gone); the flag lasts to the day's end, up to 3 hours of play. (4) The wild/follower hiding is staggered
 and covered by the gold light, but they still leave and return without an animation of their own. (5) The Ho-Oh follower art reads chunky; the drawn alternative is available. (6) No hardware validation; SameBoy and PyBoy only.
 
 ## 9. Build record

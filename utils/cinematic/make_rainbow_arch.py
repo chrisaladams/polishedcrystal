@@ -77,7 +77,7 @@ def cell_base(c, r):
 
 def make_tile(c, r):
     """A band tile keeps the land's own pixels: the land's light and mid shades (0, 1) become the band where the dither says so, the darker shades stay as the land (as one
-    dark shade); the arch fades into the mean of the two land colors. Palettes: 0 = grass + rose/lime, 1 = grass + lime/periwinkle, 2 = road + rose/lime. Pixels are 0 land light, 1 land dark, 2 first hue, 3 second."""
+    dark shade); the arch fades into the mean of the two land colors. Palettes: 0 = grass + rose/yellow, 1 = grass + yellow/periwinkle, 2 = road (one land color) + rose, yellow, periwinkle. Pixels are 0 land light, 1 land dark, 2 first hue, 3 second."""
     at, tid = cell_base(c, r)
     pal, bank = at & 7, (at >> 3) & 1
     if pal not in (0, 2):
@@ -91,21 +91,22 @@ def make_tile(c, r):
         return None
     has_c = any(v == 3 for row in band for v in row)
     has_a = any(v == 1 for row in band for v in row)
-    if pal == 0:
-        palette = 2
-    else:
-        palette = 1 if (has_c and not has_a) else 0
-    first = 1 if palette != 1 else 2   # the band hue of the palette's first slot
     rows = []
+    if pal == 0:
+        palette = 2   # the road: one land color (its speckle is dropped inside these tiles) and all three hues
+        for y in range(8):
+            rows.append([band[y][x] if band[y][x] else 0 for x in range(8)])
+        return palette, rows
+    palette = 1 if (has_c and not has_a) else 0
     for y in range(8):
         row = []
         for x in range(8):
             v = band[y][x]
             if v:
                 if palette == 1:
-                    row.append(2 if v == 2 else 3)           # lime, periwinkle (rose would be lime)
+                    row.append(2 if v == 2 else 3)           # yellow, periwinkle (rose would be yellow)
                 else:
-                    row.append(2 if v == 1 else 3)           # rose, lime (periwinkle would be lime)
+                    row.append(2 if v == 1 else 3)           # rose, yellow (periwinkle would be yellow)
             else:
                 row.append(0 if base[y][x] == 0 else 1)   # (shades 1-3 of the land: one dark shade)
         rows.append(row)
