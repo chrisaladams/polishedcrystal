@@ -115,6 +115,11 @@ def dawn_morning(rec):
     dawn(rec)
 
 
+def _generated(*a, **k):
+    from . import stage
+    return stage.make_recipe(*a, **k)
+
+
 RECIPES = {r['id']: r for r in [
     dict(id='cherrygrove.bottle3', title='Cherrygrove: the third bottle, Lyra reads them and runs to the rock', map='CHERRYGROVE_CITY',
          run=bottle3, fixture='newgame_totodile', staged=True,
@@ -145,6 +150,14 @@ RECIPES = {r['id']: r for r in [
          source=[('maps/Route29.asm', r'^Route29Tutorial2:', 20, 'follow / applymovement / stopfollow between Lyra and the player')],
          natural='as route29.dawn', ledger=['L74', 'L75']),
 ]}
+RECIPES['shamouti.power_of_one'] = dict(
+    _generated('ShamoutiRestoreBeacons', 'shamouti.power_of_one', via='ShamoutiShrineKeeper',
+               title='Shamouti Shrine: THE POWER OF ONE: the storm, the three guardians in the lightning, Melody\'s song, Lugia rising',
+               extra=[('event', 'EVENT_HEARD_SHAMOUTI_BEACONS', True), ('event', 'EVENT_TUNED_FIRE_BEACON', True), ('event', 'EVENT_TUNED_ICE_BEACON', True),
+                      ('event', 'EVENT_TUNED_LIGHTNING_BEACON', True), ('event', 'EVENT_BEAT_LAWRENCE', True), ('event', 'EVENT_GOT_MYSTICTICKET_FROM_RED', True)]),
+    watch=['SPRITE_BIG_LUGIA', 'SPRITE_MELODY'], ledger=['L79'], authored_note='the beacons are tuned, Lawrence beaten and the ticket held (all set directly); the Keeper is talked to by input')
+RECIPES['shamouti.power_of_one']['natural'] = ('the six story flags are placed directly (tuned beacons, Lawrence beaten, the Mystic Ticket, the Keeper\'s first words heard); '
+                                              'the Keeper is spoken to by button input and the scene runs from his script')
 
 
 # ------------------------------------------------------------------ validation scenes (qa/cine/validate.py)

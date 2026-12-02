@@ -14,3 +14,19 @@ Validate the framework on matching ROM/symbol builds with one deterministic outp
 
 The first checkpoint of the review framework is in [`qa/cine`](../qa/cine/README.md); its status against the specification is in [the workbench document](cinematic-workbench.md#first-checkpoint-status). The starter cases (third bottle, Route 29 dawn, feather, follower across a connection, a door and the tutorial) ran on the current ROM with replay, a before/after comparison and annotations. Ledger L71 to L79 now carry the results; L85 and L86 are new. Next, in the owner's order: expand recipes beyond the starters (the registry lists 105 unlaunched scene scripts), read the pan and follower source behind L73, L75, L76 and L78 before proposing fixes, and bring in a SameBoy backend. Owner decisions are listed at the end of the workbench status.
 
+## Phase 2 (December 1, 2026)
+
+The review framework grew into a working cinematic workbench; status against the Phase 2 specification is in [the workbench document](cinematic-workbench.md#phase-2-status-december-1-2026). Start with `python3 -m qa.cine serve` and the three [reviews](cine-evidence/reviews/README.md). Ledger L71 to L79 are updated; L87 (a scanline candidate in the Alph statue scene), L88 (end-of-scene light in Shamouti) and L89 (the release record's candidate commit predates the Lake of Rage fix) are new.
+
+**Precise continuation plan, in order:**
+
+1. **Owner decisions first** (list at the end of the workbench Phase 2 status). Nothing in the three reviews is implemented; every proposal there is an AI proposal.
+2. When the owner picks a proposal, follow the before/after workflow in the reviews (`launch`, edit, `make`, `launch --out`, `compare`, `replay`, record the decision with `qa.cine note --author owner --kind decision`). Palette-only proposals (dawn D2, Shamouti S1 and S3) are the cheapest and carry no OAM or VRAM cost.
+3. Extend the staging analyzer for the 46 scenes that do not validate (`python3 -m qa.cine coverage --only SUBSTR`; the failure column says where each script ended): called scripts that return a value (`scall` then `iffalse`), `ifequal` on menu answers, party and badge conditions (`checkflag ENGINE_*`), and scenes that need a battle won.
+4. Investigate L85 (wild Pokémon sprites over an open text box) at the engine: why wild objects (map-object index at or above 254) bypass `CheckCurSpriteCoveredByTextbox`.
+5. Check L87 (12 sprites on a scanline in `HaleStatueScript`) on SameBoy and then a console; check whether L88's step is intended.
+6. Run `qa.cine validate --old-rom` again after any detector change, and `qa.cine selftest` (no ROM needed).
+7. Hardware validation (L8, L9) remains the owner's: nothing in this work replaces it.
+
+Evidence is emulator evidence throughout. The release is still not declared ready; L8 and L9 are open, and L89 needs a decision about which commit the release files come from.
+

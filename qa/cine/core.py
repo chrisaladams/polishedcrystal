@@ -54,7 +54,8 @@ def start_game(backend, rom, out_dir, cache, model, start, audio):
         if backend != 'pyboy':
             raise SystemExit("start 'state' is a PyBoy state file; use --start save with %s" % backend)
         g = make_game(backend, rom, out_dir, audio=audio)
-        return g, fixture_state(g, rom, 'newgame_totodile', new_game_totodile, cache)
+        # a state built without sound emulation carries that setting with it: a run that records audio needs a state built with it
+        return g, fixture_state(g, rom, 'newgame_totodile' + ('_audio' if audio else ''), new_game_totodile, cache)
     path = saves.fixture('cine_newgame_totodile', build_totodile, rom=rom)
     meta = saves.fixture_meta(path)
     g = make_game(backend, rom, out_dir, model=model, sav=path, audio=audio)
@@ -447,7 +448,7 @@ class Tracer:
         row = dict(wy=wy, over=over, opal=opal, f=g.frame, map=(g.rd('wMapGroup'), g.rd('wMapNumber')), xy=(g.rd('wXCoord'), g.rd('wYCoord')), script=self.script_label(),
                    running=bool(g.rd('wScriptRunning')), scx=g.read(0xff43), scy=g.read(0xff42), bgx=g.rd('wPlayerBGMapOffsetX'),
                    bgy=g.rd('wPlayerBGMapOffsetY'), pal=pal, lum=round(mean, 1), spr=n_oam, line=per_line, lag=lag,
-                   battle=bool(g.rd('wBattleMode')), music=g.rd('wMusicID'), cin=g.rd('wCinematicFlags'), actors=self.actors(oam), mo=self.map_objects())
+                   battle=bool(g.rd('wBattleMode')), music=g.rd('wMusicID'), cin=g.rd('wCinematicFlags'), weather=g.rd('wCurWeather'), actors=self.actors(oam), mo=self.map_objects())
         if self.audio:
             if hasattr(g, 'pb'):
                 pcm = g.frame_pcm()

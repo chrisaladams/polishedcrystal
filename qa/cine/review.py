@@ -207,7 +207,7 @@ const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>]/g,c=>({'&':
 function nearest(f){let lo=0,hi=shots.length-1;while(lo<hi){const m=(lo+hi+1)>>1;if(shots[m][0]<=f)lo=m;else hi=m-1}return lo}
 function show(i){const was=clock;idx=Math.max(0,Math.min(shots.length-1,i));const [f,n]=shots[idx];$('#im').src='frames/'+n;$('#sl').value=idx;
 const r=A[f];$('#info').textContent=' frame '+f+(r?' | '+r.script+' | map '+r.map+' | camera '+r.scx+','+r.scy+' | lum '+r.lum+' | pal '+r.pal+' | music '+r.music+(r.cin?' | scene on':''):'');
-clock=f;$('#clock').textContent='scene time '+((f-(D.window||0))/59.73).toFixed(2)+' s'+(sparse()?' | shots are '+sparse()+' frames apart: the picture is the nearest captured shot':'');
+if(!timer)clock=f;$('#clock').textContent='scene time '+((f-(D.window||0))/59.73).toFixed(2)+' s'+(sparse()?' | shots are '+sparse()+' frames apart: the picture is the nearest captured shot':'');
 const a=A[f]?A[f].actors:[];$('#act').innerHTML='<tr><th>role<th>sprite<th>tile<th>face<th>state</tr>'+a.map(x=>'<tr><td>'+x.role+'<td>'+esc(x.spr.replace('SPRITE_',''))+'<td>'+x.tx+','+x.ty+'<td>'+x.face+'<td>'+x.vis).join('');
 document.querySelectorAll('#bar .p').forEach(e=>e.remove());const p=document.createElement('i');p.className='p';p.style.left=(100*idx/Math.max(1,shots.length-1))+'%%';$('#bar').appendChild(p)}
 function jump(f){show(nearest(f));clock=f;seekAudio(f)}

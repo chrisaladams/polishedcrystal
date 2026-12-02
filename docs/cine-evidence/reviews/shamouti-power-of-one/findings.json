@@ -1,0 +1,2951 @@
+{
+ "bundle": {
+  "id": "shamouti.power_of_one",
+  "title": "Shamouti Shrine: THE POWER OF ONE: the storm, the three guardians in the lightning, Melody's song, Lugia rising",
+  "rom": "polishedcrystal-3.2.3.gbc",
+  "rom_sha1": "68ae5a3121986507a0a38089b93932f4fcdbdb2a",
+  "sym_sha1": "0323eba66b45bd45a84222764b99e7640d59bbc5",
+  "git": {
+   "commit": "c88e0ded5",
+   "dirty": true
+  },
+  "backend": "pyboy",
+  "emulator_model": "PyBoy (not cycle-exact; CGB)",
+  "seed": 1,
+  "fixture": "newgame_totodile",
+  "fixture_start": "cached",
+  "audio": {
+   "file": "audio.wav",
+   "rate": 48000,
+   "seconds": 40.1,
+   "samples": 1924792
+  },
+  "frames": 2396,
+  "wall_seconds": 7.7,
+  "marks": [
+   [
+    210,
+    "beside the object"
+   ],
+   [
+    210,
+    "interaction with ShamoutiRestoreBeacons"
+   ],
+   [
+    2306,
+    "script ended"
+   ]
+  ],
+  "window": 210,
+  "attempts": 1,
+  "timing_offset": 0,
+  "unexpected_battle": false,
+  "injected": [
+   {
+    "frame": 0,
+    "prov": "injected",
+    "op": "teleport",
+    "map": "SHAMOUTI_SHRINE_RUINS",
+    "x": 10,
+    "y": 17,
+    "settle": 150
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "write",
+    "name": "wRepelEffect",
+    "value": 250,
+    "k": 0
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "event",
+    "name": "EVENT_GOT_MYSTICTICKET_FROM_RED",
+    "on": true
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "event",
+    "name": "EVENT_RESTORED_SHAMOUTI_BEACONS",
+    "on": false
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "event",
+    "name": "EVENT_HEARD_SHAMOUTI_BEACONS",
+    "on": true
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "event",
+    "name": "EVENT_TUNED_FIRE_BEACON",
+    "on": true
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "event",
+    "name": "EVENT_TUNED_ICE_BEACON",
+    "on": true
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "event",
+    "name": "EVENT_TUNED_LIGHTNING_BEACON",
+    "on": true
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "event",
+    "name": "EVENT_BEAT_LAWRENCE",
+    "on": true
+   },
+   {
+    "frame": 150,
+    "prov": "injected",
+    "op": "teleport",
+    "map": "SHAMOUTI_SHRINE_RUINS",
+    "x": 10,
+    "y": 18,
+    "settle": 60
+   },
+   {
+    "frame": 210,
+    "prov": "injected",
+    "op": "face",
+    "direction": "up"
+   }
+  ],
+  "gameplay_inputs": 116,
+  "staged": true,
+  "map": "SHAMOUTI_SHRINE_RUINS",
+  "source": [
+   [
+    "maps/ShamoutiShrineRuins.asm",
+    "^ShamoutiRestoreBeacons:",
+    297,
+    "the scene script"
+   ]
+  ],
+  "shot_every": 3,
+  "shots": {
+   "1": "f000001.png",
+   "3": "f000003.png",
+   "6": "f000006.png",
+   "9": "f000009.png",
+   "12": "f000012.png",
+   "15": "f000015.png",
+   "18": "f000018.png",
+   "21": "f000021.png",
+   "24": "f000024.png",
+   "27": "f000027.png",
+   "29": "f000029.png",
+   "30": "f000030.png",
+   "31": "f000031.png",
+   "32": "f000032.png",
+   "33": "f000033.png",
+   "34": "f000034.png",
+   "35": "f000035.png",
+   "36": "f000036.png",
+   "37": "f000037.png",
+   "38": "f000038.png",
+   "39": "f000039.png",
+   "40": "f000040.png",
+   "42": "f000042.png",
+   "45": "f000045.png",
+   "48": "f000048.png",
+   "51": "f000051.png",
+   "54": "f000054.png",
+   "57": "f000057.png",
+   "60": "f000060.png",
+   "63": "f000063.png",
+   "66": "f000066.png",
+   "69": "f000069.png",
+   "72": "f000072.png",
+   "75": "f000075.png",
+   "78": "f000078.png",
+   "81": "f000081.png",
+   "84": "f000084.png",
+   "87": "f000087.png",
+   "90": "f000090.png",
+   "93": "f000093.png",
+   "96": "f000096.png",
+   "99": "f000099.png",
+   "102": "f000102.png",
+   "105": "f000105.png",
+   "108": "f000108.png",
+   "111": "f000111.png",
+   "114": "f000114.png",
+   "117": "f000117.png",
+   "120": "f000120.png",
+   "123": "f000123.png",
+   "126": "f000126.png",
+   "129": "f000129.png",
+   "132": "f000132.png",
+   "135": "f000135.png",
+   "138": "f000138.png",
+   "141": "f000141.png",
+   "144": "f000144.png",
+   "147": "f000147.png",
+   "150": "f000150.png",
+   "151": "f000151.png",
+   "153": "f000153.png",
+   "156": "f000156.png",
+   "159": "f000159.png",
+   "162": "f000162.png",
+   "165": "f000165.png",
+   "168": "f000168.png",
+   "171": "f000171.png",
+   "174": "f000174.png",
+   "177": "f000177.png",
+   "180": "f000180.png",
+   "183": "f000183.png",
+   "186": "f000186.png",
+   "189": "f000189.png",
+   "192": "f000192.png",
+   "195": "f000195.png",
+   "198": "f000198.png",
+   "201": "f000201.png",
+   "204": "f000204.png",
+   "207": "f000207.png",
+   "210": "f000210.png",
+   "213": "f000213.png",
+   "215": "f000215.png",
+   "216": "f000216.png",
+   "218": "f000218.png",
+   "219": "f000219.png",
+   "220": "f000220.png",
+   "221": "f000221.png",
+   "222": "f000222.png",
+   "223": "f000223.png",
+   "224": "f000224.png",
+   "225": "f000225.png",
+   "228": "f000228.png",
+   "229": "f000229.png",
+   "231": "f000231.png",
+   "234": "f000234.png",
+   "237": "f000237.png",
+   "240": "f000240.png",
+   "243": "f000243.png",
+   "246": "f000246.png",
+   "249": "f000249.png",
+   "252": "f000252.png",
+   "255": "f000255.png",
+   "258": "f000258.png",
+   "261": "f000261.png",
+   "264": "f000264.png",
+   "267": "f000267.png",
+   "270": "f000270.png",
+   "273": "f000273.png",
+   "276": "f000276.png",
+   "279": "f000279.png",
+   "282": "f000282.png",
+   "285": "f000285.png",
+   "288": "f000288.png",
+   "290": "f000290.png",
+   "291": "f000291.png",
+   "294": "f000294.png",
+   "297": "f000297.png",
+   "300": "f000300.png",
+   "303": "f000303.png",
+   "306": "f000306.png",
+   "309": "f000309.png",
+   "312": "f000312.png",
+   "315": "f000315.png",
+   "318": "f000318.png",
+   "321": "f000321.png",
+   "324": "f000324.png",
+   "327": "f000327.png",
+   "330": "f000330.png",
+   "333": "f000333.png",
+   "336": "f000336.png",
+   "339": "f000339.png",
+   "342": "f000342.png",
+   "345": "f000345.png",
+   "348": "f000348.png",
+   "351": "f000351.png",
+   "354": "f000354.png",
+   "357": "f000357.png",
+   "360": "f000360.png",
+   "363": "f000363.png",
+   "366": "f000366.png",
+   "369": "f000369.png",
+   "372": "f000372.png",
+   "375": "f000375.png",
+   "378": "f000378.png",
+   "381": "f000381.png",
+   "384": "f000384.png",
+   "387": "f000387.png",
+   "388": "f000388.png",
+   "389": "f000389.png",
+   "390": "f000390.png",
+   "391": "f000391.png",
+   "393": "f000393.png",
+   "394": "f000394.png",
+   "395": "f000395.png",
+   "396": "f000396.png",
+   "397": "f000397.png",
+   "398": "f000398.png",
+   "399": "f000399.png",
+   "400": "f000400.png",
+   "401": "f000401.png",
+   "402": "f000402.png",
+   "403": "f000403.png",
+   "404": "f000404.png",
+   "405": "f000405.png",
+   "406": "f000406.png",
+   "408": "f000408.png",
+   "411": "f000411.png",
+   "414": "f000414.png",
+   "417": "f000417.png",
+   "420": "f000420.png",
+   "423": "f000423.png",
+   "426": "f000426.png",
+   "429": "f000429.png",
+   "432": "f000432.png",
+   "435": "f000435.png",
+   "438": "f000438.png",
+   "441": "f000441.png",
+   "444": "f000444.png",
+   "447": "f000447.png",
+   "450": "f000450.png",
+   "453": "f000453.png",
+   "456": "f000456.png",
+   "459": "f000459.png",
+   "462": "f000462.png",
+   "465": "f000465.png",
+   "468": "f000468.png",
+   "471": "f000471.png",
+   "474": "f000474.png",
+   "475": "f000475.png",
+   "476": "f000476.png",
+   "477": "f000477.png",
+   "478": "f000478.png",
+   "480": "f000480.png",
+   "481": "f000481.png",
+   "482": "f000482.png",
+   "483": "f000483.png",
+   "484": "f000484.png",
+   "485": "f000485.png",
+   "486": "f000486.png",
+   "487": "f000487.png",
+   "488": "f000488.png",
+   "489": "f000489.png",
+   "490": "f000490.png",
+   "491": "f000491.png",
+   "492": "f000492.png",
+   "493": "f000493.png",
+   "495": "f000495.png",
+   "498": "f000498.png",
+   "501": "f000501.png",
+   "504": "f000504.png",
+   "507": "f000507.png",
+   "510": "f000510.png",
+   "513": "f000513.png",
+   "516": "f000516.png",
+   "519": "f000519.png",
+   "522": "f000522.png",
+   "525": "f000525.png",
+   "528": "f000528.png",
+   "531": "f000531.png",
+   "534": "f000534.png",
+   "537": "f000537.png",
+   "540": "f000540.png",
+   "543": "f000543.png",
+   "546": "f000546.png",
+   "549": "f000549.png",
+   "552": "f000552.png",
+   "555": "f000555.png",
+   "558": "f000558.png",
+   "561": "f000561.png",
+   "562": "f000562.png",
+   "563": "f000563.png",
+   "564": "f000564.png",
+   "565": "f000565.png",
+   "566": "f000566.png",
+   "567": "f000567.png",
+   "568": "f000568.png",
+   "569": "f000569.png",
+   "570": "f000570.png",
+   "571": "f000571.png",
+   "572": "f000572.png",
+   "573": "f000573.png",
+   "574": "f000574.png",
+   "575": "f000575.png",
+   "576": "f000576.png",
+   "577": "f000577.png",
+   "578": "f000578.png",
+   "579": "f000579.png",
+   "580": "f000580.png",
+   "582": "f000582.png",
+   "585": "f000585.png",
+   "588": "f000588.png",
+   "591": "f000591.png",
+   "594": "f000594.png",
+   "597": "f000597.png",
+   "600": "f000600.png",
+   "603": "f000603.png",
+   "606": "f000606.png",
+   "609": "f000609.png",
+   "612": "f000612.png",
+   "615": "f000615.png",
+   "618": "f000618.png",
+   "621": "f000621.png",
+   "624": "f000624.png",
+   "625": "f000625.png",
+   "627": "f000627.png",
+   "630": "f000630.png",
+   "633": "f000633.png",
+   "636": "f000636.png",
+   "639": "f000639.png",
+   "642": "f000642.png",
+   "645": "f000645.png",
+   "648": "f000648.png",
+   "651": "f000651.png",
+   "654": "f000654.png",
+   "657": "f000657.png",
+   "658": "f000658.png",
+   "660": "f000660.png",
+   "662": "f000662.png",
+   "663": "f000663.png",
+   "666": "f000666.png",
+   "669": "f000669.png",
+   "672": "f000672.png",
+   "675": "f000675.png",
+   "678": "f000678.png",
+   "681": "f000681.png",
+   "684": "f000684.png",
+   "687": "f000687.png",
+   "690": "f000690.png",
+   "693": "f000693.png",
+   "696": "f000696.png",
+   "699": "f000699.png",
+   "702": "f000702.png",
+   "705": "f000705.png",
+   "708": "f000708.png",
+   "711": "f000711.png",
+   "714": "f000714.png",
+   "717": "f000717.png",
+   "720": "f000720.png",
+   "723": "f000723.png",
+   "726": "f000726.png",
+   "729": "f000729.png",
+   "732": "f000732.png",
+   "735": "f000735.png",
+   "738": "f000738.png",
+   "741": "f000741.png",
+   "744": "f000744.png",
+   "747": "f000747.png",
+   "750": "f000750.png",
+   "753": "f000753.png",
+   "756": "f000756.png",
+   "759": "f000759.png",
+   "762": "f000762.png",
+   "765": "f000765.png",
+   "768": "f000768.png",
+   "771": "f000771.png",
+   "774": "f000774.png",
+   "777": "f000777.png",
+   "780": "f000780.png",
+   "783": "f000783.png",
+   "786": "f000786.png",
+   "789": "f000789.png",
+   "792": "f000792.png",
+   "795": "f000795.png",
+   "798": "f000798.png",
+   "801": "f000801.png",
+   "804": "f000804.png",
+   "807": "f000807.png",
+   "810": "f000810.png",
+   "813": "f000813.png",
+   "816": "f000816.png",
+   "819": "f000819.png",
+   "822": "f000822.png",
+   "825": "f000825.png",
+   "828": "f000828.png",
+   "831": "f000831.png",
+   "834": "f000834.png",
+   "837": "f000837.png",
+   "840": "f000840.png",
+   "843": "f000843.png",
+   "846": "f000846.png",
+   "849": "f000849.png",
+   "852": "f000852.png",
+   "853": "f000853.png",
+   "855": "f000855.png",
+   "856": "f000856.png",
+   "857": "f000857.png",
+   "858": "f000858.png",
+   "859": "f000859.png",
+   "860": "f000860.png",
+   "861": "f000861.png",
+   "862": "f000862.png",
+   "863": "f000863.png",
+   "864": "f000864.png",
+   "865": "f000865.png",
+   "866": "f000866.png",
+   "867": "f000867.png",
+   "868": "f000868.png",
+   "869": "f000869.png",
+   "870": "f000870.png",
+   "871": "f000871.png",
+   "872": "f000872.png",
+   "873": "f000873.png",
+   "876": "f000876.png",
+   "879": "f000879.png",
+   "882": "f000882.png",
+   "885": "f000885.png",
+   "888": "f000888.png",
+   "891": "f000891.png",
+   "894": "f000894.png",
+   "897": "f000897.png",
+   "900": "f000900.png",
+   "903": "f000903.png",
+   "906": "f000906.png",
+   "909": "f000909.png",
+   "912": "f000912.png",
+   "915": "f000915.png",
+   "918": "f000918.png",
+   "921": "f000921.png",
+   "924": "f000924.png",
+   "927": "f000927.png",
+   "930": "f000930.png",
+   "933": "f000933.png",
+   "936": "f000936.png",
+   "939": "f000939.png",
+   "942": "f000942.png",
+   "945": "f000945.png",
+   "948": "f000948.png",
+   "951": "f000951.png",
+   "954": "f000954.png",
+   "957": "f000957.png",
+   "960": "f000960.png",
+   "963": "f000963.png",
+   "966": "f000966.png",
+   "969": "f000969.png",
+   "972": "f000972.png",
+   "975": "f000975.png",
+   "976": "f000976.png",
+   "977": "f000977.png",
+   "978": "f000978.png",
+   "979": "f000979.png",
+   "980": "f000980.png",
+   "981": "f000981.png",
+   "982": "f000982.png",
+   "984": "f000984.png",
+   "987": "f000987.png",
+   "990": "f000990.png",
+   "993": "f000993.png",
+   "996": "f000996.png",
+   "999": "f000999.png",
+   "1002": "f001002.png",
+   "1005": "f001005.png",
+   "1008": "f001008.png",
+   "1011": "f001011.png",
+   "1014": "f001014.png",
+   "1017": "f001017.png",
+   "1020": "f001020.png",
+   "1023": "f001023.png",
+   "1026": "f001026.png",
+   "1029": "f001029.png",
+   "1032": "f001032.png",
+   "1035": "f001035.png",
+   "1038": "f001038.png",
+   "1041": "f001041.png",
+   "1044": "f001044.png",
+   "1047": "f001047.png",
+   "1050": "f001050.png",
+   "1053": "f001053.png",
+   "1056": "f001056.png",
+   "1059": "f001059.png",
+   "1062": "f001062.png",
+   "1065": "f001065.png",
+   "1068": "f001068.png",
+   "1071": "f001071.png",
+   "1074": "f001074.png",
+   "1077": "f001077.png",
+   "1080": "f001080.png",
+   "1083": "f001083.png",
+   "1086": "f001086.png",
+   "1089": "f001089.png",
+   "1092": "f001092.png",
+   "1095": "f001095.png",
+   "1098": "f001098.png",
+   "1101": "f001101.png",
+   "1104": "f001104.png",
+   "1107": "f001107.png",
+   "1110": "f001110.png",
+   "1113": "f001113.png",
+   "1116": "f001116.png",
+   "1117": "f001117.png",
+   "1119": "f001119.png",
+   "1122": "f001122.png",
+   "1125": "f001125.png",
+   "1128": "f001128.png",
+   "1131": "f001131.png",
+   "1134": "f001134.png",
+   "1137": "f001137.png",
+   "1140": "f001140.png",
+   "1143": "f001143.png",
+   "1146": "f001146.png",
+   "1149": "f001149.png",
+   "1152": "f001152.png",
+   "1155": "f001155.png",
+   "1158": "f001158.png",
+   "1161": "f001161.png",
+   "1164": "f001164.png",
+   "1167": "f001167.png",
+   "1170": "f001170.png",
+   "1173": "f001173.png",
+   "1176": "f001176.png",
+   "1179": "f001179.png",
+   "1182": "f001182.png",
+   "1185": "f001185.png",
+   "1188": "f001188.png",
+   "1191": "f001191.png",
+   "1194": "f001194.png",
+   "1197": "f001197.png",
+   "1200": "f001200.png",
+   "1203": "f001203.png",
+   "1206": "f001206.png",
+   "1209": "f001209.png",
+   "1212": "f001212.png",
+   "1215": "f001215.png",
+   "1218": "f001218.png",
+   "1221": "f001221.png",
+   "1224": "f001224.png",
+   "1227": "f001227.png",
+   "1230": "f001230.png",
+   "1233": "f001233.png",
+   "1236": "f001236.png",
+   "1239": "f001239.png",
+   "1242": "f001242.png",
+   "1245": "f001245.png",
+   "1248": "f001248.png",
+   "1251": "f001251.png",
+   "1254": "f001254.png",
+   "1257": "f001257.png",
+   "1260": "f001260.png",
+   "1263": "f001263.png",
+   "1266": "f001266.png",
+   "1269": "f001269.png",
+   "1272": "f001272.png",
+   "1275": "f001275.png",
+   "1278": "f001278.png",
+   "1281": "f001281.png",
+   "1284": "f001284.png",
+   "1287": "f001287.png",
+   "1290": "f001290.png",
+   "1293": "f001293.png",
+   "1296": "f001296.png",
+   "1299": "f001299.png",
+   "1302": "f001302.png",
+   "1305": "f001305.png",
+   "1308": "f001308.png",
+   "1311": "f001311.png",
+   "1314": "f001314.png",
+   "1317": "f001317.png",
+   "1320": "f001320.png",
+   "1323": "f001323.png",
+   "1326": "f001326.png",
+   "1329": "f001329.png",
+   "1332": "f001332.png",
+   "1335": "f001335.png",
+   "1338": "f001338.png",
+   "1341": "f001341.png",
+   "1344": "f001344.png",
+   "1345": "f001345.png",
+   "1346": "f001346.png",
+   "1347": "f001347.png",
+   "1348": "f001348.png",
+   "1350": "f001350.png",
+   "1351": "f001351.png",
+   "1352": "f001352.png",
+   "1353": "f001353.png",
+   "1354": "f001354.png",
+   "1355": "f001355.png",
+   "1356": "f001356.png",
+   "1358": "f001358.png",
+   "1359": "f001359.png",
+   "1360": "f001360.png",
+   "1361": "f001361.png",
+   "1362": "f001362.png",
+   "1363": "f001363.png",
+   "1364": "f001364.png",
+   "1365": "f001365.png",
+   "1368": "f001368.png",
+   "1371": "f001371.png",
+   "1374": "f001374.png",
+   "1377": "f001377.png",
+   "1380": "f001380.png",
+   "1383": "f001383.png",
+   "1386": "f001386.png",
+   "1389": "f001389.png",
+   "1392": "f001392.png",
+   "1395": "f001395.png",
+   "1398": "f001398.png",
+   "1401": "f001401.png",
+   "1404": "f001404.png",
+   "1407": "f001407.png",
+   "1410": "f001410.png",
+   "1413": "f001413.png",
+   "1416": "f001416.png",
+   "1419": "f001419.png",
+   "1422": "f001422.png",
+   "1425": "f001425.png",
+   "1428": "f001428.png",
+   "1431": "f001431.png",
+   "1434": "f001434.png",
+   "1437": "f001437.png",
+   "1440": "f001440.png",
+   "1443": "f001443.png",
+   "1446": "f001446.png",
+   "1449": "f001449.png",
+   "1452": "f001452.png",
+   "1455": "f001455.png",
+   "1458": "f001458.png",
+   "1461": "f001461.png",
+   "1464": "f001464.png",
+   "1467": "f001467.png",
+   "1470": "f001470.png",
+   "1473": "f001473.png",
+   "1476": "f001476.png",
+   "1479": "f001479.png",
+   "1482": "f001482.png",
+   "1485": "f001485.png",
+   "1488": "f001488.png",
+   "1491": "f001491.png",
+   "1494": "f001494.png",
+   "1497": "f001497.png",
+   "1500": "f001500.png",
+   "1503": "f001503.png",
+   "1506": "f001506.png",
+   "1509": "f001509.png",
+   "1512": "f001512.png",
+   "1515": "f001515.png",
+   "1518": "f001518.png",
+   "1521": "f001521.png",
+   "1524": "f001524.png",
+   "1527": "f001527.png",
+   "1530": "f001530.png",
+   "1533": "f001533.png",
+   "1536": "f001536.png",
+   "1539": "f001539.png",
+   "1542": "f001542.png",
+   "1545": "f001545.png",
+   "1548": "f001548.png",
+   "1551": "f001551.png",
+   "1554": "f001554.png",
+   "1557": "f001557.png",
+   "1560": "f001560.png",
+   "1563": "f001563.png",
+   "1566": "f001566.png",
+   "1569": "f001569.png",
+   "1572": "f001572.png",
+   "1575": "f001575.png",
+   "1578": "f001578.png",
+   "1581": "f001581.png",
+   "1584": "f001584.png",
+   "1587": "f001587.png",
+   "1590": "f001590.png",
+   "1593": "f001593.png",
+   "1596": "f001596.png",
+   "1599": "f001599.png",
+   "1602": "f001602.png",
+   "1605": "f001605.png",
+   "1608": "f001608.png",
+   "1611": "f001611.png",
+   "1614": "f001614.png",
+   "1617": "f001617.png",
+   "1620": "f001620.png",
+   "1623": "f001623.png",
+   "1626": "f001626.png",
+   "1629": "f001629.png",
+   "1632": "f001632.png",
+   "1635": "f001635.png",
+   "1638": "f001638.png",
+   "1641": "f001641.png",
+   "1644": "f001644.png",
+   "1647": "f001647.png",
+   "1650": "f001650.png",
+   "1653": "f001653.png",
+   "1656": "f001656.png",
+   "1659": "f001659.png",
+   "1662": "f001662.png",
+   "1665": "f001665.png",
+   "1668": "f001668.png",
+   "1671": "f001671.png",
+   "1674": "f001674.png",
+   "1677": "f001677.png",
+   "1680": "f001680.png",
+   "1683": "f001683.png",
+   "1686": "f001686.png",
+   "1689": "f001689.png",
+   "1692": "f001692.png",
+   "1695": "f001695.png",
+   "1698": "f001698.png",
+   "1701": "f001701.png",
+   "1704": "f001704.png",
+   "1707": "f001707.png",
+   "1710": "f001710.png",
+   "1713": "f001713.png",
+   "1716": "f001716.png",
+   "1719": "f001719.png",
+   "1722": "f001722.png",
+   "1725": "f001725.png",
+   "1728": "f001728.png",
+   "1731": "f001731.png",
+   "1734": "f001734.png",
+   "1737": "f001737.png",
+   "1740": "f001740.png",
+   "1743": "f001743.png",
+   "1746": "f001746.png",
+   "1749": "f001749.png",
+   "1752": "f001752.png",
+   "1755": "f001755.png",
+   "1758": "f001758.png",
+   "1761": "f001761.png",
+   "1764": "f001764.png",
+   "1767": "f001767.png",
+   "1770": "f001770.png",
+   "1773": "f001773.png",
+   "1774": "f001774.png",
+   "1776": "f001776.png",
+   "1779": "f001779.png",
+   "1782": "f001782.png",
+   "1785": "f001785.png",
+   "1788": "f001788.png",
+   "1791": "f001791.png",
+   "1794": "f001794.png",
+   "1797": "f001797.png",
+   "1800": "f001800.png",
+   "1803": "f001803.png",
+   "1806": "f001806.png",
+   "1809": "f001809.png",
+   "1812": "f001812.png",
+   "1815": "f001815.png",
+   "1818": "f001818.png",
+   "1821": "f001821.png",
+   "1824": "f001824.png",
+   "1827": "f001827.png",
+   "1830": "f001830.png",
+   "1833": "f001833.png",
+   "1836": "f001836.png",
+   "1839": "f001839.png",
+   "1842": "f001842.png",
+   "1845": "f001845.png",
+   "1848": "f001848.png",
+   "1851": "f001851.png",
+   "1854": "f001854.png",
+   "1857": "f001857.png",
+   "1860": "f001860.png",
+   "1863": "f001863.png",
+   "1866": "f001866.png",
+   "1869": "f001869.png",
+   "1872": "f001872.png",
+   "1875": "f001875.png",
+   "1878": "f001878.png",
+   "1881": "f001881.png",
+   "1884": "f001884.png",
+   "1887": "f001887.png",
+   "1890": "f001890.png",
+   "1893": "f001893.png",
+   "1896": "f001896.png",
+   "1899": "f001899.png",
+   "1902": "f001902.png",
+   "1905": "f001905.png",
+   "1908": "f001908.png",
+   "1911": "f001911.png",
+   "1914": "f001914.png",
+   "1917": "f001917.png",
+   "1920": "f001920.png",
+   "1923": "f001923.png",
+   "1926": "f001926.png",
+   "1929": "f001929.png",
+   "1932": "f001932.png",
+   "1935": "f001935.png",
+   "1936": "f001936.png",
+   "1937": "f001937.png",
+   "1938": "f001938.png",
+   "1941": "f001941.png",
+   "1944": "f001944.png",
+   "1947": "f001947.png",
+   "1950": "f001950.png",
+   "1953": "f001953.png",
+   "1956": "f001956.png",
+   "1959": "f001959.png",
+   "1962": "f001962.png",
+   "1965": "f001965.png",
+   "1968": "f001968.png",
+   "1971": "f001971.png",
+   "1974": "f001974.png",
+   "1977": "f001977.png",
+   "1980": "f001980.png",
+   "1983": "f001983.png",
+   "1986": "f001986.png",
+   "1989": "f001989.png",
+   "1992": "f001992.png",
+   "1995": "f001995.png",
+   "1998": "f001998.png",
+   "2001": "f002001.png",
+   "2004": "f002004.png",
+   "2007": "f002007.png",
+   "2010": "f002010.png",
+   "2013": "f002013.png",
+   "2016": "f002016.png",
+   "2019": "f002019.png",
+   "2022": "f002022.png",
+   "2025": "f002025.png",
+   "2028": "f002028.png",
+   "2031": "f002031.png",
+   "2034": "f002034.png",
+   "2037": "f002037.png",
+   "2040": "f002040.png",
+   "2043": "f002043.png",
+   "2046": "f002046.png",
+   "2049": "f002049.png",
+   "2052": "f002052.png",
+   "2055": "f002055.png",
+   "2058": "f002058.png",
+   "2061": "f002061.png",
+   "2064": "f002064.png",
+   "2067": "f002067.png",
+   "2070": "f002070.png",
+   "2073": "f002073.png",
+   "2076": "f002076.png",
+   "2079": "f002079.png",
+   "2082": "f002082.png",
+   "2085": "f002085.png",
+   "2088": "f002088.png",
+   "2091": "f002091.png",
+   "2094": "f002094.png",
+   "2097": "f002097.png",
+   "2100": "f002100.png",
+   "2103": "f002103.png",
+   "2106": "f002106.png",
+   "2109": "f002109.png",
+   "2112": "f002112.png",
+   "2115": "f002115.png",
+   "2118": "f002118.png",
+   "2121": "f002121.png",
+   "2124": "f002124.png",
+   "2127": "f002127.png",
+   "2130": "f002130.png",
+   "2133": "f002133.png",
+   "2136": "f002136.png",
+   "2139": "f002139.png",
+   "2142": "f002142.png",
+   "2145": "f002145.png",
+   "2148": "f002148.png",
+   "2151": "f002151.png",
+   "2154": "f002154.png",
+   "2157": "f002157.png",
+   "2160": "f002160.png",
+   "2163": "f002163.png",
+   "2166": "f002166.png",
+   "2169": "f002169.png",
+   "2172": "f002172.png",
+   "2175": "f002175.png",
+   "2178": "f002178.png",
+   "2181": "f002181.png",
+   "2184": "f002184.png",
+   "2187": "f002187.png",
+   "2190": "f002190.png",
+   "2193": "f002193.png",
+   "2196": "f002196.png",
+   "2199": "f002199.png",
+   "2202": "f002202.png",
+   "2205": "f002205.png",
+   "2208": "f002208.png",
+   "2211": "f002211.png",
+   "2214": "f002214.png",
+   "2217": "f002217.png",
+   "2220": "f002220.png",
+   "2223": "f002223.png",
+   "2226": "f002226.png",
+   "2229": "f002229.png",
+   "2232": "f002232.png",
+   "2235": "f002235.png",
+   "2238": "f002238.png",
+   "2241": "f002241.png",
+   "2244": "f002244.png",
+   "2247": "f002247.png",
+   "2250": "f002250.png",
+   "2253": "f002253.png",
+   "2256": "f002256.png",
+   "2259": "f002259.png",
+   "2262": "f002262.png",
+   "2265": "f002265.png",
+   "2268": "f002268.png",
+   "2271": "f002271.png",
+   "2274": "f002274.png",
+   "2277": "f002277.png",
+   "2280": "f002280.png",
+   "2283": "f002283.png",
+   "2284": "f002284.png",
+   "2286": "f002286.png",
+   "2289": "f002289.png",
+   "2292": "f002292.png",
+   "2295": "f002295.png",
+   "2298": "f002298.png",
+   "2301": "f002301.png",
+   "2304": "f002304.png",
+   "2306": "f002306.png",
+   "2307": "f002307.png",
+   "2310": "f002310.png",
+   "2313": "f002313.png",
+   "2316": "f002316.png",
+   "2319": "f002319.png",
+   "2322": "f002322.png",
+   "2325": "f002325.png",
+   "2328": "f002328.png",
+   "2331": "f002331.png",
+   "2334": "f002334.png",
+   "2337": "f002337.png",
+   "2340": "f002340.png",
+   "2343": "f002343.png",
+   "2346": "f002346.png",
+   "2349": "f002349.png",
+   "2352": "f002352.png",
+   "2355": "f002355.png",
+   "2358": "f002358.png",
+   "2361": "f002361.png",
+   "2364": "f002364.png",
+   "2367": "f002367.png",
+   "2370": "f002370.png",
+   "2373": "f002373.png",
+   "2376": "f002376.png",
+   "2379": "f002379.png",
+   "2382": "f002382.png",
+   "2385": "f002385.png",
+   "2388": "f002388.png",
+   "2391": "f002391.png",
+   "2394": "f002394.png"
+  },
+  "created": "2026-12-01T23:43:49",
+  "scene_calls": [
+   [
+    214,
+    "CinematicBegin"
+   ],
+   [
+    215,
+    "CinematicWeather"
+   ],
+   [
+    215,
+    "CinematicTint"
+   ],
+   [
+    289,
+    "CinematicPan"
+   ],
+   [
+    386,
+    "CinematicPlace"
+   ],
+   [
+    386,
+    "CinematicPlace"
+   ],
+   [
+    386,
+    "CinematicPlace"
+   ],
+   [
+    387,
+    "CinematicShadow"
+   ],
+   [
+    387,
+    "CinematicFlash"
+   ],
+   [
+    397,
+    "CinematicTint"
+   ],
+   [
+    473,
+    "CinematicShadow"
+   ],
+   [
+    474,
+    "CinematicFlash"
+   ],
+   [
+    484,
+    "CinematicTint"
+   ],
+   [
+    560,
+    "CinematicShadow"
+   ],
+   [
+    561,
+    "CinematicFlash"
+   ],
+   [
+    571,
+    "CinematicTint"
+   ],
+   [
+    851,
+    "CinematicFlash"
+   ],
+   [
+    871,
+    "CinematicPan"
+   ],
+   [
+    969,
+    "CinematicRestoreNow"
+   ],
+   [
+    974,
+    "CinematicTint"
+   ],
+   [
+    1122,
+    "CinematicPan"
+   ],
+   [
+    1186,
+    "CinematicPlace"
+   ],
+   [
+    1186,
+    "CinematicShadow"
+   ],
+   [
+    1344,
+    "CinematicFlash"
+   ],
+   [
+    1364,
+    "CinematicUnshadow"
+   ],
+   [
+    1364,
+    "CinematicWeather"
+   ],
+   [
+    1364,
+    "CinematicRestoreNow"
+   ],
+   [
+    1703,
+    "CinematicPan"
+   ],
+   [
+    2291,
+    "CinematicEnd"
+   ],
+   [
+    2305,
+    "CinematicEnd"
+   ]
+  ],
+  "script_labels": [
+   [
+    9,
+    "ShamoutiShrineLawrenceCallback"
+   ],
+   [
+    9,
+    "ShamoutiShrineLawrenceCallback.Done"
+   ],
+   [
+    155,
+    "ShamoutiShrineLawrenceCallback"
+   ],
+   [
+    155,
+    "ShamoutiShrineLawrenceCallback.Hide"
+   ],
+   [
+    214,
+    "ShamoutiShrineKeeper"
+   ],
+   [
+    214,
+    "ShamoutiShrineKeeper.Check"
+   ],
+   [
+    214,
+    "ShamoutiCheckBeacons"
+   ],
+   [
+    214,
+    "ShamoutiShrineKeeper.Check"
+   ],
+   [
+    214,
+    "ShamoutiRestoreBeacons"
+   ],
+   [
+    228,
+    "Script_earthquake.script"
+   ],
+   [
+    289,
+    "ShamoutiRestoreBeacons"
+   ],
+   [
+    624,
+    "Script_earthquake.script"
+   ],
+   [
+    657,
+    "ShamoutiRestoreBeacons"
+   ],
+   [
+    1187,
+    "Script_earthquake.script"
+   ],
+   [
+    1235,
+    "ShamoutiRestoreBeacons"
+   ],
+   [
+    1936,
+    "ShamoutiGiveSilverWing"
+   ],
+   [
+    1936,
+    "GiveKeyItemScript"
+   ],
+   [
+    2141,
+    "ShamoutiGiveSilverWing"
+   ],
+   [
+    2283,
+    "ShamoutiRestoreBeacons"
+   ]
+  ],
+  "staging": {
+   "tier": "interaction",
+   "trigger": {
+    "kind": "interaction",
+    "source": "object",
+    "map": "ShamoutiShrineRuins",
+    "x": 10,
+    "y": 17,
+    "sprite": "SPRITE_GRAMPS",
+    "hide": "-1",
+    "index": 2
+   },
+   "chain": [
+    "ShamoutiShrineKeeper",
+    "ShamoutiRestoreBeacons"
+   ],
+   "conditions": [
+    [
+     "event",
+     "EVENT_GOT_MYSTICTICKET_FROM_RED",
+     true
+    ],
+    [
+     "event",
+     "EVENT_RESTORED_SHAMOUTI_BEACONS",
+     false
+    ],
+    [
+     "event",
+     "EVENT_HEARD_SHAMOUTI_BEACONS",
+     true
+    ],
+    [
+     "event",
+     "EVENT_TUNED_FIRE_BEACON",
+     true
+    ],
+    [
+     "event",
+     "EVENT_TUNED_ICE_BEACON",
+     true
+    ],
+    [
+     "event",
+     "EVENT_TUNED_LIGHTNING_BEACON",
+     true
+    ],
+    [
+     "event",
+     "EVENT_BEAT_LAWRENCE",
+     true
+    ]
+   ],
+   "unresolved": [],
+   "expected_objects": {
+    "SHAMOUTISHRINERUINS_ARTICUNO": "SPRITE_MON_ICON",
+    "SHAMOUTISHRINERUINS_MOLTRES": "SPRITE_MON_ICON",
+    "SHAMOUTISHRINERUINS_ZAPDOS": "SPRITE_MON_ICON",
+    "SHAMOUTISHRINERUINS_LUGIA": "SPRITE_BIG_LUGIA"
+   },
+   "status": "validated",
+   "checks": [
+    {
+     "check": "entered",
+     "ok": true,
+     "detail": "script labels seen: ShamoutiShrineKeeper, ShamoutiShrineKeeper.Check, ShamoutiCheckBeacons, ShamoutiRestoreBeacons, Script_earthquake.script, ShamoutiGiveSilverWing, GiveKeyItemScript"
+    },
+    {
+     "check": "target-label",
+     "ok": true,
+     "detail": "ShamoutiRestoreBeacons ran"
+    },
+    {
+     "check": "scene-commands",
+     "ok": true,
+     "detail": "ran: scene_begin, scene_weather, scene_tint, scene_pan, scene_place, scene_shadow, scene_flash, scene_pan_back, scene_restore, scene_unshadow, scene_end"
+    },
+    {
+     "check": "completed",
+     "ok": true,
+     "detail": "the script ended before the capture ended"
+    },
+    {
+     "check": "expected-actors",
+     "ok": true,
+     "detail": "all drawn at some frame"
+    },
+    {
+     "check": "no-battle",
+     "ok": true,
+     "detail": "none"
+    },
+    {
+     "check": "prerequisites",
+     "ok": true,
+     "detail": "all conditions found in the chain were staged"
+    }
+   ],
+   "problems": []
+  }
+ },
+ "metrics": {
+  "frames": 2187,
+  "max_sprites": 40,
+  "max_per_line": 9,
+  "lag_frames": 0,
+  "lag_percent": 0.0
+ },
+ "findings": [
+  {
+   "id": "F01",
+   "kind": "player-not-visible",
+   "frames": [
+    290,
+    985
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "player hidden/not drawn for 696 frames; the camera moved during it (99 scroll positions), so clipping is possible",
+   "evidence": [
+    290,
+    637,
+    985
+   ],
+   "status": "detector output, unreviewed",
+   "facing_before": 4,
+   "facing_after": 4,
+   "tile_before": [
+    10,
+    18
+   ],
+   "tile_after": [
+    10,
+    18
+   ],
+   "level": "candidate",
+   "explained": "the script text contains `scene_pan`: probably by design, verify the intent"
+  },
+  {
+   "id": "F02",
+   "kind": "player-not-visible",
+   "frames": [
+    1123,
+    1772
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "player hidden/not drawn for 650 frames; the camera moved during it (66 scroll positions), so clipping is possible",
+   "evidence": [
+    1123,
+    1447,
+    1772
+   ],
+   "status": "detector output, unreviewed",
+   "facing_before": 4,
+   "facing_after": 4,
+   "tile_before": [
+    10,
+    18
+   ],
+   "tile_after": [
+    10,
+    18
+   ],
+   "level": "candidate",
+   "explained": "the script text contains `scene_pan`: probably by design, verify the intent"
+  },
+  {
+   "id": "F03",
+   "kind": "actor-entrance",
+   "frames": [
+    211,
+    211
+   ],
+   "script": null,
+   "detail": "MELODY first appears in place at (14,14), 4 tiles from the player",
+   "evidence": [
+    211
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_MELODY",
+   "level": "context"
+  },
+  {
+   "id": "F04",
+   "kind": "actor-entrance",
+   "frames": [
+    474,
+    474
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "MON_ICON first appears in place at (13,14), 3 tiles from the player",
+   "evidence": [
+    474
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_MON_ICON",
+   "level": "context"
+  },
+  {
+   "id": "F05",
+   "kind": "actor-entrance",
+   "frames": [
+    626,
+    626
+   ],
+   "script": "Script_earthquake.script",
+   "detail": "MON_ICON first appears in place at (7,14), 3 tiles from the player",
+   "evidence": [
+    626
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_MON_ICON",
+   "level": "context"
+  },
+  {
+   "id": "F06",
+   "kind": "actor-entrance",
+   "frames": [
+    626,
+    626
+   ],
+   "script": "Script_earthquake.script",
+   "detail": "MON_ICON first appears in place at (10,13), 2 tiles from the player",
+   "evidence": [
+    626
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_MON_ICON",
+   "level": "context"
+  },
+  {
+   "id": "F07",
+   "kind": "actor-exit",
+   "frames": [
+    657,
+    658
+   ],
+   "script": "Script_earthquake.script",
+   "detail": "GRAMPS was last seen at (10,17) and vanishes in place",
+   "evidence": [
+    657,
+    658
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_GRAMPS",
+   "level": "context"
+  },
+  {
+   "id": "F08",
+   "kind": "actor-exit",
+   "frames": [
+    871,
+    872
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "MON_ICON was last seen at (13,14) and vanishes in place",
+   "evidence": [
+    871,
+    872
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_MON_ICON",
+   "level": "context"
+  },
+  {
+   "id": "F09",
+   "kind": "actor-exit",
+   "frames": [
+    871,
+    872
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "MON_ICON was last seen at (7,14) and vanishes in place",
+   "evidence": [
+    871,
+    872
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_MON_ICON",
+   "level": "context"
+  },
+  {
+   "id": "F10",
+   "kind": "actor-exit",
+   "frames": [
+    871,
+    872
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "MON_ICON was last seen at (10,13) and vanishes in place",
+   "evidence": [
+    871,
+    872
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_MON_ICON",
+   "level": "context"
+  },
+  {
+   "id": "F11",
+   "kind": "actor-entrance",
+   "frames": [
+    1188,
+    1188
+   ],
+   "script": "Script_earthquake.script",
+   "detail": "BIG_LUGIA first appears in place at (9,13), 3 tiles from the player",
+   "evidence": [
+    1188
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_BIG_LUGIA",
+   "level": "context"
+  },
+  {
+   "id": "F12",
+   "kind": "actor-exit",
+   "frames": [
+    1703,
+    1704
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "BIG_LUGIA was last seen at (9,13) and vanishes in place",
+   "evidence": [
+    1703,
+    1704
+   ],
+   "status": "detector output, unreviewed",
+   "actor": "SPRITE_BIG_LUGIA",
+   "level": "context"
+  },
+  {
+   "id": "F13",
+   "kind": "screen-flash",
+   "frames": [
+    389,
+    393
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "brightness 85 to a peak of 248 over 5 frames",
+   "evidence": [
+    389,
+    391,
+    393
+   ],
+   "status": "detector output, unreviewed",
+   "before": 84.6,
+   "peak": 248.0,
+   "level": "candidate",
+   "explained": "the script text contains `scene_tint`: probably by design, verify the intent"
+  },
+  {
+   "id": "F14",
+   "kind": "screen-flash",
+   "frames": [
+    476,
+    480
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "brightness 84 to a peak of 248 over 5 frames",
+   "evidence": [
+    476,
+    478,
+    480
+   ],
+   "status": "detector output, unreviewed",
+   "before": 84.1,
+   "peak": 248.0,
+   "level": "candidate",
+   "explained": "the script text contains `scene_tint`: probably by design, verify the intent"
+  },
+  {
+   "id": "F15",
+   "kind": "screen-flash",
+   "frames": [
+    563,
+    567
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "brightness 84 to a peak of 248 over 5 frames",
+   "evidence": [
+    563,
+    565,
+    567
+   ],
+   "status": "detector output, unreviewed",
+   "before": 84.1,
+   "peak": 248.0,
+   "level": "candidate",
+   "explained": "the script text contains `scene_tint`: probably by design, verify the intent"
+  },
+  {
+   "id": "F16",
+   "kind": "screen-flash",
+   "frames": [
+    853,
+    867
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "brightness 83 to a peak of 248 over 15 frames",
+   "evidence": [
+    853,
+    860,
+    867
+   ],
+   "status": "detector output, unreviewed",
+   "before": 83.3,
+   "peak": 248.0,
+   "level": "candidate",
+   "explained": "the script text contains `scene_tint`: probably by design, verify the intent"
+  },
+  {
+   "id": "F17",
+   "kind": "screen-flash",
+   "frames": [
+    1346,
+    1360
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "brightness 118 to a peak of 248 over 15 frames",
+   "evidence": [
+    1346,
+    1353,
+    1360
+   ],
+   "status": "detector output, unreviewed",
+   "before": 118.2,
+   "peak": 248.0,
+   "level": "candidate",
+   "explained": "the script text contains `scene_tint`: probably by design, verify the intent"
+  },
+  {
+   "id": "F18",
+   "kind": "follower-absent",
+   "frames": [
+    322,
+    2396
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "follower hidden/missing/not drawn for 2075 frames after the player had walked; the player moved",
+   "evidence": [
+    322,
+    1359,
+    2396
+   ],
+   "status": "detector output, unreviewed",
+   "moved": true,
+   "map_changed": false,
+   "level": "candidate"
+  },
+  {
+   "id": "F19",
+   "kind": "sprite-drawn-white",
+   "frames": [
+    388,
+    391
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "sprites GRAMPS, MELODY drawn with an almost white palette for 4 frames (palette mean 31 of 31)",
+   "evidence": [
+    388,
+    389,
+    391
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate",
+   "explained": "the script text contains `scene_flash`: probably by design, verify the intent"
+  },
+  {
+   "id": "F20",
+   "kind": "sprite-drawn-white",
+   "frames": [
+    475,
+    478
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "sprites GRAMPS, MELODY, MON_ICON drawn with an almost white palette for 4 frames (palette mean 31 of 31)",
+   "evidence": [
+    475,
+    476,
+    478
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate",
+   "explained": "the script text contains `scene_flash`: probably by design, verify the intent"
+  },
+  {
+   "id": "F21",
+   "kind": "sprite-drawn-white",
+   "frames": [
+    562,
+    565
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "sprites GRAMPS, MELODY, MON_ICON drawn with an almost white palette for 4 frames (palette mean 31 of 31)",
+   "evidence": [
+    562,
+    563,
+    565
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate",
+   "explained": "the script text contains `scene_flash`: probably by design, verify the intent"
+  },
+  {
+   "id": "F22",
+   "kind": "sprite-drawn-white",
+   "frames": [
+    852,
+    855
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "sprites GRAMPS, MELODY, MON_ICON drawn with an almost white palette for 4 frames (palette mean 31 of 31)",
+   "evidence": [
+    852,
+    853,
+    855
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate",
+   "explained": "the script text contains `scene_flash`: probably by design, verify the intent"
+  },
+  {
+   "id": "F23",
+   "kind": "sprite-drawn-white",
+   "frames": [
+    862,
+    865
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "sprites GRAMPS, MELODY, MON_ICON drawn with an almost white palette for 4 frames (palette mean 31 of 31)",
+   "evidence": [
+    862,
+    863,
+    865
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate",
+   "explained": "the script text contains `scene_flash`: probably by design, verify the intent"
+  },
+  {
+   "id": "F24",
+   "kind": "sprite-drawn-white",
+   "frames": [
+    1345,
+    1348
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "sprites BIG_LUGIA, GRAMPS, MELODY drawn with an almost white palette for 4 frames (palette mean 31 of 31)",
+   "evidence": [
+    1345,
+    1346,
+    1348
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate",
+   "explained": "the script text contains `scene_flash`: probably by design, verify the intent"
+  },
+  {
+   "id": "F25",
+   "kind": "sprite-drawn-white",
+   "frames": [
+    1355,
+    1358
+   ],
+   "script": "ShamoutiRestoreBeacons",
+   "detail": "sprites BIG_LUGIA, GRAMPS, MELODY drawn with an almost white palette for 4 frames (palette mean 31 of 31)",
+   "evidence": [
+    1355,
+    1356,
+    1358
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate",
+   "explained": "the script text contains `scene_flash`: probably by design, verify the intent"
+  },
+  {
+   "id": "F26",
+   "kind": "follower-on-player",
+   "frames": [
+    229,
+    289
+   ],
+   "script": "Script_earthquake.script",
+   "detail": "follower drawn on the player's own tile for 61 frames, both visible",
+   "evidence": [
+    229,
+    259,
+    289
+   ],
+   "status": "detector output, unreviewed",
+   "level": "candidate"
+  }
+ ],
+ "beats": [
+  {
+   "kind": "mark",
+   "label": "beside the object",
+   "start": 210
+  },
+  {
+   "kind": "mark",
+   "label": "interaction with ShamoutiRestoreBeacons",
+   "start": 210
+  },
+  {
+   "kind": "script",
+   "label": "ShamoutiRestoreBeacons",
+   "start": 215
+  },
+  {
+   "kind": "script",
+   "label": "Script_earthquake.script",
+   "start": 229
+  },
+  {
+   "kind": "script",
+   "label": "ShamoutiRestoreBeacons",
+   "start": 290
+  },
+  {
+   "kind": "script",
+   "label": "Script_earthquake.script",
+   "start": 625
+  },
+  {
+   "kind": "script",
+   "label": "ShamoutiRestoreBeacons",
+   "start": 658
+  },
+  {
+   "kind": "script",
+   "label": "Script_earthquake.script",
+   "start": 1188
+  },
+  {
+   "kind": "script",
+   "label": "ShamoutiRestoreBeacons",
+   "start": 1236
+  },
+  {
+   "kind": "script",
+   "label": "GiveKeyItemScript",
+   "start": 1937
+  },
+  {
+   "kind": "script",
+   "label": "ShamoutiGiveSilverWing",
+   "start": 2142
+  },
+  {
+   "kind": "script",
+   "label": "ShamoutiRestoreBeacons",
+   "start": 2284
+  },
+  {
+   "kind": "mark",
+   "label": "script ended",
+   "start": 2306
+  }
+ ],
+ "ledger": [
+  {
+   "ledger": "L79",
+   "status": "not seen in this run (artistic feedback: judged by the owner, not detected)",
+   "findings": [],
+   "source_supported": true
+  }
+ ],
+ "source": [
+  {
+   "file": "maps/ShamoutiShrineRuins.asm",
+   "line": 297,
+   "text": "ShamoutiRestoreBeacons:\n\tsetevent EVENT_RESTORED_SHAMOUTI_BEACONS\n\t; (a story scene: the storm at its height, the three guardians in the\n\t; lightning, Melody's song, Lugia rising from the dark, and the sky\n\t; clearing as the storm ends)\n\tscene_begin\n\tmusicfadeout MUSIC_NONE, 8\n\tscene_weather OW_WEATHER_THUNDERSTORM\n\tscene_tint TINT_DARK\n\tplaysound SFX_THUNDER_OW\n\tearthquake 30\n\t; the camera rises into the storm: three shapes in the lightning\n\tscene_pan UP, 3\n\tplaymusic MUSIC_SUMMONING_DANCE_HGSS\n\tscene_place SHAMOUTISHRINERUINS_ARTICUNO, -3, -1\n\tscene_place SHAMOUTISHRINERUINS_ZAPDOS, 0, -2\n\tscene_place SHAMOUTISHRINERUINS_MOLTRES, 3, -1\n\tappear SHAMOUTISHRINERUINS_ARTICUNO\n\tscene_shadow SHAMOUTISHRINERUINS_ARTICUNO\n\tplaysound SFX_THUNDER_OW\n\tscene_flash 1\n\tscene_tint TINT_DARK ; (a flash comes back to the scene's own light)\n\tcry ARTICUNO\n\twaitsfx\n\tappear SHAMOUTISHRINERUINS_MOLTRES\n\tscene_shadow SHAMOUTISHRINERUINS_MOLTRES\n\tplaysound SFX_THUNDER_OW\n\tscene_flash 1\n\tscene_tint TINT_DARK\n\tcry MOLTRES\n\twaitsfx\n\tappear SHAMOUTISHRINERUINS_ZAPDOS\n\tscene_shadow SHAMOUTISHRINERUINS_ZAPDOS\n\tplaysound SFX_THUNDER_OW\n\tscene_flash 1\n\tscene_tint TINT_DARK\n\tcry ZAPDOS\n\twaitsfx\n\tearthquake 16\n\tshowtext .Guardians\n\tplaysound SFX_THUNDER_OW\n\tscene_flash 2\n\tdisappear SHAMOUTISHRINERUINS_ARTICUNO\n\tdisappear SHAMOUTISHRINERUINS_ZAPDOS\n\tdisappear SHAMOUTISHRINERUINS_MOLTRES\n\tscene_pan_back UP, 3\n\t; Melody's song carries out where the lights meet\n\tplaymusic MUSIC_LUGIAS_SONG_2000\n\tscene_restore\n\tscene_tint TINT_BLUE\n\tshowtext .Song\n\t; and the guardian of the sea rises: the camera goes up to meet it\n\tscene_pan UP, 2\n\tscene_place SHAMOUTISHRINERUINS_LUGIA, -1, -3\n\tappear SHAMOUTISHRINERUINS_LUGIA\n\tscene_shadow SHAMOUTISHRINERUINS_LUGIA\n\tearthquake 24\n\tcry LUGIA\n\twaitsfx\n\tplaysound SFX_THUNDER_OW\n\tscene_flash 2\n\tscene_unshadow SHAMOUTISHRINERUINS_LUGIA\n\tscene_weather OW_WEATHER_NONE ; (the storm breaks)\n\tscene_restore\n\tshowtext .Lugia\n\tcry LUGIA\n\twaitsfx\n\tpause 30\n\tdisappear SHAMOUTISHRINERUINS_LUGIA\n\tscene_pan_back UP, 2\n\tshowtext .Calm\n\topentext\n\tscall ShamoutiGiveSilverWing\n\tclosetext\n\tscene_end ; (the map's music back, and its own weather: the storm is over)\n\tend\n\n.Guardians:\n\ttext \"Three shapes wheel\"\n\tline \"through the storm,\"\n\tcont \"fire, ice and\"\n\tcont \"lightning.\"\n\tpara \"The sea itself\"\n\tline \"seems to answer.\"\n\tdone\n\n.Lugia:\n\ttext \"Lugia! The guard-\"\n\tline \"ian of the sea\"\n\tcont \"rises between the\"\n\tcont \"lights.\"\n\tpara \"The three calm as\"\n\tline \"it sings.\"\n\tdone\n\n.Song:\n\ttext \"Melody's song\"\n\tline \"carries out where\"\n\tcont \"the lights meet.\"\n\tpara \"Something huge\"\n\tline \"passes underneath.\"\n\tdone\n.Calm:\n\ttext \"The waves settle.\"\n\tpara \"A ferry sounds its\"\n\tline \"horn beyond the\"\n\tcont \"reef, then turns\"\n\tcont \"toward the lights.\"\n\tdone\n\nShamoutiShrineRuinsGrampsText:\n\ttext \"This shrine was\"\n\tline \"magnificent when\"\n\tcont \"I was a child.\"\n\n\tpara \"But alas, it was\"\n\tline \"wrecked by a storm\"\n\tcont \"many years ago.\"\n\n\tpara \"The storm threat-\"\n\tline \"ened the entire\"\n\tcont \"island, but we\"\n\n\tpara \"were protected by\"\n\tline \"the Guardian of\"\n\tcont \"the Seas.\"\n\n\tpara \"Every year, I give\"\n\tline \"thanks in honor\"\n\n\tpara \"of the great\"\n\tline \"#mon who kept\"\n\tcont \"us safe.\"\n\tdone\n\nShamoutiShrineRuinsLadyText:\n\ttext \"I simply had to\"\n\tline \"stop at Shamouti\"\n\n\tpara \"Island on my\"\n\tline \"world tour.\"\n\n\tpara \"Apparently there's\"\n\tline \"a talking #mon\"\n\tcont \"here somewhere.\"\n\tdone\n",
+   "why": "the scene script",
+   "found": true
+  }
+ ],
+ "notes": [],
+ "artistic": {
+  "frames": [
+   210,
+   2396
+  ],
+  "seconds": 36.61,
+  "pacing": {
+   "beats": [
+    {
+     "label": "beside the object",
+     "kind": "mark",
+     "start": 210,
+     "seconds": null
+    },
+    {
+     "label": "interaction with ShamoutiRestoreBeacons",
+     "kind": "mark",
+     "start": 210,
+     "seconds": null
+    },
+    {
+     "label": "ShamoutiRestoreBeacons",
+     "kind": "script",
+     "start": 215,
+     "seconds": null
+    },
+    {
+     "label": "Script_earthquake.script",
+     "kind": "script",
+     "start": 229,
+     "seconds": null
+    },
+    {
+     "label": "ShamoutiRestoreBeacons",
+     "kind": "script",
+     "start": 290,
+     "seconds": null
+    },
+    {
+     "label": "Script_earthquake.script",
+     "kind": "script",
+     "start": 625,
+     "seconds": null
+    },
+    {
+     "label": "ShamoutiRestoreBeacons",
+     "kind": "script",
+     "start": 658,
+     "seconds": null
+    },
+    {
+     "label": "Script_earthquake.script",
+     "kind": "script",
+     "start": 1188,
+     "seconds": null
+    },
+    {
+     "label": "ShamoutiRestoreBeacons",
+     "kind": "script",
+     "start": 1236,
+     "seconds": null
+    },
+    {
+     "label": "GiveKeyItemScript",
+     "kind": "script",
+     "start": 1937,
+     "seconds": null
+    },
+    {
+     "label": "ShamoutiGiveSilverWing",
+     "kind": "script",
+     "start": 2142,
+     "seconds": null
+    },
+    {
+     "label": "ShamoutiRestoreBeacons",
+     "kind": "script",
+     "start": 2284,
+     "seconds": null
+    },
+    {
+     "label": "script ended",
+     "kind": "mark",
+     "start": 2306,
+     "seconds": null
+    }
+   ],
+   "still_spans": [],
+   "text_box_open_seconds": 0.0,
+   "moving_seconds": 12.87,
+   "player_input_presses": 116,
+   "needs_a_person": "whether a still span is a held beat or dead air; whether the pace suits the music"
+  },
+  "atmosphere": {
+   "brightness": {
+    "min": 83,
+    "max": 248,
+    "start": 170,
+    "end": 169
+   },
+   "palette_changes": 92,
+   "first_palette_changes": [
+    216,
+    218,
+    219,
+    220,
+    221,
+    222,
+    223,
+    224
+   ],
+   "fades": [
+    {
+     "frames": [
+      392,
+      406
+     ],
+     "seconds": 0.23,
+     "direction": "down",
+     "lum": [
+      248,
+      84
+     ]
+    },
+    {
+     "frames": [
+      479,
+      493
+     ],
+     "seconds": 0.23,
+     "direction": "down",
+     "lum": [
+      248,
+      84
+     ]
+    },
+    {
+     "frames": [
+      566,
+      580
+     ],
+     "seconds": 0.23,
+     "direction": "down",
+     "lum": [
+      248,
+      84
+     ]
+    },
+    {
+     "frames": [
+      975,
+      983
+     ],
+     "seconds": 0.13,
+     "direction": "down",
+     "lum": [
+      172,
+      119
+     ]
+    }
+   ],
+   "abrupt_brightness_steps": [
+    389,
+    476,
+    563,
+    662,
+    846,
+    853,
+    863,
+    987,
+    1117,
+    1346,
+    1356,
+    1774
+   ],
+   "music_changes": [
+    {
+     "frame": 210,
+     "music": 148
+    },
+    {
+     "frame": 212,
+     "music": 8
+    },
+    {
+     "frame": 229,
+     "music": 37
+    },
+    {
+     "frame": 284,
+     "music": 0
+    },
+    {
+     "frame": 387,
+     "music": 165
+    },
+    {
+     "frame": 388,
+     "music": 37
+    },
+    {
+     "frame": 406,
+     "music": 9
+    },
+    {
+     "frame": 475,
+     "music": 37
+    },
+    {
+     "frame": 493,
+     "music": 9
+    },
+    {
+     "frame": 562,
+     "music": 37
+    },
+    {
+     "frame": 580,
+     "music": 24
+    },
+    {
+     "frame": 718,
+     "music": 8
+    },
+    {
+     "frame": 852,
+     "music": 37
+    },
+    {
+     "frame": 970,
+     "music": 163
+    },
+    {
+     "frame": 1024,
+     "music": 8
+    },
+    {
+     "frame": 1236,
+     "music": 58
+    },
+    {
+     "frame": 1345,
+     "music": 37
+    },
+    {
+     "frame": 1420,
+     "music": 8
+    },
+    {
+     "frame": 1535,
+     "music": 58
+    },
+    {
+     "frame": 1798,
+     "music": 8
+    },
+    {
+     "frame": 1967,
+     "music": 146
+    },
+    {
+     "frame": 2104,
+     "music": 8
+    },
+    {
+     "frame": 2292,
+     "music": 148
+    }
+   ],
+   "audio": {
+    "rms_min": 0,
+    "rms_max": 52,
+    "silent_spans": [
+     {
+      "frames": [
+       285,
+       387
+      ],
+      "seconds": 1.72
+     }
+    ],
+    "visual_vs_sound": [
+     {
+      "visual_event": 216,
+      "nearest_sound_change": 213,
+      "frames_apart": 3
+     },
+     {
+      "visual_event": 218,
+      "nearest_sound_change": 213,
+      "frames_apart": 5
+     },
+     {
+      "visual_event": 219,
+      "nearest_sound_change": 213,
+      "frames_apart": 6
+     },
+     {
+      "visual_event": 220,
+      "nearest_sound_change": 213,
+      "frames_apart": 7
+     },
+     {
+      "visual_event": 221,
+      "nearest_sound_change": 227,
+      "frames_apart": 6
+     },
+     {
+      "visual_event": 222,
+      "nearest_sound_change": 227,
+      "frames_apart": 5
+     },
+     {
+      "visual_event": 223,
+      "nearest_sound_change": 227,
+      "frames_apart": 4
+     },
+     {
+      "visual_event": 224,
+      "nearest_sound_change": 227,
+      "frames_apart": 3
+     },
+     {
+      "visual_event": 388,
+      "nearest_sound_change": 388,
+      "frames_apart": 0
+     },
+     {
+      "visual_event": 389,
+      "nearest_sound_change": 389,
+      "frames_apart": 0
+     },
+     {
+      "visual_event": 391,
+      "nearest_sound_change": 389,
+      "frames_apart": 2
+     },
+     {
+      "visual_event": 393,
+      "nearest_sound_change": 389,
+      "frames_apart": 4
+     },
+     {
+      "visual_event": 394,
+      "nearest_sound_change": 389,
+      "frames_apart": 5
+     },
+     {
+      "visual_event": 395,
+      "nearest_sound_change": 389,
+      "frames_apart": 6
+     },
+     {
+      "visual_event": 396,
+      "nearest_sound_change": 389,
+      "frames_apart": 7
+     },
+     {
+      "visual_event": 397,
+      "nearest_sound_change": 389,
+      "frames_apart": 8
+     },
+     {
+      "visual_event": 398,
+      "nearest_sound_change": 389,
+      "frames_apart": 9
+     },
+     {
+      "visual_event": 399,
+      "nearest_sound_change": 389,
+      "frames_apart": 10
+     },
+     {
+      "visual_event": 400,
+      "nearest_sound_change": 389,
+      "frames_apart": 11
+     },
+     {
+      "visual_event": 401,
+      "nearest_sound_change": 411,
+      "frames_apart": 10
+     }
+    ]
+   },
+   "needs_a_person": "whether the colours and music suit the moment; whether a flash or fade lands on the sound as intended"
+  },
+  "composition": {
+   "beats": [
+    {
+     "beat": "beside the object",
+     "frame": 210,
+     "visible": 4,
+     "actors": [
+      {
+       "spr": "SPRITE_KRIS",
+       "role": "player",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_WILD_MON",
+       "role": "npc",
+       "x": 144,
+       "y": 112,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_WILD_MON",
+       "role": "npc",
+       "x": 64,
+       "y": 112,
+       "in_safe_area": true
+      }
+     ],
+     "offscreen": [
+      "SPRITE_MELODY",
+      "SPRITE_FOLLOWER_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "interaction with ShamoutiRestoreBeacons",
+     "frame": 210,
+     "visible": 4,
+     "actors": [
+      {
+       "spr": "SPRITE_KRIS",
+       "role": "player",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_WILD_MON",
+       "role": "npc",
+       "x": 144,
+       "y": 112,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_WILD_MON",
+       "role": "npc",
+       "x": 64,
+       "y": 112,
+       "in_safe_area": true
+      }
+     ],
+     "offscreen": [
+      "SPRITE_MELODY",
+      "SPRITE_FOLLOWER_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "ShamoutiRestoreBeacons",
+     "frame": 215,
+     "visible": 5,
+     "actors": [
+      {
+       "spr": "SPRITE_KRIS",
+       "role": "player",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 0,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_WILD_MON",
+       "role": "npc",
+       "x": 144,
+       "y": 112,
+       "in_safe_area": false
+      }
+     ],
+     "offscreen": [
+      "SPRITE_FOLLOWER_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "Script_earthquake.script",
+     "frame": 229,
+     "visible": 8,
+     "actors": [
+      {
+       "spr": "SPRITE_KRIS",
+       "role": "player",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 0,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_FOLLOWER_MON",
+       "role": "follower",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      }
+     ],
+     "offscreen": [
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "ShamoutiRestoreBeacons",
+     "frame": 290,
+     "visible": 5,
+     "actors": [
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 0,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_WILD_MON",
+       "role": "npc",
+       "x": 144,
+       "y": 112,
+       "in_safe_area": false
+      }
+     ],
+     "offscreen": [
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "Script_earthquake.script",
+     "frame": 625,
+     "visible": 3,
+     "actors": [
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 96,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MON_ICON",
+       "role": "npc",
+       "x": 112,
+       "y": 48,
+       "in_safe_area": true
+      }
+     ],
+     "offscreen": [
+      "SPRITE_MON_ICON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "ShamoutiRestoreBeacons",
+     "frame": 658,
+     "visible": 4,
+     "actors": [
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MON_ICON",
+       "role": "npc",
+       "x": 16,
+       "y": 48,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_MON_ICON",
+       "role": "npc",
+       "x": 112,
+       "y": 48,
+       "in_safe_area": true
+      }
+     ],
+     "offscreen": [
+      "SPRITE_GRAMPS",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "Script_earthquake.script",
+     "frame": 1188,
+     "visible": 4,
+     "actors": [
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 80,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 32,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_BIG_LUGIA",
+       "role": "npc",
+       "x": 48,
+       "y": 16,
+       "in_safe_area": false
+      }
+     ],
+     "offscreen": [
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_LINK_TRAINER"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "ShamoutiRestoreBeacons",
+     "frame": 1236,
+     "visible": 3,
+     "actors": [
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 80,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 32,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_BIG_LUGIA",
+       "role": "npc",
+       "x": 48,
+       "y": 16,
+       "in_safe_area": false
+      }
+     ],
+     "offscreen": [
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_LINK_TRAINER"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "GiveKeyItemScript",
+     "frame": 1937,
+     "visible": 4,
+     "actors": [
+      {
+       "spr": "SPRITE_KRIS",
+       "role": "player",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 0,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_LINK_TRAINER",
+       "role": "effect",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      }
+     ],
+     "offscreen": [
+      "SPRITE_FOLLOWER_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "ShamoutiGiveSilverWing",
+     "frame": 2142,
+     "visible": 4,
+     "actors": [
+      {
+       "spr": "SPRITE_KRIS",
+       "role": "player",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 0,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_LINK_TRAINER",
+       "role": "effect",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      }
+     ],
+     "offscreen": [
+      "SPRITE_FOLLOWER_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "ShamoutiRestoreBeacons",
+     "frame": 2284,
+     "visible": 4,
+     "actors": [
+      {
+       "spr": "SPRITE_KRIS",
+       "role": "player",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 0,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_LINK_TRAINER",
+       "role": "effect",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      }
+     ],
+     "offscreen": [
+      "SPRITE_FOLLOWER_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    },
+    {
+     "beat": "script ended",
+     "frame": 2306,
+     "visible": 6,
+     "actors": [
+      {
+       "spr": "SPRITE_KRIS",
+       "role": "player",
+       "x": 64,
+       "y": 64,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_GRAMPS",
+       "role": "npc",
+       "x": 64,
+       "y": 48,
+       "in_safe_area": true
+      },
+      {
+       "spr": "SPRITE_MELODY",
+       "role": "npc",
+       "x": 128,
+       "y": 0,
+       "in_safe_area": false
+      },
+      {
+       "spr": "SPRITE_WILD_MON",
+       "role": "npc",
+       "x": 144,
+       "y": 112,
+       "in_safe_area": false
+      }
+     ],
+     "offscreen": [
+      "SPRITE_FOLLOWER_MON",
+      "SPRITE_WILD_MON"
+     ],
+     "text_box": false
+    }
+   ],
+   "safe_area_px": {
+    "x": [
+     24,
+     136
+    ],
+    "y": [
+     20,
+     112
+    ]
+   },
+   "needs_a_person": "whether the framing directs the eye to the right subject; balance, negative space, depth between figures"
+  },
+  "choreography": {
+   "actors": [
+    {
+     "actor": "SPRITE_WILD_MON",
+     "object": 23,
+     "tiles_walked": 1,
+     "relocations": 0,
+     "turns": 21,
+     "first_move": 2315,
+     "last_move": 2315,
+     "first_to_last_move_seconds": 0.0,
+     "frames_seen": 2187
+    },
+    {
+     "actor": "SPRITE_KRIS",
+     "object": 0,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 5,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 862
+    },
+    {
+     "actor": "SPRITE_GRAMPS",
+     "object": 2,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 3,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 2187
+    },
+    {
+     "actor": "SPRITE_MELODY",
+     "object": 3,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 1,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 2187
+    },
+    {
+     "actor": "SPRITE_WILD_MON",
+     "object": 21,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 16,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 2187
+    },
+    {
+     "actor": "SPRITE_WILD_MON",
+     "object": 22,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 17,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 2187
+    },
+    {
+     "actor": "SPRITE_FOLLOWER_MON",
+     "object": 20,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 5,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 62
+    },
+    {
+     "actor": "SPRITE_LINK_TRAINER",
+     "object": 254,
+     "tiles_walked": 0,
+     "relocations": 154,
+     "turns": 0,
+     "first_move": 625,
+     "last_move": 1233,
+     "first_to_last_move_seconds": 10.18,
+     "frames_seen": 2275
+    },
+    {
+     "actor": "SPRITE_MON_ICON",
+     "object": 5,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 1,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 484
+    },
+    {
+     "actor": "SPRITE_MON_ICON",
+     "object": 7,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 1,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 398
+    },
+    {
+     "actor": "SPRITE_MON_ICON",
+     "object": 6,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 1,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 311
+    },
+    {
+     "actor": "SPRITE_BIG_LUGIA",
+     "object": 8,
+     "tiles_walked": 0,
+     "relocations": 0,
+     "turns": 1,
+     "first_move": null,
+     "last_move": null,
+     "first_to_last_move_seconds": 0,
+     "frames_seen": 517
+    }
+   ],
+   "most_actors_moving_at_once": 1,
+   "still_actors": [],
+   "needs_a_person": "whether the movement reads as intention (a gesture, a reaction) or as logistics; timing between a line of text and a movement"
+  }
+ }
+}

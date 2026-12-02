@@ -73,7 +73,7 @@ def run(only=None, jobs=4, shot_every=60, timeout=420, backend='pyboy', dest=Non
         res.update(label=e['label'], file=e['file'], priority=priority(e) if e.get('label') else {}, authored=e['launch'] == 'recipe')
         notes = review.load_notes(res['id'])
         res['reviewed'] = any(n.get('author') in ('owner', 'ai') and n.get('kind') in ('observation', 'artistic', 'suggestion', 'decision') and n.get('evidence') for n in notes)
-        if res['reviewed'] and res['status'].startswith('validated'):
+        if res['reviewed'] and res['status'].startswith(('validated', 'authored')):
             res['status'] = 'reviewed'
     if dest:
         write(dest, results)

@@ -42,3 +42,34 @@ What the starter cases found is summarized in the ledger: L71, L73, L75, L76 and
 turned up two new items (L85, L86). **Owner decisions needed** before any fix: whether the follower's respawn at every map change is acceptable (L73),
 and whether the long player-off-screen pan in the dawn should change (L76); those are scene and engine behaviour, not tooling.
 
+## Phase 2 status (December 1, 2026)
+
+Emulator evidence only (PyBoy 2.9; SameBoy CGB-E as a second backend), ROM `68ae5a312198…`, workbench commits `c88e0ded5` and the one that follows it.
+
+| Specification | State |
+|---|---|
+| Generalized launching | Done in the form the source allows: `qa/cine/stage.py` parses every map and event file, finds the trigger that starts each script (object, sign, coord event, scene script, map callback), reads the story conditions on the way (events, adventure flags, time of day, items, the `iffalse_jumptext` guards), the objects the scripts move, and stages them by injection. Entry tiers: *interaction*, *step-on*, *map-arrival*, *injected-script*. After the run, checks decide whether it **entered** (the script ran), **validated** (it ran to its end, every scene command ran, the expected actors were drawn, no unexpected battle) or neither; **reviewed** is only a person or AI reading the frames and writing a note. Coverage of the 112 scenes ([coverage.md](cine-evidence/coverage.md)): 3 reviewed, 58 validated (7 of them as injected scripts: nothing in the game started those scripts), 34 entered but a check failed, 12 not entered, 5 authored without automatic checks. The failure reason is on every row (`script path taken` shows where a script ended) |
+| Interface | Done: `python3 -m qa.cine serve` (standard library, 127.0.0.1): search and filter scenes, launch one, watch a bundle at 0.25x to 4x with audio, scrub, frame step, loop, jump to findings, view the staging record, pin comments to a frame or range (technical observation, artistic direction, AI proposal, owner decision kept apart), side-by-side compare of two bundles, and a downloadable review package (report, findings, trace, ops, notes, strips) for Claude or Codex |
+| Artistic analysis | Done as measurement, not rating: pacing (when the picture is still, text-box time), composition (where each actor is on screen at every beat, against a middle area), choreography (tiles walked, turns, relocations), atmosphere (brightness, fades, palette changes, music ids, loudness, silence, how far visual events are from sound changes). Each block names what only a person can judge. Proposals that use them cite frames |
+| Audio and SameBoy | Done: audio capture on both backends (`--audio`, `audio.wav`, per-frame loudness), SameBoy as a second accuracy backend (`--backend sameboy --start save`), a cross-check of beats, actors and resources. PyBoy replays are identical on every frame; the 18.4 s silence of the dawn pan was found on PyBoy and confirmed on SameBoy |
+| Validation of the workbench | Done: [validation.md](cine-evidence/validation.md): injected faults (player hidden, an actor moved six tiles, the screen flashed) are found by the expected detector, the clean run reports none of those kinds, the historical Lake of Rage defect (L28) is flagged on the build before its fix and not on the current one, injected runs replay identically. 32 synthetic checks (`qa.cine selftest`). Not validated at runtime: frame stalls, the scanline limit, sprites over the text box, the follower detectors |
+| Three reviews | Done: [Cherrygrove bottle](cine-evidence/reviews/cherrygrove-bottle/review.md), [Route 29 dawn](cine-evidence/reviews/route29-dawn/review.md), [Shamouti THE POWER OF ONE](cine-evidence/reviews/shamouti-power-of-one/review.md): baseline, rendered sequence, source, confirmed findings, artistic observations (separate), AI proposals (not decisions) with expected impact, hardware limits and the check that would show them |
+| Engine fixes from the first checkpoint | L75, L76 (facing) and L78 fixed in `16514101a` and verified on rendered runs |
+| Hardware | Not started: no physical capture path; everything here is emulator evidence |
+
+### Owner decisions needed
+
+1. **L73, the follower's respawn at every map change** (proposals in the ledger; an engine change).
+2. **The dawn** ([review](cine-evidence/reviews/route29-dawn/review.md)): which of D1 to D4 to build. The pan is 18.4 s of silence with the player and Lyra off screen.
+3. **Shamouti** ([review](cine-evidence/reviews/shamouti-power-of-one/review.md)): which of S1 to S4 to build; and which light the map should end in (S5, L88).
+4. **The bottle** ([review](cine-evidence/reviews/cherrygrove-bottle/review.md)): whether Lyra should run in and run off (B1, B2).
+5. **L31**, followers at Lake of Rage and Cerulean Cape: the owner's stated preference is to keep them.
+6. **L89**: the 2.0 release record names a commit before the Lake of Rage fix.
+
+### Known limits
+
+* 46 scenes do not validate yet: menus, answers and values returned by called scripts decide their paths and the analyzer reports them as unresolved instead of guessing. Their failure reasons are in the coverage table; extending the analyzer (value-returning `scall` targets, `ifequal` on menu results, party and badge conditions) is the next step.
+* Entry by *injected-script* is not a natural entry; the tier is shown on every capture.
+* Detectors still use fixed thresholds; `screen-flash`, `sprite-drawn-white` and `player-not-visible` are tagged *explained* when the script text names the command that causes them, which is a hint to verify, not a verdict.
+* Audio is PyBoy's or SameBoy's rendering, not a console's.
+

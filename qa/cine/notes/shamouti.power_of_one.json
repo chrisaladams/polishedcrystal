@@ -1,0 +1,34 @@
+[
+ {
+  "id": "N1",
+  "author": "ai",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L79"
+  ],
+  "text": "Three guardian flashes with cries at 389/476/563 build well; the tone breaks for 1.4 s of bright daylight with the thunderstorm still falling (frames ~893-975) and again at the flat jump to daylight at 1365; Lugia is a 23 px sprite shown black for 2.6 s then in daylight; final light steps 192 to 170 at scene_end (cause unknown).",
+  "evidence": [
+   {
+    "bundle": "qa/cine/out/shamouti_power_of_one",
+    "frame": 900
+   }
+  ]
+ },
+ {
+  "id": "N2",
+  "author": "ai",
+  "kind": "suggestion",
+  "status": "open",
+  "refs": [
+   "L79"
+  ],
+  "text": "S1 fade from the storm straight into the song's blue; S2 hold 30 frames at the Lugia reveal; S3 soften the clearing; S4 show the guardians once in colour; S5 settle the end-of-scene light. Proposals only (palette-only for S1 and S3).",
+  "evidence": [
+   {
+    "bundle": "qa/cine/out/shamouti_power_of_one",
+    "frame": 1380
+   }
+  ]
+ }
+]

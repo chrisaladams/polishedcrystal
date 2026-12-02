@@ -96,7 +96,19 @@ def _bundle_list():
     return out
 
 
+_SCENES = {}
+
+
 def _scene_list():
+    """Scenes with their coverage status. The source analysis takes a few seconds, so it is kept for a minute."""
+    if _SCENES.get('t', 0) > time.time() - 60:
+        return _SCENES['v']
+    out = _scene_list_uncached()
+    _SCENES.update(t=time.time(), v=out)
+    return out
+
+
+def _scene_list_uncached():
     cov = {}
     if os.path.isfile(COVERAGE):
         for r in json.load(open(COVERAGE)):
@@ -181,8 +193,11 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('Cache-Control', 'no-store')
         for k, v in (extra or {}).items():
             self.send_header(k, v)
-        self.end_headers()
-        self.wfile.write(body)
+        try:
+            self.end_headers()
+            self.wfile.write(body)
+        except (BrokenPipeError, ConnectionResetError):
+            pass                                              # the browser went away mid-response
 
     def _json(self, obj, code=200):
         self._send(code, json.dumps(obj), 'application/json')

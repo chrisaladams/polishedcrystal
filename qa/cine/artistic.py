@@ -48,8 +48,8 @@ def measure(bundle, rows, beats, start_label=None):
     still = []
     flags = [not any(changing[max(0, i - 29):i + 1]) for i in range(len(rs))]
     for a, b in _spans(flags, rs, 90):
-        still.append(dict(frames=[a, b], seconds=_sec(b - a + 1), text_open=any(r['over'] for r in rs if a <= r['f'] <= b), script=next((r['script'] for r in rs if r['f'] == a), '')))
-    textual = sum(1 for r in rs if r['over'])
+        still.append(dict(frames=[a, b], seconds=_sec(b - a + 1), text_open=any(r['wy'] != 255 for r in rs if a <= r['f'] <= b), script=next((r['script'] for r in rs if r['f'] == a), '')))
+    textual = sum(1 for r in rs if r['wy'] != 255)           # wy is 96 when the text box is on screen (the picture shows its frame line)
     out['pacing'] = dict(
         beats=[dict(label=b['label'], kind=b.get('kind'), start=b['start'], seconds=_sec(b['end'] - b['start'] + 1) if 'end' in b else None) for b in beats],
         still_spans=still, text_box_open_seconds=_sec(textual), moving_seconds=_sec(sum(changing)),
@@ -100,7 +100,7 @@ def measure(bundle, rows, beats, start_label=None):
         vis = [a for a in r['actors'] if a['vis'] == 'visible']
         focus = [a for a in vis if a['role'] == 'player'] + [a for a in vis if a['role'] != 'player'][:3]
         comp.append(dict(beat=b['label'], frame=r['f'], visible=len(vis), actors=[dict(spr=a['spr'], role=a['role'], x=a['px'], y=a['py'], in_safe_area=SAFE[0] <= a['px'] <= SAFE[1] and SAFE[2] <= a['py'] <= SAFE[3]) for a in focus],
-                         offscreen=[a['spr'] for a in r['actors'] if a['vis'] != 'visible' and a['role'] != 'player'][:4], text_box=bool(r['over'])))
+                         offscreen=[a['spr'] for a in r['actors'] if a['vis'] != 'visible' and a['role'] != 'player'][:4], text_box=r['wy'] != 255))
     out['composition'] = dict(beats=comp, safe_area_px=dict(x=SAFE[:2], y=SAFE[2:]),
                               needs_a_person='whether the framing directs the eye to the right subject; balance, negative space, depth between figures')
 

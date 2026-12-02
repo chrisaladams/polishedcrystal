@@ -20,5 +20,37 @@
   ],
   "text": "The three bottles appearing at once is intentional; it is not a defect and must not be flagged.",
   "evidence": []
+ },
+ {
+  "id": "N3",
+  "author": "ai",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L71"
+  ],
+  "text": "Lyra enters (frame 425) and leaves (978) in place, between two frames; the 9.3 s between is text only and nothing on screen moves (2.0 s of 15.1 s changing).",
+  "evidence": [
+   {
+    "bundle": "qa/cine/out/cherrygrove_bottle3",
+    "frame": 425
+   }
+  ]
+ },
+ {
+  "id": "N4",
+  "author": "ai",
+  "kind": "suggestion",
+  "status": "open",
+  "refs": [
+   "L71"
+  ],
+  "text": "B1/B2: Lyra could run in from the right edge and run off visibly toward the rock; B3: one sound cue at her entrance. Proposals only: choreography changes for the owner to choose (docs/cine-evidence/reviews/cherrygrove-bottle/review.md).",
+  "evidence": [
+   {
+    "bundle": "qa/cine/out/cherrygrove_bottle3",
+    "frame": 978
+   }
+  ]
  }
 ]

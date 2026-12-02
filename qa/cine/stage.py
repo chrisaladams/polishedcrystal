@@ -137,12 +137,12 @@ class Source:
                 self.triggers.setdefault(args[1], []).append(dict(kind='map-arrival', source='callback', map=base, callback=args[0]))
 
     # ---- chains
-    def chain(self, label):
+    def chain(self, label, via=None):
         """The shortest chain of labels from a trigger to `label`: ([trigger labels..., label], trigger) or (None, None)."""
         order = {'interaction': 0, 'step-on': 1, 'map-arrival': 2}
         best = None
         for start, trig in self.triggers.items():
-            if start not in self.bodies:
+            if start not in self.bodies or (via and start != via):
                 continue
             seen, queue = {start: None}, [start]
             while queue:
@@ -306,12 +306,12 @@ def scene_var(map_label):
     return 'w%sSceneID' % map_label
 
 
-def plan(label):
+def plan(label, via=None, extra=()):
     """What it takes to start `label` and what to check afterwards. Pure source analysis; nothing is run."""
     src = source()
     if label not in src.bodies:
         return dict(label=label, tier='none', problems=['no script label %s in the source' % label])
-    path, trig = src.chain(label)
+    path, trig = src.chain(label, via)
     p = dict(label=label, file=src.bodies[label]['file'], line=src.bodies[label]['line'], chain=path or [label], trigger=trig, conditions=[], unresolved=[],
              problems=[], expected_objects={}, map=None)
     if not path:
@@ -351,6 +351,8 @@ def plan(label):
     p['scene_commands'] = list(dict.fromkeys(m.group(1) for _, t in src.bodies[label]['lines'] for m in [re.match(r'\s*(scene_\w+)', t)] if m))
     p['expects_battle'] = any(re.match(r'\s+(startbattle|loadtrainer|loadwildmon|winlosstext)\b', t) for lab in p['chain'] for _, t in src.bodies[lab]['lines'])
     p['expected_objects'] = src.objects_used(p['chain'], p['map_label']) if p['map_label'] else {}
+    p['conditions'] = list(dict.fromkeys(tuple(c) for c in p['conditions']))
+    p['conditions'].extend(c for c in extra if tuple(c) not in p['conditions'])                                    # authored prerequisites the walker cannot read (a value returned by a called script)
     for const in p['expected_objects']:
         hide = src.object_hide.get(const)
         if hide not in (None, '-1', '0') and const != 'PLAYER':
@@ -410,9 +412,9 @@ def _walk_tile(g, trig):
     return None
 
 
-def make_recipe(label, entry_id=None):
+def make_recipe(label, entry_id=None, via=None, extra=(), title=None):
     """A recipe dict for `core.run_recipe` built from the plan. The run adapts to the loaded map (stand tiles come from its collision)."""
-    pl = plan(label)
+    pl = plan(label, via, extra)
     rid = entry_id or 'src.%s' % label
 
     def run(rec):
@@ -489,7 +491,7 @@ def make_recipe(label, entry_id=None):
         s = {(r.get('script') or '').split('.')[0] for r in rows if r['f'] >= window}
         return bool(s & set(pl.get('chain', [label])))
 
-    return dict(id=rid, title=label, accept=accept, attempts=2, map=pl.get('map'), run=run, fixture='newgame_totodile', staged=True, plan=pl, battle_ok=True,
+    return dict(id=rid, title=title or label, accept=accept, attempts=2, map=pl.get('map'), run=run, fixture='newgame_totodile', staged=True, plan=pl, battle_ok=True,
                 source=[(pl.get('file', ''), r'^%s:' % label, pl.get('line', 0), 'the scene script')] if pl.get('file') else [],
                 natural='see staging.tier: %s' % pl['tier'], watch=[], ledger=[])
 

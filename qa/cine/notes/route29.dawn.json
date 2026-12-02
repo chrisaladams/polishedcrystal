@@ -31,5 +31,38 @@
   ],
   "text": "Ho-Oh's overhead flight lacks impact (owner artistic feedback, Dec 1 2026). Not a defect; compare timing and framing options.",
   "evidence": []
+ },
+ {
+  "id": "N4",
+  "author": "ai",
+  "kind": "observation",
+  "status": "open",
+  "refs": [
+   "L76",
+   "L79"
+  ],
+  "text": "The pan is silent for 18.4 s (frames 3098-4197) on both PyBoy and SameBoy; the player is hidden 16.7 s; Ho-Oh is a black shape at a constant 32 px height crossing twice (10.7 s visible); the rainbow (2927-3050) reads clearly.",
+  "evidence": [
+   {
+    "bundle": "qa/cine/out/route29_dawn",
+    "frame": 3600
+   }
+  ]
+ },
+ {
+  "id": "N5",
+  "author": "ai",
+  "kind": "suggestion",
+  "status": "open",
+  "refs": [
+   "L79"
+  ],
+  "text": "D1 shorten the pan and cross once; D2 a warm gold tint wash while Ho-Oh passes (palette only); D3 a soft cue under the pan; D4 keep Lyra in frame at the start. Proposals only; the owner prefers better composition and pacing here but has not chosen a design.",
+  "evidence": [
+   {
+    "bundle": "qa/cine/out/route29_dawn",
+    "frame": 3300
+   }
+  ]
  }
 ]
