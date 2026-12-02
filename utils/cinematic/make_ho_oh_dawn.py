@@ -22,7 +22,13 @@ GRAY = [255, 170, 85, 0]          # shade 0..3 as the PNGs store them (rgbgfx: l
 
 HERO_FRAMES = [0, 2]              # two animation frames of the front sprite: the flap (map 1 on BG map 0, map 2 on BG map 1, swapped by LCDC)
 HERO_COL, HERO_ROW = 3, 2         # the hero's top-left tile on the 20x18 screen (14x14 tiles = 112x112 px)
-BAND_ROWS = 3                     # six sky bands of three tile rows: BG palettes 0 to 5
+def band(row):
+    """Four sky bands (BG palettes 0 to 3): rows 0-3, 4-7, 8-11 and 12-17 (the horizon band, tall, so the whole tail sits in one)."""
+    return min(3, row // 4)
+
+
+TAIL_COLS = range(3, 11)           # the tail feathers: hero tile rows 11 to 13 in these columns take palettes 4 (green) and 5 (blue); the rest of the hero, beak and wing tips
+                                   # included, keeps the warm plumage whichever band it is over
 
 
 def shades(img):
@@ -166,7 +172,7 @@ def main():
     glint[3 * 8 + 3] = 1
     glint_idx = bank.add(tuple(glint))[0]
     sky_map = [[0] * 20 for _ in range(18)]
-    sky_attr = [[(y // BAND_ROWS) for x in range(20)] for y in range(18)]
+    sky_attr = [[band(y) for x in range(20)] for y in range(18)]
     # clouds low along the horizon rows and a few high ones, in strings of two to three tiles
     spots = [(1, 14), (9, 15), (15, 13), (0, 9), (17, 6), (6, 1), (13, 2), (2, 4), (16, 16), (8, 17)]
     for (cx, cy) in spots:
@@ -191,7 +197,10 @@ def main():
                 idx, hf, vf = bank.add(t)
                 sy, sx = HERO_ROW + ty, HERO_COL + tx
                 m[sy][sx] = idx & 0xff
-                a[sy][sx] = (sy // BAND_ROWS) | (0x08 if idx > 255 else 0) | (0x20 if hf else 0) | (0x40 if vf else 0)
+                pal = band(sy)
+                if ty >= 11 and tx in TAIL_COLS:
+                    pal = 4 if ty <= 12 else 5
+                a[sy][sx] = pal | (0x08 if idx > 255 else 0) | (0x20 if hf else 0) | (0x40 if vf else 0)
         maps.append((m, a))
     # a tile index above 255 goes to VRAM bank 1 (attribute bit 3); the map byte is idx & 255
     tiles = bank.tiles
@@ -244,12 +253,18 @@ def main():
     assert len(obj_tiles) <= 128
     write_sheet(os.path.join(ROOT, 'gfx', 'cinematics', 'sky_obj.png'), obj_tiles, min_tiles=16)
     # ---- palettes
-    def band_set(colors, hero, extra=None):
-        """8 BG palettes: color 0 the band's sky, 1 to 3 the glow/hero colors; 6 and 7 repeat the last band."""
-        pals = []
-        for b in range(6):
-            pals.append([colors[b]] + hero[b])
-        pals += [pals[5][:], pals[5][:]]
+    def pick4(c):
+        return [c[0], c[2], c[3], c[5]]
+
+    def band_set(colors, hero, tail=None):
+        """8 BG palettes: 0-3 the four bands (color 0 the band's sky, 1 to 3 the cloud glow / the plumage), 4 and 5 the green and blue tail feathers
+        over the horizon band's sky, 6 and 7 spares."""
+        colors, hero = pick4(colors), pick4(hero)
+        pals = [[colors[b]] + hero[b] for b in range(4)]
+        if tail is None:
+            tail = [hero[3], hero[3]]
+        pals += [[colors[3]] + tail[0], [colors[3]] + tail[1]]
+        pals += [pals[3][:], pals[3][:]]
         return pals
     cream, gold, red = (31, 30, 20), (31, 22, 6), (22, 3, 3)
     dark = (3, 2, 6)
@@ -258,12 +273,9 @@ def main():
     def cloudy(colors):
         return [[lerp(c, (31, 31, 31), 0.55), lerp(c, (0, 0, 8), 0.5), lerp(c, (0, 0, 8), 0.7)] for c in colors]
     # a rainbow of plumage: head and wings gold, the body red, the tail running green to blue
-    hero_rainbow = [[(31, 31, 22), (31, 24, 6), (24, 4, 2)],
-                    [(31, 30, 20), (31, 20, 4), (22, 3, 3)],
-                    [(31, 30, 18), (31, 15, 3), (20, 2, 4)],
-                    [(31, 31, 20), (31, 22, 5), (24, 6, 2)],
-                    [(26, 31, 22), (8, 26, 10), (4, 12, 8)],
-                    [(22, 27, 31), (8, 16, 31), (8, 6, 22)]]
+    hero_rainbow = [[(31, 31, 22), (31, 24, 6), (24, 4, 2)]] * 6
+    tail_rainbow = [[(26, 31, 22), (8, 26, 10), (4, 12, 8)], [(22, 27, 31), (8, 16, 31), (8, 6, 22)]]
+    tail_sil = [[(10, 7, 19), (5, 3, 12), (2, 1, 7)]] * 2
     sil = [[(10, 7, 19), (5, 3, 12), (2, 1, 7)]] * 6
     pre = [(2, 2, 10), (3, 3, 13), (5, 5, 17), (8, 7, 20), (12, 9, 22), (16, 11, 22)]
     warm1 = [(4, 4, 14), (7, 6, 18), (12, 9, 22), (18, 12, 22), (24, 15, 20), (28, 18, 16)]
@@ -275,10 +287,10 @@ def main():
     sets['WARM'] = band_set(warm1, cloudy(warm1))
     for k in range(6):
         sets['RAINBOW%d' % k] = band_set([spectrum[(b + k) % 6] for b in range(6)], sil)
-    sets['SIL'] = band_set(sunrise, sil)
-    sets['REVEAL'] = band_set(sunrise, hero_rainbow)
-    sets['PEAK'] = band_set(peak, hero_rainbow)
-    sets['FLASH'] = band_set([(31, 31, 31)] * 6, [[(31, 31, 31)] * 3] * 6)
+    sets['SIL'] = band_set(sunrise, sil, tail_sil)
+    sets['REVEAL'] = band_set(sunrise, hero_rainbow, tail_rainbow)
+    sets['PEAK'] = band_set(peak, hero_rainbow, tail_rainbow)
+    sets['FLASH'] = band_set([(31, 31, 31)] * 6, [[(31, 31, 31)] * 3] * 6, [[(31, 31, 31)] * 3] * 2)
     late = [lerp(c, (31, 31, 26), 0.45) for c in sunrise]
     sets['LATE'] = band_set(late, cloudy(late))
     obj_sets = {}
