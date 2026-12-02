@@ -666,3 +666,14 @@ def dawn_calm(rec):
 
 RECIPES['route29.dawn.calm'] = dict(id='route29.dawn.calm', title='Route 29: the dawn with Flash & Shake off', map='ROUTE_29', run=dawn_calm, fixture='newgame_totodile', staged=True,
                                     battle_ok=True, source=[], ledger=[], watch=[], natural='as route29.dawn; the option is set directly')
+
+
+def rainbow_night(rec):
+    """The day's rainbow at 22:00 (the arch is dimmed at night)."""
+    rec.write('wRTCHours', 22)
+    rainbow_static(rec)
+    print('TOD', rec.g.rd('wTimeOfDay'), rec.g.rd('wRTCHours'), rec.g.rd_bytes('wBGPals1', 64)[24:48].hex(), rec.g.rd_bytes('wBGPals2', 64)[24:48].hex())
+
+
+RECIPES['route29.rainbow.night'] = dict(id='route29.rainbow.night', title='Route 29: the persistent rainbow at night', map='ROUTE_29', run=rainbow_night, fixture='newgame_totodile',
+                                        staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the flag and the hour are placed directly')

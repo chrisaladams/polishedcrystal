@@ -174,6 +174,8 @@ LoadRainbowGFX::
 
 RainbowSetPalettes::
 ; BG palettes 3, 4 and 6 get the spectrum, each with the terrain's own base color (palette 2's color 0) behind it; wBGPals1 and wBGPals2
+	ld a, [wTimeOfDay] ; (before the WRAM bank changes)
+	ldh [hMathBuffer + 3], a
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wBGPals1)
@@ -217,6 +219,36 @@ RainbowSetPalettes::
 	inc de
 	dec c
 	jr nz, .copy
+	; at night the arch is dimmed to half brightness (each channel halved), the terrain color behind it left as it is
+	ldh a, [hMathBuffer + 3]
+	cp NITE
+	ret nz
+	ld a, e
+	sub 6
+	ld e, a
+	ld a, d
+	sbc 0
+	ld d, a
+	ld c, 3
+.dim
+	ld a, [de]
+	ld b, a ; low byte
+	inc de
+	ld a, [de]
+	srl a
+	ldh [hMathBuffer + 2], a
+	ld a, b
+	rra
+	and $ef
+	dec de
+	ld [de], a
+	inc de
+	ldh a, [hMathBuffer + 2]
+	and $3d
+	ld [de], a
+	inc de
+	dec c
+	jr nz, .dim
 	ret
 
 ; red, orange, yellow | yellow, green, blue | green, blue, violet

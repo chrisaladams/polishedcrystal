@@ -40,5 +40,5 @@ First pass over every registered scene is done: see [cinematic-phase1-review.md]
 
 Status: complete for review, not signed off. Ho-Oh uses the follower's own frames (owner's choice); the persistent Route 29 rainbow, the projected shadow, the staggered creature hide/return and the emote fix are in.
 Full report, validation and limits: [cinematic-phase2-ho-oh.md](cinematic-phase2-ho-oh.md) sections 7-10. Review material: `docs/cine-evidence/reviews/ho-oh-inworld/`.
-ROM `polishedcrystal-3.2.3.gbc`, SHA-256 `7165048726dadb0a0398adacad899038890793994979bb1595012d09f2dbb657`, built from commit `7b2d35184` (the following commit is documentation and review media only).
+ROM `polishedcrystal-3.2.3.gbc`, SHA-256 `873a82a1a90abebf22feba85a432d2ca4bed8ee9010f4ad32d999bc42f399e1b`, built from the commit that precedes the documentation commit that records it. World clock now 8x (3-hour day, 1.5 h day / 1.5 h night); the arch is dimmed at night.
 Not done: hardware, the Faithful build, the broad regression suites. Do not start the next legendary cinematic before the owner's review.

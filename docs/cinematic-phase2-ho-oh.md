@@ -133,7 +133,7 @@ The flag is the existing unused daily flag (bit 6 of `wDailyFlags4`), saved with
 **Validation (PyBoy CGB-E unless stated; ROM and commit in section 9).** `route29.rainbow.validate` (all checks PASS): flag set and arch on screen after the dawn; no arch in
 Cherrygrove; arch back on returning; after a real in-game save (`SilentGameSave`) and a cold boot with Continue the flag and arch are still there; with the clock set to 23:59:40
 the game's own software clock ticks into the next day (day 0 to 1), the daily reset clears the flag by itself (no manual clearing), and after saving and a cold boot on the
-next day there is no arch (0 stripe pixels). Leaving/returning uses teleports (injected position, the game's own map setups). In this build one in-game day is 90 minutes of play (the world clock runs 16x).
+next day there is no arch (0 stripe pixels). Leaving/returning uses teleports (injected position, the game's own map setups). The world clock now runs 8x (`WORLD_CLOCK_SPEED`, owner's request): one in-game day is 3 hours of play, 1.5 of daylight (06:00-18:00) and 1.5 of night; it was 16x (90 minutes).
 Sprite budget at the busiest moment (Ho-Oh 16, shadow 4, sparkles 3, feather 4, player 4, Lyra 4): 35 of 40 OAM entries, at most 7 sprites on one scanline during the flight
 (10 earlier in the scene, from the unchanged opening), identical on SameBoy (CGB-E): 35 and 7; 1 lag frame in the whole scene, at map entry (frame 147), none during the cinematic.
 Flash & Shake off (`route29.dawn.calm`): the dawn is pixel-identical to the normal run at every fifth frame sampled (the in-world flight has no flash or shake to remove). Deterministic
@@ -149,7 +149,7 @@ loaded (the emote's) was never applied to the displayed palette and drew white. 
 4. A palette save routine copied onto itself (the borrowed sprite palettes were never really saved); fixed.
 
 **Known limits and open points.** (1) The arch is built from 8x8 tiles with the terrain's flat color in partly covered tiles, so over the pale path it leaves small flat-green notches at the band's edge. (2) The persistent arch is
-at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Night: the arch's colors are not dimmed at night (the flag lasts to the day's end, up to 90 minutes of play). (4) The wild/follower hiding is staggered
+at one place on one map (the dawn spot's view); walking away shows its legs and apex from other angles as ordinary map. (3) Night: the arch is dimmed to half brightness at night (`route29.rainbow.night`); the flag lasts to the day's end, up to 3 hours of play. (4) The wild/follower hiding is staggered
 and covered by the gold light, but they still leave and return without an animation of their own. (5) The Ho-Oh follower art reads chunky; the drawn alternative is available. (6) No hardware validation; SameBoy and PyBoy only.
 
 ## 9. Build record
@@ -165,7 +165,7 @@ See the commit that last touched this file and `docs/cine-evidence/reviews/ho-oh
 | Sprite palettes borrowed and given back | `FlightFindPals/PalsIn/PalsBack` | needs 4 unused slots | any extra-colored effect |
 | Tile-based BG effect written during the scene, then committed to world data | `FlightRainbowTo`, `RainbowCommit` | BG writes only in VBlank, six cells a frame | Suicune's ripples, Entei's embers |
 | Persistent aftermath with no ROM tileset change (variant metatiles in WRAM, marker-guarded) | `engine/events/rainbow.asm` | free metatile ids and tile slots must be checked per map and its connections; one map | scorched earth, a lasting storm sky |
-| Day-long persistence by an existing daily flag | `ENGINE_RAINBOW_DAY` | the game clock: one day = 90 minutes of play | any "for the rest of the day" aftermath |
+| Day-long persistence by an existing daily flag | `ENGINE_RAINBOW_DAY` | the game clock: one day = 3 hours of play | any "for the rest of the day" aftermath |
 | Staggered creature hide/return | `scene_mobs_leave/return` | wild/follower only | any sprite-budget-heavy scene |
 | Tint and restore | `scene_tint/scene_restore` | now safe to follow with an emote | everything |
 
