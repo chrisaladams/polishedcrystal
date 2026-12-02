@@ -1,0 +1,2093 @@
+{
+ "gen1": {
+  "regular_blocks": [
+   {
+    "row": 0,
+    "col": 0,
+    "kind": "T2",
+    "name": "bulbasaur"
+   },
+   {
+    "row": 0,
+    "col": 8,
+    "kind": "T2",
+    "name": "ivysaur"
+   },
+   {
+    "row": 0,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 24,
+    "kind": "T2",
+    "name": "charmander"
+   },
+   {
+    "row": 0,
+    "col": 32,
+    "kind": "T2",
+    "name": "charmeleon"
+   },
+   {
+    "row": 0,
+    "col": 40,
+    "kind": "T1",
+    "name": "charizard"
+   },
+   {
+    "row": 0,
+    "col": 56,
+    "kind": "T2",
+    "name": "squirtle"
+   },
+   {
+    "row": 0,
+    "col": 64,
+    "kind": "T2",
+    "name": "wartortle"
+   },
+   {
+    "row": 0,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 0,
+    "kind": "T1",
+    "name": "caterpie"
+   },
+   {
+    "row": 2,
+    "col": 8,
+    "kind": "T1",
+    "name": "metapod"
+   },
+   {
+    "row": 2,
+    "col": 16,
+    "kind": "T1",
+    "name": "butterfree"
+   },
+   {
+    "row": 2,
+    "col": 24,
+    "kind": "T1",
+    "name": "weedle"
+   },
+   {
+    "row": 2,
+    "col": 32,
+    "kind": "T1",
+    "name": "kakuna"
+   },
+   {
+    "row": 2,
+    "col": 48,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 64,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 88,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 8,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 48,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 5,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 8,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 48,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 56,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 64,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 7,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 7,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 7,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 7,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 7,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 7,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 16,
+    "kind": "T1",
+    "name": "zubat"
+   },
+   {
+    "row": 8,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 9,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 9,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 16,
+    "kind": "T2",
+    "name": "meowth"
+   },
+   {
+    "row": 10,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 48,
+    "kind": "T2",
+    "name": "golduck"
+   },
+   {
+    "row": 10,
+    "col": 56,
+    "kind": "T2",
+    "name": "mankey"
+   },
+   {
+    "row": 10,
+    "col": 64,
+    "kind": "T2",
+    "name": "primeape"
+   },
+   {
+    "row": 10,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 11,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 11,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 11,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 11,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 56,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 13,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 13,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 13,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 13,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 48,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 15,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 15,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 88,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 17,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 17,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 17,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 8,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 48,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 21,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 21,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 21,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 21,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 22,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 22,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 22,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 22,
+    "col": 88,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 23,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 23,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 23,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 23,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 24,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 24,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 24,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 24,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 24,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 24,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 24,
+    "col": 88,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 25,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 25,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 25,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 25,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 25,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 25,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 26,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 26,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 26,
+    "col": 48,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 26,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 26,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 26,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 26,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 27,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 27,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 27,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 27,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 27,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 27,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 27,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 28,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 28,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 28,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 28,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 29,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 29,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 29,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 29,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   }
+  ],
+  "irregular_slots": [
+   {
+    "row": 4,
+    "col": 56,
+    "cells": 6
+   },
+   {
+    "row": 4,
+    "col": 64,
+    "cells": 2
+   },
+   {
+    "row": 8,
+    "col": 32,
+    "cells": 8
+   },
+   {
+    "row": 8,
+    "col": 48,
+    "cells": 4
+   },
+   {
+    "row": 8,
+    "col": 56,
+    "cells": 4
+   },
+   {
+    "row": 12,
+    "col": 24,
+    "cells": 6
+   },
+   {
+    "row": 12,
+    "col": 64,
+    "cells": 4
+   },
+   {
+    "row": 12,
+    "col": 88,
+    "cells": 8
+   },
+   {
+    "row": 14,
+    "col": 32,
+    "cells": 4
+   },
+   {
+    "row": 16,
+    "col": 40,
+    "cells": 4
+   },
+   {
+    "row": 16,
+    "col": 48,
+    "cells": 4
+   },
+   {
+    "row": 18,
+    "col": 0,
+    "cells": 4
+   },
+   {
+    "row": 18,
+    "col": 64,
+    "cells": 8
+   },
+   {
+    "row": 18,
+    "col": 72,
+    "cells": 12
+   },
+   {
+    "row": 18,
+    "col": 80,
+    "cells": 12
+   },
+   {
+    "row": 20,
+    "col": 56,
+    "cells": 4
+   },
+   {
+    "row": 20,
+    "col": 64,
+    "cells": 4
+   },
+   {
+    "row": 22,
+    "col": 24,
+    "cells": 8
+   },
+   {
+    "row": 22,
+    "col": 32,
+    "cells": 4
+   },
+   {
+    "row": 22,
+    "col": 40,
+    "cells": 4
+   },
+   {
+    "row": 22,
+    "col": 64,
+    "cells": 4
+   },
+   {
+    "row": 22,
+    "col": 72,
+    "cells": 4
+   },
+   {
+    "row": 24,
+    "col": 48,
+    "cells": 2
+   },
+   {
+    "row": 24,
+    "col": 56,
+    "cells": 14
+   },
+   {
+    "row": 26,
+    "col": 16,
+    "cells": 4
+   },
+   {
+    "row": 28,
+    "col": 48,
+    "cells": 4
+   },
+   {
+    "row": 28,
+    "col": 56,
+    "cells": 3
+   }
+  ],
+  "identified": 17,
+  "total_cells": 2205
+ },
+ "gen2": {
+  "regular_blocks": [
+   {
+    "row": 0,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 64,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 0,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 56,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 1,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 2,
+    "col": 88,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 3,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 3,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 3,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 3,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 56,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 64,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 4,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 5,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 8,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 80,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 6,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 7,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 7,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 8,
+    "col": 64,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 9,
+    "col": 56,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 9,
+    "col": 64,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 8,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 56,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 10,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 11,
+    "col": 64,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 16,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 32,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 48,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 56,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 72,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 12,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 13,
+    "col": 64,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 13,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 13,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 8,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 24,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 40,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 56,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 14,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 15,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 15,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 15,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 15,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 40,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 48,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 56,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 16,
+    "col": 88,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 17,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 17,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 17,
+    "col": 72,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 0,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 8,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 64,
+    "kind": "T2",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 18,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 19,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 19,
+    "col": 32,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 19,
+    "col": 48,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 19,
+    "col": 80,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 19,
+    "col": 88,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 8,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 20,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 21,
+    "col": 0,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 21,
+    "col": 8,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 21,
+    "col": 16,
+    "kind": "T1",
+    "name": null
+   },
+   {
+    "row": 21,
+    "col": 24,
+    "kind": "T1",
+    "name": null
+   }
+  ],
+  "irregular_slots": [
+   {
+    "row": 2,
+    "col": 0,
+    "cells": 4
+   },
+   {
+    "row": 2,
+    "col": 8,
+    "cells": 4
+   },
+   {
+    "row": 2,
+    "col": 24,
+    "cells": 4
+   },
+   {
+    "row": 2,
+    "col": 40,
+    "cells": 4
+   },
+   {
+    "row": 2,
+    "col": 48,
+    "cells": 8
+   },
+   {
+    "row": 6,
+    "col": 16,
+    "cells": 4
+   },
+   {
+    "row": 8,
+    "col": 72,
+    "cells": 4
+   },
+   {
+    "row": 10,
+    "col": 0,
+    "cells": 4
+   },
+   {
+    "row": 10,
+    "col": 8,
+    "cells": 4
+   },
+   {
+    "row": 10,
+    "col": 16,
+    "cells": 4
+   },
+   {
+    "row": 10,
+    "col": 24,
+    "cells": 4
+   },
+   {
+    "row": 10,
+    "col": 32,
+    "cells": 4
+   },
+   {
+    "row": 10,
+    "col": 40,
+    "cells": 4
+   },
+   {
+    "row": 10,
+    "col": 48,
+    "cells": 8
+   },
+   {
+    "row": 16,
+    "col": 0,
+    "cells": 4
+   },
+   {
+    "row": 16,
+    "col": 32,
+    "cells": 4
+   },
+   {
+    "row": 16,
+    "col": 64,
+    "cells": 4
+   },
+   {
+    "row": 16,
+    "col": 80,
+    "cells": 8
+   },
+   {
+    "row": 18,
+    "col": 24,
+    "cells": 6
+   },
+   {
+    "row": 18,
+    "col": 40,
+    "cells": 6
+   },
+   {
+    "row": 18,
+    "col": 56,
+    "cells": 8
+   },
+   {
+    "row": 20,
+    "col": 24,
+    "cells": 6
+   }
+  ],
+  "identified": 0,
+  "total_cells": 1574
+ }
+}

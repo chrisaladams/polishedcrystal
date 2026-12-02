@@ -1,6 +1,6 @@
 # Anima_nel overworld artwork migration
 
-Status: **paused at an analysis checkpoint; no purchased art has been imported and the ROMs are unchanged.**
+Status: **analysis checkpoint; no purchased art has been imported and the ROMs are unchanged.** Atlas progress, large-sprite findings and the native-size design are in `docs/anima-native-sizes.md`.
 Reversible checkpoint: tag `pre-anima-migration` (commit `8209cc580`, the last commit before this work).
 
 The owner chose to move the Gen 1 and Gen 2 follower art to the purchased Anima_nel GBC collection
