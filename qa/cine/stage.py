@@ -511,7 +511,7 @@ def make_recipe(label, entry_id=None, via=None, extra=(), title=None):
             running = bool(g.rd('wScriptRunning'))
             done[0] = done[0] or running
             return done[0] and not running
-        rec.mash(4000, until=over, every=4)
+        rec.mash(4000, until=over, every=4, battles=bool(pl.get('expects_battle')))
         rec.mark('script ended' if done[0] and not g.rd('wScriptRunning') else 'script did not finish within the budget')
         rec.tick(90)
 
@@ -519,7 +519,7 @@ def make_recipe(label, entry_id=None, via=None, extra=(), title=None):
         s = {(r.get('script') or '').split('.')[0] for r in rows if r['f'] >= window}
         return bool(s & set(pl.get('chain', [label])))
 
-    return dict(id=rid, title=title or label, accept=accept, attempts=2, map=pl.get('map'), run=run, fixture='newgame_totodile', staged=True, plan=pl, battle_ok=True,
+    return dict(id=rid, title=title or label, accept=accept, attempts=2, party='strong' if pl.get('expects_battle') else None, map=pl.get('map'), run=run, fixture='newgame_totodile', staged=True, plan=pl, battle_ok=True,
                 source=[(pl.get('file', ''), r'^%s:' % label, pl.get('line', 0), 'the scene script')] if pl.get('file') else [],
                 natural='see staging.tier: %s' % pl['tier'], watch=[], ledger=[])
 

@@ -774,6 +774,7 @@ FlyFunction:
 	callasm PrepareOverworldMove
 	scall FieldMovePokepicScript
 	callasm .SetWeatherFlyFlag
+	callasm RemoveFollower ; Link Edition: the follower is not left standing there as the bird takes the player away (the arrival spawns it again)
 	callasm FlyFromAnim
 	farscall Script_AbortBugContest
 	special WarpToSpawnPoint

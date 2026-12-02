@@ -177,3 +177,46 @@ VALIDATION = {r['id']: r for r in [
     dict(id='validate.lake_approach', title='Validation: walking into Lake of Rage with a follower (the L28 report)', map='LAKE_OF_RAGE', run=lake_approach,
          fixture='newgame_totodile', staged=True, source=[], natural='the position is placed directly; all walking is by input', ledger=['L73'], watch=[]),
 ]}
+
+
+# ------------------------------------------------------------------ shared engine animations (one capture per distinct implementation)
+def _engine(title, setup, routine, party=None, frames=1800, press='a', script=None, credits=False, map_='ROUTE_29', xy=(55, 9)):
+    def run(rec):
+        rec.teleport(map_, xy[0], xy[1], settle=150)
+        rec.repel()
+        rec.mark('standing on %s' % map_)
+        for fn in setup:
+            fn(rec)
+        rec.begin_scene(title)
+        if credits:
+            rec.credits()
+        elif routine:
+            rec.callasm(routine)
+        elif script:
+            rec.script(script)
+        started = [False]
+
+        def done(g):
+            running = bool(g.rd('wScriptRunning'))
+            started[0] = started[0] or running
+            return started[0] and not running
+        rec.mash(frames, until=done, every=6, button=press)
+        rec.mark('ended' if done(rec.g) else 'still running at the end of the capture')
+        rec.tick(60)
+    return run
+
+
+ENGINE = {}
+for _id, _title, _routine, _kw in [
+    ('engine.fly_from', 'Fly: the bird takes the player up (FlyFromAnim)', 'FlyFromAnim', {}),
+    ('engine.fly_full', 'Fly: the whole field-move script, take-off to landing (FlyFunction.FlyScript)', None, dict(script='FlyFunction.FlyScript', frames=2400)),
+    ('engine.fly_to', 'Fly: the bird brings the player down (FlyToAnim)', 'FlyToAnim', {}),
+    ('engine.hall_of_fame', 'Hall of Fame: the party is recorded (HallOfFame)', 'HallOfFame', dict(party='strong', frames=6000)),
+    ('engine.card_flip', 'Game Corner: Card Flip (Special_CardFlip)', 'Special_CardFlip', dict(frames=1500)),
+    ('engine.unown_puzzle', 'Ruins of Alph: the Unown puzzle (Special_UnownPuzzle)', 'Special_UnownPuzzle', dict(frames=1500)),
+    ('engine.credits', 'The credits (the `credits` command)', None, dict(credits=True, frames=24000, press='b')),
+]:
+    ENGINE[_id] = dict(id=_id, title=_title, map=_kw.get('map_', 'ROUTE_29'), run=_engine(_title, [], _routine, **{k: v for k, v in _kw.items() if k != 'party'}),
+                       fixture='newgame_totodile', party=_kw.get('party'), staged=True, battle_ok=True, source=[], ledger=[], watch=[],
+                       natural='the routine is called directly as a script command (injected); what it draws is the engine\'s own animation')
+RECIPES.update(ENGINE)

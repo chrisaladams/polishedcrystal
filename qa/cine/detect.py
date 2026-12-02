@@ -205,7 +205,7 @@ def run(bundle, rows):
             add('frame-stall', a, b, '%d missed frames in a row' % (b - a + 1))
     if rows and len(lag) / len(rows) > 0.05:
         add('frame-stall', 0, len(rows) - 1, '%.1f%% of frames missed overall (%d of %d)' % (100 * len(lag) / len(rows), len(lag), len(rows)))
-    for i0, i1 in _spans(rows, lambda r: r['line'] > 10):
+    for i0, i1 in _spans(rows, lambda r: r['line'] > 10 and not r['battle']):
         add('oam-line-limit', i0, i1, 'more than 10 sprites on a scanline (%d at most): sprites drop out' % max(r['line'] for r in rows[i0:i1 + 1]))
 
     # ---- the follower

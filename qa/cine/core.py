@@ -47,7 +47,27 @@ def build_totodile(g):
     g.tick(60)
 
 
-def start_game(backend, rom, out_dir, cache, model, start, audio):
+STRONG_MOVES = ('PSYCHIC_M', 'THUNDERBOLT', 'ICE_BEAM', 'FLAMETHROWER')
+
+
+def build_strong(g):
+    """INJECTED test party for reviewing battle-dependent scenes: six level-100 Pokemon with 999 HP and strong moves, so a scripted battle (and a cup's
+    three-on-three, whose rules rescale levels) is won and the scene after it is reached. A fixture for the reviewer, not a change to the game: no trainer,
+    level or rule is altered."""
+    moves = [C[m] for m in STRONG_MOVES if C.get(m) is not None]
+    stride = g.sym['wPartyMon2'][1] - g.sym['wPartyMon1'][1]
+    for n, sp in enumerate(('MEWTWO', 'DRAGONITE', 'SNORLAX', 'BLISSEY', 'TYRANITAR', 'GENGAR')):
+        F.give_mon(g, C[sp], 100)
+        for i, mv in enumerate(moves):
+            g.wr('wPartyMon1Moves', mv, n * stride + i)
+            g.wr('wPartyMon1PP', 30, n * stride + i)
+        for name in ('wPartyMon1HP', 'wPartyMon1MaxHP'):
+            g.wr(name, 0x03, n * stride)
+            g.wr(name, 0xe7, n * stride + 1)
+    g.tick(60)
+
+
+def start_game(backend, rom, out_dir, cache, model, start, audio, party=None):
     """(game, how it started). start='state': a cached emulator state (PyBoy only, fastest); 'save': the New Game save is built once by
     button input and the game is booted from it by pressing Continue, on any backend, so two backends begin from the same save."""
     if start == 'state':
@@ -55,8 +75,10 @@ def start_game(backend, rom, out_dir, cache, model, start, audio):
             raise SystemExit("start 'state' is a PyBoy state file; use --start save with %s" % backend)
         g = make_game(backend, rom, out_dir, audio=audio)
         # a state built without sound emulation carries that setting with it: a run that records audio needs a state built with it
-        return g, fixture_state(g, rom, 'newgame_totodile' + ('_audio' if audio else ''), new_game_totodile, cache)
-    path = saves.fixture('cine_newgame_totodile', build_totodile, rom=rom)
+        name = 'newgame_' + (party or 'totodile')
+        builder = new_game_strong if party == 'strong' else new_game_totodile
+        return g, fixture_state(g, rom, name + ('_audio' if audio else ''), builder, cache)
+    path = saves.fixture('cine_newgame_' + (party or 'totodile'), build_strong if party == 'strong' else build_totodile, rom=rom)
     meta = saves.fixture_meta(path)
     g = make_game(backend, rom, out_dir, model=model, sav=path, audio=audio)
     saves.boot_continue(g, meta['where'])
@@ -136,15 +158,38 @@ class Recorder:
         self._log('gameplay', op='hold', button=button, frames=frames)
         self.g.hold(button, frames)
 
-    def mash(self, frames, until=None, every=4, button='a'):
-        """Press a button through whatever is on screen until `until(g)` holds or `frames` pass. The presses are logged one by one."""
+    def mash(self, frames, until=None, every=4, button='a', battles=False):
+        """Press a button through whatever is on screen until `until(g)` holds or `frames` pass. The presses are logged one by one.
+        With battles=True a battle is played to its end by the existing auto-battle policy (strongest move, refuse switches), every press logged."""
         for i in range(frames // every):
             self.g.tick(every)
+            if battles and self.g.in_battle():
+                self.play_battle()
+                if until is not None and until(self.g):
+                    return True
+                continue
             if i % 3 == 0:
                 self.press(button, 3, 3)
             if until is not None and until(self.g):
                 return True
         return False
+
+    def play_battle(self):
+        from qa.gb.autobattle import play
+        from qa.gb.nav import Navigator
+        rec = self
+
+        class _Nav(Navigator):
+            def press(self, button, hold=4, wait=6):
+                rec.press(button, hold, wait)
+
+            def hold(self, button, frames):
+                rec.hold(button, frames)
+        from qa.gb.nav import Softlock
+        try:
+            play(_Nav(self.g), 12000)
+        except Softlock:
+            self.marks.append((self.g.frame, 'the auto-battle did not finish the battle'))
 
     def face(self, direction):
         from qa.gb.sweep import set_facing
@@ -196,6 +241,16 @@ class Recorder:
         self._log('injected', op='give', item=item)
         _give_item(self.g, item)
 
+    def callasm(self, label, bytes_after=()):
+        """INJECTED: run a ROM routine (an engine animation or special) as a one-command script, so the scene is traced and plays at game speed."""
+        self._log('injected', op='callasm', label=label)
+        _callasm(self.g, label)
+
+    def credits(self):
+        """INJECTED: the `credits` script command."""
+        self._log('injected', op='credits')
+        _script_bytes(self.g, [C['credits_command'], C['end_command']])
+
     def mark(self, label):
         self.marks.append((self.g.frame, label))
 
@@ -205,6 +260,22 @@ class Recorder:
             self.g.tick(self.pad)
         self.window = self.g.frame
         self.mark(label)
+
+
+def _script_bytes(g, data):
+    """Queue a script written into WRAM, run by the map-reentry mechanism on the next frame (as the repository's own cinematic tests do)."""
+    buf = g.sym['wStringBuffer5'][1]
+    for k, v in enumerate(data):
+        g.write(buf + k, v, 1)
+    g.wr('wMapReentryScriptBank', 0)
+    g.wr('wMapReentryScriptAddress', buf & 0xff)
+    g.wr('wMapReentryScriptAddress', buf >> 8, 1)
+    g.wr('wMapReentryScriptQueueFlag', 1)
+
+
+def _callasm(g, label):
+    bank, addr = g.sym[label]
+    _script_bytes(g, [C['callasm_command'], bank, addr & 0xff, addr >> 8, C['end_command']])
 
 
 def _give_item(g, item):
@@ -246,6 +317,10 @@ def apply_op(g, op):
         _set_event(g, op['name'], op['on'])
     elif k == 'script':
         _inject_script(g, op['label'])
+    elif k == 'callasm':
+        _callasm(g, op['label'])
+    elif k == 'credits':
+        _script_bytes(g, [C['credits_command'], C['end_command']])
     elif k == 'give':
         _give_item(g, op['item'])
     elif k == 'hour':
@@ -270,6 +345,12 @@ def fixture_state(g, rom, name, build, cache):
     g.dump_state(path)
     g.frame = 0
     return 'built'
+
+
+def new_game_strong(g):
+    """GAMEPLAY: New Game by input to the bedroom; INJECTED: the strong test party."""
+    F.new_game_to_bedroom(g)
+    build_strong(g)
 
 
 def new_game_totodile(g):
@@ -480,7 +561,7 @@ def run_recipe(recipe, rom, out_dir, cache, shot_every=6, ops=None, attempts=6, 
     for attempt in range(tries):
         pad = 0 if attempt == 0 else 7 + 13 * attempt
         t0 = time.time()
-        g, started = start_game(backend, rom, out_dir, cache, model, start, audio)
+        g, started = start_game(backend, rom, out_dir, cache, model, start, audio, recipe.get('party'))
         for f in os.listdir(os.path.join(out_dir, 'frames')) if os.path.isdir(os.path.join(out_dir, 'frames')) else []:
             os.unlink(os.path.join(out_dir, 'frames', f))
         tr = Tracer(g, out_dir, shot_every, audio=audio)
