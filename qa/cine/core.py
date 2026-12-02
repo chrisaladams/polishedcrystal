@@ -442,7 +442,8 @@ class Tracer:
         # sprites drawn over an open text box: the box is found in the picture (its black frame line across the screen at y 96-101), because
         # the overworld draws it on the background layer as well as the window
         px = img.convert('L')
-        box = any(sum(1 for x in range(8, 152, 4) if px.getpixel((x, y)) < 60) >= 0.8 * 36 for y in range(96, 102))
+        box = (any(sum(1 for x in range(8, 152, 4) if px.getpixel((x, y)) < 60) >= 0.8 * 36 for y in range(96, 102))
+               and sum(1 for x in range(12, 148, 4) if px.getpixel((x, 103)) > 200) >= 0.7 * 34)   # and a white interior just under it: a dark scene's dark row is not a box
         over = sum(1 for _, oy in oam if box and oy + 8 > 96 and oy < 144)
         wy = 96 if box else 255
         row = dict(wy=wy, over=over, opal=opal, f=g.frame, map=(g.rd('wMapGroup'), g.rd('wMapNumber')), xy=(g.rd('wXCoord'), g.rd('wYCoord')), script=self.script_label(),

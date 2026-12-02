@@ -149,3 +149,33 @@ def map_callbacks_do_not_wait(ctx):
     ctx.note('%d maps have a callback; offenders: %s' % (len(list(__import__('glob').glob(__import__('os').path.join(scriptlint.ROOT, 'maps', '*.asm')))), sorted(res)))
     bad = ['%s %s:%d %s' % (f, lab, ln, cmd) for f, v in res.items() for (kind, lab, ln, cmd) in v]
     ctx.expect(not bad, 'map callbacks that wait: ' + '; '.join(bad[:8]))
+
+
+@qa_test(suites=('general', 'regression', 'hardware', 'full'), covers=('data.maps',), backends=('pyboy',),
+         provenance='static: maps/*.asm and data/events/*.asm against the built ROM\'s symbols')
+def script_text_is_in_the_scripts_bank(ctx):
+    """jumptext, showtext, writetext (and the iftrue/iffalse forms) read their text from the bank the script
+    runs in. A script naming text that lives in another bank reads garbage there: the Sprout Tower painting
+    did, and crashed a new game that examined it before the feather. Text labels in ROM0 (ClearText) are fine."""
+    import glob
+    import re
+    sym = {}
+    for line in open(ctx.rom[:-4] + '.sym'):
+        m = re.match(r'([0-9a-f]{2}):([0-9a-f]{4}) (\S+)', line)
+        if m:
+            sym[m.group(3)] = int(m.group(1), 16)
+    pat = re.compile(r'^\s*(jumptext|jumpopenedtext|jumptextfaceplayer|iftrue_jumptext|iffalse_jumptext|iftrue_jumpopenedtext|iffalse_jumpopenedtext|'
+                     r'iftrue_jumptextfaceplayer|iffalse_jumptextfaceplayer|showtext|showtextfaceplayer|writetext)\s+([A-Za-z_]\w*)')
+    n = 0
+    for f in glob.glob(os.path.join(ROOT, 'maps', '*.asm')) + glob.glob(os.path.join(ROOT, 'data', 'events', '*.asm')):
+        cur = None
+        for i, line in enumerate(open(f, encoding='utf-8', errors='replace'), 1):
+            m = re.match(r'^([A-Za-z_]\w*)::?', line)
+            if m:
+                cur = m.group(1)
+            m = pat.match(line)
+            if m and cur in sym and m.group(2) in sym:
+                n += 1
+                ctx.expect(sym[cur] == sym[m.group(2)] or sym[m.group(2)] == 0,
+                           '%s:%d: %s reads %s from bank %02x but the script is in bank %02x' % (os.path.relpath(f, ROOT), i, m.group(1), m.group(2), sym[m.group(2)], sym[cur]))
+    ctx.note('%d text references checked' % n)

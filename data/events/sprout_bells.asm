@@ -136,7 +136,7 @@ SproutSageRenScriptFar:
 SproutTower3FPaintingScriptFar:
 ; the feather in the morning light shows a second line on the painting (or the painting alone)
 	advatleast ADVC_FEATHER, 1
-	iffalse_jumptext SproutTower3FPaintingText
+	iffalse_jumptext SproutPaintingPlainText
 	readvar VAR_TIMEOFDAY
 	ifnotequal MORN, .Plain
 	advflagcheck ADVF_NOTE_FEATHER_TOWER
@@ -152,7 +152,7 @@ SproutTower3FPaintingScriptFar:
 .Seen:
 	jumptext SproutPaintingSeenText
 .Plain:
-	jumptext SproutTower3FPaintingText
+	jumptext SproutPaintingPlainText
 
 SproutBellWrongText:
 	text "The bell rings"
@@ -243,6 +243,14 @@ SproutPaintingRevealText:
 	cont "light stepping"
 	cont "down three floors."
 	done
+
+SproutPaintingPlainText:
+; the map's own painting text, read from its own bank: jumptext reads text from
+; the script's bank, and this script's bank isn't SproutTower3F's, so naming
+; SproutTower3FPaintingText here read garbage and crashed the game (found by the
+; cinematic review: a new game examining the painting before the feather)
+	text_far SproutTower3FPaintingText
+	text_end
 
 SproutPaintingSeenText:
 	text "The painting's"

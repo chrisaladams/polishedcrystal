@@ -187,7 +187,7 @@ def run(bundle, rows):
 
     # ---- palettes: does the map look as it did when the scene began, once the scene is over?
     calm = [r for r in rows if overworld(r) and not r['running'] and r['lum'] > FADED]
-    if len(calm) > 2 and calm[0]['pal'] != calm[-1]['pal']:
+    if len(calm) > 2 and calm[0]['pal'] != calm[-1]['pal'] and tuple(calm[0]['map']) == tuple(calm[-1]['map']):   # another map has its own palettes
         add('palette-not-restored', rows.index(calm[0]), rows.index(calm[-1]),
             'the background palette at the end (%s) differs from the one when the scene began (%s); a changed time of day or map would also do this, so check the frames' %
             (calm[-1]['pal'], calm[0]['pal']))
