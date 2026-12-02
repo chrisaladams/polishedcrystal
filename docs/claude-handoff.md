@@ -30,3 +30,7 @@ The review framework grew into a working cinematic workbench; status against the
 
 Evidence is emulator evidence throughout. The release is still not declared ready; L8 and L9 are open, and L89 needs a decision about which commit the release files come from.
 
+## Cinematic Phase 1 (December 2, 2026)
+
+First pass over every registered scene is done: see [cinematic-phase1-review.md](cinematic-phase1-review.md) (totals, corrections with commits, blockers, hardware numbers, the stable build and Phase 2 candidates). **Not done**: the 46 scenes whose staging does not reach their scene commands, and scripted visuals outside the registry (list in the review). Phase 2 has not been started. Open owner questions: NPC grass overlay colour (L90), whether doors should get the same follower treatment as connections (L73), and the release files (L89).
+

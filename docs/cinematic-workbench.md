@@ -73,3 +73,7 @@ Emulator evidence only (PyBoy 2.9; SameBoy CGB-E as a second backend), ROM `68ae
 * Detectors still use fixed thresholds; `screen-flash`, `sprite-drawn-white` and `player-not-visible` are tagged *explained* when the script text names the command that causes them, which is a hint to verify, not a verdict.
 * Audio is PyBoy's or SameBoy's rendering, not a console's.
 
+## Phase 3 and Cinematic Phase 1 additions
+
+`export-av` (whole-scene contact sheets, timeline, loudness and actor traces; `--full` adds every frame and an mp4 with sound), `launch --full`, bundles are archived instead of overwritten, `compare` aligns by story event and compares light, camera, movement and audio, `scene_follower_away`, and the text-box detector now needs a white interior. The first-pass review of every registered scene is in [cinematic-phase1-review.md](cinematic-phase1-review.md); the direction guide is [cinematic-direction-guide.md](cinematic-direction-guide.md).
+

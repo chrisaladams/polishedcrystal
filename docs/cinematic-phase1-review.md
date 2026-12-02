@@ -204,7 +204,7 @@ PyBoy and SameBoy readings of the scenes changed in this pass (sprites at most, 
 
 ## Stable build of this checkpoint
 
-Default `polishedcrystal-3.2.3.gbc` SHA-1 `6a390fe472c360c9c1135151e6b2820b57dbe41e`; Faithful (clean worktree build) `1744143304a5da2576efa73cc7c0770553b68157`; free ROM 2,005,028 bytes. General regression on PyBoy: 141 pass, 1 fail, 1 error, 1 skip; the failure and the error are the two pre-existing tests above (identical on the previous ROM). Lake of Rage on PyBoy and SameBoy (CGB-0, CGB-E, AGB), every map connection crossed on foot, the static checks and the bottle, cove and slice-0 stories pass. Release patches (BPS) were not regenerated.
+Default `polishedcrystal-3.2.3.gbc` SHA-1 `6a390fe472c360c9c1135151e6b2820b57dbe41e`; Faithful (clean worktree build) `1744143304a5da2576efa73cc7c0770553b68157`; free ROM 2,005,028 bytes. General regression on PyBoy: 141 pass, 1 fail, 1 error, 1 skip; the failure and the error are the two pre-existing tests above (identical on the previous ROM). Lake of Rage on PyBoy and SameBoy (CGB-0, CGB-E, AGB), every map connection crossed on foot, the static checks and the bottle, cove and slice-0 stories pass. Anime event checks (27) on Ben's save: 26/27 once `test_cinematic` was corrected (see L93); `utils/wild_mons/test_wild_mons.py` fails on the Phase 2 ROM too (L92). Release patches (BPS) were not regenerated.
 
 ## Recommended signature cinematics for Phase 2
 
