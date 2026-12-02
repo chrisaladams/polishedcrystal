@@ -20,3 +20,15 @@ DEF NUM_TINTS EQU const_value
 DEF CINEMATIC_WEATHER_SHIFT EQU 1
 DEF CINEMATIC_WEATHER_MASK EQU %111 << CINEMATIC_WEATHER_SHIFT
 assert NUM_OW_WEATHERS + 1 <= %111 + 1
+
+; scene_sky steps (engine/events/sky_shot.asm, docs/cinematic-phase2-ho-oh.md)
+	const_def
+	const SKY_BEGIN    ; to a dawn sky: the screen is taken over (tiles, palettes), faded in
+	const SKY_APPROACH ; a speck climbs out of the horizon glow and grows (the light warms)
+	const SKY_RAINBOW  ; the sky's bands run through the spectrum while the flyer crosses
+	const SKY_FLASH    ; a white flash, and the great silhouette fills the sky
+	const SKY_BLOOM    ; the silhouette takes its colors
+	const SKY_HOVER    ; wings beating, the plumage shimmering
+	const SKY_DEPART   ; the silhouette shrinks away over the top of the sky
+	const SKY_END      ; fade out, and the map comes back as it was
+DEF NUM_SKY_STEPS EQU const_value

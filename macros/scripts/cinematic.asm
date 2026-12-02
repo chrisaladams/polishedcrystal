@@ -154,3 +154,10 @@ MACRO scene_reload_map
 ; goes back to (scene_restore, scene_end).
 	callasm CinematicReloadMap
 ENDM
+
+MACRO scene_sky
+; A cut to the dawn sky and a step of what happens there (SKY_* \1, in order: BEGIN, APPROACH, RAINBOW, FLASH, BLOOM, HOVER, DEPART, END): the map's
+; screen is taken over until SKY_END, which brings it back exactly as it was. Between steps the script may play a cry, music or sounds.
+	setval \1
+	callasm CinematicSky
+ENDM

@@ -460,3 +460,21 @@ def _route22_past(rec):
 RECIPES['story.route22_past'] = dict(id='story.route22_past', title='Route 22 Past: arrival by the time-travel warp, Lyra, Silver and Giovanni', map='ROUTE_22_PAST', run=_route22_past,
                                      fixture='newgame_totodile', party='strong', staged=True, battle_ok=True, source=[], ledger=[], watch=[],
                                      natural='the warp command is injected (Ilex Forest issues it); the scene and its battle play (strong test party; --assist)')
+
+
+# ------------------------------------------------------------------ Phase 2: the sky shot on its own (scene_sky steps 0 to 7)
+def _sky_only(rec):
+    rec.teleport('ROUTE_29', 55, 9, settle=150)
+    rec.mark('standing on Route 29')
+    rec.begin_scene('scene_sky: every step, back to back')
+    bank, addr = rec.g.sym['CinematicSky']
+    data = []
+    for step in range(8):
+        data += [C['setval_command'], step, C['callasm_command'], bank, addr & 0xff, addr >> 8]
+    data.append(C['end_command'])
+    rec.script_bytes('scene_sky steps 0..7', data)
+    _run_until_script_done(rec, 3000, every=6)
+
+
+RECIPES['engine.sky_shot'] = dict(id='engine.sky_shot', title='The sky shot, every step in a row (CinematicSky)', map='ROUTE_29', run=_sky_only, fixture='newgame_totodile', party=None,
+                                  staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the script is injected; what it draws is the engine\'s own')

@@ -2010,6 +2010,16 @@ wAbilityFlags:: db
 wAbilityDisplaySpeed:: db ; (Characters - 1) per DelayFrame
 NEXTU
 wWeatherScratch:: ds SCREEN_HEIGHT_PX + 2 * TILE_WIDTH
+NEXTU
+; scene_sky (engine/events/sky_shot.asm): in use only while the screen is taken over
+wSkyFrame:: db ; scene_sky (engine/events/sky_shot.asm): the frame within the step
+wSkyTemp:: db
+wSkyTemp2:: db
+wSkyPalPtr:: dw ; the palette track's next set
+wSkyPalSteps:: db ; sets left in the track
+wSkyHold:: db ; frames each set stays
+wSkyHoldLeft:: db
+wSkyStreakX:: ds 6 ; the wind streaks' x positions
 ENDU
 
 

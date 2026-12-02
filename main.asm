@@ -812,6 +812,18 @@ SECTION "Cinematic Code", ROMX
 INCLUDE "engine/events/cinematic.asm"
 
 
+SECTION "Sky Shot", ROMX
+
+INCLUDE "engine/events/sky_shot.asm"
+
+
+SECTION "Sky Shot Tiles", ROMX
+
+SkyBG0Tiles: INCBIN "gfx/cinematics/sky_bg0.2bpp"
+SkyBG1Tiles: INCBIN "gfx/cinematics/sky_bg1.2bpp"
+SkyObjTiles: INCBIN "gfx/cinematics/sky_obj.2bpp"
+
+
 SECTION "Adventure State Code", ROMX
 
 INCLUDE "engine/events/adventure_state.asm"
