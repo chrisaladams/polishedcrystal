@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 """Generates the art and the frame-by-frame timeline of Ho-Oh's in-world flight over Route 29 (engine/events/flight.asm, maps/Route29.asm).
 
-Reuses the game's own art: Ho-Oh's side-facing walking frames (gfx/followers/ho_oh.png, frames 4 and 5, the two wing positions, facing left) doubled with the
-pixel-art Scale2x rule (32x32, the follower's own proportions and colors), the Rainbow Feather's sprite (gfx/sprites/scene_props.png) and, for the shadow, the
-same two Ho-Oh frames flattened to a 32x8 silhouette. Only the sparkles and the rainbow's two stripe tiles are new.
+Ho-Oh's side-facing flight frames come from ho_oh_flight_art.py (the follower's own colors and Generation II outline; the follower's 16x16 walking frames were
+the prototype), the shadow is a projected ellipse with a dithered edge that narrows with the wing stroke, the Rainbow Feather is the prop sprite
+(gfx/sprites/scene_props.png), the rainbow is the persistent arch (make_rainbow_arch.py, shared with Route 29's map for the day).
 
-  gfx/cinematics/flight_obj.png   sprite tiles (bank 1 sprite half): Ho-Oh A/B 0-31, shadow A/B 32-39, sparkles 40-42, feather 43-46
-  gfx/cinematics/flight_bg.png    two BG tiles: the rainbow's upper and lower stripes
+  gfx/cinematics/flight_obj.png   sprite tiles (bank 1 sprite half): Ho-Oh 4 wing poses 0-79 (5x4 each), shadow 4 widths 80-95, sparkles 96-98, feather 99-102
   data/events/ho_oh_flight.asm    one record per frame (see RECORD)
 
 Run from the repository root:  python3 utils/cinematic/make_ho_oh_flight.py
 """
 import math
 import os
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from PIL import Image
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
@@ -64,14 +65,12 @@ def write_sheet(path, tiles, per_row=16):
 
 
 def main():
-    fol = Image.open(os.path.join(ROOT, 'gfx', 'followers', 'ho_oh.png')).convert('L')
-    frames = [scale2x(shades(fol, 16 * i)) for i in (4, 5)]           # the side-facing wing positions, 32x32
+    import ho_oh_flight_art as art
     obj = []
-    for f in frames:
-        obj += tiles_of(f, 4, 4)
-    for f in frames:                                                  # the shadow: the same shape, flattened to 8 rows
-        flat = [[3 if any(f[4 * r + k][x] for k in range(4)) else 0 for x in range(32)] for r in range(8)]
-        obj += tiles_of(flat, 4, 1)
+    for p in range(4):                                                # Ho-Oh, four wing poses, 40x32 = 5x4 tiles each (tiles 0-79)
+        obj += tiles_of(art.shades(p), 5, 4)
+    for p in range(4):                                                # the projected shadow, four widths, 32x8 (tiles 80-95)
+        obj += tiles_of([[{0: 0, 1: 3, 2: 2}[v] for v in row] for row in art.shadow(p)], 4, 1)
     sp = []
     big = [[0] * 8 for _ in range(8)]
     for i in range(8):
@@ -92,12 +91,8 @@ def main():
     obj += sp
     props = Image.open(os.path.join(ROOT, 'gfx', 'sprites', 'scene_props.png')).convert('L')
     obj += tiles_of(shades(props, 16), 2, 2)                          # the Rainbow Feather
-    assert len(obj) == 47
+    assert len(obj) == 103
     write_sheet(os.path.join(ROOT, 'gfx', 'cinematics', 'flight_obj.png'), obj)
-    # the rainbow: two tiles of 2-pixel stripes; palette 3 = red, orange, yellow, green; palette 4 = blue, indigo, violet, lavender
-    top = tuple(s for s in (0, 0, 1, 1, 2, 2, 3, 3) for _ in range(8))
-    bot = tuple(s for s in (0, 0, 1, 1, 2, 2, 3, 3) for _ in range(8))
-    write_sheet(os.path.join(ROOT, 'gfx', 'cinematics', 'flight_bg.png'), [top, bot])
 
     # ---- the timeline
     N = OUT_N
@@ -116,18 +111,18 @@ def main():
         r = {}
         r['hx'] = int(round(hx[t])) + 64
         r['hy'] = int(round(hy[t])) + 16
-        r['wing'] = (t // 7) % 2
-        sx = int(round(hx[t])) + 8
+        r['wing'] = (t // 10) % 4
+        sx = int(round(hx[t])) + 4
         r['sx'] = sx + 64
         # rainbow: columns from `col` to 19 shown, behind (to the right of) the bird's middle
-        mid_x = hx[t] + 16
+        mid_x = hx[t] + 20
         col = int(max(0, min(20, math.ceil(mid_x / 8.0)))) if hx[t] < 176 else 20
         r['col'] = col
         # feather
         fx = fy = 0
         if t >= t_r:
             k = min(1.0, (t - t_r) / fall)
-            sx0, sy0 = hx[t_r] + 12, hy[t_r] + 22
+            sx0, sy0 = hx[t_r] + 14, hy[t_r] + 24
             ease = k * k * (3 - 2 * k) * 0.5 + k * 0.5
             x = sx0 + (land_x - sx0) * ease + 7 * math.sin(k * 3 * math.pi) * (1 - k)
             y = sy0 + (land_y - sy0) * ease
@@ -139,15 +134,15 @@ def main():
         for n, ts in enumerate(spark_spawns):
             age = t - ts
             if 0 <= age < 30:
-                ox = hx[ts] + 30 + 3 * math.sin(n * 2.3)
+                ox = hx[ts] + 34 + 3 * math.sin(n * 2.3)
                 oy = hy[ts] + 6 + 8 * math.sin(n * 1.7)
                 x = ox + age * 0.15 + 2 * math.sin(age / 4.0)
                 y = oy + age * 0.35
-                tile = 40 if age < 10 else (41 if age < 20 else 42)
+                tile = 96 if age < 10 else (97 if age < 20 else 98)
                 sl.append((n % 3, (int(round(x)) + 64, int(round(y)) + 16, tile)))
         if t >= t_r + fall - 2 and t < t_r + fall + 26:              # the landing: a glint over the feather
             age = t - (t_r + fall - 2)
-            sl.append((1, (land_x + 4 + 64, land_y - 4 + 16 - age // 6, 40 if age < 10 else (41 if age < 18 else 42))))
+            sl.append((1, (land_x + 4 + 64, land_y - 4 + 16 - age // 6, 96 if age < 10 else (97 if age < 18 else 98))))
         for slot, v in sl:
             sps[slot] = v
         r['sp'] = sps

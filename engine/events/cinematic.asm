@@ -188,8 +188,11 @@ CinematicFadeBack:
 	ld bc, 16 palettes
 	call FarCopyColorWRAM
 	farcall ClearSavedObjPals
-	farcall EnableDynPalUpdatesNoApply ; (into wOBPals1, for the fade)
+	; The weather's slot first: LoadWeatherPalNoApply sets "do not apply once" and, with no weather, returns without clearing it; the flag is cleared at the
+	; end of CheckForUsedObjPals, so it must be set before that call, not after it. In the old order it stayed set, the next sprite palette loaded (a
+	; showemote after the scene's tint) was never applied to the displayed palettes, and the emote bubble drew white.
 	farcall LoadWeatherPalNoApply ; (its slot as the weather now is)
+	farcall EnableDynPalUpdatesNoApply ; (into wOBPals1, for the fade)
 	pop bc
 	jmp FadePalettes
 
@@ -868,7 +871,8 @@ else
 	jr nz, .palette
 	pop af
 	ldh [rWBK], a
-	ret
+	; and the arch's own colors over palettes 3, 4 and 6 (the wash is gentle; the arch is not washed)
+	farjp RainbowSetPalettes
 
 .Quarter:
 ; a = a channel (0-31), b = the target's: (7a + b) / 8

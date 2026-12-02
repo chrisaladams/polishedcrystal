@@ -515,7 +515,8 @@ def _flight_only(rec, probe=()):
     rec.mark('standing on Route 29')
     rec.begin_scene('CinematicFlight on its own')
     bank, addr = rec.g.sym['CinematicFlight']
-    rec.script_bytes('flight', [C['callasm_command'], bank, addr & 0xff, addr >> 8, C['end_command']])
+    ib, ia = rec.g.sym['FlightHideInit']
+    rec.script_bytes('flight', [C['callasm_command'], ib, ia & 0xff, ia >> 8, C['callasm_command'], bank, addr & 0xff, addr >> 8, C['end_command']])
     for f in probe:
         rec.tick(f)
         oam = rec.g.rd_bytes('wShadowOAM', 160)
@@ -548,3 +549,18 @@ def dawn_persist(rec):
 
 RECIPES['route29.dawn.persist'] = dict(id='route29.dawn.persist', title='Route 29: the rainbow day across leaving and returning, then next day', map='ROUTE_29', run=dawn_persist,
                                        fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='as route29.dawn; leaving/returning by teleport; the daily reset is applied by clearing its bit directly')
+
+
+def rainbow_static(rec):
+    """The day's rainbow placed directly (the flag), then the map loaded with it: the arch must be on the screen from the dawn spot."""
+    g = rec.g
+    rec.teleport('CHERRYGROVE_CITY', 20, 6, settle=120)
+    g.wr('wDailyFlags4', g.rd('wDailyFlags4') | 0x40)
+    rec.teleport('ROUTE_29', 50, 11, settle=200)
+    rec.mark('Route 29 with the rainbow flag set')
+    rec.teleport('ROUTE_29', 46, 11, settle=100)
+    rec.teleport('ROUTE_29', 54, 11, settle=100)
+
+
+RECIPES['route29.rainbow.static'] = dict(id='route29.rainbow.static', title='Route 29: the persistent rainbow, flag placed directly', map='ROUTE_29', run=rainbow_static,
+                                         fixture='newgame_totodile', staged=True, battle_ok=True, source=[], ledger=[], watch=[], natural='the day flag is placed directly')

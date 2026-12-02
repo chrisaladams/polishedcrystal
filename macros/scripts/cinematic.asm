@@ -169,6 +169,16 @@ MACRO scene_flyover
 	callasm CinematicFlyover
 ENDM
 
+MACRO scene_mobs_leave
+; one wild Pokemon or follower in sight leaves it (call again for the next; engine/events/flight.asm)
+	callasm FlightHideNext
+ENDM
+
+MACRO scene_mobs_return
+; one of those that left comes back
+	callasm FlightShowNext
+ENDM
+
 MACRO scene_flight
 ; Ho-Oh's flight over the live map (engine/events/flight.asm): Ho-Oh, its shadow on the ground, a sparkle trail, the Rainbow Feather falling from it and a rainbow
 ; behind it; the script waits until it has gone. Wild Pokemon and the follower are out of sight meanwhile.

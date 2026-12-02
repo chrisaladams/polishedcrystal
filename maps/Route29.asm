@@ -5,6 +5,7 @@ Route29_MapScriptHeader:
 
 	def_callbacks
 	callback MAPCALLBACK_OBJECTS, Route29Tuscany
+	callback MAPCALLBACK_TILES, Route29Rainbow
 
 	def_warp_events
 	warp_event 27,  1, ROUTE_29_46_GATE, 3
@@ -39,6 +40,11 @@ Route29_MapScriptHeader:
 	const ROUTE29_HOOH
 	const ROUTE29_FEATHER
 
+Route29Rainbow:
+	; while the day's rainbow is up, the arch's blocks are switched to their variants (engine/events/rainbow.asm)
+	callasm ApplyRainbowBlocks
+	endcallback
+
 Route29DawnObjects:
 	; Ho-Oh is only ever there during the dawn scene
 	disappear ROUTE29_HOOH
@@ -70,10 +76,17 @@ Route29DawnScene:
 	turnobject ROUTE29_LYRA, UP
 	showemote EMOTE_SHOCK, ROUTE29_LYRA, 15
 	showtext Route29DawnLyraText1
-	; the light turns gold, and the two of them look up
+	; the light turns gold, and the two of them look up; the creatures of the road slip out of sight one by one (the sprite budget)
+	callasm FlightHideInit
 	scene_tint TINT_GOLD
 	turnobject PLAYER, UP
-	pause 25
+	scene_mobs_leave
+	pause 8
+	scene_mobs_leave
+	pause 8
+	scene_mobs_leave
+	pause 8
+	scene_mobs_leave
 	; the first sign: a gust, and the two turn toward where it comes from
 	playsound SFX_WHIRLWIND
 	turnobject ROUTE29_LYRA, RIGHT
@@ -87,13 +100,23 @@ Route29DawnScene:
 	; it is gone over the edge of the screen; the two watch it go
 	turnobject ROUTE29_LYRA, LEFT
 	turnobject PLAYER, LEFT
-	showemote EMOTE_SHOCK, ROUTE29_LYRA, 15
-	pause 25
-	scene_restore
-	; the route keeps a rainbow's light for the rest of the day (a daily flag: ApplyRainbowWash); the reload gives every palette back to the map
+	pause 40
+	; the route keeps a rainbow's light for the rest of the day (a daily flag): the arch that was just drawn is written into the world's data, and the
+	; palettes the scene goes back to include the arch's and the wash (engine/events/rainbow.asm, ApplyRainbowWash)
 	setflag ENGINE_RAINBOW_DAY
+	callasm RainbowCommit
 	scene_reload_map
+	scene_restore
+	; and the road's creatures come back as the light does, one by one
+	scene_mobs_return
 	pause 10
+	scene_mobs_return
+	pause 10
+	scene_mobs_return
+	pause 10
+	scene_mobs_return
+	showemote EMOTE_SHOCK, ROUTE29_LYRA, 15
+	pause 15
 	turnobject PLAYER, DOWN
 	turnobject ROUTE29_LYRA, DOWN
 	showtext Route29DawnLyraText2
@@ -472,3 +495,4 @@ Route29FeatherGotText:
 	line "to the light from"
 	cont "the Field Book."
 	done
+

@@ -1,0 +1,142 @@
+#!/usr/bin/env python3
+"""Link Edition: the persistent rainbow over Route 29 (docs/cinematic-phase2-ho-oh.md).
+
+An analytic arch (six stripes, red outermost, vertical legs) is cut into 8x8 tiles over a 5x3-block canvas of Route 29 (blocks x 23-27, y 3-5: the screen
+the player sees at the dawn spot). Tiles that touch the band become new BG tiles (VRAM bank 1, a contiguous free range), drawn with the terrain's flat
+color where the band does not cover them, in one of three palettes (BG palettes 3, 4, 6 are unused by Route 29); each 4x4-tile metatile the arch touches
+becomes a VARIANT of its base metatile (same tiles elsewhere, same collision) stored under an id no map near Route 29 uses, patched into the decompressed
+metatile table and the map's block data at load only while ENGINE_RAINBOW_DAY is set. Writes data/events/rainbow_arch.asm.
+"""
+import math, sys
+
+W = 30                       # Route 29's width in blocks
+BX0, BY0 = 23, 3             # the canvas's first block
+CB_W, CB_H = 5, 3            # the canvas, in blocks
+CW, CH = CB_W * 32, CB_H * 32
+CX, CY = 80.0, 84.0          # the arch's center (canvas pixels)
+R_OUT, STRIPE, STRIPES = 66.0, 3.0, 6
+BANK1_FIRST = 0xB0
+
+meta = open('data/tilesets/johto_traditional_metatiles.bin', 'rb').read()
+attr = open('data/tilesets/johto_traditional_attributes.bin', 'rb').read()
+coll = open('data/tilesets/johto_traditional_collision.bin', 'rb').read()
+blk = lambda m: open('maps/%s.ablk' % m, 'rb').read()
+route = blk('Route29')
+used = set()
+for m in ('Route29', 'Route46', 'CherrygroveCity', 'NewBarkTown'):
+    used |= set(blk(m))
+used_tiles = {((attr[i * 16 + k] >> 3) & 1, meta[i * 16 + k]) for i in used for k in range(16)}
+free_ids = [i for i in range(253, 0, -1) if i not in used]
+
+PAL_SETS = [(0, 1, 2), (2, 3, 4), (3, 4, 5)]  # the stripes each of the three palettes carries (palette 3, 4, 6)
+
+def stripe(x, y):
+    dx, dy = x + 0.5 - CX, y + 0.5 - CY
+    d = math.hypot(dx, max(dy, 0.0)) if dy > 0 else math.hypot(dx, dy)
+    if dy > 0:
+        d = abs(dx)
+    s = (R_OUT - d) / STRIPE
+    return int(s) if 0 <= s < STRIPES else None
+
+def make_tile(c, r):
+    px = [[stripe(c * 8 + x, r * 8 + y) for x in range(8)] for y in range(8)]
+    present = {p for row in px for p in row if p is not None}
+    if not present:
+        return None
+    best = None
+    for pi, ps in enumerate(PAL_SETS):
+        err = 0
+        rows = []
+        for row in px:
+            out = []
+            for p in row:
+                if p is None:
+                    out.append(0)
+                else:
+                    k = min(range(3), key=lambda j: abs(ps[j] - p))
+                    err += abs(ps[k] - p)
+                    out.append(k + 1)
+            rows.append(out)
+        if best is None or err < best[0]:
+            best = (err, pi, rows)
+    return best[1], best[2]
+
+def pack(rows):
+    out = []
+    for row in rows:
+        lo = sum(((v & 1) << (7 - i)) for i, v in enumerate(row))
+        hi = sum((((v >> 1) & 1) << (7 - i)) for i, v in enumerate(row))
+        out += [lo, hi]
+    return bytes(out)
+
+tiles = []   # (palette, packed bytes)
+cells = {}   # (c, r) -> (tile index, xflip)
+for r in range(CH // 8):
+    for c in range(CW // 8):
+        t = make_tile(c, r)
+        if t is None:
+            continue
+        pal, rows = t
+        flip = [row[::-1] for row in rows]
+        key, keyf = (pal, pack(rows)), (pal, pack(flip))
+        if key in tiles:
+            cells[(c, r)] = (tiles.index(key), 0)
+        elif keyf in tiles:
+            cells[(c, r)] = (tiles.index(keyf), 1)
+        else:
+            tiles.append(key)
+            cells[(c, r)] = (len(tiles) - 1, 0)
+n = len(tiles)
+assert all(((1, BANK1_FIRST + k) not in used_tiles) for k in range(n)), 'bank 1 range not free'
+assert BANK1_FIRST + n <= 0x100
+PAL_BG = (3, 4, 6)
+
+variants = {}   # (base id, frozenset of cell edits) -> id
+blocks = []
+metas = []
+vid_iter = iter(free_ids)
+for by in range(CB_H):
+    for bx in range(CB_W):
+        edits = {}
+        for q in range(16):
+            c, r = bx * 4 + q % 4, by * 4 + q // 4
+            if (c, r) in cells:
+                ti, fl = cells[(c, r)]
+                edits[q] = (BANK1_FIRST + ti, 0x08 | PAL_BG[tiles[ti][0]] | (0x20 if fl else 0))
+        if not edits:
+            continue
+        base = route[(BY0 + by) * W + BX0 + bx]
+        key = (base, tuple(sorted(edits.items())))
+        if key not in variants:
+            vid = next(vid_iter)
+            variants[key] = vid
+            mt = bytearray(meta[base * 16:base * 16 + 16])
+            at = bytearray(attr[base * 16:base * 16 + 16])
+            for q, (t, a) in edits.items():
+                mt[q] = t
+                at[q] = (at[q] & ~0x6f & 0xff) | a if False else a | (at[q] & 0x80)
+            metas.append((vid, bytes(mt), bytes(at), coll[base * 4:base * 4 + 4]))
+        blocks.append(((BY0 + by + 3) * (W + 6) + BX0 + bx + 3, variants[key]))
+
+out = ['; Generated by utils/cinematic/make_rainbow_arch.py: the persistent rainbow over Route 29. Do not edit.', '',
+       'DEF RAINBOW_TILE_FIRST EQU $%02x ; the first BG tile (VRAM bank 1) of the arch' % BANK1_FIRST, 'DEF RAINBOW_TILE_COUNT EQU %d' % n,
+       'DEF RAINBOW_BLOCK_COUNT EQU %d' % len(blocks), 'DEF RAINBOW_META_COUNT EQU %d' % len(metas), 'DEF RAINBOW_CELL_COUNT EQU %d' % len(cells),
+       'DEF RAINBOW_CANVAS_ROW0 EQU 2 ; the canvas row shown at the top of the screen at the dawn spot', '',
+       'RainbowBlocks: ; wOverworldMapBlocks offset (dw), variant metatile id (db)']
+for off, vid in blocks:
+    out.append('\tdw %d\n\tdb %d' % (off, vid))
+out += ['', 'RainbowMetatiles: ; id, 16 tiles, 16 attributes, 4 collision bytes']
+for vid, mt, at, co in metas:
+    out.append('\tdb %d' % vid)
+    out.append('\tdb ' + ', '.join(str(b) for b in mt))
+    out.append('\tdb ' + ', '.join(str(b) for b in at))
+    out.append('\tdb ' + ', '.join(str(b) for b in co))
+out += ['', 'RainbowTileGFX: ; 2bpp']
+for pal, data in tiles:
+    out.append('\tdb ' + ', '.join('$%02x' % b for b in data))
+out += ['', 'RainbowCells: ; sorted by column: column, canvas row, tile id, BG attributes (the flight forms the same arch on the screen)']
+for (c, r) in sorted(cells):
+    ti, fl = cells[(c, r)]
+    out.append('\tdb %d, %d, $%02x, $%02x' % (c, r, BANK1_FIRST + ti, 0x08 | PAL_BG[tiles[ti][0]] | (0x20 if fl else 0)))
+open('data/events/rainbow_arch.asm', 'w').write('\n'.join(out) + '\n')
+print('tiles', n, 'cells', len(cells), 'blocks', len(blocks), 'variants', len(metas), 'ids from', [m[0] for m in metas][:3])

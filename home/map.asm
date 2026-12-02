@@ -1018,7 +1018,8 @@ _LoadCoastSandGFX:
 	ld hl, CoastSandTileGFX
 	ld de, vTiles4 tile (COAST_SAND_TILE - $80)
 	lb bc, BANK(CoastSandTileGFX), NUM_COAST_SAND_TILES
-	jmp DecompressRequest2bpp
+	call DecompressRequest2bpp
+	farjp LoadRainbowGFX ; Link Edition: the Route 29 rainbow's tiles, while it is up
 
 _LoadTilesetGFX:
 ; Loads one of up to 4 tileset groups depending on flags from `dec a`

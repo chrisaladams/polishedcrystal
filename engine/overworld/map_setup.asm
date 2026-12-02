@@ -407,7 +407,10 @@ ForceMapMusic:
 
 DecompressMetatiles:
 	call TilesetUnchanged
-	ret z
+	jr nz, _DecompressMetatiles
+	; Link Edition: the tables may hold the rainbow's variants (engine/events/rainbow.asm)
+	farcall RainbowMaintainMetatiles
+	ret nc
 	; fallthrough
 _DecompressMetatiles:
 	assert wDecompressedMetatiles == STARTOF(WRAMX)
@@ -423,7 +426,9 @@ _DecompressMetatiles:
 	assert wDecompressedCollisions == STARTOF(WRAMX)
 	ld hl, wTilesetCollisionAddress
 	ld c, BANK(wDecompressedCollisions)
-	; fallthrough
+	call .Decompress
+	farjp RainbowAfterDecompress
+
 .Decompress:
 	ld a, [wTilesetDataBank]
 	ld b, a

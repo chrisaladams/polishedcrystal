@@ -7,9 +7,9 @@
 
 INCLUDE "data/events/ho_oh_flight.asm"
 
-DEF FLIGHT_BG_TILE EQU $a1 ; BG tile index (VRAM bank 1) of the rainbow's upper stripes; the lower ones follow
 DEF FLIGHT_SLOT_FEATHER EQU 0
-DEF FLIGHT_FIRST_TILE_FEATHER EQU 43
+DEF FLIGHT_FIRST_TILE_FEATHER EQU 99
+DEF FLIGHT_OAM_SLOTS EQU 31 ; feather 4, sparkles 3, Ho-Oh 20, shadow 4
 
 CinematicFlight::
 	call FlightHideMobs
@@ -39,17 +39,19 @@ CinematicFlight::
 	ld a, [wFlightCount]
 	or b
 	jr nz, .frame
-	; the actors away (the landed feather's sprites stay for the script's appear to take over without a gap), the palettes given back, the hidden
-	; Pokemon shown again (the next frame's sprite update draws them)
+	; the actors away (the landed feather's sprites stay for the script's appear to take over without a gap), the palettes given back; the hidden
+	; Pokemon come back one at a time by the script (FlightShowNext)
 	call FlightClearOAM
-	call FlightPalsBack
-	jmp FlightShowMobs
+	jmp FlightPalsBack
 
-FlightHideMobs:
-; wild Pokemon and the follower: invisible for the flight (not those already invisible); the mask remembers which
+FlightHideInit::
 	xor a
 	ld [wFlightHide], a
 	ld [wFlightHide + 1], a
+	ret
+
+FlightHideNext::
+; the next wild Pokemon or the follower still in sight goes out of it (and into the mask); the script staggers the calls so they leave one by one
 	ld hl, wObjectStructs
 	ld de, 1 ; the bit of the struct
 	ld c, NUM_OBJECT_STRUCTS
@@ -73,6 +75,9 @@ FlightHideMobs:
 	ld a, [wFlightHide + 1]
 	or d
 	ld [wFlightHide + 1], a
+	pop bc
+	pop hl
+	jmp UpdateSprites
 .skip
 	pop bc
 	pop hl
@@ -85,10 +90,33 @@ FlightHideMobs:
 	rl d
 	dec c
 	jr nz, .loop
-	call UpdateSprites
-	jmp DelayFrame
+	ret
 
-FlightShowMobs:
+FlightHideMobs:
+; all that are still in sight, at once (the flight's own guarantee)
+	ld a, [wFlightTmp2]
+	push af
+.again
+	ld hl, wFlightHide
+	ld a, [hli]
+	ld b, a
+	ld c, [hl]
+	push bc
+	call FlightHideNext
+	pop bc
+	ld hl, wFlightHide
+	ld a, [hli]
+	cp b
+	jr nz, .again
+	ld a, [hl]
+	cp c
+	jr nz, .again
+	pop af
+	ld [wFlightTmp2], a
+	ret
+
+FlightShowNext::
+; the first hidden one comes back
 	ld hl, wObjectStructs
 	ld de, 1
 	ld c, NUM_OBJECT_STRUCTS
@@ -107,6 +135,19 @@ FlightShowMobs:
 	res INVISIBLE_F, [hl]
 	pop bc
 	pop hl
+	ld a, e
+	cpl
+	ld b, a
+	ld a, [wFlightHide]
+	and b
+	ld [wFlightHide], a
+	ld a, d
+	cpl
+	ld b, a
+	ld a, [wFlightHide + 1]
+	and b
+	ld [wFlightHide + 1], a
+	jmp UpdateSprites
 .next
 	push bc
 	ld bc, OBJECT_LENGTH
@@ -127,32 +168,17 @@ FlightSetUp:
 	ld hl, vTiles0
 	ld de, FlightObjTiles
 	ld b, BANK(FlightObjTiles)
-	ld c, 47
+	ld c, 103
 	call Get2bpp
-	ld hl, vTiles1 + (FLIGHT_BG_TILE - $80) * TILE_SIZE
-	ld de, FlightBGTiles
-	ld b, BANK(FlightBGTiles)
-	ld c, 2
+	ld hl, vTiles1 + (RAINBOW_TILE_FIRST - $80) * TILE_SIZE
+	ld de, RainbowTileGFX
+	ld b, BANK(RainbowTileGFX)
+	ld c, RAINBOW_TILE_COUNT
 	call Get2bpp
 	xor a
 	ldh [rVBK], a
-	; the rainbow's palettes: BG palettes 3 and 4, which Route 29's tiles do not use
-	ldh a, [rWBK]
-	push af
-	ld a, BANK(wBGPals1)
-	ldh [rWBK], a
-	ld hl, FlightBGPals
-	ld de, wBGPals1 palette 3
-	ld bc, 2 palettes
-	call CopyBytes
-	ld hl, FlightBGPals
-	ld de, wBGPals2 palette 3
-	ld bc, 2 palettes
-	call CopyBytes
-	pop af
-	ldh [rWBK], a
-	ld a, 1
-	ldh [hCGBPalUpdate], a
+	; the arch's palettes (BG palettes 3, 4 and 6, which Route 29's tiles do not use)
+	farcall RainbowSetPalettes
 	ret
 
 FlightFindPals:
@@ -367,7 +393,7 @@ FlightPalsBack:
 	ret
 
 FlightDrawFrame:
-; hl = the frame's record: copied, then the 27 sprites drawn from OAM slot 0: feather (4), sparkles (3), Ho-Oh (16), shadow (4)
+; hl = the frame's record: copied, then the 31 sprites drawn from OAM slot 0: feather (4), sparkles (3), Ho-Oh (20), shadow (4)
 	ld de, wFlightCur
 	ld bc, FLIGHT_RECORD
 	call CopyBytes
@@ -422,10 +448,16 @@ FlightDrawFrame:
 	ld a, [wFlightCur + 1]
 	ld [wFlightY], a
 	ld a, [wFlightCur + 2]
-	swap a ; (the wing pose: 0 or 16 tiles on)
+	add a
+	add a ; (the wing pose x 20 tiles: x4 + x16)
+	ld c, a
+	add a
+	add a
+	add c
 	ld [wFlightTile], a
-	ld a, 4
+	ld a, 5
 	ld [wFlightCols], a
+	ld a, 4
 	ld [wFlightRows], a
 	ld a, [wFlightPals]
 	or OAM_BANK1
@@ -439,7 +471,7 @@ FlightDrawFrame:
 	ld a, [wFlightCur + 2]
 	add a
 	add a
-	add 32
+	add 80
 	ld [wFlightTile], a
 	ld a, 4
 	ld [wFlightCols], a
@@ -516,7 +548,7 @@ FlightPlace:
 
 FlightClearOAM:
 	ld hl, wShadowOAMSprite00 + 4 * 4 ; (not the feather's four)
-	ld c, 27 - 4
+	ld c, FLIGHT_OAM_SLOTS - 4
 .loop
 	ld a, OAM_YCOORD_HIDDEN
 	ld [hli], a
@@ -592,32 +624,43 @@ FlightCryData:
 	dp HO_OH, PLAIN_FORM
 
 FlightRainbowColumn:
-; a = the screen column (0 to 19): the two stripe tiles at the arch's height for it
-	ld c, a
-	ld e, a
-	ld d, 0
-	ld hl, FlightArch
-	add hl, de
-	ld b, [hl] ; the upper tile's row
-	call FlightBGAddress ; hl = BG map address of (b, c)
-	ld a, FLIGHT_BG_TILE
-	ld [hl], a
-	ld a, 1
-	ldh [rVBK], a
-	ld a, %1000 | 3 ; bank 1, palette 3
-	ld [hl], a
-	xor a
-	ldh [rVBK], a
-	inc b
+; a = the screen column (0 to 19): the arch's tiles in it (the same cells the Route 29 map shows for the rest of the day)
+	ldh [hMathBuffer], a
+	ld hl, RainbowCells
+	ld a, RAINBOW_CELL_COUNT
+	ldh [hMathBuffer + 1], a
+.loop
+	ld a, [hli]
+	ld c, a ; the cell's column
+	ld a, [hli]
+	ld b, a ; its canvas row
+	ld a, [hli]
+	ld d, a ; tile
+	ld a, [hli]
+	ld e, a ; attributes
+	ldh a, [hMathBuffer]
+	cp c
+	jr nz, .next
+	ld a, b
+	sub RAINBOW_CANVAS_ROW0
+	jr c, .next ; above the screen
+	ld b, a
+	push hl
+	push de
 	call FlightBGAddress
-	ld a, FLIGHT_BG_TILE + 1
-	ld [hl], a
+	pop de
+	ld [hl], d
 	ld a, 1
 	ldh [rVBK], a
-	ld a, %1000 | 4
-	ld [hl], a
+	ld [hl], e
 	xor a
 	ldh [rVBK], a
+	pop hl
+.next
+	ldh a, [hMathBuffer + 1]
+	dec a
+	ldh [hMathBuffer + 1], a
+	jr nz, .loop
 	ret
 
 FlightBGAddress:
@@ -656,20 +699,17 @@ FlightBGAddress:
 	pop bc
 	ret
 
-FlightArch: ; the upper stripe tile's screen row, by column: a stepped arch
-	db 3, 3, 3, 3, 2, 2, 2, 2, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3
-
 FlightObjPals:
 	; Ho-Oh: the follower's own colors (its walking sprite's tan and red, outlined in black)
 	RGB 0, 0, 0
 	RGB 31, 19, 10
 	RGB 31, 7, 1
 	RGB 0, 0, 0
-	; the shadow
+	; the shadow: a dark core and a lighter dithered edge, greens that sit on the grass
 	RGB 0, 0, 0
-	RGB 3, 2, 6
-	RGB 3, 2, 6
-	RGB 3, 2, 6
+	RGB 2, 5, 3
+	RGB 8, 14, 5
+	RGB 2, 5, 3
 	; the sparkles
 	RGB 0, 0, 0
 	RGB 31, 31, 31
@@ -680,13 +720,3 @@ FlightObjPals:
 	RGB 28, 28, 31
 	RGB 14, 16, 28
 	RGB 6, 4, 14
-
-FlightBGPals:
-	RGB 31, 4, 4 ; red
-	RGB 31, 16, 2 ; orange
-	RGB 31, 28, 4 ; yellow
-	RGB 6, 26, 8 ; green
-	RGB 4, 14, 31 ; blue
-	RGB 12, 6, 28 ; indigo
-	RGB 24, 8, 28 ; violet
-	RGB 28, 20, 31 ; lavender
