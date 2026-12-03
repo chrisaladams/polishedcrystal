@@ -56,6 +56,8 @@ class Game:
     def __init__(self, rom=None, sav=None, sym=None, workdir='.', seed=1, speed=0, power_on_noise=None, audio=False):
         from pyboy import PyBoy
         self.rom = rom or default_rom()
+        from qa.gb import pin
+        pin.check(self.rom, sym)       # a ROM must run against its own symbol file (qa/gb/pin.py)
         self.sym = load_sym(sym or self.rom[:-4] + '.sym')
         self.workdir = workdir
         os.makedirs(workdir, exist_ok=True)

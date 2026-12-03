@@ -1232,6 +1232,14 @@ MACRO weather_limit_check ; <OBJ height in pixels>, <first visible OAM Y>, <labe
 	; A zero base low byte makes hl = wWeatherScratch + a when l is replaced.
 	assert LOW(wWeatherScratch) == 0
 	ld l, a
+	; An entry wholly off the screen sideways (X = 0 or X >= 168) draws nothing but still takes one of the ten
+	; slots of its scanlines: hide it instead of counting it (a large actor at the screen edge).
+	inc e
+	ld a, [de]
+	dec e
+	dec a
+	cp SCREEN_WIDTH_PX + TILE_WIDTH - 1
+	jr nc, .hide_x\@
 for n, 1, \1 + 1
 	dec [hl]
 	jr z, .reject\3_{d:n}
@@ -1247,6 +1255,7 @@ for n, \1, 1, -1
 endr
 .reject\3_1
 	inc [hl]
+.hide_x\@
 	ld a, OAM_YCOORD_HIDDEN
 	ld [de], a
 .next\@

@@ -58,7 +58,8 @@ class Meter:
             g.hook('InitSprites.full', lambda _: self.full_frames.add(self.frames))
         self.lim_calls = set()           # frames in which the scanline limiter ran at all
         if 'WeatherSpriteLimitCheck' in g.sym:
-            g.hook('WeatherSpriteLimitCheck', lambda _: self.lim_calls.add(self.frames))
+            self.pre_limiter = None
+            g.hook('WeatherSpriteLimitCheck', self.on_limiter_call)
         self.init_calls = {}             # frame -> who called InitSprites
         if 'InitSprites' in g.sym:
             def _init(_c):
@@ -81,9 +82,19 @@ class Meter:
                 g.hook(lab, rem)
         g.frame_hooks.append(self.on)
 
+    def on_limiter_call(self, _ctx):
+        self.lim_calls.add(self.frames)
+        if self.pre_limiter:
+            self.pre_limiter(_ctx)
+
     def on_limiter(self, _ctx):
         g = self.g
         self.lim_frames.add(self.frames)
+        _b = g.sym['wShadowOAM'][1] + (g.reg.E & 0xfc)
+        _attr = g.read(_b + 3)
+        _cls = 'weather' if (_attr & 7) == 6 else 'other'     # PAL_OW_WEATHER is 6: particles; the rest are bodies and effects
+        self.lim_class = getattr(self, 'lim_class', {})
+        self.lim_class[_cls] = self.lim_class.get(_cls, 0) + 1
         log = getattr(self, 'lim_log', [])
         if len(log) >= 4 or (log and log[-1]['frame'] == self.frames):
             self.lim_log = log
@@ -105,7 +116,7 @@ class Meter:
                              'flags2': g.rd('wObjectStructs', o + C['OBJECT_FLAGS2'])})
         y0 = g.read(base + hid)
         near = [(j, g.read(base + 4 * j), g.read(base + 4 * j + 1)) for j in range(40) if 0 < g.read(base + 4 * j) < 160 and abs(g.read(base + 4 * j) - y0) < 16]
-        log.append({'frame': self.frames, 'hidden_idx': hid // 4, 'hidden_y': y0, 'hOBJ16': h16(g, 'hOBJ16'), 'near_line': near, 'objs': objs})
+        log.append({'frame': self.frames, 'hidden_idx': hid // 4, 'hidden_y': y0, 'hidden_tile_attr': [g.read(base + hid + 2), g.read(base + hid + 3), g.read(base + hid + 1)], 'hOBJ16': h16(g, 'hOBJ16'), 'near_line': near, 'objs': objs})
         self.lim_log = log
 
     def wild(self):
@@ -220,6 +231,7 @@ class Meter:
                'dropped_draw_frames': len(self.full_frames), 'limiter_hide_frames': len(self.lim_frames), 'visible_vanish': self.vanish, 'visible_vanish_with_flip': self.vanish_after_flip, 'vanish_causes': self.causes, 'vanish_log': self.vanish_log}
         out['dup_frames'] = getattr(self, 'dup_frames', 0)
         out['over_log'] = getattr(self, 'over_log', [])
+        out['limiter_hidden_by_class'] = getattr(self, 'lim_class', {})
         out['limiter_log'] = getattr(self, 'lim_log', [])
         out.update(extra)
         return out
@@ -393,7 +405,7 @@ def sc_limiter(lead):
             for k, v in enumerate((y, 16 + 6 * i, 0, 0)):
                 g.write(addr + k, v)
         n['tall' if tall else 'flat'] += 1
-    g.hook('WeatherSpriteLimitCheck', inject)
+    m.pre_limiter = inject
     g.tick(240)
     return [m.report('limiter', injected_8x16_frames=n['tall'], injected_8x8_frames=n['flat'])]
 
