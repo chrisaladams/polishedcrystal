@@ -184,6 +184,43 @@ def wild_density_habitats(ctx):
     shore = [r for r in allrows if r['cls'] == SHORE]
     ctx.note('habitat stats: shore %d (near water %d), aqua %d, flying %d, spawns %d' % (len(shore), sum(1 for r in shore if r['water12'] >= 1), len(aqua), sum(1 for r in allrows if r['cls'] == FLYING), len(allrows)))
     ctx.note('shore by strictness: %s' % Counter((bool(r['strict']), r['water12'] >= 1) for r in shore))
+    # The Water types a route offers on land are rare, so the walk above rarely has enough strict placements to judge.
+    # A targeted pass offers a Water type (Psyduck) for every land spawn on the same maps (the species is the test's;
+    # the place, the strictness and the habitat rule are the game's own) until there are enough strict placements.
+    injected = []
+    state = {'on': False}
+
+    def offer_water_type(_c):
+        if state['on'] and g.rd('wWildSpawnKind') == 0:
+            g.wr('wTempWildMonSpecies', C['PSYDUCK'])
+            g.wr('wWildMonForm', 1)
+    g.hook('GetWildMonClass', offer_water_type)
+    base_seed = os.environ.get('QA_HAB_SEED')
+    for n in range(4):
+        if sum(1 for r in injected if r['cls'] == SHORE and r['strict']) >= 8:
+            break
+        os.environ['QA_HAB_SEED'] = str(100 + n)
+        state['on'] = True
+        for const in ('ROUTE_32', 'ROUTE_30', 'ROUTE_35'):
+            samp, rows = walk_map(ctx, g, const, 90)
+            hard_rules(ctx, const, rows, table_species(const) | {C['PSYDUCK']})
+            injected += rows
+        state['on'] = False
+    if base_seed is None:
+        os.environ.pop('QA_HAB_SEED', None)
+    else:
+        os.environ['QA_HAB_SEED'] = base_seed
+    ishore = [r for r in injected if r['cls'] == SHORE]
+    istrict = [r for r in ishore if r['strict']]
+    ctx.note('targeted Water-type pass: %d shore placements, strict %d (by the water %d), permissive fallback %d (by the water %d)' % (
+        len(ishore), len(istrict), sum(1 for r in istrict if r['water12'] >= 1),
+        len(ishore) - len(istrict), sum(1 for r in ishore if not r['strict'] and r['water12'] >= 1)))
+    if len(istrict) >= 5:
+        ctx.expect(sum(1 for r in istrict if r['water12'] >= 1) / len(istrict) >= 0.9,
+                   'only %d of %d strictly placed (offered) Water types stood by the water' % (sum(1 for r in istrict if r['water12'] >= 1), len(istrict)))
+    else:
+        ctx.uncover('wild.habitat', 'only %d strict Water-type placements in the targeted pass (5 needed to judge the strict rule)' % len(istrict))
+
     # Strict placement (the first tries, which hold out for the habitat) is the habitat rule and is held to it:
     # a Water type placed that way stands by the water. A permissive fallback placement (a Pokemon the room has
     # no such place for takes any ground after its first tries) is reported, never judged: its share depends on
