@@ -62,8 +62,6 @@ class Trace:
         self.demand_by_frame = {}
         self.row_cases = {}
         self.grass_fate = {}     # strict land candidates that were on grass: where each was refused
-        if 'TrySpawnWildMon.place' in sym:
-            g.hook('TrySpawnWildMon.place', self.on_place)
 
     def on_place(self, _c):
         g = self.g
