@@ -1,6 +1,6 @@
 # Native Pokémon sizes: findings and proposed design
 
-Status: **analysis and design checkpoint. No engine change and no prototype ROM yet.** The ROMs are unchanged
+Status (historical): this was the analysis checkpoint, written before the hybrid renderer and the migration existed. Current state and checksums: [anima-migration.md](anima-migration.md#final-stable-checkpoint-december-3-2026) and [obj16-feasibility.md](obj16-feasibility.md). Original status line: **analysis and design checkpoint. No engine change and no prototype ROM yet.** The ROMs are unchanged
 (default `7680bfad…cc0c`, Faithful `786d3e42…c11`). Purchased art stays private; nothing here contains any of it.
 Companion note: `docs/anima-migration.md` (licence, overlay build, sheet layout).
 

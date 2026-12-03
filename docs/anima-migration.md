@@ -96,6 +96,8 @@ Evidence (emulator only, PyBoy; no hardware validation), overlay builds (private
 
 ## Migration status, final checkpoint (December 3, 2026)
 
+> **Superseded.** This section records the earlier 219/32 checkpoint. The authoritative, final numbers (234 of 251, 17 exceptions) are in *Final stable checkpoint* at the end of this document; the exception list below is the old one.
+
 Coverage after this checkpoint: **219 of 251 species migrated**, 32 unchanged (listed individually below).
 
 - 177 regular 16x16 species (including the Celebi update): `utils/followers/anima/build_regular.py` and `build_native.py` write the overlay PNGs into the git-ignored `gfx/followers_private/`.
@@ -149,3 +151,25 @@ Colour and palettes (stated plainly): the Celebi update sheet has the same alpha
 All unchanged species keep their current tracked artwork, so their saves, menus and behaviour are unaffected. Slots for girafarig, pineco, forretress and dunsparce remain ambiguous (candidates listed above) and need manual confirmation before any migration.
 
 Old-versus-new gallery for all 251 species: `utils/followers/anima/gallery_all.py` (output stays in `/home/user/private_footage/anima/gallery_all_0..5.png`, not committed). Unchanged species are labelled UNCHANGED with the reason; native-size species show their full-height frames.
+
+
+## Final stable checkpoint (December 3, 2026)
+
+Owner decision (recorded): accept **234 of 251 species migrated** and the 17 documented exceptions below. No further effort goes into the ambiguous artwork or into segmented Pokémon in this milestone.
+
+Composition of the 234: 176 regular 16x16 species, 13 floating or direction-independent layouts (regular size, built by `build_native.py` from `FLOATING` entries in `native_spec.py`: existing sheet frames are reused for the missing facings, left frames oriented with `orient.py`), and 45 native-size species through `make_large.py` (the earlier 43 plus **Ho-Oh and Lugia**). Nothing is scaled. Recovered since the earlier checkpoint: Ho-Oh and Lugia (native size) and the 13 floating or direction-independent species (abra, geodude, haunter, horsea, kingler, koffing, magikarp, mew, porygon, seadra, starmie, staryu, weezing).
+
+The 17 exceptions (`utils/followers/anima/exceptions.json`; they keep their tracked sprites): the ambiguous slots donphan, dunsparce, forretress, girafarig, kingdra and pineco (artwork cannot be identified with confidence); the segmented gyarados and onix; nidorina (the game has no follower sprite for it); and hitmontop, ledyba, porygon2, sandshrew, sandslash, slowking, unown and wobbuffet (frames missing or unsupported layouts). The per-species reason is in the JSON. Segmented Pokémon, specialized movement, the remaining ambiguous artwork and broader palette refinement are deferred to future milestones.
+
+### Palettes (owner: preserve the current normal and shiny palettes)
+
+Palettes are unchanged: the existing per-species normal and shiny pairs in `data/pokemon/overworld_icon_pals.asm`, with the shade polarity aligned per species. The Anima sheets use generic colour slots, so shiny palettes cannot be derived from them. `palette_review.py` (private output) compared each overlay's shade partition against its palette. **Four colour-family discrepancies are recorded for future visual review, not changed:** miltank, misdreavus, togetic, venonat. Judging them needs the owner's eye on a console; this is a proposal list, not a finding of error.
+
+### Renderer regression evidence
+
+See [obj16-feasibility.md](obj16-feasibility.md#final-validation-and-the-scanline-limiter-december-3-2026) for the scanline limiter, actor admission, the hide-frame investigation, performance and checksums. Physical Game Boy Color validation has **not** been done.
+
+### Reproducing and checking builds
+
+- Clean no-overlay builds are reproducible from `git ls-files` alone (the overlay PNGs and `data/sprites/large*_private.asm` are git-ignored): standard and `make obj16` both build and run the regression suite without the overlay.
+- Every validation ROM must be tested with its own `.sym`. `python3 -m qa.gb.pin write <rom>` writes `<rom>.pin` (ROM and symbol SHA-256); `qa/gb/emu.py` `Game.__init__` refuses a mismatched pin, or a symbol file older than its ROM when there is no pin. A stale symbol file once produced false regression failures.

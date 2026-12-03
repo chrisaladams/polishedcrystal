@@ -965,6 +965,12 @@ CheckWildMonRoom:
 	call .Field
 	inc b
 	inc b
+	bit LARGE_ACTOR_F, a
+	jr z, .row_not_large
+	inc b
+	inc b
+	inc b ; a large actor spans up to five entries on a line
+.row_not_large
 	bit IN_GRASS_F, a
 	jr z, .row_weighed
 	inc b
@@ -2373,6 +2379,12 @@ CheckWildMonMotionRow:
 	call CheckWildMonRoom.Field
 	inc c
 	inc c
+	bit LARGE_ACTOR_F, a
+	jr z, .actor_not_large
+	inc c
+	inc c
+	inc c
+.actor_not_large
 	bit IN_GRASS_F, a
 	jr z, .actor_weighed
 	inc c

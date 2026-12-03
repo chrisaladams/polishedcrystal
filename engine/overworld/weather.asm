@@ -1187,9 +1187,9 @@ IF DEF(OBJ16)
 	ldh a, [hOBJ16]
 	and 3
 	cp 3
-	jr z, WeatherSpriteLimitCheck16
+	jp z, WeatherSpriteLimitCheck16
 ENDC
-	jr WeatherSpriteLimitCheck8
+	jp WeatherSpriteLimitCheck8
 
 MACRO weather_limit_check ; <OBJ height in pixels>, <first visible OAM Y>, <label suffix>
 ; Y = 1..159 intersects the display for a 16-pixel sprite, 9..159 for an 8-pixel one. Shift that
@@ -1223,12 +1223,17 @@ MACRO weather_limit_check ; <OBJ height in pixels>, <first visible OAM Y>, <labe
 	ld bc, SCREEN_HEIGHT_PX + 2 * \1
 	rst ByteFill
 	ld h, HIGH(wWeatherScratch)
-	ld de, wShadowOAM + (OAM_COUNT - 1) * OBJ_SIZE
+	; Two passes in the hardware's own priority order (lowest OAM index first, so the player and the other
+	; high-priority objects keep their sprites): the bodies and effects first, the weather particles last.
+	; An entry that would be the eleventh on a scanline is the one hidden: weather goes before any actor.
+	ld b, 0
+.pass\@
+	ld de, wShadowOAM
 .loop\@
 	ld a, [de]
 	sub \2
 	cp SCREEN_HEIGHT_PX + \1 - 1
-	jr nc, .next\@
+	jp nc, .next\@
 	; A zero base low byte makes hl = wWeatherScratch + a when l is replaced.
 	assert LOW(wWeatherScratch) == 0
 	ld l, a
@@ -1240,6 +1245,22 @@ MACRO weather_limit_check ; <OBJ height in pixels>, <first visible OAM Y>, <labe
 	dec a
 	cp SCREEN_WIDTH_PX + TILE_WIDTH - 1
 	jr nc, .hide_x\@
+	; weather particles use PAL_OW_WEATHER: pass 0 takes the others, pass 1 these
+	inc e
+	inc e
+	inc e
+	ld a, [de]
+	dec e
+	dec e
+	dec e
+	and %111
+	sub PAL_OW_WEATHER
+	jr z, .is_weather\@
+	ld a, 1
+.is_weather\@
+	xor 1 ; a = 1 for a particle, 0 for anything else (a was 0 for a particle, 1 otherwise)
+	cp b
+	jp nz, .next\@
 for n, 1, \1 + 1
 	dec [hl]
 	jr z, .reject\3_{d:n}
@@ -1247,7 +1268,7 @@ if n < \1
 	inc l
 endc
 endr
-	jr .next\@
+	jp .next\@
 for n, \1, 1, -1
 .reject\3_{d:n}
 	inc [hl]
@@ -1259,12 +1280,17 @@ endr
 	ld a, OAM_YCOORD_HIDDEN
 	ld [de], a
 .next\@
-	; Page alignment lets e alone walk OAM backwards; carry marks passing entry 0.
-	assert LOW(wShadowOAM) == 0
 	ld a, e
-	sub OBJ_SIZE
+	add OBJ_SIZE
 	ld e, a
-	jr nc, .loop\@
+	cp OAM_SIZE
+	jp c, .loop\@
+	ld a, b
+	and a
+	jr nz, .done\@
+	inc b
+	jp .pass\@
+.done\@
 	pop af
 	ldh [rWBK], a
 	ret
