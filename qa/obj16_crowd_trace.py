@@ -61,6 +61,16 @@ class Trace:
         self.first_wild = C.get('FIRST_WILD_OBJECT', C.get('NUM_OBJECTS'))
         self.demand_by_frame = {}
         self.row_cases = {}
+        self.grass_fate = {}     # strict land candidates that were on grass: where each was refused
+        if 'TrySpawnWildMon.place' in sym:
+            g.hook('TrySpawnWildMon.place', self.on_place)
+
+    def on_place(self, _c):
+        g = self.g
+        if g.rd('wWildSpawnStrict') and g.rd('wWildSpawnClass') == 0:
+            from qa.gb import collision
+            if (collision.tile_collision(g, g.reg.D - 4, g.reg.E - 4) or 0) in (0x14, 0x18, 0x1c):
+                self.grass_fate['PLACED'] = self.grass_fate.get('PLACED', 0) + 1
 
     def on_spawn_reject(self, lab):
         # (CheckWildMonCoordRoom.blocked is shared with the step rule: only count it under the step flag)
@@ -69,6 +79,11 @@ class Trace:
         self.spawn_rejects[key] = self.spawn_rejects.get(key, 0) + 1
         if lab == 'CheckWildMonRoom.row_rejected' and key.endswith('strict-land'):
             self.row_detail(g)
+        if key.endswith('strict-land'):
+            from qa.gb import collision
+            if (collision.tile_collision(g, g.reg.D - 4, g.reg.E - 4) or 0) in (0x14, 0x18, 0x1c):
+                k2 = lab.split('|')[0].split('.')[1] if '.' in lab else lab
+                self.grass_fate[k2] = self.grass_fate.get(k2, 0) + 1
 
     def row_detail(self, g):
         """A strict land candidate refused by the row rule: what filled the row (the rule's own arithmetic, redone)."""
@@ -229,7 +244,7 @@ def run(const, seed, scale, lead):
     eps = t.episodes()
     out = {'rom': os.path.basename(os.environ.get('QA_ROM', '?')), 'map': const, 'seed': seed, 'scale': scale, 'frames': t.frames,
            'spawns': len(rows), 'land_spawns': len(land), 'land_on_grass': grass, 'land_placed_(strict,grass)': {str(k): v for k, v in placed.items()}, 'visible_mean': samp.summary().get('visible_mean'),
-           'spawn_rejects': t.spawn_rejects, 'row_cases': t.row_cases, 'step_tries': t.step_tries, 'step_blocked': t.step_blocked,
+           'spawn_rejects': t.spawn_rejects, 'row_cases': t.row_cases, 'grass_fate': t.grass_fate, 'step_tries': t.step_tries, 'step_blocked': t.step_blocked,
            'demand_histogram': dict(sorted(t.demand_frames.items())), 'over10_frames': len(t.over), 'episodes': eps}
     g.close()
     return out
