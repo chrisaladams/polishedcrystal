@@ -60,3 +60,36 @@ into an atlas (committed: names and cell coordinates only), then checked side by
 
 Checksums at the checkpoint (unchanged by this commit): default `7680bfad07ba7d5e0677c7e917bef2cba1fd1cae7ebebfa16c8185412404cc0c`,
 Faithful `786d3e423708a5d767e964f85fb472babdffab3ba74a65b1e06265db5167cc11`.
+
+## Migration status (December 3, 2026)
+
+The "not in Pokédex order" statement above was refined: the sheet **is** in Pokédex order, in reading order, as bands of two
+rows with 12 eight-column slots per band (some slots hold tall 16x32 frames). That allowed an automatic alignment instead of
+hand naming.
+
+Tools (all in `utils/followers/anima/`, none contain art):
+
+- `align_dex.py`: monotone dynamic-programming alignment of slots to Pokédex order, scored by silhouette IoU against the existing sprite.
+- `build_regular.py`: converts a slot only if its similarity is at least 0.78 or it is listed in `regular_overrides.json`
+  (slots verified by eye), the block is a regular 16x16 one-row/two-row block, and the slot is isolated (tall frames excluded).
+  `--write` writes `gfx/followers_private/<name>.png` (git-ignored) and `atlas_regular.json` (names, cells, similarity).
+- `contact.py`, `groups.py`, `verify_regular.py`: contact sheets and tracked-versus-overlay side-by-side galleries (private output).
+
+Coverage: **113 of 251 species converted** (72 Gen 1, 41 Gen 2); every one checked by eye on side-by-side sheets.
+
+- Gen 1: bulbasaur, butterfree, caterpie, charmander, charmeleon, clefable, clefairy, cubone, ditto, dragonair, drowzee, ekans, farfetch_d, fearow, gastly, gengar, golduck, golem, graveler, grimer, growlithe, hitmonchan, hitmonlee, hypno, ivysaur, kabutops, kadabra, kakuna, krabby, lickitung, machop, magmar, magnemite, magneton, mankey, marowak, meowth, metapod, muk, nidoran_f, nidoran_m, nidorino, oddish, omanyte, omastar, paras, pidgey, pikachu, pinsir, poliwag, poliwhirl, poliwrath, primeape, psyduck, raichu, rattata, rhyhorn, scyther, seel, shellder, slowpoke, spearow, squirtle, tentacool, tentacruel, venonat, victreebel, vulpix, wartortle, weedle, weepinbell, zubat
+- Gen 2: aipom, azumarill, bayleef, blissey, cleffa, corsola, croconaw, cyndaquil, flaaffy, gligar, granbull, heracross, hoppip, igglybuff, jumpluff, larvitar, ledian, magby, magcargo, marill, miltank, natu, phanpy, piloswine, quagsire, remoraid, scizor, shuckle, skiploom, slugma, smeargle, sneasel, snubbull, spinarak, sunflora, swinub, togepi, togetic, totodile, tyrogue, xatu
+
+Not migrated (138 species, they keep their existing sprites, nothing is lost): tall (16x32) and wide (W1) species, large or
+irregular layouts (for example Venusaur, Blastoise, Nidoqueen/king, Ninetales, Golbat, Arcanine, Alakazam, Machamp, Dewgong, Onix,
+Kingler, Rhydon, Kangaskhan, Tauros, Dragonite, Gyarados and the Gen 2 tall forms), Unown letters, slots with a low alignment
+score, and regional forms. The tall ones need atlas `BIG` frame rectangles and `make_large.py`; that is the remaining work and
+is a proposal, not done. Gen 2 identification is only partially verified beyond the similarity threshold.
+
+Evidence (emulator only, PyBoy; no hardware validation), overlay builds (private, **must not be published**):
+
+- standard overlay ROM `56510ed2630e33165d40ade90b0c6ced88c28bf89cce949c0248cb637ba8a023`
+- hybrid (`make obj16`) overlay ROM `cad40a35561b912e99a45d1a95fd0bf98bffaf0e8c5edd6dfa5e4af4727c6ccb`
+- footage (Pikachu, Bulbasaur, Gengar leads on Route 29, both variants) and the old/new gallery live outside the repository in
+  `/home/user/private_footage/anima/`.
+- Public no-overlay builds are unchanged by this work (the overlay is git-ignored and absent from a clean checkout).

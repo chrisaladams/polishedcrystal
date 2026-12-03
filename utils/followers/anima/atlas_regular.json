@@ -1,0 +1,1019 @@
+{
+"aipom": {
+"col": 80,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 6,
+"sim": 0.86
+},
+"azumarill": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 6,
+"sim": 1.0
+},
+"bayleef": {
+"col": 8,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 0,
+"sim": 0.83
+},
+"blissey": {
+"col": 8,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 18,
+"sim": 0.86
+},
+"bulbasaur": {
+"col": 0,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 0,
+"sim": 0.91
+},
+"butterfree": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 2,
+"sim": 0.81
+},
+"caterpie": {
+"col": 0,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 2,
+"sim": 0.86
+},
+"charmander": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 0,
+"sim": 0.83
+},
+"charmeleon": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 0,
+"sim": 0.82
+},
+"clefable": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 6,
+"sim": 0.87
+},
+"clefairy": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 6,
+"sim": 0.84
+},
+"cleffa": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 4,
+"sim": 0.88
+},
+"corsola": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 14,
+"sim": 0.92
+},
+"croconaw": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 0,
+"sim": 0.82
+},
+"cubone": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 20,
+"sim": 0.82
+},
+"cyndaquil": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 0,
+"sim": 0.8
+},
+"ditto": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 24,
+"sim": 0.84
+},
+"dragonair": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 28,
+"sim": 0.87
+},
+"drowzee": {
+"col": 32,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 18,
+"sim": 0.78
+},
+"ekans": {
+"col": 16,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T1",
+"row": 4,
+"sim": 0.61
+},
+"farfetch_d": {
+"col": 8,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 16,
+"sim": 0.68
+},
+"fearow": {
+"col": 8,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T1",
+"row": 4,
+"sim": 0.59
+},
+"flaaffy": {
+"col": 80,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 4,
+"sim": 0.83
+},
+"gastly": {
+"col": 88,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 16,
+"sim": 0.82
+},
+"gengar": {
+"col": 8,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 18,
+"sim": 0.85
+},
+"gligar": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 10,
+"sim": 0.81
+},
+"golduck": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 10,
+"sim": 0.79
+},
+"golem": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 14,
+"sim": 0.89
+},
+"granbull": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 12,
+"sim": 0.99
+},
+"graveler": {
+"col": 40,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 14,
+"sim": 0.82
+},
+"grimer": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 16,
+"sim": 0.87
+},
+"growlithe": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 10,
+"sim": 0.78
+},
+"heracross": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 12,
+"sim": 0.84
+},
+"hitmonchan": {
+"col": 40,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 20,
+"sim": 0.84
+},
+"hitmonlee": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 20,
+"sim": 0.89
+},
+"hoppip": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 6,
+"sim": 0.98
+},
+"hypno": {
+"col": 40,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 18,
+"sim": 0.89
+},
+"igglybuff": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 4,
+"sim": 0.87
+},
+"ivysaur": {
+"col": 8,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 0,
+"sim": 0.73
+},
+"jumpluff": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 6,
+"sim": 0.87
+},
+"kabutops": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 26,
+"sim": 0.87
+},
+"kadabra": {
+"col": 32,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 12,
+"sim": 0.76
+},
+"kakuna": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 2,
+"sim": 0.87
+},
+"krabby": {
+"col": 48,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T1",
+"row": 18,
+"sim": 0.69
+},
+"larvitar": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 18,
+"sim": 0.97
+},
+"ledian": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 2,
+"sim": 0.8
+},
+"lickitung": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 20,
+"sim": 0.91
+},
+"machop": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 12,
+"sim": 0.92
+},
+"magby": {
+"col": 88,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 16,
+"sim": 0.89
+},
+"magcargo": {
+"col": 0,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 14,
+"sim": 0.91
+},
+"magmar": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 24,
+"sim": 0.88
+},
+"magnemite": {
+"col": 88,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 14,
+"sim": 0.81
+},
+"magneton": {
+"col": 0,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 16,
+"sim": 0.62
+},
+"mankey": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 10,
+"sim": 0.82
+},
+"marill": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 6,
+"sim": 0.86
+},
+"marowak": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 20,
+"sim": 0.86
+},
+"meowth": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 10,
+"sim": 0.82
+},
+"metapod": {
+"col": 8,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 2,
+"sim": 0.85
+},
+"miltank": {
+"col": 0,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 18,
+"sim": 0.91
+},
+"muk": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 16,
+"sim": 0.79
+},
+"natu": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 4,
+"sim": 0.91
+},
+"nidoran_f": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 4,
+"sim": 0.88
+},
+"nidoran_m": {
+"col": 16,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 6,
+"sim": 0.74
+},
+"nidorino": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 6,
+"sim": 0.8
+},
+"oddish": {
+"col": 40,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 8,
+"sim": 0.75
+},
+"omanyte": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 26,
+"sim": 0.92
+},
+"omastar": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 26,
+"sim": 0.98
+},
+"paras": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 8,
+"sim": 0.79
+},
+"phanpy": {
+"col": 8,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 16,
+"sim": 0.89
+},
+"pidgey": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 2,
+"sim": 0.9
+},
+"pikachu": {
+"col": 40,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 4,
+"sim": 1.0
+},
+"piloswine": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 14,
+"sim": 0.99
+},
+"pinsir": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 24,
+"sim": 1.0
+},
+"poliwag": {
+"col": 0,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 12,
+"sim": 0.95
+},
+"poliwhirl": {
+"col": 8,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 12,
+"sim": 0.82
+},
+"poliwrath": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 12,
+"sim": 0.86
+},
+"primeape": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 10,
+"sim": 0.87
+},
+"psyduck": {
+"col": 40,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 10,
+"sim": 0.79
+},
+"quagsire": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 8,
+"sim": 0.9
+},
+"raichu": {
+"col": 48,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 4,
+"sim": 0.66
+},
+"rattata": {
+"col": 80,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 2,
+"sim": 0.89
+},
+"remoraid": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 14,
+"sim": 0.79
+},
+"rhyhorn": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 20,
+"sim": 0.83
+},
+"scizor": {
+"col": 32,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 12,
+"sim": 0.79
+},
+"scyther": {
+"col": 88,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 22,
+"sim": 0.82
+},
+"seel": {
+"col": 32,
+"colours": 4,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 16,
+"sim": 0.9
+},
+"shellder": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 16,
+"sim": 0.88
+},
+"shuckle": {
+"col": 40,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 12,
+"sim": 0.8
+},
+"skiploom": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 6,
+"sim": 0.84
+},
+"slowpoke": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 14,
+"sim": 0.95
+},
+"slugma": {
+"col": 88,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 12,
+"sim": 0.82
+},
+"smeargle": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 16,
+"sim": 0.78
+},
+"sneasel": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 12,
+"sim": 0.86
+},
+"snubbull": {
+"col": 88,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 10,
+"sim": 0.84
+},
+"spearow": {
+"col": 0,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 4,
+"sim": 0.8
+},
+"spinarak": {
+"col": 72,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 2,
+"sim": 0.83
+},
+"squirtle": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 0,
+"sim": 0.82
+},
+"sunflora": {
+"col": 0,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 8,
+"sim": 0.86
+},
+"swinub": {
+"col": 8,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 14,
+"sim": 0.92
+},
+"tentacool": {
+"col": 16,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 14,
+"sim": 0.8
+},
+"tentacruel": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 14,
+"sim": 0.86
+},
+"togepi": {
+"col": 40,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 4,
+"sim": 0.83
+},
+"togetic": {
+"col": 48,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T1",
+"row": 4,
+"sim": 0.87
+},
+"totodile": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 0,
+"sim": 0.91
+},
+"tyrogue": {
+"col": 56,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 16,
+"sim": 0.93
+},
+"venonat": {
+"col": 80,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T2",
+"row": 8,
+"sim": 0.77
+},
+"victreebel": {
+"col": 8,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 14,
+"sim": 0.88
+},
+"vulpix": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 6,
+"sim": 0.89
+},
+"wartortle": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 0,
+"sim": 0.9
+},
+"weedle": {
+"col": 24,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T1",
+"row": 2,
+"sim": 0.84
+},
+"weepinbell": {
+"col": 0,
+"colours": 3,
+"forced": false,
+"gen": 1,
+"kind": "T2",
+"row": 14,
+"sim": 0.88
+},
+"xatu": {
+"col": 64,
+"colours": 3,
+"forced": false,
+"gen": 2,
+"kind": "T2",
+"row": 4,
+"sim": 0.87
+},
+"zubat": {
+"col": 16,
+"colours": 3,
+"forced": true,
+"gen": 1,
+"kind": "T1",
+"row": 8,
+"sim": 0.57
+}
+}
