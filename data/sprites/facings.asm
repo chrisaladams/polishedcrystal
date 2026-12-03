@@ -186,6 +186,236 @@ ENDM
 	facing16 Right1, $88, OAM_XFLIP
 ENDC
 
+IF DEF(OBJ16)
+; 8x8 frames of the OBJ16 build: the same tables with the relative tiles in column order
+; (TL, BL, TR, BR), matching the repacked sprite VRAM (RepackColumns). Only the standard
+; walking, fishing and flipped facings differ; every other entry is the original table.
+Facings8C:
+	table_width 2
+	dw FacingStepDown0C ; FACING_STEP_DOWN_0
+	dw FacingStepDown1C ; FACING_STEP_DOWN_1
+	dw FacingStepDown2C ; FACING_STEP_DOWN_2
+	dw FacingStepDown3C ; FACING_STEP_DOWN_3
+	dw FacingStepUp0C ; FACING_STEP_UP_0
+	dw FacingStepUp1C ; FACING_STEP_UP_1
+	dw FacingStepUp2C ; FACING_STEP_UP_2
+	dw FacingStepUp3C ; FACING_STEP_UP_3
+	dw FacingStepLeft0C ; FACING_STEP_LEFT_0
+	dw FacingStepLeft1C ; FACING_STEP_LEFT_1
+	dw FacingStepLeft2C ; FACING_STEP_LEFT_2
+	dw FacingStepLeft3C ; FACING_STEP_LEFT_3
+	dw FacingStepRight0C ; FACING_STEP_RIGHT_0
+	dw FacingStepRight1C ; FACING_STEP_RIGHT_1
+	dw FacingStepRight2C ; FACING_STEP_RIGHT_2
+	dw FacingStepRight3C ; FACING_STEP_RIGHT_3
+	dw FacingFishDownC ; FACING_FISH_DOWN
+	dw FacingFishUpC ; FACING_FISH_UP
+	dw FacingFishLeftC ; FACING_FISH_LEFT
+	dw FacingFishRightC ; FACING_FISH_RIGHT
+	dw FacingEmote ; FACING_EMOTE
+	dw FacingShadow ; FACING_SHADOW
+	dw FacingBigDollAsym ; FACING_BIG_DOLL_ASYM
+	dw FacingBigDollSym ; FACING_BIG_DOLL_SYM
+	dw FacingWeirdTree0 ; FACING_WEIRD_TREE_0
+	dw FacingWeirdTree1 ; FACING_WEIRD_TREE_1
+	dw FacingWeirdTree2 ; FACING_WEIRD_TREE_2
+	dw FacingWeirdTree3 ; FACING_WEIRD_TREE_3
+	dw FacingBoulderDust1 ; FACING_BOULDER_DUST_1
+	dw FacingBoulderDust2 ; FACING_BOULDER_DUST_2
+	dw FacingGrass1 ; FACING_GRASS_1
+	dw FacingGrass2 ; FACING_GRASS_2
+	dw FacingSplash1 ; FACING_SPLASH_1
+	dw FacingSplash2 ; FACING_SPLASH_2
+	dw FacingApricorn ; FACING_APRICORN
+	dw FacingBerry ; FACING_BERRY
+	dw FacingPickedFruit ; FACING_PICKED_FRUIT
+	dw FacingBigGyarados1 ; FACING_BIG_GYARADOS_1
+	dw FacingBigGyarados2 ; FACING_BIG_GYARADOS_2
+	dw FacingStepDownFlipC ; FACING_STEP_DOWN_FLIP
+	dw FacingStepUpFlipC ; FACING_STEP_UP_FLIP
+	dw FacingMuseumDrillDown ; FACING_MUSEUM_DRILL_DOWN
+	dw FacingMuseumDrillUp ; FACING_MUSEUM_DRILL_UP
+	dw FacingArchTreeLeft ; FACING_ARCH_TREE_LEFT
+	dw FacingArchTreeRight ; FACING_ARCH_TREE_RIGHT
+	dw FacingSailboatTop ; FACING_SAILBOAT_TOP
+	dw FacingSailboatBottom ; FACING_SAILBOAT_BOTTOM
+	dw FacingAlolanExeggutor0 ; FACING_ALOLAN_EXEGGUTOR_0
+	dw FacingAlolanExeggutor1 ; FACING_ALOLAN_EXEGGUTOR_1
+	dw FacingAlolanExeggutor2 ; FACING_ALOLAN_EXEGGUTOR_2
+	dw FacingAlolanExeggutor3 ; FACING_ALOLAN_EXEGGUTOR_3
+	dw FacingTinyWindows0 ; FACING_TINY_WINDOWS_0
+	dw FacingTinyWindows1 ; FACING_TINY_WINDOWS_1
+	dw FacingTinyWindows2 ; FACING_TINY_WINDOWS_2
+	dw FacingTinyWindows3 ; FACING_TINY_WINDOWS_3
+	dw FacingTinyWindows4 ; FACING_TINY_WINDOWS_4
+	dw FacingTinyWindows5 ; FACING_TINY_WINDOWS_5
+	dw FacingTinyWindows6 ; FACING_TINY_WINDOWS_6
+	dw FacingBigHoOh1 ; FACING_BIG_HO_OH_1
+	dw FacingBigHoOh2 ; FACING_BIG_HO_OH_2
+	dw FacingBigLugia1 ; FACING_BIG_LUGIA_1
+	dw FacingBigLugia2 ; FACING_BIG_LUGIA_2
+	assert_table_length NUM_FACINGS
+
+FacingStepDown0C:
+	db 4 ; #
+	db 0, 0, 0, $00
+	db 0, 8, 0, $02
+	db 8, 0, RELATIVE_ATTRIBUTES, $01
+	db 8, 8, RELATIVE_ATTRIBUTES, $03
+
+FacingStepDown1C:
+	db 4 ; #
+	db 0, 0, 0, $80
+	db 0, 8, 0, $82
+	db 8, 0, RELATIVE_ATTRIBUTES, $81
+	db 8, 8, RELATIVE_ATTRIBUTES, $83
+
+FacingStepDown2C:
+	db 4 ; #
+	db 0, 0, 0, $00
+	db 0, 8, 0, $02
+	db 8, 0, RELATIVE_ATTRIBUTES, $01
+	db 8, 8, RELATIVE_ATTRIBUTES, $03
+
+FacingStepDown3C:
+	db 4 ; #
+	db 0, 8, OAM_XFLIP, $80
+	db 0, 0, OAM_XFLIP, $82
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $81
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $83
+
+FacingStepUp0C:
+	db 4 ; #
+	db 0, 0, 0, $04
+	db 0, 8, 0, $06
+	db 8, 0, RELATIVE_ATTRIBUTES, $05
+	db 8, 8, RELATIVE_ATTRIBUTES, $07
+
+FacingStepUp1C:
+	db 4 ; #
+	db 0, 0, 0, $84
+	db 0, 8, 0, $86
+	db 8, 0, RELATIVE_ATTRIBUTES, $85
+	db 8, 8, RELATIVE_ATTRIBUTES, $87
+
+FacingStepUp2C:
+	db 4 ; #
+	db 0, 0, 0, $04
+	db 0, 8, 0, $06
+	db 8, 0, RELATIVE_ATTRIBUTES, $05
+	db 8, 8, RELATIVE_ATTRIBUTES, $07
+
+FacingStepUp3C:
+	db 4 ; #
+	db 0, 8, OAM_XFLIP, $84
+	db 0, 0, OAM_XFLIP, $86
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $85
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $87
+
+FacingStepLeft0C:
+	db 4 ; #
+	db 0, 0, 0, $08
+	db 0, 8, 0, $0a
+	db 8, 0, RELATIVE_ATTRIBUTES, $09
+	db 8, 8, RELATIVE_ATTRIBUTES, $0b
+
+FacingStepLeft1C:
+	db 4 ; #
+	db 0, 0, 0, $88
+	db 0, 8, 0, $8a
+	db 8, 0, RELATIVE_ATTRIBUTES, $89
+	db 8, 8, RELATIVE_ATTRIBUTES, $8b
+
+FacingStepLeft2C:
+	db 4 ; #
+	db 0, 0, 0, $08
+	db 0, 8, 0, $0a
+	db 8, 0, RELATIVE_ATTRIBUTES, $09
+	db 8, 8, RELATIVE_ATTRIBUTES, $0b
+
+FacingStepLeft3C:
+	db 4 ; #
+	db 0, 0, 0, $88
+	db 0, 8, 0, $8a
+	db 8, 0, RELATIVE_ATTRIBUTES, $89
+	db 8, 8, RELATIVE_ATTRIBUTES, $8b
+
+FacingStepRight0C:
+	db 4 ; #
+	db 0, 8, OAM_XFLIP, $08
+	db 0, 0, OAM_XFLIP, $0a
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $09
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $0b
+
+FacingStepRight1C:
+	db 4 ; #
+	db 0, 8, OAM_XFLIP, $88
+	db 0, 0, OAM_XFLIP, $8a
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $89
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $8b
+
+FacingStepRight2C:
+	db 4 ; #
+	db 0, 8, OAM_XFLIP, $08
+	db 0, 0, OAM_XFLIP, $0a
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $09
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $0b
+
+FacingStepRight3C:
+	db 4 ; #
+	db 0, 8, OAM_XFLIP, $88
+	db 0, 0, OAM_XFLIP, $8a
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $89
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $8b
+
+FacingFishDownC:
+	db 5 ; #
+	db 0, 0, 0, $00
+	db 0, 8, 0, $02
+	db 8, 0, RELATIVE_ATTRIBUTES, $01
+	db 8, 8, RELATIVE_ATTRIBUTES, $03
+	db 16,  0, ABSOLUTE_TILE_ID, $7a
+
+FacingFishUpC:
+	db 5 ; #
+	db 0, 0, 0, $04
+	db 0, 8, 0, $06
+	db 8, 0, RELATIVE_ATTRIBUTES, $05
+	db 8, 8, RELATIVE_ATTRIBUTES, $07
+	db -8,  0, ABSOLUTE_TILE_ID, $7a
+
+FacingFishLeftC:
+	db 5 ; #
+	db 0, 0, 0, $08
+	db 0, 8, 0, $0a
+	db 8, 0, RELATIVE_ATTRIBUTES, $09
+	db 8, 8, RELATIVE_ATTRIBUTES, $0b
+	db  5, -8, ABSOLUTE_TILE_ID | OAM_XFLIP, $7b
+
+FacingFishRightC:
+	db 5 ; #
+	db 0, 8, OAM_XFLIP, $08
+	db 0, 0, OAM_XFLIP, $0a
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $09
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $0b
+	db  5, 16, ABSOLUTE_TILE_ID, $7b
+
+FacingStepDownFlipC:
+	db 4 ; #
+	db 0, 0, OAM_XFLIP, $02
+	db 0, 8, OAM_XFLIP, $00
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $03
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $01
+
+FacingStepUpFlipC:
+	db 4 ; #
+	db 0, 0, OAM_XFLIP, $06
+	db 0, 8, OAM_XFLIP, $04
+	db 8, 0, RELATIVE_ATTRIBUTES | OAM_XFLIP, $07
+	db 8, 8, RELATIVE_ATTRIBUTES | OAM_XFLIP, $05
+
+ENDC
+
 FacingFishDown:
 	db 5 ; #
 	db  0,  0, 0, $00

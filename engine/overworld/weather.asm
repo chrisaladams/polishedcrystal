@@ -31,6 +31,12 @@ DoOverworldWeather:
 	ld [wOverworldWeatherCooldown], a
 .no_cooldown
 
+IF DEF(OBJ16)
+	; a crowded 8x16 frame has no room for 8x8 particles (InitSprites)
+	ldh a, [hOBJ16]
+	and 4
+	jr nz, .no_weather_slots
+ENDC
 	; Weather owns only the prefix before the object facings.
 	ldh a, [hUsedOAMIndex]
 	cp OAM_SIZE

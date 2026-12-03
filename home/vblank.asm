@@ -174,23 +174,6 @@ VBlank0::
 
 	; OAM DMA — must complete within VBlank.
 	call PushOAM ; 9 [skip] / 185 [fire]
-IF DEF(OBJ16)
-	; The overworld chooses 8x8 or 8x16 OBJs per frame (InitSprites); the size must change in
-	; the same VBlank as the OAM it describes. 0 = not the overworld's to manage.
-	ldh a, [hOBJ16]
-	rra
-	jr nc, .obj16_unmanaged
-	rra
-	ldh a, [rLCDC]
-	jr c, .obj16_tall
-	res B_LCDC_OBJ_SIZE, a
-	jr .obj16_write
-.obj16_tall
-	set B_LCDC_OBJ_SIZE, a
-.obj16_write
-	ldh [rLCDC], a
-.obj16_unmanaged
-ENDC
 	; vblank-sensitive operations are done
 
 	; inc frame counter

@@ -5,6 +5,28 @@ PushOAM::
 	and a
 	ret nz
 ForcePushOAM:
+IF DEF(OBJ16)
+	call .push
+	; The overworld chooses 8x8 or 8x16 OBJs per frame (InitSprites); the size must change in the same
+	; VBlank as the OAM it describes, whichever VBlank routine pushes it. hOBJ16 bit 0 = managed by the
+	; overworld (else the scene's own size stays), bit 1 = 8x16. While the overworld composes a frame
+	; (hOAMUpdate set) PushOAM keeps the last complete OAM, so the size that goes with it stays too.
+	ldh a, [hOBJ16]
+	rra
+	ret nc
+	rra
+	ldh a, [rLCDC]
+	jr c, .tall
+	res B_LCDC_OBJ_SIZE, a
+	jr .write
+.tall
+	set B_LCDC_OBJ_SIZE, a
+.write
+	ldh [rLCDC], a
+	ret
+
+.push
+ENDC
 	lb bc, 40 + 1, LOW(rDMA)
 	ld a, HIGH(wShadowOAM)
 	jmp hPushOAM

@@ -2994,6 +2994,13 @@ IF DEF(OBJ16)
 	and 1
 	add a
 	or 1
+	ld b, a
+	ldh a, [hOBJ16Tmp]
+	rlca
+	and 1
+	add a
+	add a ; bit 2: no weather particles this frame
+	or b
 	ldh [hOBJ16], a
 	ret
 ELSE
@@ -3028,7 +3035,8 @@ IF DEF(OBJ16)
 	ld hl, wOverworldWeatherCooldown
 	or [hl]
 	jr z, .obj16_no_weather
-	xor a
+	ldh a, [hOBJ16Work]
+	or $20 ; weather: its particles are 8x8 OBJs; decided with the object count below
 	ldh [hOBJ16Work], a
 .obj16_no_weather
 ENDC
@@ -3099,6 +3107,21 @@ ENDC
 	jr .next
 
 .add
+	; A native-size actor sorts against the player by row, like the rest of the overworld's painter's order:
+	; an actor on a row north of the player is drawn behind them (a wing over the player's head would be
+	; wrong), one level with or south of them in front.
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	bit LARGE_ACTOR_F, [hl]
+	jr z, .sorted
+	ld hl, OBJECT_MAP_Y
+	add hl, bc
+	ld a, [hl]
+	ld hl, wPlayerStruct + OBJECT_MAP_Y
+	cp [hl]
+	jr nc, .sorted
+	ld e, PRIORITY_LOW
+.sorted
 	ld hl, OBJECT_LENGTH
 	add hl, bc
 	ld b, h
@@ -3120,6 +3143,22 @@ IF DEF(OBJ16)
 	ldh a, [hOBJ16Work]
 	ld b, a
 	ldh a, [hOBJ16Cnt]
+	ld c, a
+	; Weather needs 8x8 OBJs for its particles. If the actors alone would not fit an 8x8 frame, they win:
+	; the frame stays 8x16 and the particles are left out (bit 7), so no Pokemon is dropped for rain.
+	bit 5, b
+	jr z, .obj16_no_weather_rule
+	cp OBJ16_EXACT_MAX + 1
+	jr c, .obj16_weather_8x8
+	bit 0, b
+	jr z, .obj16_no_weather_rule
+	set 7, b
+	jr .obj16_no_weather_rule
+.obj16_weather_8x8
+	res 0, b
+.obj16_no_weather_rule
+	ld a, c
+	ldh [hOBJ16Cnt], a
 	cp OBJ16_EXACT_MAX + 1
 	jr nc, .obj16_tight
 	ld a, b
@@ -3134,6 +3173,9 @@ IF DEF(OBJ16)
 	jr z, .obj16_decided
 	set 4, b
 .obj16_decided
+	ld a, b
+	and $80
+	ldh [hOBJ16Tmp], a ; weather particles are left out of this frame
 	ld a, b
 	and $11
 	ldh [hOBJ16Work], a
@@ -3276,6 +3318,44 @@ ENDC
 	bit LARGE_ACTOR_F, [hl]
 	ld a, e
 	jr z, .not_large
+	; Size-aware following distance: a large follower trails its leader by a few more pixels than the
+	; cell grid says, along its heading, so its wings clear the player (collision stays one cell).
+	ld hl, OBJECT_SPRITE
+	add hl, bc
+	ld a, [hl]
+	cp SPRITE_FOLLOWER_MON
+	jr nz, .no_follow_shift
+	push de
+	ld a, e
+	rrca
+	rrca
+	and 3 ; 0 down, 1 up, 2 left, 3 right
+	ld d, a
+	cp 2
+	jr nc, .shift_x
+	ldh a, [hCurSpriteYPixel]
+	bit 0, d
+	jr nz, .trail_below
+	sub LARGE_FOLLOW_SHIFT ; heading down: it trails above
+	jr .shift_y_done
+.trail_below
+	add LARGE_FOLLOW_SHIFT ; heading up: it trails below
+.shift_y_done
+	ldh [hCurSpriteYPixel], a
+	jr .shift_done
+.shift_x
+	ldh a, [hCurSpriteXPixel]
+	bit 0, d
+	jr nz, .trail_left
+	add LARGE_FOLLOW_SHIFT ; heading left: it trails to the right
+	jr .shift_x_done
+.trail_left
+	sub LARGE_FOLLOW_SHIFT ; heading right: it trails to the left
+.shift_x_done
+	ldh [hCurSpriteXPixel], a
+.shift_done
+	pop de
+.no_follow_shift
 	ldh a, [hCurSpriteXPixel]
 	add 16
 	cp SCREEN_WIDTH_PX + 32
@@ -3337,24 +3417,15 @@ ENDC
 .draw
 IF DEF(OBJ16)
 	; The standard 16x16 graphics are stored in column pairs (top tile, bottom tile), so an 8x16 OBJ
-	; can show half of one. 8x16 frames use the two-OBJ Facings16 tables; 8x8 frames use the usual
-	; tables with the relative tiles remapped from row order to column order as they are drawn.
+	; can show half of one. 8x16 frames use the two-OBJ Facings16 tables; 8x8 frames use Facings8C,
+	; the usual tables with the relative tiles already in column order (no per-tile work).
 	ld e, a
-	ldh a, [hOBJ16Work]
-	ld c, a
-	ld a, e
 	cp FACING_STEP_RIGHT_3 + 1
-	jr c, .obj16_standard
-	cp FACING_FISH_RIGHT + 1
-	jr c, .obj16_remap
-	cp FACING_STEP_DOWN_FLIP
-	jr c, .obj16_tables
-	cp FACING_STEP_UP_FLIP + 1
-	jr nc, .obj16_tables
-	jr .obj16_remap
-.obj16_standard
-	bit 0, c
-	jr z, .obj16_remap
+	jr nc, .obj16_8x8
+	ldh a, [hOBJ16Work]
+	rra
+	ld a, e
+	jr nc, .obj16_8x8
 	ld l, a
 	ld h, 0
 	add hl, hl
@@ -3365,17 +3436,17 @@ IF DEF(OBJ16)
 	ld l, a
 	ld a, [hli]
 	jr .have_count
-.obj16_remap
-	set 1, c
-	ld a, c
-	ldh [hOBJ16Work], a
+.obj16_8x8
 	ld a, e
-.obj16_tables
 ENDC
 	ld l, a
 	ld h, 0
 	add hl, hl
+IF DEF(OBJ16)
+	ld bc, Facings8C
+ELSE
 	ld bc, Facings
+ENDC
 	add hl, bc
 	ld a, [hli]
 	ld h, [hl]
@@ -3454,26 +3525,6 @@ ENDC
 .nope1
 	add [hl]
 	inc hl
-IF DEF(OBJ16)
-	bit ABSOLUTE_TILE_ID_F, e
-	jr nz, .obj16_keep
-	ldh [hOBJ16Tmp], a
-	ldh a, [hOBJ16Work]
-	and 2
-	jr z, .obj16_restore
-	; row order (TL, TR, BL, BR) -> column order (TL, BL, TR, BR): swap tiles 1 and 2 of each four
-	ldh a, [hOBJ16Tmp]
-	and 3
-	jr z, .obj16_restore
-	cp 3
-	jr z, .obj16_restore
-	ldh a, [hOBJ16Tmp]
-	xor 3
-	jr .obj16_keep
-.obj16_restore
-	ldh a, [hOBJ16Tmp]
-.obj16_keep
-ENDC
 	ld [bc], a
 	ld a, d
 	and OAM_BANK1

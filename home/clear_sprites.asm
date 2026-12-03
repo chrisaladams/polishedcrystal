@@ -1,15 +1,13 @@
 ClearSprites::
 ; Erase OAM data
 IF DEF(OBJ16)
-	; whatever draws next is 8x8 unless it says otherwise (the overworld says so every frame)
+	; whatever draws next is 8x8 unless it says otherwise (the overworld says so every frame). The size
+	; change is left to the next VBlank that pushes this cleared OAM, so it never shows with the old one.
 	ldh a, [hOBJ16]
 	and a
 	jr z, .obj16_off
-	xor a
+	ld a, 1
 	ldh [hOBJ16], a
-	ldh a, [rLCDC]
-	res B_LCDC_OBJ_SIZE, a
-	ldh [rLCDC], a
 .obj16_off
 ENDC
 	ld hl, wShadowOAM

@@ -1,0 +1,312 @@
+#!/usr/bin/env python3
+"""Targeted validation of the hybrid 8x8/8x16 overworld renderer (PyBoy; emulator evidence only).
+
+  QA_ROM=<rom> PYTHONPATH=. python3 qa/obj16_validate.py [scenario ...]    (no names = all)
+  scenarios: walk turns bike weather anim connection party crowded multi surf
+
+Every scenario runs from a cached save with a native-size lead (Charizard by default) and the private overlay's
+species offered as dormant wild records, and reports per frame, from the hardware OAM and registers:
+  mode flips      changes of LCDC bit 2 between frames (the hybrid renderer's switches)
+  sync            frames where the 8x16 bit is set but a visible OAM entry has an odd tile (the size and the OAM
+                  that goes with it disagreeing), plus frames the bit changed without the OAM it describes
+  oam / line      most OBJs on screen and most on one scanline (hardware view; 40 and 10 are the limits)
+  pacing          VBlanks missed per DelayFrame call, and the share of frames the main loop never idled
+  wild            most wild Pokemon out at once; drops = frames where the count fell (a despawn), and
+                  drops_on_flip = those that coincided with a mode flip (must be 0: a mode change never removes one)
+Run it once per ROM (default and obj16) and compare the lines. Scenarios that cannot be reached are reported as
+skipped with the reason, never as passed.
+"""
+import json
+import os
+import random
+import sys
+
+from qa import large_prototype as P
+from qa.gb import collision, fixtures as F
+from qa.gb.budget import LagMeter
+from qa.gb.consts import C, map_ids
+
+WILD = P.WILD_SPRITE
+
+
+class Meter:
+    def __init__(self, g):
+        self.g = g
+        self.lag = LagMeter(g)
+        self.sync_log = []
+        self.frames = self.flips = self.sync_bad = self.sat = 0
+        self.max_oam = self.max_line = self.over10 = self.max_wild = 0
+        self.drops = self.drops_on_flip = 0
+        self.tall = self.small_frames = 0
+        self.oam_sum = self.line_sum = self.wild_sum = 0
+        self.prev_bit = None
+        self.prev_wild = None
+        self.max_large = 0
+        self.vanish = self.vanish_after_flip = 0       # a wild actor that was on screen is gone (not archived off-screen)
+        self.prev_vis = {}
+        self.prev_flip = False
+        self.full = 0                    # frames in which InitSprites ran out of OAM and dropped an object's draw
+        self.full_frames = set()
+        if 'InitSprites.full' in g.sym:
+            g.hook('InitSprites.full', lambda _: self.full_frames.add(self.frames))
+        g.frame_hooks.append(self.on)
+
+    def wild(self):
+        n = 0
+        for i in range(1, 12):
+            b = i * P.OBJECT_LENGTH
+            if self.g.rd('wObjectStructs', b) == WILD and self.g.rd('wObjectStructs', b + 1) != 255:
+                n += 1
+        return n
+
+    def on(self, g):
+        self.frames += 1
+        lcdc = g.read(0xff40)
+        bit = (lcdc >> 2) & 1
+        flip = self.prev_bit is not None and bit != self.prev_bit
+        self.flips += flip
+        self.tall += bit
+        lines = {}
+        n = 0
+        odd = False
+        odd_ents = []
+        for i in range(40):
+            y, x, t = g.read(0xfe00 + 4 * i), g.read(0xfe01 + 4 * i), g.read(0xfe02 + 4 * i)
+            if not 0 < y < 160:
+                continue
+            h = 16 if bit else 8
+            if 0 < x < 168:
+                n += 1
+            if bit and t & 1:
+                odd = True
+                odd_ents.append((i, y, x, t, g.read(0xfe03 + 4 * i)))
+            for ln in range(y - 16, y - 16 + h):
+                if 0 <= ln < 144:
+                    lines[ln] = lines.get(ln, 0) + 1
+        ln = max(lines.values(), default=0)
+        self.max_oam, self.max_line = max(self.max_oam, n), max(self.max_line, ln)
+        self.over10 += ln > 10
+        self.oam_sum += n
+        self.line_sum += ln
+        # a mode change that is not an LCD-off frame: bit 2 may only change in step with the OAM it describes,
+        # so an 8x16 frame never shows an odd (8x8-only) tile
+        self.sync_bad += bool(bit and odd)
+        if bit and odd and len(self.sync_log) < 6:
+            self.sync_log.append({'frame': self.frames, 'flip': flip, 'odd': odd_ents[:4], 'hOBJ16': g.rd('hOBJ16'),
+                                  'cnt': g.rd('hOBJ16Cnt'), 'used': g.rd('hUsedOAMIndex'), 'upd': g.rd('hOAMUpdate'), 'vb': g.rd('hVBlank'), 'map': (g.rd('wMapGroup'), g.rd('wMapNumber')), 'mode_anim': g.rd('wSpriteAnimationStructs')})
+        d = g.rd('hDelayFrameLY')
+        self.sat += d in (0, 255)
+        w = self.wild()
+        self.max_wild = max(self.max_wild, w)
+        self.wild_sum += w
+        if self.prev_wild is not None and w < self.prev_wild:
+            self.drops += 1
+            self.drops_on_flip += flip
+        self.max_large = max(self.max_large, len(P.heads(g)))
+        vis = {}
+        for i in range(1, 12):
+            b = i * P.OBJECT_LENGTH
+            if g.rd('wObjectStructs', b) == WILD and g.rd('wObjectStructs', b + 1) != 255:
+                sx, sy = g.rd('wObjectStructs', b + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', b + C['OBJECT_SPRITE_Y'])
+                vis[i] = 8 <= sx <= 160 and 16 <= sy <= 152
+        for i, v in self.prev_vis.items():
+            if v and i not in vis:
+                self.vanish += 1
+                self.vanish_after_flip += self.prev_flip or flip
+        self.prev_vis, self.prev_flip = vis, flip
+        self.prev_bit, self.prev_wild = bit, w
+
+    def report(self, name, **extra):
+        f = max(self.frames, 1)
+        out = {'scenario': name, 'rom': os.path.basename(os.environ.get('QA_ROM', 'default')), 'frames': self.frames,
+               'flips': self.flips, 'flips_per_1000f': round(1000 * self.flips / f, 1),
+               'tall_pct': round(100 * self.tall / f, 1), 'sync_bad': self.sync_bad, 'sync_log': self.sync_log,
+               'oam_max': self.max_oam, 'oam_mean': round(self.oam_sum / f, 2),
+               'line_max': self.max_line, 'line_mean': round(self.line_sum / f, 2), 'over10': self.over10,
+               'lag_pct': round(self.lag.percent, 2), 'saturated_pct': round(100 * self.sat / f, 1),
+               'wild_max': self.max_wild, 'wild_mean': round(self.wild_sum / f, 2),
+               'large_max': self.max_large, 'wild_drops': self.drops, 'drops_on_flip': self.drops_on_flip,
+               'dropped_draw_frames': len(self.full_frames), 'visible_vanish': self.vanish, 'visible_vanish_with_flip': self.vanish_after_flip}
+        out.update(extra)
+        return out
+
+
+def species():
+    from qa.large_species import species as s
+    return [x['name'] for x in s()]
+
+
+def start(lead, const, x=None, y=None, plant=True, every=40):
+    g = P.boot(lead)
+    ids = map_ids(const)
+    F.teleport(g, *ids, 10 if x is None else x, 8 if y is None else y, settle=180)
+    g.wr('wRepelEffect', 255)
+    pl = P.Planter(g, random.Random(5), species=species(), every=every) if plant else None
+    return g, pl
+
+
+def zig(g, frames, rng, hold=(2, 3, 4, 6, 8)):
+    done = 0
+    dirs = ['left', 'right', 'up', 'down']
+    while done < frames:
+        k = rng.choice(hold)
+        g.hold(rng.choice(dirs), k)
+        done += k
+
+
+def sc_walk(lead):
+    out = []
+    for const in ('ROUTE_29', 'ROUTE_36', 'ILEX_FOREST'):
+        g, pl = start(lead, const)
+        m = Meter(g)
+        from qa.tests.test_wild_density import walk_map
+        samp, rows = walk_map(None, g, const, 40)
+        s = samp.summary()
+        out.append(m.report('walk_' + const, visible_mean=s.get('visible_mean'), empty_pct=s.get('empty_pct'),
+                            planted=pl.planted))
+        g.close()
+    return out
+
+
+def sc_turns(lead):
+    g, pl = start(lead, 'NEW_BARK_TOWN', 8, 8)
+    m = Meter(g)
+    zig(g, 900, random.Random(3))
+    r = m.report('turns', planted=pl.planted)
+    g.close()
+    return [r]
+
+
+def sc_bike(lead):
+    g, pl = start(lead, 'ROUTE_29')
+    g.wr('wPlayerState', C['PLAYER_BIKE'])
+    m = Meter(g)
+    zig(g, 900, random.Random(4), hold=(4, 8, 12, 16))
+    r = m.report('bike', planted=pl.planted)
+    g.close()
+    return [r]
+
+
+def sc_weather(lead):
+    """Real weather: the engine's own start and cooldown, by moving between a snowy map and Route 29."""
+    g, pl = start(lead, 'ROUTE_29', every=16)
+    m = Meter(g)
+    rng = random.Random(6)
+    seen = set()
+    g.frame_hooks.append(lambda g: seen.add(g.rd('wCurWeather')))
+    for _ in range(3):
+        F.teleport(g, *map_ids('SNOWTOP_MOUNTAIN_OUTSIDE'), 10, 10, settle=60)
+        zig(g, 200, rng)
+        F.teleport(g, *map_ids('ROUTE_29'), 10, 8, settle=60)
+        zig(g, 150, rng)
+    r = m.report('weather', planted=pl.planted, weathers_seen=sorted(seen))
+    g.close()
+    return [r]
+
+
+def sc_anim(lead):
+    """A live sprite animation (field moves, effects) forces 8x8 frames; a stand-in struct is raised and cleared."""
+    g, pl = start(lead, 'ROUTE_29')
+    m = Meter(g)
+    rng = random.Random(7)
+    base = g.sym['wSpriteAnimationStructs'][1]
+    for _ in range(6):
+        zig(g, 100, rng)
+        g.pb.memory[base] = 1           # INJECTED: only the "an animation is live" byte; nothing animates
+        zig(g, 40, rng)
+        g.pb.memory[base] = 0
+    r = m.report('anim_standin', planted=pl.planted, note='stand-in struct byte, not a real field move')
+    g.close()
+    return [r]
+
+
+def sc_connection(lead):
+    g, pl = start(lead, 'NEW_BARK_TOWN', 3, 8)
+    m = Meter(g)
+    maps = set()
+    g.frame_hooks.append(lambda g: maps.add((g.rd('wMapGroup'), g.rd('wMapNumber'))))
+    for _ in range(4):
+        g.hold('left', 80)
+        g.hold('right', 80)
+    r = m.report('connection', planted=pl.planted, maps_seen=len(maps))
+    g.close()
+    return [r]
+
+
+def sc_party(lead):
+    """Swap the lead between a native-size species and a small one while walking."""
+    g, pl = start(lead, 'ROUTE_29')
+    from qa.gb import saves
+    F.give_mon(g, C['PIDGEY'], 20, 1)
+    m = Meter(g)
+    rng = random.Random(8)
+    n = g.rd('wPartyCount')
+    swaps = 0
+    if n >= 2:
+        for _ in range(6):
+            zig(g, 120, rng)
+            # INJECTED: exchange party slots 0 and 1 (the species is in the struct)
+            s1 = g.sym['wPartyMon1'][1]
+            L = 48
+            x, y = [g.read(s1 + i) for i in range(L)], [g.read(s1 + L + i) for i in range(L)]
+            for i in range(L):
+                g.pb.memory[s1 + i], g.pb.memory[s1 + L + i] = y[i], x[i]
+            swaps += 1
+    r = m.report('party', planted=pl.planted, swaps=swaps, party=n)
+    g.close()
+    return [r]
+
+
+def sc_crowded(lead):
+    out = []
+    for const in ('GOLDENROD_CITY', 'VIOLET_CITY'):
+        g, pl = start(lead, const)
+        m = Meter(g)
+        zig(g, 700, random.Random(9))
+        out.append(m.report('crowded_' + const, planted=pl.planted, objects=len(P.structs(g))))
+        g.close()
+    return out
+
+
+def sc_multi(lead):
+    out = []
+    for const in ('ROUTE_29', 'ROUTE_30', 'NEW_BARK_TOWN'):
+        g, pl = start(lead, const, every=24)
+        m = Meter(g)
+        zig(g, 900, random.Random(10))
+        out.append(m.report('multi_' + const, planted=pl.planted))
+        g.close()
+    return out
+
+
+def sc_surf(lead):
+    g, pl = start(lead, 'ROUTE_32')
+    ids = map_ids('ROUTE_32')
+    w, h = g.rd('wMapWidth') * 2, g.rd('wMapHeight') * 2
+    water = [(x, y) for y in range(h) for x in range(w)
+             if collision.tile_collision(g, x, y) == 0x29
+             and all(collision.tile_collision(g, x + dx, y + dy) == 0x29 for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)))]
+    if not water:
+        g.close()
+        return [{'scenario': 'surf', 'skipped': 'no open water found on ROUTE_32'}]
+    x, y = water[len(water) // 2]
+    F.teleport(g, *ids, x, y, settle=120)
+    g.wr('wPlayerState', C['PLAYER_SURF'])
+    m = Meter(g)
+    zig(g, 600, random.Random(11))
+    r = m.report('surf', planted=pl.planted)
+    g.close()
+    return [r]
+
+
+SCENARIOS = {k[3:]: v for k, v in globals().items() if k.startswith('sc_')}
+
+if __name__ == '__main__':
+    lead = os.environ.get('LEAD', 'CHARIZARD')
+    names = sys.argv[1:] or list(SCENARIOS)
+    for n in names:
+        try:
+            for r in SCENARIOS[n](lead):
+                print(json.dumps(r), flush=True)
+        except Exception as e:      # reported, not hidden
+            print(json.dumps({'scenario': n, 'error': '%s: %s' % (type(e).__name__, e)}), flush=True)

@@ -292,6 +292,12 @@ class Game:
                 r.PC = entry
                 self._running = True
         self.pb.hook_register(0, self._trap_addr, on_halt, None)
+        # A frame that overruns VBlank skips DelayFrame (NextOverworldFrame's catch-up), so a loop that is saturated
+        # never passes MaybeDelayFrame. The overworld loop's own per-frame call is a second place only the main
+        # thread runs; a routine still returns to MaybeDelayFrame, which the common hook above catches.
+        if 'NextOverworldFrame' in self.sym:
+            nb, na = self.sym['NextOverworldFrame']
+            self.pb.hook_register(nb if na >= 0x4000 else 0, na, on_halt, None)
         self._trap_set = True
 
     def call(self, label, a=0, bc=0, de=0, hl=0, max_frames=600, mash=None):
