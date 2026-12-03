@@ -130,6 +130,8 @@ Regression (`qa/run.py regression --backend pyboy`): hybrid 148 of 148, default 
 
 **Physical playtest candidate (private, never publish).** Overlay ROMs built from this tree plus the git-ignored overlay: hybrid `9bf7fc2d45a9a27aad0c1686a1ae72c4fd5043541eb1c035aa41761f72e3534f` (symbols `988489f80d794d9093e23e7ec9c9d46e88358ebdc90d496f55860b8d4caa96a0`), standard `6a239f37fd1eba47c043059559fb9bb8c423e8f7ef4545aec70de97f8668a6cb` (symbols `008bfcf5233dd6f1d645bef3e30d2a792792d826699269f5768b99392449f20b`). The overlay carries licensed artwork: keep both ROMs private. For a hardware pass on the hybrid candidate, check on a real GBC: (1) Route 36 and Route 29 walking with a large and a regular follower (no body or follower flicker; rain/snow may thin), (2) turning in place and the bike near several wild Pokémon, (3) a rain map, (4) a Fly, Surf and Cut/Strength use, (5) save and reload with the follower on. Record the result separately; nothing here is hardware evidence.
 
+**Clean no-overlay builds (public tree, commit `53898a451`).** Built from `git ls-files` only, standard twice and hybrid once, standard byte-identical across rebuilds: standard `abb792d1e7ae5b0c49e0fddf794be794b0d56dc3969b12335e4ddcff439298f4`, hybrid `f3840219046bce8e1d8c09baa047670bc79aa0c0e50b1ad6672c363238e66edb`. Both retain both rendering variants.
+
 **Binding ROMs to symbols.** Each ROM is tested with its own `.sym`; `qa/gb/pin.py` writes and checks `<rom>.pin` (ROM and symbol SHA-256).
 
 ## Known limits
