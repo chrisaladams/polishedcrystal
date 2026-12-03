@@ -17,6 +17,7 @@ Owner-approved hybrid (`make obj16`, default ROM unchanged in behaviour). Curren
 - **Tools.** `python3 -m qa.obj16_validate` (run with `QA_ROM=<rom>` and `LEAD=<species>`; keep the `.sym` beside the ROM), `python3 -m qa.gb.pin write <rom>` (pins ROM and symbol hashes; `qa/gb/emu.py` refuses a mismatch). Stale symbols once caused false failures: always copy ROM and `.sym` together and pin.
 - **Private overlay.** The hybrid overlay ROM is a private physical GBC playtest candidate (never publish; the artwork is licensed). A clean checkout builds both variants without the overlay. No physical validation has been done.
 - **Deferred to future milestones (owner):** segmented Pokémon (Onix, Gyarados), specialized movement, the six ambiguous artworks, broader palette refinement (four colour-family discrepancies: miltank, misdreavus, togetic, venonat).
+- **Performance pass (December 3, 2026):** done; before/after numbers, habitat and land findings, checksums and limits in [obj16-feasibility.md](obj16-feasibility.md#performance-and-correctness-pass-december-3-2026). Tools: `qa/obj16_limiter_bench.py`, `qa/obj16_limiter_model.py`.
 - **Next:** wait for the owner's review. Do not resume cinematic development before it. Open: Teleport/Dig/Sweet Scent not exercised; `wild_density_habitats` (7-sample, build-sensitive; fails on the clean hybrid build too) is the one regression failure on the final candidates.
 
 ## Progress on the first task (December 1, 2026)

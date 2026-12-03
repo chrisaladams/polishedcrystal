@@ -8,6 +8,7 @@ HARD: the tile suits (water for a water Pokemon, grass or ground for a land one)
 on the same tile; at least WILD_APART tiles from another wild Pokemon.
 PREFERRED (shares): a land Pokemon on grass; a Flying type by a wall (a tree) or in the open; a Water type met on land by the water; a Rock or Ground type in a cave
 by the rock."""
+import os
 from collections import Counter
 
 from qa.framework import qa_test
@@ -82,6 +83,7 @@ def start_tile(g):
 
 
 def walk_map(ctx, g, const, steps, hours=(('morn', 7), ('day', 13), ('nite', 22))):
+    steps = steps * int(os.environ.get('QA_HAB_SCALE', '1'))  # larger samples for diagnosis; unset = the regression's own size
     ids = map_ids(const)
     if not hasattr(g, '_density_base'):
         g._density_base = g.snap()
@@ -93,7 +95,7 @@ def walk_map(ctx, g, const, steps, hours=(('morn', 7), ('day', 13), ('nite', 22)
     sp = Spawns(g) if not hasattr(g, '_spawns') else g._spawns
     g._spawns = sp
     sp.rows = []
-    samp = wildpop.Sampler(g, seed=11)
+    samp = wildpop.Sampler(g, seed=int(os.environ.get('QA_HAB_SEED', '11')))
     for _, hour in hours:
         g.unsnap(approach)
         samp.interruptions = 0
@@ -159,6 +161,7 @@ def wild_density_land(ctx):
         land = [r for r in rows if r['cls'] == LAND]
         if len(land) >= 8:
             grass = sum(1 for r in land if r['tile'] in (0x14, 0x18, 0x1c))
+            ctx.note('land grass stats %s: %d of %d on grass' % (const, grass, len(land)))
             ctx.expect(grass / len(land) >= 0.35, '%s: only %d of %d land Pokemon were put on grass (grass first)' % (const, grass, len(land)))
         ctx.expect(any(r['tile'] == 0x00 for r in rows), '%s: none was ever put on open ground, only grass' % const)
 
@@ -179,6 +182,8 @@ def wild_density_habitats(ctx):
     aqua = [r for r in allrows if r['cls'] == AQUA]
     ctx.expect(len(aqua) >= 1, 'no water Pokemon was ever put in the water in sight on the shore routes (%d spawns)' % len(allrows))
     shore = [r for r in allrows if r['cls'] == SHORE]
+    ctx.note('habitat stats: shore %d (near water %d), aqua %d, flying %d, spawns %d' % (len(shore), sum(1 for r in shore if r['water12'] >= 1), len(aqua), sum(1 for r in allrows if r['cls'] == FLYING), len(allrows)))
+    ctx.note('shore by strictness: %s' % Counter((bool(r['strict']), r['water12'] >= 1) for r in shore))
     if len(shore) >= 5:
         near = sum(1 for r in shore if r['water12'] >= 1)
         ctx.expect(near / len(shore) >= 0.5, 'only %d of %d Water types met on land stood by the water' % (near, len(shore)))

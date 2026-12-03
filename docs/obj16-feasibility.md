@@ -134,6 +134,59 @@ Regression (`qa/run.py regression --backend pyboy`): hybrid 148 of 148, default 
 
 **Binding ROMs to symbols.** Each ROM is tested with its own `.sym`; `qa/gb/pin.py` writes and checks `<rom>.pin` (ROM and symbol SHA-256).
 
+## Performance and correctness pass (December 3, 2026)
+
+Scope: one bounded pass after the artwork milestone (`2cd17e472`); no engine redesign, no density change, no feature removed. All numbers are emulator evidence (PyBoy, SameBoy); nothing here is hardware validation.
+
+**Candidates** (built from the working tree of this pass; overlay ROM is private): standard `q_std` SHA-256 `ae9cfb0006372305e3adbdd624a8f339c1b031db98117f35ae31aebd40d05166` (sym `bbd00723d2f238350352363e1b39fbeed13f18126d17eeca43a0aa95041e848a`); hybrid `q_o16` `d448339ec7121abdb31566419f385f171c8b4b353cfca07a0189f303a141f058` (sym `d531af6aec86513e80bdffca5841eeb98b541c95c46091997482524b6e3daf9e`). Clean no-overlay checksums are recorded in the follow-up section below.
+
+### 1. `wild_density_habitats`: not a migration regression
+`QA_HAB_SEED` and `QA_HAB_SCALE` (new, default 11 and 1) control the test; thresholds are unchanged. 48 runs over seeds and scales on `base` (pre-migration), `i_std`, `i_o16`, `cf_std`: the **baseline fails too** at larger samples (about 13% of shore spawns near water against a 50% threshold). Strict (`strictness`) placements were 100% near water; the test only passes when the shore sample is below 5 (it is gated on `len(shore) >= 5`). Conclusion: statistical/threshold instability of a sample-gated check, not a habitat regression. The test is left for the owner to re-specify.
+
+### 2. `wild_density_land`: a genuine, modest change (measured, not fixed)
+Route 36 grass-first share over 18 seeds: base 43%, `i_std` 31%, `q_o16` 35%, `q_std` 24% (threshold 35%). Route 29 is fine and population density is unchanged. Cause (source finding): admission now weights large actors (+3) and a freshly allocated large wild actor lacks `LARGE_ACTOR_F` until after allocation, so grass and large-actor weighting interact. Proposal (not implemented, owner decision): weight the grass term per scanline half, or identify large wild species at admission. The hybrid candidate fails this one test in the regression run (147/148); standard passes 148/148.
+
+### 3. Profile and optimization of `WeatherSpriteLimitCheck`
+Profile (instructions per frame, walk and bike on Route 29/36, same maps and inputs): the two-pass limiter was the dominant new cost (`i_std` walk 4163 instr/frame, 35% of the frame's instructions); InitSprites, large-facing lookups and textbox checks were 1.5-2.1k, 0.9k and 0.9k.
+
+Changes (`engine/overworld/weather.asm`):
+- Y-bucket histogram prefilter with window sums; if no scanline window can reach 11 entries the limiter returns without walking.
+- Walk restricted to the crowded Y range (stored in two counter bytes no line can reach).
+- Second (weather-particle) pass skipped when no particle was seen.
+- Particle classification by tile and palette (`PAL_OW_WEATHER`), cheaper and exact.
+- Pre-existing bug fixed: a particle left over after its slot was dropped could be drawn orphaned (a mode mismatch); `ClearWeather.HideWeatherSprites` now hides it, and the hybrid no-weather path calls it.
+Equivalence: `python3 -m qa.obj16_limiter_model 200000` (pure Python, same hidden-entry sets as the committed full walk) and the SameBoy limiter bench below record identical hidden Y values.
+
+Controlled microbench (`qa/obj16_limiter_bench.py`: 300 identical synthetic OAM frames injected at the game's own call; instructions per call; `BENCH_SPREAD=1` spreads the actors):
+
+| ROM, mode | before (avg / max) | after (avg / max) |
+|---|---|---|
+| standard, 8x8, clustered | 2487 / 3481 | 2431 / 4533 |
+| standard, 8x8, spread | 2632 / 3481 | 1838 / 4317 |
+| hybrid, 8x16, clustered | 2322 / 4072 | 1957 / 4617 |
+| hybrid, 8x16, spread | 2380 / 4433 | 1266 / 5104 |
+
+The average falls by 2% to 47%; **the worst case rises** (about 1.1k to 1.3k instructions) when a crowded frame needs the prefilter and then the walk. Recommendation unchanged: worst-case frames are what the hardware playtest should watch.
+
+Scenario profile (instructions per frame, 1805-1808 frames; populations differ between ROMs because spawning is random, so only the limiter column is directly comparable to the bench):
+
+| ROM | scenario | instr/frame | limiter |
+|---|---|---|---|
+| base | walk / bike | 8084 / 5337 | 663 / 292 |
+| i_std | walk / bike | 11866 / 5566 | 4163 / 1262 |
+| q_std | walk / bike | 9070 / 9422 | 2119 / 1879 |
+| i_o16 | walk / bike | 11544 / 8592 | 3307 / 2284 |
+| q_o16 | walk / bike | 7634 / 8633 | 1390 / 1497 |
+
+### 4. Validation of the candidates
+Targeted validator on Route 29 / 36 / turns / bike (lead VENUSAUR, per-line maximum, lines over 10 sprites, OAM maximum): `q_o16` line max 9/9/8/9, over-10 0, OAM max 30/28/19/30; `q_std` line max 10/9/9/9, over-10 0. Zero actor loss, scanline violations, mode mismatches and graphical corruption observed; 20-seed surf sweep clean (20/20). Regression: `q_std` 148/148; `q_o16` 147/148 (land, section 2).
+
+### 5. Known limits (unchanged or new)
+- Standard `walk_ROUTE_29`: 17 frames where a large wild actor's edge entries are hidden (under-weighted at admission, see section 2). Documented, not fixed.
+- Not done: `CheckCurSpriteCoveredByTextbox` fast path (risky, ledger L85 history); an exact per-line pre-check before the walk (estimated about 6%, judged too complex).
+- Tools: `qa/obj16_limiter_bench.py`, `qa/obj16_limiter_model.py`; `QA_HAB_SEED`, `QA_HAB_SCALE`.
+- Hardware checklist (owner, physical GBC): worst-case crowded frames (Route 29/36 with weather), bike, surf, large wild actors at the edge, and any flicker or slowdown against the previous candidate.
+
 ## Known limits
 - A tight 8x16 frame (estimate above 40) uses uniform grass priority and omits effect objects (shadows) and weather particles. Tight frames are the minority in measured runs; relocating effect and weather tiles (see above) is the way to remove the limit and is not part of this work.
 - Hybrid frames admit more actors, which costs main-loop time; in saturated scenes the engine catch-up path engages (frames over budget 22.7 % hybrid versus 15.1 % default on the bike scene, with 1.76 versus 1.0 large actors on screen).

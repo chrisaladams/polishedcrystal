@@ -35,7 +35,12 @@ IF DEF(OBJ16)
 	; a crowded 8x16 frame has no room for 8x8 particles (InitSprites)
 	ldh a, [hOBJ16]
 	and 4
-	jr nz, .no_weather_slots
+	jr z, .obj16_room
+	; particles already in OAM would be drawn as 8x16 OBJs: hide them while the extent is still known
+	; (.no_weather_slots forgets it, and a later ClearWeather would then miss them)
+	call ClearWeather.HideWeatherSprites
+	jr .no_weather_slots
+.obj16_room
 ENDC
 	; Weather owns only the prefix before the object facings.
 	ldh a, [hUsedOAMIndex]
@@ -1218,21 +1223,104 @@ MACRO weather_limit_check ; <OBJ height in pixels>, <first visible OAM Y>, <labe
 	ld a, BANK(wWeatherScratch)
 	ldh [rWBK], a
 
+	; Cheap exact-or-conservative prefilter: two entries share a scanline only if their Y values differ by
+	; less than the height, so eleven on one line need eleven in a window of (height / 8 + 1) adjacent
+	; 8-line buckets. A histogram of the buckets proves most crowded-looking frames safe without the
+	; per-scanline walk below.
+	assert LOW(wWeatherScratch) == 0
+	xor a
+	ld hl, wWeatherScratch
+	ld bc, 24
+	rst ByteFill
+	ld h, HIGH(wWeatherScratch)
+	ld de, wShadowOAM
+.hist\@
+	ld a, [de]
+	sub \2
+	cp SCREEN_HEIGHT_PX + \1 - 1
+	jr nc, .hist_next\@
+	srl a
+	srl a
+	srl a
+	ld l, a
+	inc [hl]
+.hist_next\@
+	ld a, e
+	add OBJ_SIZE
+	ld e, a
+	cp OAM_SIZE
+	jr c, .hist\@
+	ld bc, $ff00 ; b = first window with eleven or more ($ff: none), c = the last
+	ld l, 0
+.window\@
+	ld a, [hli]
+	add [hl]
+if \1 > TILE_WIDTH
+	inc l
+	add [hl]
+	dec l
+endc
+	cp 11
+	jr c, .window_next\@
+	ld a, l
+	dec a ; this window's first bucket
+	ld c, a
+	ld a, b
+	inc a
+	jr nz, .window_next\@
+	ld b, c
+.window_next\@
+	ld a, l
+	cp 20
+	jr c, .window\@
+	ld a, b
+	inc a
+	jr nz, .walk\@
+	pop af
+	ldh [rWBK], a
+	ret
+.walk\@
+	; Only entries inside the buckets of the crowded windows can share a line that is full: walk those.
+	; The range (lo, hi) lives in the two counter bytes no line can reach (a - first < SCREEN_HEIGHT_PX +
+	; height - 1, so the lines stop two short of the end).
+	ld a, b
+	add a
+	add a
+	add a
+	ld d, a ; lo = 8 * first bucket
+	ld a, c
+	add \1 / TILE_WIDTH + 1
+	add a
+	add a
+	add a
+	ld e, a ; hi = 8 * (last bucket + window)
+	push de
 	ld a, 11
 	ld hl, wWeatherScratch
 	ld bc, SCREEN_HEIGHT_PX + 2 * \1
 	rst ByteFill
+	pop de
 	ld h, HIGH(wWeatherScratch)
+	ld l, SCREEN_HEIGHT_PX + 2 * \1 - 2
+	ld a, d
+	ld [hli], a
+	ld [hl], e
 	; Two passes in the hardware's own priority order (lowest OAM index first, so the player and the other
 	; high-priority objects keep their sprites): the bodies and effects first, the weather particles last.
 	; An entry that would be the eleventh on a scanline is the one hidden: weather goes before any actor.
-	ld b, 0
+	ld bc, 0 ; b = pass, c = a weather particle was met in pass 0
 .pass\@
 	ld de, wShadowOAM
 .loop\@
 	ld a, [de]
 	sub \2
 	cp SCREEN_HEIGHT_PX + \1 - 1
+	jp nc, .next\@
+	ld l, SCREEN_HEIGHT_PX + 2 * \1 - 2
+	cp [hl]
+	jp c, .next\@
+	inc l
+	cp [hl]
 	jp nc, .next\@
 	; A zero base low byte makes hl = wWeatherScratch + a when l is replaced.
 	assert LOW(wWeatherScratch) == 0
@@ -1244,21 +1332,29 @@ MACRO weather_limit_check ; <OBJ height in pixels>, <first visible OAM Y>, <labe
 	dec e
 	dec a
 	cp SCREEN_WIDTH_PX + TILE_WIDTH - 1
-	jr nc, .hide_x\@
-	; weather particles use PAL_OW_WEATHER: pass 0 takes the others, pass 1 these
-	inc e
+	jp nc, .hide_x\@
+	; a weather particle is a weather tile in the weather palette (a body can share the palette, not the
+	; tile): pass 0 takes everything else, pass 1 the particles
 	inc e
 	inc e
 	ld a, [de]
-	dec e
-	dec e
-	dec e
+	inc e
+	sub WEATHER_TILE_1
+	cp WEATHER_TILE_2 - WEATHER_TILE_1 + 1
+	jr nc, .not_weather\@
+	ld a, [de]
 	and %111
-	sub PAL_OW_WEATHER
-	jr z, .is_weather\@
-	ld a, 1
-.is_weather\@
-	xor 1 ; a = 1 for a particle, 0 for anything else (a was 0 for a particle, 1 otherwise)
+	cp PAL_OW_WEATHER
+	jr nz, .not_weather\@
+	ld c, 1
+	ld a, 1 ; a particle
+	jr .classed\@
+.not_weather\@
+	xor a ; anything else
+.classed\@
+	dec e
+	dec e
+	dec e
 	cp b
 	jp nz, .next\@
 for n, 1, \1 + 1
@@ -1288,6 +1384,9 @@ endr
 	ld a, b
 	and a
 	jr nz, .done\@
+	ld a, c
+	and a
+	jr z, .done\@ ; no particles: the second pass would find nothing
 	inc b
 	jp .pass\@
 .done\@
