@@ -1179,27 +1179,40 @@ IsEvenSpriteIndex:
 
 WeatherSpriteLimitCheck:
 ; Admit sprites in reverse-OAM priority order.
-; Each candidate touches at most eight counters, once.
+; Each candidate touches at most OBJ-height counters, once.
 ; If it exceeds the ten-sprite limit, undo its tentative counts and hide it.
-	; Ten or fewer on-screen entries cannot put eleven on one scanline: skip the
-	; scratch fill and counter walk (most frames in sparse scenes).
+; The counters follow the OBJ size the frame is drawn with: an 8x16 OBJ covers
+; sixteen scanlines, so counting it as eight let eleven overlap (Link Edition).
+IF DEF(OBJ16)
+	ldh a, [hOBJ16]
+	and 3
+	cp 3
+	jr z, WeatherSpriteLimitCheck16
+ENDC
+	jr WeatherSpriteLimitCheck8
+
+MACRO weather_limit_check ; <OBJ height in pixels>, <first visible OAM Y>, <label suffix>
+; Y = 1..159 intersects the display for a 16-pixel sprite, 9..159 for an 8-pixel one. Shift that
+; interval to start at 0; padding accommodates the final height-1 scanlines.
+; Counting the clipped portions too is harmless: overlapping sprites
+; there also overlap the first/last visible scanline.
 	assert LOW(wShadowOAM) == 0
 	ld hl, wShadowOAM + (OAM_COUNT - 1) * OBJ_SIZE
 	ld b, 10
-.precount
+.precount\@
 	ld a, [hl]
-	sub TILE_WIDTH + 1
-	cp SCREEN_HEIGHT_PX + TILE_WIDTH - 1
-	jr nc, .precount_next
+	sub \2
+	cp SCREEN_HEIGHT_PX + \1 - 1
+	jr nc, .precount_next\@
 	dec b
-	jr z, .full_check ; eleventh on-screen entry
-.precount_next
+	jr z, .full_check\@ ; eleventh on-screen entry
+.precount_next\@
 	ld a, l
 	sub OBJ_SIZE
 	ld l, a
-	jr nc, .precount
+	jr nc, .precount\@
 	ret
-.full_check
+.full_check\@
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wWeatherScratch)
@@ -1207,50 +1220,54 @@ WeatherSpriteLimitCheck:
 
 	ld a, 11
 	ld hl, wWeatherScratch
-	ld bc, SCREEN_HEIGHT_PX + 2 * TILE_WIDTH
+	ld bc, SCREEN_HEIGHT_PX + 2 * \1
 	rst ByteFill
 	ld h, HIGH(wWeatherScratch)
 	ld de, wShadowOAM + (OAM_COUNT - 1) * OBJ_SIZE
-.loop
+.loop\@
 	ld a, [de]
-	; Y=9..159 intersects the display for an 8-pixel sprite. Shift that
-	; interval to 0..150; padding accommodates its final seven scanlines.
-	; Counting the clipped portions too is harmless: overlapping sprites
-	; there also overlap the first/last visible scanline.
-	assert TILE_WIDTH == 8
-	sub TILE_WIDTH + 1
-	cp SCREEN_HEIGHT_PX + TILE_WIDTH - 1
-	jr nc, .next
+	sub \2
+	cp SCREEN_HEIGHT_PX + \1 - 1
+	jr nc, .next\@
 	; A zero base low byte makes hl = wWeatherScratch + a when l is replaced.
 	assert LOW(wWeatherScratch) == 0
 	ld l, a
-for n, 1, TILE_WIDTH + 1
+for n, 1, \1 + 1
 	dec [hl]
-	jr z, .reject{d:n}
-if n < TILE_WIDTH
+	jr z, .reject\3_{d:n}
+if n < \1
 	inc l
 endc
 endr
-	jr .next
-for n, TILE_WIDTH, 1, -1
-.reject{d:n}
+	jr .next\@
+for n, \1, 1, -1
+.reject\3_{d:n}
 	inc [hl]
 	dec l
 endr
-.reject1
+.reject\3_1
 	inc [hl]
 	ld a, OAM_YCOORD_HIDDEN
 	ld [de], a
-.next
+.next\@
 	; Page alignment lets e alone walk OAM backwards; carry marks passing entry 0.
 	assert LOW(wShadowOAM) == 0
 	ld a, e
 	sub OBJ_SIZE
 	ld e, a
-	jr nc, .loop
+	jr nc, .loop\@
 	pop af
 	ldh [rWBK], a
 	ret
+ENDM
+
+WeatherSpriteLimitCheck8:
+	weather_limit_check TILE_WIDTH, TILE_WIDTH + 1, 8
+
+IF DEF(OBJ16)
+WeatherSpriteLimitCheck16:
+	weather_limit_check 2 * TILE_WIDTH, 1, 16
+ENDC
 
 Lightning:
 	ld hl, wWeatherFlags

@@ -56,6 +56,19 @@ class Meter:
         self.full_frames = set()
         if 'InitSprites.full' in g.sym:
             g.hook('InitSprites.full', lambda _: self.full_frames.add(self.frames))
+        self.lim_calls = set()           # frames in which the scanline limiter ran at all
+        if 'WeatherSpriteLimitCheck' in g.sym:
+            g.hook('WeatherSpriteLimitCheck', lambda _: self.lim_calls.add(self.frames))
+        self.init_calls = {}             # frame -> who called InitSprites
+        if 'InitSprites' in g.sym:
+            def _init(_c):
+                ra = g.read(g.sp) | g.read(g.sp + 1) << 8
+                self.init_calls[self.frames] = g.where(ra)
+            g.hook('InitSprites', _init)
+        self.lim_frames = set()          # frames in which the scanline limiter had to hide an OAM entry
+        for lab in ('WeatherSpriteLimitCheck8.reject8_1', 'WeatherSpriteLimitCheck16.reject16_1'):
+            if lab in g.sym:
+                g.hook(lab, self.on_limiter)
         self.map_change_frame = -99
         self.removals = []               # (frame, caller) each time RemoveWildMon runs
         self.vanish_log = []
@@ -67,6 +80,33 @@ class Meter:
                     self.removals.append((self.frames, lab, game.where(ra)))
                 g.hook(lab, rem)
         g.frame_hooks.append(self.on)
+
+    def on_limiter(self, _ctx):
+        g = self.g
+        self.lim_frames.add(self.frames)
+        log = getattr(self, 'lim_log', [])
+        if len(log) >= 4 or (log and log[-1]['frame'] == self.frames):
+            self.lim_log = log
+            return
+        base = g.sym['wShadowOAM'][1]
+        try:
+            hid = g.reg.E
+        except Exception as ex:
+            self.lim_log = log + [{'frame': self.frames, 'error': repr(ex)}]
+            return
+        objs = []
+        for i in range(13):
+            o = i * P.OBJECT_LENGTH
+            sp = g.rd('wObjectStructs', o)
+            if sp:
+                objs.append({'struct': i, 'sprite': sp, 'mapxy': (g.rd('wObjectStructs', o + C['OBJECT_MAP_X']), g.rd('wObjectStructs', o + C['OBJECT_MAP_Y'])),
+                             'pix': (g.rd('wObjectStructs', o + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', o + C['OBJECT_SPRITE_Y'])),
+                             'facing': g.rd('wObjectStructs', o + C['OBJECT_FACING']), 'mapobj': g.rd('wObjectStructs', o + C['OBJECT_MAP_OBJECT_INDEX']),
+                             'flags2': g.rd('wObjectStructs', o + C['OBJECT_FLAGS2'])})
+        y0 = g.read(base + hid)
+        near = [(j, g.read(base + 4 * j), g.read(base + 4 * j + 1)) for j in range(40) if 0 < g.read(base + 4 * j) < 160 and abs(g.read(base + 4 * j) - y0) < 16]
+        log.append({'frame': self.frames, 'hidden_idx': hid // 4, 'hidden_y': y0, 'hOBJ16': h16(g, 'hOBJ16'), 'near_line': near, 'objs': objs})
+        self.lim_log = log
 
     def wild(self):
         n = 0
@@ -118,7 +158,14 @@ class Meter:
         self.max_oam, self.max_line = max(self.max_oam, n), max(self.max_line, ln)
         self.over10 += ln > 10
         if ln > 10 and len(getattr(self, 'over_log', [])) < 6:
-            self.over_log = getattr(self, 'over_log', []) + [{'frame': self.frames, 'line': ln, 'bit': bit, 'n': n, 'hOBJ16': h16(g, 'hOBJ16'), 'cnt': h16(g, 'hOBJ16Cnt') if 'hOBJ16Cnt' in g.sym else None, 'weather': g.rd('wCurWeather') if 'wCurWeather' in g.sym else None, 'anims': sum(1 for k in range(10) if g.rd('wSpriteAnimationStructs', k * 16)), 'ents': [(i, g.read(0xfe00 + 4 * i), g.read(0xfe01 + 4 * i), g.read(0xfe02 + 4 * i), g.read(0xfe03 + 4 * i)) for i in range(40) if 0 < g.read(0xfe00 + 4 * i) < 160], 'structs': [(i, g.rd('wObjectStructs', i * P.OBJECT_LENGTH), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_Y']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_FACING'])) for i in range(13) if g.rd('wObjectStructs', i * P.OBJECT_LENGTH)]}]
+            sb = g.sym['wShadowOAM'][1]
+            sh = {}
+            for i in range(40):
+                _y = g.read(sb + 4 * i)
+                for l2 in range(_y - 16, _y - 16 + h):
+                    if 0 < _y < 160 and 0 <= l2 < 144: sh[l2] = sh.get(l2, 0) + 1
+            self.shadow_line = max(sh.values(), default=0)
+            self.over_log = getattr(self, 'over_log', []) + [{'frame': self.frames, 'line': ln, 'shadow_line': self.shadow_line, 'init_callers': [self.init_calls.get(self.frames), self.init_calls.get(self.frames - 1)], 'limiter_ran': any(f in self.lim_calls for f in (self.frames, self.frames - 1)), 'bit': bit, 'n': n, 'hOBJ16': h16(g, 'hOBJ16'), 'cnt': h16(g, 'hOBJ16Cnt') if 'hOBJ16Cnt' in g.sym else None, 'weather': g.rd('wCurWeather') if 'wCurWeather' in g.sym else None, 'anims': sum(1 for k in range(10) if g.rd('wSpriteAnimationStructs', k * 16)), 'ents': [(i, g.read(0xfe00 + 4 * i), g.read(0xfe01 + 4 * i), g.read(0xfe02 + 4 * i), g.read(0xfe03 + 4 * i)) for i in range(40) if 0 < g.read(0xfe00 + 4 * i) < 160], 'structs': [(i, g.rd('wObjectStructs', i * P.OBJECT_LENGTH), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_Y']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_FACING'])) for i in range(13) if g.rd('wObjectStructs', i * P.OBJECT_LENGTH)]}]
         self.oam_sum += n
         self.line_sum += ln
         # a mode change that is not an LCD-off frame: bit 2 may only change in step with the OAM it describes,
@@ -170,9 +217,10 @@ class Meter:
                'lag_pct': round(self.lag.percent, 2), 'saturated_pct': round(100 * self.sat / f, 1),
                'wild_max': self.max_wild, 'wild_mean': round(self.wild_sum / f, 2),
                'large_max': self.max_large, 'wild_drops': self.drops, 'drops_on_flip': self.drops_on_flip,
-               'dropped_draw_frames': len(self.full_frames), 'visible_vanish': self.vanish, 'visible_vanish_with_flip': self.vanish_after_flip, 'vanish_causes': self.causes, 'vanish_log': self.vanish_log}
+               'dropped_draw_frames': len(self.full_frames), 'limiter_hide_frames': len(self.lim_frames), 'visible_vanish': self.vanish, 'visible_vanish_with_flip': self.vanish_after_flip, 'vanish_causes': self.causes, 'vanish_log': self.vanish_log}
         out['dup_frames'] = getattr(self, 'dup_frames', 0)
         out['over_log'] = getattr(self, 'over_log', [])
+        out['limiter_log'] = getattr(self, 'lim_log', [])
         out.update(extra)
         return out
 
@@ -323,6 +371,31 @@ def sc_multi(lead):
         out.append(m.report('multi_' + const, planted=pl.planted))
         g.close()
     return out
+
+
+def sc_limiter(lead):
+    """Synthetic over-subscription: while the player stands still, twelve overlapping OAM entries are written
+    into the shadow OAM just before the scanline limiter runs (8x16 frame: Y spread over 12 lines, which 8-line
+    accounting would not call overlapping; 8x8 frame: all within 3 lines). The hardware OAM seen by the Meter
+    must never show more than ten on a line, and the limiter must have hidden the surplus."""
+    g, pl = start(lead, 'ROUTE_29', plant=False)
+    m = Meter(g)
+    n = {'tall': 0, 'flat': 0}
+
+    def inject(_ctx):
+        tall = 2 if m.frames >= 120 else 0     # second half: draw the frame as 8x16 (standing still keeps 8x8 otherwise)
+        if tall and 'hOBJ16' in g.sym:
+            g.wr('hOBJ16', 3)
+        base = 0x80 if tall else 0x70
+        for i in range(12):
+            addr = g.sym['wShadowOAM'][1] + (28 + i) * 4
+            y = base + (i if tall else i % 3)
+            for k, v in enumerate((y, 16 + 6 * i, 0, 0)):
+                g.write(addr + k, v)
+        n['tall' if tall else 'flat'] += 1
+    g.hook('WeatherSpriteLimitCheck', inject)
+    g.tick(240)
+    return [m.report('limiter', injected_8x16_frames=n['tall'], injected_8x8_frames=n['flat'])]
 
 
 def sc_surf(lead):

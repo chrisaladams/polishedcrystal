@@ -846,6 +846,53 @@
 },
 "gen": 1
 },
+"ho_oh": {
+"dirs": {
+"down": [
+[
+20,
+0,
+2,
+2
+],
+[
+20,
+2,
+2,
+2
+]
+],
+"left": [
+[
+20,
+8,
+2,
+2
+],
+[
+20,
+10,
+2,
+2
+]
+],
+"up": [
+[
+20,
+4,
+2,
+2
+],
+[
+20,
+6,
+2,
+2
+]
+]
+},
+"gen": 2
+},
 "houndoom": {
 "dirs": {
 "down": [
@@ -986,6 +1033,53 @@
 ]
 },
 "gen": 1
+},
+"lugia": {
+"dirs": {
+"down": [
+[
+20,
+16,
+2,
+2
+],
+[
+20,
+18,
+2,
+2
+]
+],
+"left": [
+[
+20,
+24,
+2,
+2
+],
+[
+20,
+26,
+2,
+2
+]
+],
+"up": [
+[
+20,
+20,
+2,
+2
+],
+[
+20,
+22,
+2,
+2
+]
+]
+},
+"gen": 2
 },
 "machamp": {
 "dirs": {
@@ -1882,6 +1976,13 @@
 }
 },
 "regular": {
+"abra": {
+"col": 24,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:front/side",
+"row": 12
+},
 "aipom": {
 "col": 80,
 "from_": "build_regular",
@@ -2190,6 +2291,13 @@
 "kind": "T2",
 "row": 18
 },
+"geodude": {
+"col": 32,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:front/side",
+"row": 14
+},
 "gligar": {
 "col": 56,
 "from_": "build_regular",
@@ -2253,6 +2361,13 @@
 "kind": "T2",
 "row": 10
 },
+"haunter": {
+"col": 0,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:front/side",
+"row": 18
+},
 "heracross": {
 "col": 48,
 "from_": "build_regular",
@@ -2287,6 +2402,13 @@
 "gen": 2,
 "kind": "T1",
 "row": 6
+},
+"horsea": {
+"col": 32,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:front/side",
+"row": 22
 },
 "houndour": {
 "col": 72,
@@ -2372,6 +2494,20 @@
 "kind": "T1",
 "row": 2
 },
+"kingler": {
+"col": 56,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:front/side",
+"row": 18
+},
+"koffing": {
+"col": 56,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:all",
+"row": 20
+},
 "krabby": {
 "col": 48,
 "from_": "build_regular",
@@ -2435,6 +2571,13 @@
 "kind": "T1",
 "row": 14
 },
+"magikarp": {
+"col": 48,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:all",
+"row": 24
+},
 "magmar": {
 "col": 16,
 "from_": "build_regular",
@@ -2497,6 +2640,13 @@
 "gen": 1,
 "kind": "T1",
 "row": 2
+},
+"mew": {
+"col": 48,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:front/side",
+"row": 28
 },
 "miltank": {
 "col": 0,
@@ -2701,6 +2851,13 @@
 "kind": "T1",
 "row": 14
 },
+"porygon": {
+"col": 16,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:front/side",
+"row": 26
+},
 "primeape": {
 "col": 64,
 "from_": "build_regular",
@@ -2790,6 +2947,13 @@
 "from_": "build_regular",
 "gen": 1,
 "kind": "T2",
+"row": 22
+},
+"seadra": {
+"col": 40,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:front/side",
 "row": 22
 },
 "seaking": {
@@ -2917,6 +3081,20 @@
 "gen": 2,
 "kind": "T2",
 "row": 16
+},
+"starmie": {
+"col": 72,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:all",
+"row": 22
+},
+"staryu": {
+"col": 64,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:all",
+"row": 22
 },
 "sudowoodo": {
 "col": 40,
@@ -3078,6 +3256,13 @@
 "gen": 1,
 "kind": "T2",
 "row": 14
+},
+"weezing": {
+"col": 64,
+"colours": 3,
+"gen": 1,
+"kind": "FLOAT:all",
+"row": 20
 },
 "wigglytuff": {
 "col": 8,

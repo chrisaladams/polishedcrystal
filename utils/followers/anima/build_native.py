@@ -27,6 +27,13 @@ def main():
             img, ncol = R.convert(ims[gen], cl)
             img.save(os.path.join(outdir, name + '.png'))
             out['regular'][name]['colours'] = ncol
+    for name, gen, r, c, kind, fr, sd in S.FLOATING:
+        cl = S.floating_cells(r, c, kind, fr, sd)
+        out['regular'][name] = dict(gen=gen, kind='FLOAT:' + kind, row=r, col=c)
+        if write:
+            img, ncol = R.convert(ims[gen], cl)
+            img.save(os.path.join(outdir, name + '.png'))
+            out['regular'][name]['colours'] = ncol
     # Celebi update sheet (128x80): rows 3-4 are the no-highlight set; row 3 = down x2 | left x2, row 4 = up x2 | right x2
     from PIL import Image
     cel = Image.open(os.path.join(B.ART, 'CELEBI_UPDATE', 'CELEBI UPDATE.png')).convert('RGBA')

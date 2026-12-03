@@ -2913,6 +2913,9 @@ _UpdateSpritesNow::
 	ldh [hOAMUpdate], a
 	call InitSprites
 	call .hide_unused_sprites
+	; Link Edition: this composition (menus, scripts, scenes) also keeps to ten OBJs per scanline; the overworld
+	; frame applies the same limiter after its weather (events.asm)
+	farcall WeatherSpriteLimitCheck
 	pop af
 	ldh [hOAMUpdate], a
 	ret

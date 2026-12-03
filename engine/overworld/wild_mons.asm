@@ -20,6 +20,9 @@ DEF WILD_EDGE_STRICT_TRIES EQU 10
 ; Two overlapping wild bodies reserve the other six scanline entries for
 ; the player, follower, approaching NPCs and field effects.
 DEF WILD_ROW_RESIDENT_LIMIT EQU 2
+; OAM entries the objects within a tile of a row may already put on its scanlines before one more is admitted
+; (WILD_ROW_LIMIT = three 16x16 bodies; a body standing in tall grass counts four: its grass effect overlaps it)
+DEF WILD_ROW_ENTRIES EQU WILD_ROW_LIMIT * 2
 DEF WILD_MON_FLEE_DISTANCE EQU 4 ; how close you get before one runs (Repel)
 
 DEF WILD_MON_USUAL_MAX    EQU 3 ; more than this only while the screen isn't busy
@@ -956,7 +959,17 @@ CheckWildMonRoom:
 	cp 2
 	jr nc, .row_next
 .near_row
+	; entries this object puts on its scanlines (WILD_ROW_ENTRIES): two for a 16-pixel body, two more
+	; for the grass effect drawn over the feet of one standing in tall grass
+	ld a, OBJECT_FLAGS2
+	call .Field
 	inc b
+	inc b
+	bit IN_GRASS_F, a
+	jr z, .row_weighed
+	inc b
+	inc b
+.row_weighed
 	ld a, OBJECT_MAP_OBJECT_INDEX
 	call .Field
 	sub FIRST_WILD_OBJECT
@@ -970,7 +983,7 @@ CheckWildMonRoom:
 	call .NextStruct
 	jr nz, .row_loop
 	ld a, b
-	cp WILD_ROW_LIMIT
+	cp WILD_ROW_ENTRIES
 	jr nc, .row_rejected
 	; beside anyone (all objects, seen or not)
 	ld hl, wObjectStructs
@@ -2356,9 +2369,17 @@ CheckWildMonMotionRow:
 	cp WILD_ROW_RESIDENT_LIMIT
 	jr nc, .blocked
 .count_actor
+	ld a, OBJECT_FLAGS2
+	call CheckWildMonRoom.Field
 	inc c
+	inc c
+	bit IN_GRASS_F, a
+	jr z, .actor_weighed
+	inc c
+	inc c
+.actor_weighed
 	ld a, c
-	cp WILD_ROW_LIMIT
+	cp WILD_ROW_ENTRIES
 	jr nc, .blocked
 .next
 	call CheckWildMonRoom.NextStruct

@@ -41,6 +41,26 @@ REGULAR = [
 ]
 
 
+# Direction-independent layouts: the sheet draws these with fewer than six conventional walking frames (floating, rotating or
+# front-only poses). Existing frames are reused for the missing facings (no new art, nothing scaled): PNG frames
+# down, up, left each take the two listed cells. 'all' = the same two cells for every facing; 'front/side' = the first two cells
+# for down and up, the next two for left.
+FLOATING = [
+    ('abra', 1, 12, 24, 'front/side', (0, 1), (4, 5)), ('geodude', 1, 14, 32, 'front/side', (0, 1), (2, 3)),
+    ('haunter', 1, 18, 0, 'front/side', (0, 1), (2, 3)), ('kingler', 1, 18, 56, 'front/side', (0, 1), (2, 3)),
+    ('koffing', 1, 20, 56, 'all', (0, 1), None), ('weezing', 1, 20, 64, 'all', (0, 1), None),
+    ('horsea', 1, 22, 32, 'front/side', (0, 1), (2, 3)), ('seadra', 1, 22, 40, 'front/side', (0, 1), (2, 3)),
+    ('staryu', 1, 22, 64, 'all', (0, 1), None), ('starmie', 1, 22, 72, 'all', (0, 1), None),
+    ('magikarp', 1, 24, 48, 'all', (0, 1), None), ('porygon', 1, 26, 16, 'front/side', (0, 1), (2, 3)),
+    ('mew', 1, 28, 48, 'front/side', (0, 1), (2, 3)),
+]
+
+
+def floating_cells(r, c, kind, fr, sd):
+    f = [(r, c + i) for i in fr]
+    return {'down': f, 'up': f, 'left': f if kind == 'all' else [(r, c + i) for i in sd]}
+
+
 def A4(r, c, h=2):
     return {'down': [[r, c, 1, h], [r, c + 1, 1, h]], 'up': [[r, c + 4, 1, h], [r, c + 5, 1, h]]}
 
@@ -128,4 +148,7 @@ NATIVE = [
     ('raikou', 2, CH2(18, 16)),
     ('entei', 2, CH2(18, 32)),
     ('suicune', 2, CH2(18, 48)),
+    # 2 x 2 cell frames: down x2, up x2, left x2 (right = the right-facing frames, not needed; the game mirrors left)
+    ('ho_oh', 2, {'down': [[20, 0, 2, 2], [20, 2, 2, 2]], 'up': [[20, 4, 2, 2], [20, 6, 2, 2]], 'left': [[20, 8, 2, 2], [20, 10, 2, 2]]}),
+    ('lugia', 2, {'down': [[20, 16, 2, 2], [20, 18, 2, 2]], 'up': [[20, 20, 2, 2], [20, 22, 2, 2]], 'left': [[20, 24, 2, 2], [20, 26, 2, 2]]}),
 ]

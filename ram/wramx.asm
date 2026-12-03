@@ -2022,7 +2022,7 @@ wAbilityName:: ds 20
 wAbilityFlags:: db
 wAbilityDisplaySpeed:: db ; (Characters - 1) per DelayFrame
 NEXTU
-wWeatherScratch:: ds SCREEN_HEIGHT_PX + 2 * TILE_WIDTH
+wWeatherScratch:: ds SCREEN_HEIGHT_PX + 4 * TILE_WIDTH ; (+ one 8x16 OBJ height of padding: weather.asm)
 NEXTU
 ; scene_sky (engine/events/sky_shot.asm): in use only while the screen is taken over
 wSkyFrame:: db ; scene_sky (engine/events/sky_shot.asm): the frame within the step
