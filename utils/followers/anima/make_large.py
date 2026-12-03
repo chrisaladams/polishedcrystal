@@ -35,6 +35,10 @@ ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 MAX_K = 4                   # structs 8-11 (struct 12 keeps the big NPC sprites' tiles)
 MAX_ENTRIES = 36
 atlas = json.load(open(os.path.join(HERE, 'atlas.json')))
+_nat = os.path.join(HERE, 'atlas_native.json')
+if os.path.exists(_nat):    # frame rectangles of the rest of the native-size species (native_spec.py)
+    for _n, _e in json.load(open(_nat))['native'].items():
+        atlas.setdefault(_n, {'gen': _e['gen'], 'form': None, 'dirs': _e['dirs']})
 DIRS = ['down', 'up', 'left']
 FORMMAX = {}                # species name -> highest form with this art (default: the plain form)
 
@@ -92,6 +96,35 @@ def build(name):
                     p, xf, yf = index[key]
                     ents.append((tx, ty, p, xf, yf))
             frames[(d, f)] = (w * 2, h * 2, ents)
+    # trim empty tile columns per facing (the union of its two frames keeps the animation steady) so that art which sits
+    # off-centre in a wide rectangle is centred on the cell like the rest
+    for d in DIRS:
+        txs = [tx for f in (0, 1) for tx, ty, p, xf, yf in frames[(d, f)][2]]
+        if not txs: continue
+        lo, hi = min(txs), max(txs)
+        for f in (0, 1):
+            w0, h0, ents = frames[(d, f)]
+            frames[(d, f)] = (hi - lo + 1, h0, [(tx - lo, ty, p, xf, yf) for tx, ty, p, xf, yf in ents])
+    # facing: the sheet's side rows face either way; the tracked sprite of the species decides (orient.py)
+    import orient
+    fw, fh, ents0 = frames[('left', 0)]
+    m = np.zeros((fh * 8, fw * 8), bool)
+    for tx, ty, p, xf, yf in ents0:
+        t = tile_img(pool, p, xf, yf) != 255
+        m[ty * 8:ty * 8 + 8, tx * 8:tx * 8 + 8] = t
+    dk = sum(int((t == 85).sum()) for t in pool); lt = sum(int((t == 170).sum()) for t in pool)
+    e['swapped_shades'] = False
+    if orient.swap_polarity(name, dk, lt):        # keep the tracked sprite's body/accent shade for the game's palette pair
+        e['swapped_shades'] = True
+        for t in pool:
+            m85, m170 = t == 85, t == 170
+            t[m85] = 170; t[m170] = 85
+    e['flipped_left'] = False
+    if orient.flip_left(name, m):
+        e['flipped_left'] = True
+        for f in (0, 1):
+            w2, h2, ents = frames[('left', f)]
+            frames[('left', f)] = (w2, h2, [(w2 - 1 - tx, ty, p, 1 - xf, yf) for tx, ty, p, xf, yf in ents])
     return e, pool, frames
 
 

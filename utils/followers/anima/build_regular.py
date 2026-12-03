@@ -107,6 +107,9 @@ def main():
                 img.save(os.path.join(outdir, name + '.png'))
                 atlas[name]['colours'] = ncol
     print('regular species converted:', len(atlas), ' gen1', sum(1 for v in atlas.values() if v['gen'] == 1), ' gen2', sum(1 for v in atlas.values() if v['gen'] == 2))
+    if write:
+        import orient
+        orient.main()   # left views face left (the sheet's side rows face either way)
     json.dump(atlas, open(os.path.join(HERE, 'atlas_regular.json'), 'w'), indent=0, sort_keys=True)
 
 

@@ -44,12 +44,12 @@ def frames(kind, r, c):
 #   left  2 frames, 32 wide x 32 high (cols 44-45 and 46-47; rows 0-1); no right (mirror)
 BIG = [
     ('charizard', 1, {'down': [[0, 40, 1, 2], [0, 41, 1, 2]], 'up': [[0, 42, 1, 2], [0, 43, 1, 2]],
-                      'left': [[0, 44, 2, 2], [0, 46, 2, 2]], 'right': None}, 'sure',
-     'native 16x32 down/up, 32x32 side. The pose is airborne (wings spread, tail out): confirm with the owner whether this is a hover pose or a walking pose before it is used for ordinary walking'),
+                      'left': [[0, 44, 2, 1], [0, 46, 2, 1]], 'right': None}, 'sure',
+     'native 16x32 down/up, 32x16 side. The pose is airborne (wings spread, tail out): confirm with the owner whether this is a hover pose or a walking pose before it is used for ordinary walking'),
     # Rapidash (sheet 1/2 gen 1, rows 14-15, cols 64-71): the same tall layout as Charizard
     ('rapidash', 1, {'down': [[14, 64, 1, 2], [14, 65, 1, 2]], 'up': [[14, 66, 1, 2], [14, 67, 1, 2]],
-                     'left': [[14, 68, 2, 2], [14, 70, 2, 2]], 'right': None}, 'likely',
-     'native 16x32 down/up, 32x32 side (flame mane). Layout test species for the large-actor engine'),
+                     'left': [[14, 68, 2, 1], [14, 70, 2, 1]], 'right': None}, 'likely',
+     'native 16x32 down/up, 32x16 side (flame mane). Layout test species for the large-actor engine'),
     # Persian (rows 10-11, cols 24-39): down/up are 16x32 (tail above the head), the sides are 32x16
     ('persian', 1, {'down': [[10, 24, 1, 2], [10, 25, 1, 2]], 'up': [[10, 28, 1, 2], [10, 29, 1, 2]],
                     'left': [[10, 32, 2, 1], [10, 34, 2, 1]], 'right': None}, 'likely',

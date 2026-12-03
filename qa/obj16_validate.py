@@ -29,6 +29,11 @@ from qa.gb.consts import C, map_ids
 WILD = P.WILD_SPRITE
 
 
+def h16(g, name):
+    """A hybrid-renderer variable, or 0 on the default (8x8-only) ROM, which has none."""
+    return g.rd(name) if name in g.sym else 0
+
+
 class Meter:
     def __init__(self, g):
         self.g = g
@@ -82,7 +87,7 @@ class Meter:
         lcdc = g.read(0xff40)
         bit = (lcdc >> 2) & 1
         if os.environ.get('DBG_OAM') and int(os.environ['DBG_OAM']) - 12 <= self.frames <= int(os.environ['DBG_OAM']):
-            print('OAM', self.frames, bit, g.rd('hOBJ16'), g.rd('hOBJ16Cnt'), g.rd('hUsedOAMIndex'), g.rd('wCurSpriteOAMAddr'), [(i, g.read(0xfe00+4*i), g.read(0xfe01+4*i), g.read(0xfe02+4*i)) for i in range(40) if 0 < g.read(0xfe00+4*i) < 160][:14], file=sys.stderr)
+            print('OAM', self.frames, bit, h16(g, 'hOBJ16'), h16(g, 'hOBJ16Cnt'), g.rd('hUsedOAMIndex'), g.rd('wCurSpriteOAMAddr'), [(i, g.read(0xfe00+4*i), g.read(0xfe01+4*i), g.read(0xfe02+4*i)) for i in range(40) if 0 < g.read(0xfe00+4*i) < 160][:14], file=sys.stderr)
         flip = self.prev_bit is not None and bit != self.prev_bit
         self.flips += flip
         self.tall += bit
@@ -113,15 +118,15 @@ class Meter:
         self.max_oam, self.max_line = max(self.max_oam, n), max(self.max_line, ln)
         self.over10 += ln > 10
         if ln > 10 and len(getattr(self, 'over_log', [])) < 6:
-            self.over_log = getattr(self, 'over_log', []) + [{'frame': self.frames, 'line': ln, 'bit': bit, 'n': n, 'hOBJ16': g.rd('hOBJ16'), 'cnt': g.rd('hOBJ16Cnt') if 'hOBJ16Cnt' in g.sym else None, 'weather': g.rd('wCurWeather') if 'wCurWeather' in g.sym else None, 'anims': sum(1 for k in range(10) if g.rd('wSpriteAnimationStructs', k * 16)), 'ents': [(i, g.read(0xfe00 + 4 * i), g.read(0xfe01 + 4 * i), g.read(0xfe02 + 4 * i), g.read(0xfe03 + 4 * i)) for i in range(40) if 0 < g.read(0xfe00 + 4 * i) < 160], 'structs': [(i, g.rd('wObjectStructs', i * P.OBJECT_LENGTH), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_Y']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_FACING'])) for i in range(13) if g.rd('wObjectStructs', i * P.OBJECT_LENGTH)]}]
+            self.over_log = getattr(self, 'over_log', []) + [{'frame': self.frames, 'line': ln, 'bit': bit, 'n': n, 'hOBJ16': h16(g, 'hOBJ16'), 'cnt': h16(g, 'hOBJ16Cnt') if 'hOBJ16Cnt' in g.sym else None, 'weather': g.rd('wCurWeather') if 'wCurWeather' in g.sym else None, 'anims': sum(1 for k in range(10) if g.rd('wSpriteAnimationStructs', k * 16)), 'ents': [(i, g.read(0xfe00 + 4 * i), g.read(0xfe01 + 4 * i), g.read(0xfe02 + 4 * i), g.read(0xfe03 + 4 * i)) for i in range(40) if 0 < g.read(0xfe00 + 4 * i) < 160], 'structs': [(i, g.rd('wObjectStructs', i * P.OBJECT_LENGTH), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_Y']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_FACING'])) for i in range(13) if g.rd('wObjectStructs', i * P.OBJECT_LENGTH)]}]
         self.oam_sum += n
         self.line_sum += ln
         # a mode change that is not an LCD-off frame: bit 2 may only change in step with the OAM it describes,
         # so an 8x16 frame never shows an odd (8x8-only) tile
         self.sync_bad += bool(bit and odd)
         if bit and odd and len(self.sync_log) < 6:
-            self.sync_log.append({'frame': self.frames, 'flip': flip, 'odd': odd_ents[:4], 'hOBJ16': g.rd('hOBJ16'),
-                                  'cnt': g.rd('hOBJ16Cnt'), 'used': g.rd('hUsedOAMIndex'), 'upd': g.rd('hOAMUpdate'), 'vb': g.rd('hVBlank'), 'map': (g.rd('wMapGroup'), g.rd('wMapNumber')), 'mode_anim': g.rd('wSpriteAnimationStructs')})
+            self.sync_log.append({'frame': self.frames, 'flip': flip, 'odd': odd_ents[:4], 'hOBJ16': h16(g, 'hOBJ16'),
+                                  'cnt': h16(g, 'hOBJ16Cnt'), 'used': g.rd('hUsedOAMIndex'), 'upd': g.rd('hOAMUpdate'), 'vb': g.rd('hVBlank'), 'map': (g.rd('wMapGroup'), g.rd('wMapNumber')), 'mode_anim': g.rd('wSpriteAnimationStructs')})
         d = g.rd('hDelayFrameLY')
         self.sat += d in (0, 255)
         w = self.wild()
@@ -150,7 +155,7 @@ class Meter:
                     b = i * P.OBJECT_LENGTH
                     self.vanish_log.append({'frame': self.frames, 'struct': i, 'last_pos': self.pos.get(i), 'now': (g.rd('wObjectStructs', b), g.rd('wObjectStructs', b + 1)), 'flip': bool(self.prev_flip or flip),
                                             'removals_near': [r for r in self.removals if self.frames - 3 <= r[0] <= self.frames], 'removals_wide': wide, 'warp_or_conn': (g.rd('wMapGroup'), g.rd('wMapNumber')),
-                                            'hOBJ16': g.rd('hOBJ16'), 'cnt': g.rd('hOBJ16Cnt') if 'hOBJ16Cnt' in g.sym else None})
+                                            'hOBJ16': h16(g, 'hOBJ16'), 'cnt': h16(g, 'hOBJ16Cnt') if 'hOBJ16Cnt' in g.sym else None})
                 self.vanish_after_flip += self.prev_flip or flip
         self.prev_vis, self.prev_flip = vis, flip
         self.prev_bit, self.prev_wild = bit, w

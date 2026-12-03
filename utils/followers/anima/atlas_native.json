@@ -1,0 +1,3118 @@
+{
+"native": {
+"aerodactyl": {
+"dirs": {
+"down": [
+[
+26,
+56,
+1,
+2
+],
+[
+26,
+57,
+1,
+2
+]
+],
+"left": [
+[
+26,
+60,
+2,
+1
+],
+[
+26,
+62,
+2,
+1
+]
+],
+"up": [
+[
+26,
+58,
+1,
+2
+],
+[
+26,
+59,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"alakazam": {
+"dirs": {
+"down": [
+[
+12,
+40,
+1,
+2
+],
+[
+12,
+41,
+1,
+2
+]
+],
+"left": [
+[
+12,
+48,
+1,
+2
+],
+[
+12,
+49,
+1,
+2
+]
+],
+"up": [
+[
+12,
+44,
+1,
+2
+],
+[
+12,
+45,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"ampharos": {
+"dirs": {
+"down": [
+[
+6,
+0,
+1,
+2
+],
+[
+6,
+1,
+1,
+2
+]
+],
+"left": [
+[
+6,
+8,
+1,
+2
+],
+[
+6,
+9,
+1,
+2
+]
+],
+"up": [
+[
+6,
+4,
+1,
+2
+],
+[
+6,
+5,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"arbok": {
+"dirs": {
+"down": [
+[
+4,
+24,
+1,
+2
+],
+[
+4,
+25,
+1,
+2
+]
+],
+"left": [
+[
+4,
+28,
+1,
+2
+],
+[
+4,
+29,
+1,
+2
+]
+],
+"up": [
+[
+4,
+26,
+1,
+2
+],
+[
+4,
+27,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"arcanine": {
+"dirs": {
+"down": [
+[
+10,
+80,
+1,
+2
+],
+[
+10,
+81,
+1,
+2
+]
+],
+"left": [
+[
+10,
+88,
+2,
+1
+],
+[
+10,
+90,
+2,
+1
+]
+],
+"up": [
+[
+10,
+84,
+1,
+2
+],
+[
+10,
+85,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"articuno": {
+"dirs": {
+"down": [
+[
+26,
+80,
+1,
+2
+],
+[
+26,
+81,
+1,
+2
+]
+],
+"left": [
+[
+26,
+84,
+2,
+1
+],
+[
+26,
+86,
+2,
+1
+]
+],
+"up": [
+[
+26,
+82,
+1,
+2
+],
+[
+26,
+83,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"blastoise": {
+"dirs": {
+"down": [
+[
+0,
+72,
+1,
+2
+],
+[
+0,
+73,
+1,
+2
+]
+],
+"left": [
+[
+0,
+80,
+1,
+2
+],
+[
+0,
+81,
+1,
+2
+]
+],
+"up": [
+[
+0,
+76,
+1,
+2
+],
+[
+0,
+77,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"crobat": {
+"dirs": {
+"down": [
+[
+2,
+88,
+2,
+1
+],
+[
+2,
+90,
+2,
+1
+]
+],
+"left": [
+[
+2,
+92,
+2,
+1
+],
+[
+2,
+94,
+2,
+1
+]
+],
+"up": [
+[
+3,
+88,
+2,
+1
+],
+[
+3,
+90,
+2,
+1
+]
+]
+},
+"gen": 2
+},
+"dewgong": {
+"dirs": {
+"down": [
+[
+16,
+40,
+1,
+2
+],
+[
+16,
+41,
+1,
+2
+]
+],
+"left": [
+[
+17,
+44,
+2,
+1
+],
+[
+17,
+46,
+2,
+1
+]
+],
+"up": [
+[
+16,
+42,
+1,
+2
+],
+[
+16,
+43,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"dodrio": {
+"dirs": {
+"down": [
+[
+16,
+24,
+1,
+2
+],
+[
+16,
+25,
+1,
+2
+]
+],
+"left": [
+[
+16,
+28,
+1,
+2
+],
+[
+16,
+29,
+1,
+2
+]
+],
+"up": [
+[
+16,
+26,
+1,
+2
+],
+[
+16,
+27,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"doduo": {
+"dirs": {
+"down": [
+[
+16,
+16,
+1,
+2
+],
+[
+16,
+17,
+1,
+2
+]
+],
+"left": [
+[
+16,
+20,
+1,
+2
+],
+[
+16,
+21,
+1,
+2
+]
+],
+"up": [
+[
+16,
+18,
+1,
+2
+],
+[
+16,
+19,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"dragonite": {
+"dirs": {
+"down": [
+[
+28,
+24,
+1,
+2
+],
+[
+28,
+25,
+1,
+2
+]
+],
+"left": [
+[
+28,
+28,
+1,
+2
+],
+[
+28,
+29,
+1,
+2
+]
+],
+"up": [
+[
+28,
+26,
+1,
+2
+],
+[
+28,
+27,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"entei": {
+"dirs": {
+"down": [
+[
+18,
+32,
+1,
+2
+],
+[
+18,
+33,
+1,
+2
+]
+],
+"left": [
+[
+18,
+36,
+2,
+2
+],
+[
+18,
+38,
+2,
+2
+]
+],
+"up": [
+[
+18,
+34,
+1,
+2
+],
+[
+18,
+35,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"exeggcute": {
+"dirs": {
+"down": [
+[
+20,
+0,
+1,
+2
+],
+[
+20,
+1,
+1,
+2
+]
+],
+"left": [
+[
+20,
+4,
+1,
+2
+],
+[
+20,
+5,
+1,
+2
+]
+],
+"up": [
+[
+20,
+2,
+1,
+2
+],
+[
+20,
+3,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"exeggutor": {
+"dirs": {
+"down": [
+[
+20,
+8,
+1,
+2
+],
+[
+20,
+9,
+1,
+2
+]
+],
+"left": [
+[
+20,
+12,
+1,
+2
+],
+[
+20,
+13,
+1,
+2
+]
+],
+"up": [
+[
+20,
+10,
+1,
+2
+],
+[
+20,
+11,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"feraligatr": {
+"dirs": {
+"down": [
+[
+0,
+80,
+1,
+2
+],
+[
+0,
+81,
+1,
+2
+]
+],
+"left": [
+[
+2,
+8,
+2,
+2
+],
+[
+2,
+10,
+2,
+2
+]
+],
+"up": [
+[
+0,
+84,
+1,
+2
+],
+[
+0,
+85,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"furret": {
+"dirs": {
+"down": [
+[
+2,
+26,
+1,
+2
+],
+[
+2,
+27,
+1,
+2
+]
+],
+"left": [
+[
+2,
+30,
+1,
+1
+],
+[
+2,
+31,
+1,
+1
+]
+],
+"up": [
+[
+2,
+24,
+1,
+2
+],
+[
+2,
+25,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"golbat": {
+"dirs": {
+"down": [
+[
+8,
+24,
+2,
+1
+],
+[
+8,
+26,
+2,
+1
+]
+],
+"left": [
+[
+8,
+32,
+1,
+2
+],
+[
+8,
+33,
+1,
+2
+]
+],
+"up": [
+[
+8,
+28,
+2,
+1
+],
+[
+8,
+30,
+2,
+1
+]
+]
+},
+"gen": 1
+},
+"houndoom": {
+"dirs": {
+"down": [
+[
+14,
+80,
+1,
+2
+],
+[
+14,
+81,
+1,
+2
+]
+],
+"left": [
+[
+14,
+88,
+2,
+1
+],
+[
+14,
+90,
+2,
+1
+]
+],
+"up": [
+[
+14,
+84,
+1,
+2
+],
+[
+14,
+85,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"kangaskhan": {
+"dirs": {
+"down": [
+[
+22,
+16,
+1,
+2
+],
+[
+22,
+17,
+1,
+2
+]
+],
+"left": [
+[
+22,
+24,
+1,
+2
+],
+[
+22,
+25,
+1,
+2
+]
+],
+"up": [
+[
+22,
+20,
+1,
+2
+],
+[
+22,
+21,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"lapras": {
+"dirs": {
+"down": [
+[
+24,
+64,
+1,
+2
+],
+[
+24,
+65,
+1,
+2
+]
+],
+"left": [
+[
+24,
+68,
+1,
+2
+],
+[
+24,
+69,
+1,
+2
+]
+],
+"up": [
+[
+24,
+66,
+1,
+2
+],
+[
+24,
+67,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"machamp": {
+"dirs": {
+"down": [
+[
+12,
+80,
+1,
+2
+],
+[
+12,
+81,
+1,
+2
+]
+],
+"left": [
+[
+12,
+72,
+2,
+1
+],
+[
+12,
+74,
+2,
+1
+]
+],
+"up": [
+[
+12,
+84,
+1,
+2
+],
+[
+12,
+85,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"mantine": {
+"dirs": {
+"down": [
+[
+14,
+48,
+2,
+1
+],
+[
+14,
+50,
+2,
+1
+]
+],
+"left": [
+[
+14,
+52,
+2,
+1
+],
+[
+14,
+54,
+2,
+1
+]
+],
+"up": [
+[
+15,
+48,
+2,
+1
+],
+[
+15,
+50,
+2,
+1
+]
+]
+},
+"gen": 2
+},
+"meganium": {
+"dirs": {
+"down": [
+[
+0,
+16,
+1,
+2
+],
+[
+0,
+17,
+1,
+2
+]
+],
+"left": [
+[
+0,
+24,
+1,
+2
+],
+[
+0,
+25,
+1,
+2
+]
+],
+"up": [
+[
+0,
+20,
+1,
+2
+],
+[
+0,
+21,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"mewtwo": {
+"dirs": {
+"down": [
+[
+28,
+32,
+1,
+2
+],
+[
+28,
+33,
+1,
+2
+]
+],
+"left": [
+[
+28,
+40,
+1,
+2
+],
+[
+28,
+41,
+1,
+2
+]
+],
+"up": [
+[
+28,
+36,
+1,
+2
+],
+[
+28,
+37,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"moltres": {
+"dirs": {
+"down": [
+[
+28,
+0,
+1,
+2
+],
+[
+28,
+1,
+1,
+2
+]
+],
+"left": [
+[
+28,
+4,
+2,
+1
+],
+[
+28,
+6,
+2,
+1
+]
+],
+"up": [
+[
+28,
+2,
+1,
+2
+],
+[
+28,
+3,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"nidoking": {
+"dirs": {
+"down": [
+[
+6,
+32,
+1,
+2
+],
+[
+6,
+33,
+1,
+2
+]
+],
+"left": [
+[
+6,
+40,
+1,
+2
+],
+[
+6,
+41,
+1,
+2
+]
+],
+"up": [
+[
+6,
+36,
+1,
+2
+],
+[
+6,
+37,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"nidoqueen": {
+"dirs": {
+"down": [
+[
+6,
+0,
+1,
+2
+],
+[
+6,
+1,
+1,
+2
+]
+],
+"left": [
+[
+6,
+8,
+1,
+2
+],
+[
+6,
+9,
+1,
+2
+]
+],
+"up": [
+[
+6,
+4,
+1,
+2
+],
+[
+6,
+5,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"ninetales": {
+"dirs": {
+"down": [
+[
+6,
+72,
+1,
+2
+],
+[
+6,
+73,
+1,
+2
+]
+],
+"left": [
+[
+6,
+80,
+2,
+1
+],
+[
+6,
+82,
+2,
+1
+]
+],
+"up": [
+[
+6,
+76,
+1,
+2
+],
+[
+6,
+77,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"raikou": {
+"dirs": {
+"down": [
+[
+18,
+16,
+1,
+2
+],
+[
+18,
+17,
+1,
+2
+]
+],
+"left": [
+[
+18,
+20,
+2,
+2
+],
+[
+18,
+22,
+2,
+2
+]
+],
+"up": [
+[
+18,
+18,
+1,
+2
+],
+[
+18,
+19,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"rhydon": {
+"dirs": {
+"down": [
+[
+20,
+80,
+1,
+2
+],
+[
+20,
+81,
+1,
+2
+]
+],
+"left": [
+[
+20,
+88,
+1,
+2
+],
+[
+20,
+89,
+1,
+2
+]
+],
+"up": [
+[
+20,
+84,
+1,
+2
+],
+[
+20,
+85,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"snorlax": {
+"dirs": {
+"down": [
+[
+26,
+64,
+1,
+2
+],
+[
+26,
+65,
+1,
+2
+]
+],
+"left": [
+[
+26,
+72,
+1,
+2
+],
+[
+26,
+73,
+1,
+2
+]
+],
+"up": [
+[
+26,
+68,
+1,
+2
+],
+[
+26,
+69,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"steelix": {
+"dirs": {
+"down": [
+[
+10,
+80,
+1,
+1
+],
+[
+10,
+81,
+1,
+1
+]
+],
+"left": [
+[
+10,
+84,
+2,
+1
+],
+[
+10,
+86,
+2,
+1
+]
+],
+"up": [
+[
+10,
+82,
+1,
+1
+],
+[
+10,
+83,
+1,
+1
+]
+]
+},
+"gen": 2
+},
+"suicune": {
+"dirs": {
+"down": [
+[
+18,
+48,
+1,
+2
+],
+[
+18,
+49,
+1,
+2
+]
+],
+"left": [
+[
+18,
+52,
+2,
+2
+],
+[
+18,
+54,
+2,
+2
+]
+],
+"up": [
+[
+18,
+50,
+1,
+2
+],
+[
+18,
+51,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"tauros": {
+"dirs": {
+"down": [
+[
+24,
+32,
+1,
+2
+],
+[
+24,
+33,
+1,
+2
+]
+],
+"left": [
+[
+24,
+40,
+2,
+1
+],
+[
+24,
+42,
+2,
+1
+]
+],
+"up": [
+[
+24,
+36,
+1,
+2
+],
+[
+24,
+37,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"typhlosion": {
+"dirs": {
+"down": [
+[
+0,
+48,
+1,
+2
+],
+[
+0,
+49,
+1,
+2
+]
+],
+"left": [
+[
+0,
+56,
+1,
+2
+],
+[
+0,
+57,
+1,
+2
+]
+],
+"up": [
+[
+0,
+52,
+1,
+2
+],
+[
+0,
+53,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"tyranitar": {
+"dirs": {
+"down": [
+[
+18,
+80,
+1,
+2
+],
+[
+18,
+81,
+1,
+2
+]
+],
+"left": [
+[
+18,
+88,
+1,
+2
+],
+[
+18,
+89,
+1,
+2
+]
+],
+"up": [
+[
+18,
+84,
+1,
+2
+],
+[
+18,
+85,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"ursaring": {
+"dirs": {
+"down": [
+[
+12,
+72,
+1,
+2
+],
+[
+12,
+73,
+1,
+2
+]
+],
+"left": [
+[
+12,
+80,
+1,
+2
+],
+[
+12,
+81,
+1,
+2
+]
+],
+"up": [
+[
+12,
+76,
+1,
+2
+],
+[
+12,
+77,
+1,
+2
+]
+]
+},
+"gen": 2
+},
+"venusaur": {
+"dirs": {
+"down": [
+[
+0,
+16,
+1,
+2
+],
+[
+0,
+17,
+1,
+2
+]
+],
+"left": [
+[
+0,
+20,
+2,
+1
+],
+[
+0,
+22,
+2,
+1
+]
+],
+"up": [
+[
+0,
+18,
+1,
+2
+],
+[
+0,
+19,
+1,
+2
+]
+]
+},
+"gen": 1
+},
+"zapdos": {
+"dirs": {
+"down": [
+[
+26,
+88,
+2,
+1
+],
+[
+26,
+90,
+2,
+1
+]
+],
+"left": [
+[
+26,
+92,
+2,
+1
+],
+[
+26,
+94,
+2,
+1
+]
+],
+"up": [
+[
+27,
+88,
+2,
+1
+],
+[
+27,
+90,
+2,
+1
+]
+]
+},
+"gen": 1
+}
+},
+"regular": {
+"aipom": {
+"col": 80,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 6
+},
+"ariados": {
+"col": 80,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 2
+},
+"azumarill": {
+"col": 32,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 6
+},
+"bayleef": {
+"col": 8,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 0
+},
+"beedrill": {
+"col": 40,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 2
+},
+"bellossom": {
+"col": 16,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 6
+},
+"bellsprout": {
+"col": 88,
+"colours": 3,
+"gen": 1,
+"kind": "T2h",
+"row": 12
+},
+"blissey": {
+"col": 8,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 18
+},
+"bulbasaur": {
+"col": 0,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 0
+},
+"butterfree": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 2
+},
+"caterpie": {
+"col": 0,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 2
+},
+"celebi": {
+"col": 0,
+"colours": 3,
+"gen": "celebi_update",
+"kind": "T2",
+"row": 3
+},
+"chansey": {
+"col": 0,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 22
+},
+"charmander": {
+"col": 24,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 0
+},
+"charmeleon": {
+"col": 32,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 0
+},
+"chikorita": {
+"col": 0,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 0
+},
+"chinchou": {
+"col": 0,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 4
+},
+"clefable": {
+"col": 56,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 6
+},
+"clefairy": {
+"col": 48,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 6
+},
+"cleffa": {
+"col": 24,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 4
+},
+"cloyster": {
+"col": 80,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 16
+},
+"corsola": {
+"col": 24,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 14
+},
+"croconaw": {
+"col": 72,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 0
+},
+"cubone": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 20
+},
+"cyndaquil": {
+"col": 32,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 0
+},
+"delibird": {
+"col": 56,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 14
+},
+"diglett": {
+"col": 0,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 10
+},
+"ditto": {
+"col": 72,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 24
+},
+"dragonair": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 28
+},
+"dratini": {
+"col": 8,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 28
+},
+"drowzee": {
+"col": 32,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 18
+},
+"dugtrio": {
+"col": 8,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 10
+},
+"eevee": {
+"col": 80,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 24
+},
+"ekans": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 4
+},
+"electabuzz": {
+"col": 8,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 24
+},
+"electrode": {
+"col": 80,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 18
+},
+"elekid": {
+"col": 80,
+"colours": 3,
+"gen": 2,
+"kind": "T2h",
+"row": 16
+},
+"espeon": {
+"col": 32,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 8
+},
+"farfetch_d": {
+"col": 8,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 16
+},
+"fearow": {
+"col": 8,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 4
+},
+"flaaffy": {
+"col": 80,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 4
+},
+"flareon": {
+"col": 8,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 26
+},
+"gastly": {
+"col": 88,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 16
+},
+"gengar": {
+"col": 8,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 18
+},
+"gligar": {
+"col": 56,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 10
+},
+"gloom": {
+"col": 48,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 8
+},
+"goldeen": {
+"col": 48,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 22
+},
+"golduck": {
+"col": 48,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 10
+},
+"golem": {
+"col": 48,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 14
+},
+"granbull": {
+"col": 16,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 12
+},
+"graveler": {
+"col": 40,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 14
+},
+"grimer": {
+"col": 56,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 16
+},
+"growlithe": {
+"col": 72,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 10
+},
+"heracross": {
+"col": 48,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 12
+},
+"hitmonchan": {
+"col": 40,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 20
+},
+"hitmonlee": {
+"col": 32,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 20
+},
+"hoothoot": {
+"col": 32,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 2
+},
+"hoppip": {
+"col": 56,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 6
+},
+"houndour": {
+"col": 72,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 14
+},
+"hypno": {
+"col": 40,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 18
+},
+"igglybuff": {
+"col": 32,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 4
+},
+"ivysaur": {
+"col": 8,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 0
+},
+"jigglypuff": {
+"col": 0,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 8
+},
+"jolteon": {
+"col": 0,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 26
+},
+"jumpluff": {
+"col": 72,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 6
+},
+"jynx": {
+"col": 0,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 24
+},
+"kabuto": {
+"col": 40,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 26
+},
+"kabutops": {
+"col": 48,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 26
+},
+"kadabra": {
+"col": 32,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 12
+},
+"kakuna": {
+"col": 32,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 2
+},
+"krabby": {
+"col": 48,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 18
+},
+"lanturn": {
+"col": 8,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 4
+},
+"larvitar": {
+"col": 64,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 18
+},
+"ledian": {
+"col": 64,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 2
+},
+"lickitung": {
+"col": 48,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 20
+},
+"machoke": {
+"col": 64,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 12
+},
+"machop": {
+"col": 56,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 12
+},
+"magby": {
+"col": 88,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 16
+},
+"magcargo": {
+"col": 0,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 14
+},
+"magmar": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 24
+},
+"magnemite": {
+"col": 88,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 14
+},
+"magneton": {
+"col": 0,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 16
+},
+"mankey": {
+"col": 56,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 10
+},
+"mareep": {
+"col": 72,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 4
+},
+"marill": {
+"col": 24,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 6
+},
+"marowak": {
+"col": 24,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 20
+},
+"meowth": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 10
+},
+"metapod": {
+"col": 8,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 2
+},
+"miltank": {
+"col": 0,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 18
+},
+"misdreavus": {
+"col": 64,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 9
+},
+"mr__mime": {
+"col": 80,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 22
+},
+"muk": {
+"col": 64,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 16
+},
+"murkrow": {
+"col": 48,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 8
+},
+"natu": {
+"col": 56,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 4
+},
+"nidoran_f": {
+"col": 72,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 4
+},
+"nidoran_m": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 6
+},
+"nidorino": {
+"col": 24,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 6
+},
+"noctowl": {
+"col": 40,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 3
+},
+"octillery": {
+"col": 40,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 14
+},
+"oddish": {
+"col": 40,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 8
+},
+"omanyte": {
+"col": 24,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 26
+},
+"omastar": {
+"col": 32,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 26
+},
+"paras": {
+"col": 64,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 8
+},
+"parasect": {
+"col": 72,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 8
+},
+"phanpy": {
+"col": 8,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 16
+},
+"pichu": {
+"col": 16,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 4
+},
+"pidgeot": {
+"col": 72,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 2
+},
+"pidgeotto": {
+"col": 56,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 2
+},
+"pidgey": {
+"col": 48,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 2
+},
+"pikachu": {
+"col": 40,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 4
+},
+"piloswine": {
+"col": 16,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 14
+},
+"pinsir": {
+"col": 24,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 24
+},
+"politoed": {
+"col": 48,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 6
+},
+"poliwag": {
+"col": 0,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 12
+},
+"poliwhirl": {
+"col": 8,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 12
+},
+"poliwrath": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 12
+},
+"ponyta": {
+"col": 56,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 14
+},
+"primeape": {
+"col": 64,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 10
+},
+"psyduck": {
+"col": 40,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 10
+},
+"pupitar": {
+"col": 72,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 18
+},
+"quagsire": {
+"col": 24,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 8
+},
+"quilava": {
+"col": 40,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 0
+},
+"qwilfish": {
+"col": 24,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 12
+},
+"raichu": {
+"col": 48,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 4
+},
+"raticate": {
+"col": 88,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 2
+},
+"rattata": {
+"col": 80,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 2
+},
+"remoraid": {
+"col": 32,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 14
+},
+"rhyhorn": {
+"col": 72,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 20
+},
+"scizor": {
+"col": 32,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 12
+},
+"scyther": {
+"col": 88,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 22
+},
+"seaking": {
+"col": 56,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 22
+},
+"seel": {
+"col": 32,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 16
+},
+"sentret": {
+"col": 16,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 2
+},
+"shellder": {
+"col": 72,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 16
+},
+"shuckle": {
+"col": 40,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 12
+},
+"skarmory": {
+"col": 64,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 14
+},
+"skiploom": {
+"col": 64,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 6
+},
+"slowbro": {
+"col": 80,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 14
+},
+"slowpoke": {
+"col": 72,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 14
+},
+"slugma": {
+"col": 88,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 12
+},
+"smeargle": {
+"col": 48,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 16
+},
+"smoochum": {
+"col": 72,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 16
+},
+"sneasel": {
+"col": 56,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 12
+},
+"snubbull": {
+"col": 88,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 10
+},
+"spearow": {
+"col": 0,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 4
+},
+"spinarak": {
+"col": 72,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 2
+},
+"squirtle": {
+"col": 56,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 0
+},
+"stantler": {
+"col": 40,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 16
+},
+"sudowoodo": {
+"col": 40,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 6
+},
+"sunflora": {
+"col": 0,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 8
+},
+"sunkern": {
+"col": 88,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 6
+},
+"swinub": {
+"col": 8,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 14
+},
+"tangela": {
+"col": 8,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 22
+},
+"teddiursa": {
+"col": 64,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 12
+},
+"tentacool": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 14
+},
+"tentacruel": {
+"col": 24,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 14
+},
+"togepi": {
+"col": 40,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 4
+},
+"togetic": {
+"col": 48,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T1",
+"row": 4
+},
+"totodile": {
+"col": 64,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 0
+},
+"tyrogue": {
+"col": 56,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 16
+},
+"umbreon": {
+"col": 40,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 8
+},
+"vaporeon": {
+"col": 88,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 24
+},
+"venomoth": {
+"col": 88,
+"colours": 3,
+"gen": 1,
+"kind": "T1",
+"row": 8
+},
+"venonat": {
+"col": 80,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 8
+},
+"victreebel": {
+"col": 8,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 14
+},
+"vileplume": {
+"col": 56,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 8
+},
+"voltorb": {
+"col": 72,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 18
+},
+"vulpix": {
+"col": 64,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 6
+},
+"wartortle": {
+"col": 64,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 0
+},
+"weedle": {
+"col": 24,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 2
+},
+"weepinbell": {
+"col": 0,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T2",
+"row": 14
+},
+"wigglytuff": {
+"col": 8,
+"colours": 3,
+"gen": 1,
+"kind": "T2",
+"row": 8
+},
+"wooper": {
+"col": 16,
+"colours": 3,
+"gen": 2,
+"kind": "T2",
+"row": 8
+},
+"xatu": {
+"col": 64,
+"from_": "build_regular",
+"gen": 2,
+"kind": "T2",
+"row": 4
+},
+"yanma": {
+"col": 8,
+"colours": 3,
+"gen": 2,
+"kind": "T1",
+"row": 8
+},
+"zubat": {
+"col": 16,
+"from_": "build_regular",
+"gen": 1,
+"kind": "T1",
+"row": 8
+}
+}
+}

@@ -93,3 +93,59 @@ Evidence (emulator only, PyBoy; no hardware validation), overlay builds (private
 - footage (Pikachu, Bulbasaur, Gengar leads on Route 29, both variants) and the old/new gallery live outside the repository in
   `/home/user/private_footage/anima/`.
 - Public no-overlay builds are unchanged by this work (the overlay is git-ignored and absent from a clean checkout).
+
+## Migration status, final checkpoint (December 3, 2026)
+
+Coverage after this checkpoint: **219 of 251 species migrated**, 32 unchanged (listed individually below).
+
+- 177 regular 16x16 species (including the Celebi update): `utils/followers/anima/build_regular.py` and `build_native.py` write the overlay PNGs into the git-ignored `gfx/followers_private/`.
+- 43 native-size species, rendered through the existing large-actor allocator with `make_large.py` (nothing is scaled; each frame is an exact rectangle of cells): aerodactyl, alakazam, ampharos, arbok, arcanine, articuno, blastoise, charizard, crobat, dewgong, dodrio, doduo, dragonite, entei, exeggcute, exeggutor, feraligatr, furret, golbat, houndoom, kangaskhan, lapras, machamp, mantine, meganium, mewtwo, moltres, nidoking, nidoqueen, ninetales, persian, raikou, rapidash, rhydon, snorlax, steelix, suicune, tauros, typhlosion, tyranitar, ursaring, venusaur, zapdos.
+
+Tools added in this checkpoint (names and cell coordinates only, no artwork): `native_spec.py` (hand-curated layouts), `build_native.py`, `orient.py`, `verify_native.py`, `cmpslot.py`, `gallery_all.py`, `exceptions.json`, `atlas_native.json`. `frameseg.py` (automatic frame segmentation) proved unreliable and is kept only as a record.
+
+Fixes found while completing the migration:
+- **Orientation.** Side rows face either way per species on the sheet. `orient.py` compares each left frame with the tracked sprite's left frame (mirrored versus unmirrored overlap) and flips the overlay when the mirror matches better. This corrected the 64 species that were mirrored in the previous overlay. `make_large.py` applies the same test to native frames.
+- **Shade polarity.** The game palettes were chosen for the tracked artwork, so the overlay swaps the two body shades when its majority shade differs from the tracked sprite.
+- **Charizard / Rapidash side frames.** The 2x2 side rectangles covered two stacked views; they are 2x1 now (the second row faces the other way). Horizontal tile-column trimming centres narrow frames in wide rectangles.
+- Misdreavus used the wrong row; Nidorina has no tracked follower sprite so it stays unchanged; Donphan and Kingdra layouts were uncertain and were withdrawn.
+
+Colour and palettes (stated plainly): the Celebi update sheet has the same alpha as the main sheet and its shade partition agrees with the main sheet's first pose (1.00 for Exeggutor, Exeggcute and Pinsir, 0.91 for Raichu), so no separate colour correction was applied beyond the polarity swap. The update covers four poses only. Normal and shiny palette pairs are the existing per-species pairs with polarity aligned; shiny palettes were not re-derived. Proposal for the owner: a per-species palette review pass, since the shiny pairs were tuned for the old artwork.
+
+### Species left unchanged (individual reasons)
+
+- sandshrew: up walk frame missing in the sheet (4 of 6 frames)
+- sandslash: only 3 of 6 required frames (no up pair)
+- nidorina: the game has no follower sprite for it
+- abra: no up frames in the sheet
+- geodude: 4 frames only (no full facings)
+- haunter: 4 frames only (no full facings)
+- onix: segmented body: separate boulder cells, no single-sprite frames
+- kingler: 4 frames only (no full facings)
+- koffing: 4 frames only (no full facings)
+- weezing: 4 frames only (no full facings)
+- horsea: 4 frames only (no full facings)
+- seadra: 4 frames only (no full facings)
+- staryu: 4 frames only (rotation poses)
+- starmie: 4 frames only (rotation poses)
+- magikarp: 2 frames only
+- gyarados: segmented serpent pieces, no single-sprite frames
+- porygon: 4 frames only (no full facings)
+- mew: 4 frames only (floating poses)
+- ledyba: 4 frames only (no full facings)
+- slowking: all 8 frames face front (no up or side views)
+- unown: 28 letter forms; not supported
+- wobbuffet: 4 frames only (no full facings)
+- girafarig: slot not confidently identified (candidates 10,64 / 10,72 / 12,8)
+- pineco: slot not confidently identified (candidates 10,64 / 10,72 / 12,8)
+- forretress: slot not confidently identified (candidates 10,64 / 10,72 / 12,8)
+- dunsparce: slot not confidently identified (candidates 10,64 / 10,72 / 12,8)
+- kingdra: slot not confidently identified (candidates 16,0 / 16,16)
+- donphan: candidate slot 16,24 looks the same in every facing
+- porygon2: 4 frames only (no full facings)
+- hitmontop: 4 frames only (no full facings)
+- lugia: wide mixed layout, assignment unresolved (rows 20-21, cols 0-31)
+- ho_oh: wide mixed layout, assignment unresolved (rows 20-21, cols 0-31)
+
+All unchanged species keep their current tracked artwork, so their saves, menus and behaviour are unaffected. Slots for girafarig, pineco, forretress and dunsparce remain ambiguous (candidates listed above) and need manual confirmation before any migration.
+
+Old-versus-new gallery for all 251 species: `utils/followers/anima/gallery_all.py` (output stays in `/home/user/private_footage/anima/gallery_all_0..5.png`, not committed). Unchanged species are labelled UNCHANGED with the reason; native-size species show their full-height frames.

@@ -6,7 +6,8 @@ import os, sys, json
 from PIL import Image, ImageDraw
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
-atlas = json.load(open(os.path.join(HERE, 'atlas_regular.json')))
+atlas = json.load(open(os.path.join(HERE, 'atlas_native.json')))['regular']
+ONLY = set(os.environ['ONLY'].split(',')) if os.environ.get('ONLY') else None
 Z = 3; per = int(sys.argv[2]) if len(sys.argv) > 2 else 40; COLS = 4
 PAL = {0: (0, 0, 0), 85: (90, 90, 160), 170: (190, 190, 240), 255: (255, 0, 255)}
 
@@ -20,7 +21,7 @@ def frames(p):
 
 
 cw, th = 6 * 16 * Z + 30, 16 * Z + 14
-names = sorted(atlas)
+names = sorted(n for n in atlas if (ONLY is None or n in ONLY))
 for part in range(0, len(names), per):
     ch = names[part:part + per]; rows = (len(ch) + COLS - 1) // COLS
     cv = Image.new('RGB', (COLS * cw, rows * th), (40, 40, 40)); d = ImageDraw.Draw(cv)
@@ -28,5 +29,5 @@ for part in range(0, len(names), per):
         x, y = (i % COLS) * cw, (i // COLS) * th
         for j, f in enumerate(frames(os.path.join(ROOT, 'gfx/followers/%s.png' % n))): cv.paste(f, (x + j * 16 * Z, y + 12))
         for j, f in enumerate(frames(os.path.join(ROOT, 'gfx/followers_private/%s.png' % n))): cv.paste(f, (x + 3 * 16 * Z + 10 + j * 16 * Z, y + 12))
-        d.text((x + 1, y), '%s g%d %.2f%s' % (n, atlas[n]['gen'], atlas[n]['sim'], '*' if atlas[n]['forced'] else ''), fill=(255, 255, 0))
+        d.text((x + 1, y), '%s g%s %s@%d,%d' % (n, atlas[n]['gen'], atlas[n]['kind'], atlas[n]['row'], atlas[n]['col']), fill=(255, 255, 0))
     cv.save('%s_%d.png' % (sys.argv[1], part // per)); print(cv.size, len(ch))
