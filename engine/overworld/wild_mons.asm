@@ -926,6 +926,19 @@ UpdateWildMonCap:
 	ld [wWildMonCap], a
 	ret
 
+WildMonStructIsLarge:
+; Carry if the object struct at hl is a large actor, or a wild Pokemon whose species has native-size
+; art: the species metadata decides, not LARGE_ACTOR_F (set only once its struct is allocated).
+; Keeps hl, bc, de.
+	push bc
+	push de
+	push hl
+	farcall WildStructIsLarge
+	pop hl
+	pop de
+	pop bc
+	ret
+
 CheckWildMonRoom:
 ; Carry if a new wild Pokemon at (d, e) would crowd someone: right beside
 ; anyone, near another wild Pokemon, or on a row of the screen with as many
@@ -961,16 +974,16 @@ CheckWildMonRoom:
 .near_row
 	; entries this object puts on its scanlines (WILD_ROW_ENTRIES): two for a 16-pixel body, two more
 	; for the grass effect drawn over the feet of one standing in tall grass
-	ld a, OBJECT_FLAGS2
-	call .Field
 	inc b
 	inc b
-	bit LARGE_ACTOR_F, a
-	jr z, .row_not_large
+	call WildMonStructIsLarge
+	jr nc, .row_not_large
 	inc b
 	inc b
 	inc b ; a large actor spans up to five entries on a line
 .row_not_large
+	ld a, OBJECT_FLAGS2
+	call .Field
 	bit IN_GRASS_F, a
 	jr z, .row_weighed
 	inc b
@@ -2375,16 +2388,16 @@ CheckWildMonMotionRow:
 	cp WILD_ROW_RESIDENT_LIMIT
 	jr nc, .blocked
 .count_actor
-	ld a, OBJECT_FLAGS2
-	call CheckWildMonRoom.Field
 	inc c
 	inc c
-	bit LARGE_ACTOR_F, a
-	jr z, .actor_not_large
+	call WildMonStructIsLarge
+	jr nc, .actor_not_large
 	inc c
 	inc c
 	inc c
 .actor_not_large
+	ld a, OBJECT_FLAGS2
+	call CheckWildMonRoom.Field
 	bit IN_GRASS_F, a
 	jr z, .actor_weighed
 	inc c

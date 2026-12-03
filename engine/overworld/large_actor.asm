@@ -72,6 +72,41 @@ FindLargeRecord::
 	and a
 	ret
 
+WildStructIsLarge::
+; hl = an object struct. Carry if it is a large actor already, or a wild Pokemon whose species and form
+; have a LargeSpeciesTable record (the same test AllocateObjectStruct makes). Clobbers everything.
+	ld b, h
+	ld c, l
+	ld hl, OBJECT_FLAGS2
+	add hl, bc
+	bit LARGE_ACTOR_F, [hl]
+	jr nz, .yes
+	ld hl, OBJECT_MAP_OBJECT_INDEX
+	add hl, bc
+	ld a, [hl]
+	sub FIRST_WILD_OBJECT
+	cp NUM_WILD_MONS
+	jr nc, .no
+	ldh a, [hIsMapObject]
+	push af
+	xor a ; a live object, not a map object
+	ldh [hIsMapObject], a
+	farcall GetWildMonSpriteSpecies ; a = species, d = shininess, e = form
+	call FindLargeRecord
+	sbc a ; (carry kept in a)
+	ld b, a
+	pop af
+	ldh [hIsMapObject], a
+	ld a, b
+	add a
+	ret
+.yes
+	scf
+	ret
+.no
+	and a
+	ret
+
 LeadIsLarge::
 ; Carry if the lead has native-size art and a follower should exist: a = record
 ; index. Clobbers bc, de, hl.

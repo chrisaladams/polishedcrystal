@@ -247,7 +247,7 @@ def start(lead, const, x=None, y=None, plant=True, every=40):
     ids = map_ids(const)
     F.teleport(g, *ids, 10 if x is None else x, 8 if y is None else y, settle=180)
     g.wr('wRepelEffect', 255)
-    pl = P.Planter(g, random.Random(5), species=species(), every=every) if plant else None
+    pl = P.Planter(g, random.Random(5 + int(os.environ.get('QA_VAL_SEED', '0'))), species=species(), every=every) if plant else None
     return g, pl
 
 
