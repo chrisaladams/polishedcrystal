@@ -214,6 +214,7 @@ IF DEF(OBJ16)
 hOBJ16Work:: db ; this frame: bit 0 = draws 8x16 (other bits: InitSprites' scratch while it decides)
 hOBJ16Tmp:: db
 hOBJ16Cnt:: db ; OAM entries the frame would need with 8x8 OBJs
+hOBJ16Force:: db ; nonzero: a scene draws 8x8 OAM entries of its own (OBJ16BeginDirect/EndDirect): the overworld draws 8x8
 hOBJ16:: db ; bit 0: the overworld manages OBJ size, bit 1: 8x16 OBJs (VBlank applies it with the OAM it DMAs), bit 2: no weather particles this frame
 ENDC
 

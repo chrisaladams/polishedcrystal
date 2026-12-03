@@ -11,7 +11,13 @@ HealMachineAnim:
 	ld [wHealMachineAnimType], a
 	ldh a, [rOBP1]
 	ld [wHealMachineTempOBP1], a
+IF DEF(OBJ16)
+	call OBJ16BeginDirect ; the machine's balls are 8x8 OAM entries
+ENDC
 	call .DoJumptableFunctions
+IF DEF(OBJ16)
+	call OBJ16EndDirect
+ENDC
 	ld a, [wHealMachineTempOBP1]
 	jmp DmgToCgbObjPal1
 

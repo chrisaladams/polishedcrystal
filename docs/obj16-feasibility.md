@@ -86,19 +86,38 @@ OAM mean roughly halves; up to 3 to 4 large actors at once (1 to 2 on the defaul
 
 SameBoy (`qa/obj16_sameboy.py`, CGB-E): LCDC bit 2 matches the committed mode on all 768 frames of a planted-wild run (1 flip); VBlank-end scanline distribution matches the default ROM within noise.
 
+## Correctness and allocation (checkpoint after `73d3774a0`; PyBoy and SameBoy, emulator evidence only)
+
+Final builds: hybrid `polishedcrystal-obj16-3.2.3.gbc` SHA-256 `758b5d4722f4b236d5fbe8476a4b2354f1b3bca10bba8c7c9609a7b106a86313`, default `polishedcrystal-3.2.3.gbc` SHA-256 `fce27f6bfb136f78677479222a501d94da5607648dc0adc426ce4674aedf15c4`; both built from the tree of the commit that carries this text. Raw results are kept outside the repository (`/home/user/private_footage/obj16/`).
+
+**Route 29 dawn frame 509 (root cause).** It was a measurement artefact, not a renderer fault. The cinematic tracer and `oam_budget` read *shadow* OAM and applied the live LCDC OBJ size to it; on a hybrid ROM the shadow OAM of the next frame is paired with the previous frame's size, so an 8x8 frame was scored as 8x16 (and the player "disappeared" only in that pairing). `qa/cine/core.py` now reads hardware OAM for hybrid ROMs. The same investigation found two real faults that the artefact had hidden: (1) a sprite animation started *after* `InitSprites` committed 8x16 (trade animation, cups, effects) drew 8x8 entries into an 8x16 frame; (2) scenes that write 8x8 OAM themselves (Fly, flyby, heal machine) were drawn at 8x16 size with the objects around them.
+
+**Safe animation start.** `_InitSpriteAnimStruct` now ends with `OBJ16Recompose8` (`home/sprite_updates.asm`): if the frame is 8x16 it redraws the map objects as 8x8 immediately, with `hOAMUpdate` held so `PushOAM` (which also commits the OBJ size) cannot push a half-built frame. It uses `_UpdateSpritesNow`, the unconditional entry of `_UpdateSprites`, because scripts clear the sprite-updates flag. Field-move loops that draw animations without re-running `InitSprites` therefore never share a frame with 8x16 objects, and nothing is delayed (a first-step delay was tried and rejected: it freezes those loops). Scenes with their own 8x8 OAM bracket themselves with `OBJ16BeginDirect`/`OBJ16EndDirect` (`hOBJ16Force`, which makes `InitSprites` pick 8x8): `CinematicFlight`, `CinematicFlyby`, the heal machine. Any other direct-OAM scene is covered by the "live animation struct forces 8x8" rule.
+
+**Mode flip versus a Pokémon disappearing.** A tracer that classifies every on-screen wild actor that leaves view found three causes, none caused by the mode: `WildMonEncounter.runs_off` (a Repel-flee on contact), `ArchiveWildMon` (the actor left the retention band), and map load (`ClearObjectStructs` and connection crossing). All of these also exist on the default ROM. Over all scenarios every vanish has a classified cause and none came from a flip (the "drops on a flip" column of the earlier table counts coincidence in time, not causality; the validator now records the caller).
+
+**A real bug found and fixed while validating.** The new per-facing estimate (`LargeEntries8x8`, called in the middle of `DeterminePriorities`) clobbered `de`; `d` is that loop's priority-table index, so after a large actor the priority list was rebuilt from index 0 and the player's entries were drawn up to 5 times (identical entries at the player's position; 12 on a line with a second actor). It was invisible to `sync_bad`. The validator now counts frames with 4 or more identical entries (`dup_frames`) and the routine preserves `de`.
+
+**Exact large-actor entry counts.** The 16-per-actor estimate is replaced by the entries of the facing the actor draws now (`LargeEntries8x8` reads the 8x8 block set of the species record; the 8x16 pairs stay as they were). `LargeReserveBytes` still reserves capacity for the next pose. `make_large.py` also emits `LargeMax8Table` (maximum entries per species; unused by the engine yet, private output only).
+
+**Main-loop cost.** SameBoy instruction profile (`qa/obj16_profile.py`, bike, 908 frames, same inputs): the dominant costs are shared by both ROMs: `InitSprites` 20 to 22 %, `WeatherSpriteLimitCheck` 9 to 11 %, `CheckCurSpriteCoveredByTextbox` 7 to 9 %, `_RstFarCall` 6 %. Two optimizations apply to both ROMs and leave behaviour unchanged: (1) `CheckCurSpriteCoveredByTextbox` computed each tile address with `AddNTimes` (about 10 % of the frame in crowded scenes through `Coord2Absolute`), now an inline `y * 20 + x`; (2) `WeatherSpriteLimitCheck` skips the scratch fill and counter walk when 10 or fewer OAM entries are on screen. The hybrid's own overhead is `LargeEntries8x8` (3 %) and more actors; mean main-loop end line 95.1 (hybrid, mean 1.76 large actors, max 3) versus 88.3 (default, 1.0 large actor). Population density was not reduced anywhere.
+
+**Weather particles in 8x16 frames.** Rain, snow and the splash use tiles `$6d` and `$6e`; their even-aligned partners `$6c` and `$6f` are sprite tiles. A particle in 8x16 mode needs an even-aligned tile with a blank partner, i.e. relocating the weather tiles and the sprite tiles around them in VRAM, which is part of the full conversion that is not being done. Crowded hybrid frames therefore keep omitting particles (`hOBJ16` bit 2); no Pokémon is removed for them. Proposal, not implemented: reserve one blank odd tile at a VRAM position next to the weather tile so particles can use 8x16 entries.
+
+## Targeted validation (final builds)
+
+`qa/obj16_validate.py` (15 scenarios, hybrid): `sync_bad` 0, `dropped_draw_frames` 0, `dup_frames` 0, frames over 10 OBJs on a hardware line 0, in every scenario. Wild means: multi ROUTE_29 3.36, party 3.72, crowded Goldenrod 2.21, New Bark 1.91, weather 1.94, bike 3.43, anim stand-in 3.49; `large_max` up to 4.
+
+`qa/obj16_cine_sweep.py` (every `qa.cine` recipe, hardware OAM, 25 scenes including Fly, the four flybys, the Route 29 dawn and rainbow, Shamouti): odd tiles in 8x16 frames 0, frames over 10 per line 0, frames mixing a live animation with 8x16 0, in all of them.
+
+`qa/obj16_field_moves.py` runs the repository's own scripts (`Script_CutFromMenu` with the block it would replace, `HeadbuttScript` (including `ShakeHeadbuttTree`), `RockSmashScript`, `Script_UseFlash`, `Script_UsedStrength`, `Script_UsedWhirlpool`, `Script_UsedWaterfall`, `UsedSurfScript`) on a crowded Route 29 with the lead a native-size species, starting each from a crowded 8x16 frame: every move flips once (to 8x8 when its animation starts), with `sync_bad`, dropped draws, duplicates and per-line violations all 0 on the hybrid and the default ROM. Headbutt ends in the script's own wild battle in some runs. Not exercised: Teleport, Dig, Sweet Scent (menu-only functions without a staged map target), Fly beyond the cinematic recipe. Rock Smash uses a map object as the rock.
+
+SameBoy A/B at the 40-entry threshold (`qa/obj16_sameboy.py`, same ROM and state, automatic versus forced 8x8): New Bark 60 of 60 and Goldenrod 60 of 60 samples identical; Route 29 15 samples in 8x16, 6 identical, 9 different. The 9 differ by the two documented approximations of a tight (above-40) frame: a skipped effect object (the jump or ledge shadow) and uniform grass priority.
+
+Regression (`qa/run.py regression --backend pyboy`): hybrid 148 of 148, default 148 of 148.
+
 ## Known limits
-- A live sprite-animation struct forces 8x8 and is not capped by the population (draws could drop in a crowded frame).
-- Tight 8x16 frames (estimate above 40) use uniform grass priority and skip effect objects (the jump shadow disappears there). Rare in measured runs; tightening the large-actor bound reduces it.
-- Hybrid frames admit more actors, which costs main-loop time; in saturated scenes the engine catch-up path engages.
-- Field moves were only exercised with a stand-in byte; cinematics see 8x8 (managed off).
-- No hardware test.
-
-## Cinematics and field moves (PyBoy via `qa.cine`, default vs hybrid)
-route29.dawn, follower.connection, engine.fly_full and shamouti.power_of_one launched on both ROMs: same finding kinds, same frame counts (route29.dawn: 4258 vs 4286 frames from timing). Frames differ pixel-wise only from timing (NPC and animation phase); the fly frames show no mixed-size OAM. **One open finding:** route29.dawn frame 509 on the hybrid reports `oam-line-limit` (12 on a line) with the player not drawn for that one frame. Cause (hypothesis, not proven): a script step starts a sprite animation after InitSprites chose 8x16, so its 8x8 entries are shown for one frame at 8x16 size. A delay of the animation's first step is unsafe: the field-move loops (`field_moves.asm`, `celebi.asm`) draw animations without re-running InitSprites. Needs a proper fix (start-of-animation hook that re-decides the frame).
-
-## Regression
-`qa/run.py regression` (PyBoy, jobs 6): hybrid ROM 148/148; default ROM 147/148 (`wild_density_land`, ROUTE_36 grass share, the known flaky density test; jitter sweep shows 0.30 to 0.35 against a 0.35 threshold for every ROM).
-
-## Not done
-
-Cross-ROM pixel pairing on SameBoy (timing diverges between ROMs, so pairs rarely match; the same-ROM A/B is used instead); real field-move scenes; any hardware test.
+- A tight 8x16 frame (estimate above 40) uses uniform grass priority and omits effect objects (shadows) and weather particles. Tight frames are the minority in measured runs; relocating effect and weather tiles (see above) is the way to remove the limit and is not part of this work.
+- Hybrid frames admit more actors, which costs main-loop time; in saturated scenes the engine catch-up path engages (frames over budget 22.7 % hybrid versus 15.1 % default on the bike scene, with 1.76 versus 1.0 large actors on screen).
+- Teleport, Dig and Sweet Scent were not exercised; Rock Smash used a stand-in object for the rock.
+- No hardware test. All measurements are PyBoy and SameBoy.

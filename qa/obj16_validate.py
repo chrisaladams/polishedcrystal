@@ -44,11 +44,23 @@ class Meter:
         self.max_large = 0
         self.vanish = self.vanish_after_flip = 0       # a wild actor that was on screen is gone (not archived off-screen)
         self.prev_vis = {}
+        self.pos = {}
+        self.causes = {}                 # why a wild actor that was on screen went away (the caller of RemoveWildMon)
         self.prev_flip = False
         self.full = 0                    # frames in which InitSprites ran out of OAM and dropped an object's draw
         self.full_frames = set()
         if 'InitSprites.full' in g.sym:
             g.hook('InitSprites.full', lambda _: self.full_frames.add(self.frames))
+        self.map_change_frame = -99
+        self.removals = []               # (frame, caller) each time RemoveWildMon runs
+        self.vanish_log = []
+        for lab in ('RemoveWildMon', 'ApplyDeletionToMapObject', 'DeleteMapObject', 'UnmaskObject', 'MaskObject', 'DeleteObjectStruct', 'ClearObjectStructs', 'ReassociateMapObjectsOrDelete', 'RebaseWildMonConnection'):
+            if lab in g.sym:
+                def rem(_ctx, lab=lab):
+                    game = self.g
+                    ra = game.read(game.sp) | game.read(game.sp + 1) << 8
+                    self.removals.append((self.frames, lab, game.where(ra)))
+                g.hook(lab, rem)
         g.frame_hooks.append(self.on)
 
     def wild(self):
@@ -61,8 +73,16 @@ class Meter:
 
     def on(self, g):
         self.frames += 1
+        cur_map = (g.rd('wMapGroup'), g.rd('wMapNumber'), g.rd('wObjectStructs', P.OBJECT_LENGTH))
+        if cur_map != getattr(self, 'last_map', cur_map):
+            self.map_change_frame = self.frames
+        self.last_map = cur_map
+        if os.environ.get('DBG_STRUCT') and int(os.environ['DBG_STRUCT']) - 40 <= self.frames <= int(os.environ['DBG_STRUCT']) + 2:
+            print('DBG', self.frames, [(i, g.rd('wObjectStructs', i * P.OBJECT_LENGTH), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + 1), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_Y'])) for i in range(1, 13) if g.rd('wObjectStructs', i * P.OBJECT_LENGTH)], file=sys.stderr)
         lcdc = g.read(0xff40)
         bit = (lcdc >> 2) & 1
+        if os.environ.get('DBG_OAM') and int(os.environ['DBG_OAM']) - 12 <= self.frames <= int(os.environ['DBG_OAM']):
+            print('OAM', self.frames, bit, g.rd('hOBJ16'), g.rd('hOBJ16Cnt'), g.rd('hUsedOAMIndex'), g.rd('wCurSpriteOAMAddr'), [(i, g.read(0xfe00+4*i), g.read(0xfe01+4*i), g.read(0xfe02+4*i)) for i in range(40) if 0 < g.read(0xfe00+4*i) < 160][:14], file=sys.stderr)
         flip = self.prev_bit is not None and bit != self.prev_bit
         self.flips += flip
         self.tall += bit
@@ -84,8 +104,16 @@ class Meter:
                 if 0 <= ln < 144:
                     lines[ln] = lines.get(ln, 0) + 1
         ln = max(lines.values(), default=0)
+        _pos = {}
+        for i in range(40):
+            _y = g.read(0xfe00 + 4 * i)
+            if 0 < _y < 160:
+                _k = (_y, g.read(0xfe01 + 4 * i)); _pos[_k] = _pos.get(_k, 0) + 1
+        self.dup_frames = getattr(self, 'dup_frames', 0) + (max(_pos.values(), default=0) >= 4)
         self.max_oam, self.max_line = max(self.max_oam, n), max(self.max_line, ln)
         self.over10 += ln > 10
+        if ln > 10 and len(getattr(self, 'over_log', [])) < 6:
+            self.over_log = getattr(self, 'over_log', []) + [{'frame': self.frames, 'line': ln, 'bit': bit, 'n': n, 'hOBJ16': g.rd('hOBJ16'), 'cnt': g.rd('hOBJ16Cnt') if 'hOBJ16Cnt' in g.sym else None, 'weather': g.rd('wCurWeather') if 'wCurWeather' in g.sym else None, 'anims': sum(1 for k in range(10) if g.rd('wSpriteAnimationStructs', k * 16)), 'ents': [(i, g.read(0xfe00 + 4 * i), g.read(0xfe01 + 4 * i), g.read(0xfe02 + 4 * i), g.read(0xfe03 + 4 * i)) for i in range(40) if 0 < g.read(0xfe00 + 4 * i) < 160], 'structs': [(i, g.rd('wObjectStructs', i * P.OBJECT_LENGTH), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_SPRITE_Y']), g.rd('wObjectStructs', i * P.OBJECT_LENGTH + C['OBJECT_FACING'])) for i in range(13) if g.rd('wObjectStructs', i * P.OBJECT_LENGTH)]}]
         self.oam_sum += n
         self.line_sum += ln
         # a mode change that is not an LCD-off frame: bit 2 may only change in step with the OAM it describes,
@@ -109,9 +137,20 @@ class Meter:
             if g.rd('wObjectStructs', b) == WILD and g.rd('wObjectStructs', b + 1) != 255:
                 sx, sy = g.rd('wObjectStructs', b + C['OBJECT_SPRITE_X']), g.rd('wObjectStructs', b + C['OBJECT_SPRITE_Y'])
                 vis[i] = 8 <= sx <= 160 and 16 <= sy <= 152
+                self.pos[i] = (sx, sy)
         for i, v in self.prev_vis.items():
             if v and i not in vis:
                 self.vanish += 1
+                near = [r for r in self.removals if self.frames - 30 <= r[0] <= self.frames and r[1] == 'RemoveWildMon']
+                wide = [r for r in self.removals if self.frames - 60 <= r[0] <= self.frames]
+                other = [r for r in self.removals if self.frames - 3 <= r[0] <= self.frames and r[1] in ('ClearObjectStructs', 'ReassociateMapObjectsOrDelete', 'RebaseWildMonConnection')]
+                cause = near[-1][2].split('+')[0] if near else (other[-1][1] if other else ('MapChange' if self.map_change_frame >= self.frames - 3 else 'none: not a removal (investigate)'))
+                self.causes[cause] = self.causes.get(cause, 0) + 1
+                if len(self.vanish_log) < 12:
+                    b = i * P.OBJECT_LENGTH
+                    self.vanish_log.append({'frame': self.frames, 'struct': i, 'last_pos': self.pos.get(i), 'now': (g.rd('wObjectStructs', b), g.rd('wObjectStructs', b + 1)), 'flip': bool(self.prev_flip or flip),
+                                            'removals_near': [r for r in self.removals if self.frames - 3 <= r[0] <= self.frames], 'removals_wide': wide, 'warp_or_conn': (g.rd('wMapGroup'), g.rd('wMapNumber')),
+                                            'hOBJ16': g.rd('hOBJ16'), 'cnt': g.rd('hOBJ16Cnt') if 'hOBJ16Cnt' in g.sym else None})
                 self.vanish_after_flip += self.prev_flip or flip
         self.prev_vis, self.prev_flip = vis, flip
         self.prev_bit, self.prev_wild = bit, w
@@ -126,7 +165,9 @@ class Meter:
                'lag_pct': round(self.lag.percent, 2), 'saturated_pct': round(100 * self.sat / f, 1),
                'wild_max': self.max_wild, 'wild_mean': round(self.wild_sum / f, 2),
                'large_max': self.max_large, 'wild_drops': self.drops, 'drops_on_flip': self.drops_on_flip,
-               'dropped_draw_frames': len(self.full_frames), 'visible_vanish': self.vanish, 'visible_vanish_with_flip': self.vanish_after_flip}
+               'dropped_draw_frames': len(self.full_frames), 'visible_vanish': self.vanish, 'visible_vanish_with_flip': self.vanish_after_flip, 'vanish_causes': self.causes, 'vanish_log': self.vanish_log}
+        out['dup_frames'] = getattr(self, 'dup_frames', 0)
+        out['over_log'] = getattr(self, 'over_log', [])
         out.update(extra)
         return out
 

@@ -218,7 +218,11 @@ endr
 	ld [wSpriteAnimAddrBackup], a
 	ld a, b
 	ld [wSpriteAnimAddrBackup + 1], a
+IF DEF(OBJ16)
+	jmp OBJ16Recompose8 ; the animation draws 8x8 entries: the map objects are drawn 8x8 from here on
+ELSE
 	ret
+ENDC
 
 DeinitializeSprite:
 ; Clear the index field of the struct in bc.

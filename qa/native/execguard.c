@@ -48,6 +48,20 @@ static int cover_on;
 
 void execguard_set_hram(const uint8_t *p) { hram = p; }
 
+/* Instruction histogram (an instruction count, not cycles) per ROM address, split into the main thread and interrupt
+ * handlers, for qa/obj16_profile.py. Index = bank * 0x4000 + (pc & 0x3fff). */
+static uint32_t prof_main[256 * 0x4000];
+static uint32_t prof_irq[256 * 0x4000];
+static int prof_on;
+void execguard_profile(int on) { prof_on = on; }
+void execguard_prof_clear(void) {
+    for (size_t i = 0; i < sizeof(prof_main) / sizeof(prof_main[0]); i++) prof_main[i] = prof_irq[i] = 0;
+}
+uint32_t execguard_prof_get(int bank, int off, int irq) {
+    uint32_t i = (uint32_t)bank * 0x4000u + (uint32_t)(off & 0x3fff);
+    return irq ? prof_irq[i] : prof_main[i];
+}
+
 /* ---- AV monitors ------------------------------------------------------------------------
  * io: SameBoy's io_registers (GB_DIRECT_ACCESS_IO), for LY/STAT/LCDC without side effects.
  * VBlank workload: the PPU line (LY) at the moment the VBlank interrupt handler returns.
@@ -93,6 +107,10 @@ void execguard_cb(void *gb, uint16_t pc, uint8_t op) {
     if (pc < 0x100 || op == 0xd9) track_irq(pc, op);
     if (pc < 0x8000) {
         int bank = pc < 0x4000 ? 0 : (hram ? hram[0x07] : 1);   /* $ff87 - $ff80 */
+        if (prof_on) {
+            uint32_t pi = (uint32_t)bank * 0x4000u + (pc & 0x3fff);
+            if (irq_depth) prof_irq[pi]++; else prof_main[pi]++;
+        }
         if (cover_on) {
             uint32_t bit = (uint32_t)bank * 0x4000u + (pc & 0x3fff);
             cover[bit >> 3] |= (uint8_t)(1u << (bit & 7));

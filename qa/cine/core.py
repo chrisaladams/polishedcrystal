@@ -434,7 +434,11 @@ class Tracer:
         self.mo_base = g.sym['wMapObjects'][1]
         self.prev_mo = None
         self.struct_base = g.sym['wPlayerStruct'][1]
-        self.oam_base = g.sym['wShadowOAM'][1]
+        # A hybrid (OBJ16) ROM changes the OBJ size per frame with the OAM push, so the shadow OAM measured against the live
+        # LCDC size mixes two frames (a 12-per-line "violation" and a missing player on the frame the size flips).
+        # What the PPU draws is the hardware OAM; the default ROM keeps the shadow, as before.
+        self.hybrid = 'hOBJ16' in g.sym
+        self.oam_base = 0xfe00 if self.hybrid else g.sym['wShadowOAM'][1]
         self.lay = {k: C[k] for k in ('OBJECT_LENGTH', 'NUM_OBJECT_STRUCTS', 'OBJECT_SPRITE', 'OBJECT_MAP_OBJECT_INDEX', 'OBJECT_MAP_X', 'OBJECT_MAP_Y',
                                       'OBJECT_FACING', 'OBJECT_FLAGS1', 'OBJECT_FLAGS2', 'INVISIBLE_F', 'OFF_SCREEN_F', 'OBJECT_SPRITE_X',
                                       'OBJECT_SPRITE_Y', 'OBJECT_SPRITE_X_OFFSET', 'OBJECT_SPRITE_Y_OFFSET', 'OBJECT_PALETTE', 'FOLLOWER_OBJECT', 'MAPOBJECT_LENGTH', 'MAPOBJECT_SPRITE', 'MAPOBJECT_Y_COORD',
@@ -556,7 +560,7 @@ class Tracer:
         opal = hashlib.md5(bytes(g.rd('wOBPals2', i) for i in range(64))).hexdigest()[:8]
         n_oam, per_line = len(oam), 0
         try:
-            n_oam, per_line = oam_budget(g)
+            n_oam, per_line = oam_budget(g, hardware=self.hybrid)
         except Exception:
             pass
         # sprites drawn over an open text box: the box is found in the picture (its black frame line across the screen at y 96-101), because

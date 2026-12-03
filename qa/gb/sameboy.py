@@ -100,6 +100,9 @@ def exec_guard_lib():
         lib.execguard_watch_hits.restype = C.c_uint64
         lib.execguard_set_hram.argtypes = [C.c_void_p]
         lib.execguard_coverage.argtypes = [C.c_int]
+        lib.execguard_profile.argtypes = [C.c_int]
+        lib.execguard_prof_get.argtypes = [C.c_int, C.c_int, C.c_int]
+        lib.execguard_prof_get.restype = C.c_uint32
         lib.execguard_cover.restype = C.c_void_p
         lib.execguard_cover_size.restype = C.c_int
         lib.execguard_get.argtypes = [C.c_int, C.POINTER(C.c_uint16), C.POINTER(C.c_uint16),
@@ -315,6 +318,33 @@ class SBGame:
         if idx < 0:
             raise RuntimeError('too many watched addresses')
         return lambda: lib.execguard_watch_hits(idx)
+
+    def profile(self, on=True, clear=True):
+        """Instruction histogram by ROM address (needs enable_exec_guard); see profile_report()."""
+        lib = exec_guard_lib()
+        if clear:
+            lib.execguard_prof_clear()
+        lib.execguard_profile(1 if on else 0)
+
+    def profile_report(self, top=30, depth=1):
+        """[(symbol, main instructions, interrupt instructions)] by the global label each address falls under."""
+        lib = exec_guard_lib()
+        syms = sorted((b, a, n) for n, (b, a) in self.sym.items() if '.' not in n and a < 0x8000)
+        import bisect
+        keys = [(b if a >= 0x4000 else 0, a) for b, a, n in syms]
+        agg = {}
+        for bank in range(256):
+            for off in range(0x4000):
+                m, i = lib.execguard_prof_get(bank, off, 0), lib.execguard_prof_get(bank, off, 1)
+                if not (m or i):
+                    continue
+                addr = off if bank == 0 else 0x4000 + off
+                k = bisect.bisect_right(keys, (bank if bank else 0, addr)) - 1
+                name = syms[k][2] if k >= 0 else '%02x:%04x' % (bank, addr)
+                a = agg.setdefault(name, [0, 0])
+                a[0] += m
+                a[1] += i
+        return sorted(((n, v[0], v[1]) for n, v in agg.items()), key=lambda t: -(t[1] + t[2]))[:top]
 
     def enable_coverage(self):
         lib = exec_guard_lib()

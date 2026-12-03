@@ -12,6 +12,9 @@ DEF FLIGHT_FIRST_TILE_FEATHER EQU 51
 DEF FLIGHT_OAM_SLOTS EQU 27 ; feather 4, sparkles 3, Ho-Oh 16, shadow 4
 
 CinematicFlight::
+IF DEF(OBJ16)
+	call OBJ16BeginDirect ; the scene's sprites are 8x8 OAM entries
+ENDC
 	ld hl, FlightObjPals
 	ld de, wFlybyPals
 	ld bc, 32
@@ -60,6 +63,9 @@ CinematicFlight::
 	jr .flush
 .flushed
 	call FlightClearOAM
+IF DEF(OBJ16)
+	call OBJ16EndDirect
+ENDC
 	jmp FlightPalsBack
 
 FlightHideInit::

@@ -440,6 +440,54 @@ HeadEntries:
 	pop bc
 	ret
 
+IF DEF(OBJ16)
+LargeEntries8x8::
+; bc = a large actor's head object struct. a = the OAM entries its current facing needs with 8x8 OBJs (the facing
+; InitSprites is about to draw), 16 when that is not known. Preserves bc, de (the caller's priority-table index is d)
+; and clobbers hl.
+	push bc
+	push de
+	ld h, b
+	ld l, c
+	ld a, l
+	sub LOW(wObjectStructs)
+	ld l, a
+	ld a, h
+	sbc HIGH(wObjectStructs)
+	ld h, a
+	ld b, 0
+	ld de, OBJECT_LENGTH
+.index
+	ld a, h
+	or l
+	jr z, .got
+	ld a, l
+	sub e
+	ld l, a
+	ld a, h
+	sbc d
+	ld h, a
+	inc b
+	jr .index
+.got
+	ldh a, [hOBJ16Work]
+	push af
+	and $fe ; (the 8x8 set of blocks, whichever way the frame ends up)
+	ldh [hOBJ16Work], a
+	call HeadEntries
+	ld c, a
+	pop af
+	ldh [hOBJ16Work], a
+	ld a, c
+	and a
+	jr nz, .done
+	ld a, 16
+.done
+	pop de
+	pop bc
+	ret
+
+ENDC
 LargeReserveBytes::
 ; a = OAM bytes to keep for what the large actors out now (and a large lead that is due)
 ; may still draw beyond their current facing; saturates at 255. wLargeMaxSum = what they

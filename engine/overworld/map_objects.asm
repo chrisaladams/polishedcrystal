@@ -2615,17 +2615,38 @@ CheckCurSpriteCoveredByTextbox:
 	cp SCREEN_WIDTH
 	jr nc, .ok8
 	ld c, a
-	push bc
-	call Coord2Attr
-	pop bc
+	; hl = b * SCREEN_WIDTH + c (Coord2Attr/Coord2Tile did this with AddNTimes,
+	; ~10% of the overworld frame in crowded scenes)
+	push de
+	ld l, b
+	ld h, 0
+	add hl, hl
+	add hl, hl
+	ld d, h
+	ld e, l
+	add hl, hl
+	add hl, hl
+	add hl, de
+	ld e, c
+	ld d, 0
+	add hl, de
+	pop de
+	push bc ; b (row) is the loop's state
+	push hl
+	ld bc, wAttrmap
+	add hl, bc
 	bit B_OAM_BANK1, [hl] ; show sprites standing on tiles $1:00-FF
-	jr nz, .ok8
-	push bc
-	call Coord2Tile
-	pop bc
+	pop hl
+	jr nz, .ok8_pop
+	ld bc, wTilemap
+	add hl, bc
 	ld a, [hl]
+	pop bc
 	cp FIRST_REGULAR_TEXT_CHAR
 	jr nc, .nope
+	jr .ok8
+.ok8_pop
+	pop bc
 .ok8
 	dec d
 	jr nz, .next
@@ -2881,6 +2902,7 @@ _UpdateSprites::
 	ld a, [wStateFlags]
 	bit SPRITE_UPDATES_DISABLED_F, a
 	ret z
+_UpdateSpritesNow::
 	xor a
 	ldh [hUsedOAMIndex], a
 	ld a, OAM_COUNT * OBJ_SIZE
@@ -3030,6 +3052,12 @@ IF DEF(OBJ16)
 	xor a
 	ldh [hOBJ16Work], a
 .obj16_anim_done
+	ldh a, [hOBJ16Force]
+	and a
+	jr z, .obj16_not_forced
+	xor a ; a scene draws its own 8x8 OAM entries: 8x8 frame
+	ldh [hOBJ16Work], a
+.obj16_not_forced
 	; weather particles are 8x8 OBJs placed in free OAM after the objects (engine/overworld/weather.asm)
 	ld a, [wCurWeather]
 	ld hl, wOverworldWeatherCooldown
@@ -3066,7 +3094,8 @@ IF DEF(OBJ16)
 	add hl, bc
 	bit LARGE_ACTOR_F, [hl]
 	jr z, .obj16_count
-	ld e, 16
+	farcall LargeEntries8x8 ; the entries of the facing it draws now (a bound for this frame, not a forecast)
+	ld e, a
 	jr .obj16_count
 .obj16_effect
 	ldh a, [hOBJ16Work]

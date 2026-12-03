@@ -1181,6 +1181,25 @@ WeatherSpriteLimitCheck:
 ; Admit sprites in reverse-OAM priority order.
 ; Each candidate touches at most eight counters, once.
 ; If it exceeds the ten-sprite limit, undo its tentative counts and hide it.
+	; Ten or fewer on-screen entries cannot put eleven on one scanline: skip the
+	; scratch fill and counter walk (most frames in sparse scenes).
+	assert LOW(wShadowOAM) == 0
+	ld hl, wShadowOAM + (OAM_COUNT - 1) * OBJ_SIZE
+	ld b, 10
+.precount
+	ld a, [hl]
+	sub TILE_WIDTH + 1
+	cp SCREEN_HEIGHT_PX + TILE_WIDTH - 1
+	jr nc, .precount_next
+	dec b
+	jr z, .full_check ; eleventh on-screen entry
+.precount_next
+	ld a, l
+	sub OBJ_SIZE
+	ld l, a
+	jr nc, .precount
+	ret
+.full_check
 	ldh a, [rWBK]
 	push af
 	ld a, BANK(wWeatherScratch)

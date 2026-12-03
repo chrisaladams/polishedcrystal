@@ -16,6 +16,9 @@ FlybyTable:
 	dba FlybyRise
 
 CinematicFlyby::
+IF DEF(OBJ16)
+	call OBJ16BeginDirect
+ENDC
 ; hScriptVar = the pass (0 Moltres, 1 Zapdos, 2 Articuno, 3 Lugia). The creatures of the road are out of sight already (FlightHideNext); this hides any left.
 	call FlightHideMobs
 	ldh a, [hScriptVar]
@@ -141,6 +144,9 @@ CinematicFlyby::
 	ld [hli], a
 	dec c
 	jr nz, .clear
+IF DEF(OBJ16)
+	call OBJ16EndDirect
+ENDC
 	jmp FlightPalsBack
 
 FlybyDrawFrame:

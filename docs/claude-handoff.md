@@ -10,9 +10,9 @@ The v1.0 playtest includes Story Atlas, reward/save fixes, link and OAM repairs,
 
 Validate the framework on matching ROM/symbol builds with one deterministic output bundle per starter case. Include launch provenance, frames, timestamps, actor and script state, OAM/scanline/performance readings and a human-readable review view. Demonstrate replay and a baseline comparison. Report which issues were reproduced, source-supported, still unconfirmed or artistic feedback. Preserve original GBC behavior, save layout and content. Keep broad scene rewrites, advanced ecology, future follower personalities, rewards, save changes and full-game QA outside this first batch. Record owner artistic decisions separately from AI suggestions.
 
-## 8x16 OBJ investigation (December 2, 2026)
+## 8x16 hybrid renderer (December 3, 2026)
 
-Prototype behind `make obj16` and a feasibility report: [obj16-feasibility.md](obj16-feasibility.md). Emulator evidence only. It halves OAM entries but not scanlines or VRAM, so the report proposes keeping the hybrid optional rather than converting the engine; the owner decides. The native-size renderer generalization stays paused until then.
+Owner-approved hybrid (`make obj16`, default ROM unchanged in behaviour). Current state, measurements and limits: [obj16-feasibility.md](obj16-feasibility.md). Rendering correctness (frame 509 was a tooling artefact; animation-start and direct-OAM protocol; a `de` clobber found and fixed), exact large-actor entry counts, the two shared main-loop optimizations and the targeted validation (all zero: sync, dropped draws, duplicates, per-line violations) are recorded there. **Next, in the owner's order:** the Anima_nel Gen 1 to 2 artwork migration (`utils/followers/anima/make_large.py`, private output only), then a gallery and footage; do not resume cinematic development until that milestone is stable. Open: Teleport/Dig/Sweet Scent field moves not exercised; weather particles and effects in tight 8x16 frames need a VRAM relocation (proposal in the report, not approved).
 
 ## Progress on the first task (December 1, 2026)
 
