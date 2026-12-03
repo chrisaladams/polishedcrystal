@@ -187,6 +187,30 @@ Targeted validator on Route 29 / 36 / turns / bike (lead VENUSAUR, per-line maxi
 - Tools: `qa/obj16_limiter_bench.py`, `qa/obj16_limiter_model.py`; `QA_HAB_SEED`, `QA_HAB_SCALE`.
 - Hardware checklist (owner, physical GBC): worst-case crowded frames (Route 29/36 with weather), bike, surf, large wild actors at the edge, and any flicker or slowdown against the previous candidate.
 
+## Large wild actors at admission: investigated, not adopted (December 3, 2026)
+
+Owner request: identify large wild Pokemon at graphical admission from species metadata instead of `LARGE_ACTOR_F`. Implemented (`WildStructIsLarge` in `large_actor.asm`, `WildMonStructIsLarge` in `wild_mons.asm`, using `GetWildMonSpriteSpecies` and `FindLargeRecord`, the same test `AllocateObjectStruct` makes) and measured, then **reverted from the engine**; it is kept in history as commit `eb0748797` (`git show eb0748797 -- engine`). Emulator evidence only.
+
+Controlled comparison: `QA_VAL_SEED` (new; offsets the validator's planter seed) walk sweeps, Venusaur lead, per seed "any limiter hide frame":
+
+| Build | Route 29 | Route 36 |
+|---|---|---|
+| standard before / after | 3 of 7 / 0 of 9 | 2 of 7 / 2 of 9 |
+| hybrid before / after | 3 of 7 / 3 of 7 | 5 of 13 / 13 of 13 |
+
+- Standard Route 29 actor-edge hiding: resolved by the change (the cause was the missing flag on a freshly allocated large actor).
+- Route 36 grass-first share: **not** resolved (about 22% after, 24% before, 43% pre-migration; threshold 35%). Removing the grass weight entirely did not change it (about 20%), so the grass accounting is not the cause; the drop comes from another admission change since the baseline and is still unexplained.
+- Hybrid: more hide frames on Route 36 in every seed (13 of 13 against 5 of 13), with long static crowds on one map row (the player, a large follower, fixed NPCs and a wild actor). Cause not established (hypothesis, untested: heavier weights stop wild actors from stepping, which freezes a crowd). The default-size regression passed 148/148 on both builds with the change, so the density tests do not see this.
+- Graphical safety held throughout: at most 10 sprites on a line, no dropped draws, no duplicates; the synthetic limiter scenario reports the same 120 mismatches as before the change.
+
+Decision: the playtest candidate stays on the previous engine (rebuilt from this tree, byte-identical to the earlier candidates). Owner decision needed: adopt `eb0748797` for the standard build's Route 29 gain at the cost of the hybrid's Route 36 crowding, or look for the Route 36 cause first.
+
+### `wild_density_habitats`
+The test now separates strict placement (the habitat rule, held to at least 90% when 3 or more samples) from permissive fallback (reported, not judged); thresholds were not lowered and the overall Flying check (60%) stays. Measured at scale 4, 6 seeds: Flying strict 41/41 and 47/47 by habitat; Water types on land strict 1-2 per run, all by the water, fallback 0 of 4 to 13 by the water (the pre-migration baseline's fallback shows the same). The shore strict gate is rarely reached at the default sample size.
+
+### Final checksums (private overlay candidates, reproduced from the tree of this commit)
+Hybrid `d448339ec7121abdb31566419f385f171c8b4b353cfca07a0189f303a141f058` (sym `d531af6aec86513e80bdffca5841eeb98b541c95c46091997482524b6e3daf9e`); standard `ae9cfb0006372305e3adbdd624a8f339c1b031db98117f35ae31aebd40d05166`. With the strict/fallback test: habitats passes on both; `wild_density_land` still fails on the hybrid at the default sample (Route 36) and passes on the standard build. Experimental `eb0748797` builds: hybrid `4a251ff8e73c1180aa8c7131ba7f505eab53208b1535b2ac840da54f2af10827`, standard `b71dfea21b3beec5de0c1f9a5476bc2b1aab3809676c7909c825fdfb9104d87a` (148/148 each).
+
 ## Known limits
 - A tight 8x16 frame (estimate above 40) uses uniform grass priority and omits effect objects (shadows) and weather particles. Tight frames are the minority in measured runs; relocating effect and weather tiles (see above) is the way to remove the limit and is not part of this work.
 - Hybrid frames admit more actors, which costs main-loop time; in saturated scenes the engine catch-up path engages (frames over budget 22.7 % hybrid versus 15.1 % default on the bike scene, with 1.76 versus 1.0 large actors on screen).
